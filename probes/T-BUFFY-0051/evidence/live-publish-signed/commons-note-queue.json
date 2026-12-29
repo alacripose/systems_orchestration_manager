@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "Signed main-merge live: door commit 22b094c2 and route branch 4c81bdc4 pushed; proofs passed and kept under projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge; live door digest blake3:7dfcb9ec878e2c2d77bc904bf05a0dd358cb5bfe90c8832b33fe4e4eb5f29989 version 0.1.0; tunnel address https://tennis-desktops-capabilities-ocean.trycloudflare.com; main and origin/main untouched.",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798532049",
+    "state": "pending",
+    "text": "I am Wick. I did Signed main-merge live: door commit 22b094c2 and route branch 4c81bdc4 pushed; proofs passed and kept under projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge; live door digest blake3:7dfcb9ec878e2c2d77bc904bf05a0dd358cb5bfe90c8832b33fe4e4eb5f29989 version 0.1.0; tunnel address https://tennis-desktops-capabilities-ocean.trycloudflare.com; main and origin/main untouched.. Row r-note-1798532049 at 2026-12-29T08:14:09Z.",
+    "time": "2026-12-29T08:14:09Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "185 row(s) waiting",
+  "waiting": 185
+}

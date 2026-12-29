@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 4754,
+  "digest": "blake3:0c89b133d71eda37d3be2339bd47de442042ccb73fde888fe2dc57ae967be557",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-26-hesper-store-slice.jsonl",
+  "refusal": null,
+  "ticket": "T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

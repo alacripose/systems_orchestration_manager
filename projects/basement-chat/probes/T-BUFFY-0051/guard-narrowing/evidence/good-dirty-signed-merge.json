@@ -1,0 +1,38 @@
+{
+  "status": 0,
+  "answer": {
+    "branch": "scratch-ok",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "1 row(s) waiting",
+        "waiting": 1
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac45534e5b58",
+      "row_time": "2026-12-29T08:30:39Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": null,
+    "held": true,
+    "identity": "buffy",
+    "new_main": "82f26e07f51d843aa58168ce413e9f63f061286b",
+    "old_main": "acca5abc89b3ae0f3a5a24ce6d6991321512d5b0",
+    "refusal": null,
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/good-dirty",
+    "route": "main-merge",
+    "ticket": "T-BUFFY-0051"
+  },
+  "tree_status_before": "M file.txt\n?? untracked-note.txt",
+  "main_before": "acca5abc89b3ae0f3a5a24ce6d6991321512d5b0",
+  "main_after": "82f26e07f51d843aa58168ce413e9f63f061286b",
+  "dirty_tracked_after": "base1\nuncommitted change\n",
+  "untracked_after": "untracked\n"
+}

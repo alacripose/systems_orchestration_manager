@@ -1,0 +1,10 @@
+{
+  "bytes": 13,
+  "content": "192.168.0.15\n",
+  "digest": "blake3:ffdbbcfa9792618f7170dbc1bac28956e981257714fcab57f63ae3028f997bf1",
+  "held": true,
+  "lines": 1,
+  "path": "F:\\Documents\\popit-shell\\runlogs\\toast\\debian-host.txt",
+  "refusal": null,
+  "ticket": "T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

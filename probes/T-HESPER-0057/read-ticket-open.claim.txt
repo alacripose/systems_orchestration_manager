@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\lives\hesper\tree\probes\T-HESPER-0057\read-ticket-open.json|blake3:e7ce64debb061ebdb4d9314c4141cf21ba6592dd8b2879b5d99f6f7573b26a44|T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

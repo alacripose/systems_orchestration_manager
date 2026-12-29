@@ -1,0 +1,10 @@
+{
+  "bytes": 1170,
+  "content": "// The map loader. A map is data: one grid of characters, read into the core map\n// format. A second map is a new file here, not a code change.\n//   node tools/maze.mjs data/maps/maze-01.json\n// The file system is used only by the command line; the page imports mazeBytes.\n\n/** BMMP: magic, version 1, kind 1, wall count, then one byte pair per wall cell. */\nexport function mazeBytes(rows) {\n  const cells = [];\n  rows.forEach((row, gz) => {\n    [...row].forEach((ch, gx) => {\n      if (ch === \"#\") cells.push([gx, gz]);\n    });\n  });\n  const bytes = new Uint8Array(7 + cells.length * 2);\n  bytes.set([0x42, 0x4d, 0x4d, 0x50, 1, 1, cells.length]);\n  cells.forEach(([gx, gz], i) => {\n    bytes[7 + i * 2] = gx;\n    bytes[8 + i * 2] = gz;\n  });\n  return bytes;\n}\n\nexport function loadMaze(json) {\n  return mazeBytes(json.grid);\n}\n\nif (typeof process !== \"undefined\" && process.argv[1] && process.argv[1].endsWith(\"maze.mjs\")) {\n  const { readFileSync } = await import(\"node:fs\");\n  const path = process.argv[2] ?? \"data/maps/maze-01.json\";\n  const bytes = loadMaze(JSON.parse(readFileSync(path, \"utf8\")));\n  console.log(`MAZE bytes=${bytes.length} walls=${bytes[6]}`);\n}\n",
+  "digest": "blake3:af4f2782205e0af96cc17ae33cf93325fa7742e3938708daed018f3854096e9e",
+  "held": true,
+  "lines": 32,
+  "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

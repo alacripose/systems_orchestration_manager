@@ -1,0 +1,125 @@
+{
+  "count": 23,
+  "digest": "blake3:71cc0ad8529a034f015562402a6769feaa1d7ceef8f4f28d6ca7c45f9c877f1d",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "axis_gate"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "blake3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "budget"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "corpus"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "format_id"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "formats"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "gaia"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "inflate"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "inflate_port"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "input_selection"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "map_validate"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "maze"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "observation"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "pack_vpk"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "pathfinder"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "perception"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "posix_port"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "rcon"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "recipes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "secure_shell"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "store"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "vdf"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "verbs"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\blood",
+  "refusal": null,
+  "ticket": "T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

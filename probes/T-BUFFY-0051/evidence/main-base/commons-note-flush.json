@@ -1,0 +1,15 @@
+{
+  "action": "flush",
+  "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "outbox-address-absent",
+  "returned_bytes": 75,
+  "route": "outbox",
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "1 row(s) waiting",
+  "total_bytes": 75,
+  "truncated": false,
+  "waiting": 1
+}

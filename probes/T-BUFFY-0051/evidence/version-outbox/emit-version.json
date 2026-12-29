@@ -1,0 +1,25 @@
+{
+  "bytes": 816,
+  "digest": "blake3:de86127d2d3da880bd9f236afd4b214d3117a5977701b7d42287d700e7b9c618",
+  "door_digest": "blake3:f085065f25079a3d2edfc07a9c59e0e0d6b81a73894b9fd531e7fb0aa2556553",
+  "held": true,
+  "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\evidence\\version-outbox\\marker-version.json",
+  "refusal": null,
+  "source_digest": "blake3:5c27e136b418eb4ab5ab21bb5cd03aa66578cb0a62736c76ed54462c03429edf"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:f085065f25079a3d2edfc07a9c59e0e0d6b81a73894b9fd531e7fb0aa2556553",
+  "emitted_at": "2026-12-29T07:15:04Z",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+  "refusal": null,
+  "returned_bytes": 69,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:5c27e136b418eb4ab5ab21bb5cd03aa66578cb0a62736c76ed54462c03429edf",
+  "total_bytes": 69,
+  "truncated": false
+}

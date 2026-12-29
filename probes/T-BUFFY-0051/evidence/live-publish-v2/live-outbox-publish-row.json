@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "Live door publish done: f028b0ab (T-BUFFY-0051) is live with version, outbox and main-merge together; old doors kept as devkit-example.exe.old (865b362c) and devkit-example.exe.old-517340b9; main untouched; checks held.",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798528746",
+    "state": "pending",
+    "text": "I am Wick. I did Live door publish done: f028b0ab (T-BUFFY-0051) is live with version, outbox and main-merge together; old doors kept as devkit-example.exe.old (865b362c) and devkit-example.exe.old-517340b9; main untouched; checks held.. Row r-note-1798528746 at 2026-12-29T07:19:06Z.",
+    "time": "2026-12-29T07:19:06Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "183 row(s) waiting",
+  "waiting": 183
+}

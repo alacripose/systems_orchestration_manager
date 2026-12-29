@@ -1,0 +1,27 @@
+#!/usr/sbin/nft -f
+flush ruleset
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iif lo accept
+    ct state established,related accept
+    udp sport 67 udp dport 68 accept
+    tcp dport 22 accept
+    tcp dport 8443 accept
+    udp dport 5353 accept
+    tcp dport 5353 accept
+    # Minecraft 26.4 — Marlowe's world body. A civilian is one durable resident with one history, independent of
+    # body; this is the body, so the port is opened as a service and not as a test exemption. The game port is
+    # opened to the LAN and the tunnel; RCON stays loopback-only because it is the office's console, not a surface
+    # the other civilians are given.
+    tcp dport 25565 accept
+    iif lo tcp dport 25575 accept
+    icmp type echo-request accept
+    icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
+  }
+  chain forward { type filter hook forward priority 0; policy drop; }
+  chain output {
+    type filter hook output priority 0; policy accept;
+    ip daddr 192.168.0.2 tcp dport 8842 counter accept
+  }
+}

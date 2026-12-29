@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\say-need-probe.py|blake3:412502c1af0be0e57644307766e908559e0ad0e277fdaaf4f5b5336a32475971|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0048\\\\say-need-probe.py|blake3:412502c1af0be0e57644307766e908559e0ad0e277fdaaf4f5b5336a32475971|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"c9e7fcea5ec002527897772042e32649c42f94a72b4eaeca9cadb3a01ca44a5d\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"4f22fb8f0f14593de801f7c332c1102bd26efcb5154ad4faba81e0c8d90cffed858244684a18f0ac59556f6e63fba15be1a3742821d1ec5016ef170a0b289704\",\n    \"ced0bc5185492ce8fe961cf36289ce12325f53f95c8e66dfafd0bde825f12689615e9d16b2c972c143c511597dfff37916a53ff2c744f2d9c449da85d7314508\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "c9e7fcea5ec002527897772042e32649c42f94a72b4eaeca9cadb3a01ca44a5d signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\say-need-probe.py",
+  "script_digest": "blake3:412502c1af0be0e57644307766e908559e0ad0e277fdaaf4f5b5336a32475971",
+  "seconds": 15.386,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n \"probe\": \"does say.mjs have the live game session route it needs on the WSL carrier\",\n \"env_MC_HOST\": null,\n \"env_MC_PORT\": null,\n \"env_MC_USER\": null,\n \"tcp_127.0.0.1_25565\": \"ConnectionRefusedError: [Errno 111] Connection refused\",\n \"mineflayer_pkg_exists\": true,\n \"mineflayer_import_stdout\": \"{\\\"ok\\\":true,\\\"keys\\\":[\\\"Location\\\",\\\"createBot\\\",\\\"default\\\"]}\",\n \"mineflayer_import_stderr\": \"\"\n}\n",
+  "stdout_digest": "blake3:8452eb2a175d51c9aa5f01fce40401a5bb29966bd3077a740982b3173b4ff609",
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

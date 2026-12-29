@@ -1,0 +1,10 @@
+{
+  "bytes": 961,
+  "content": "import unittest\n\nfrom classic.vdf import parse\n\n\nclass VdfTest(unittest.TestCase):\n    def test_nested_library(self):\n        text = r'\"libraryfolders\" { \"0\" { \"path\" \"C:\\\\Steam\" } \"1\" { \"path\" \"D:\\\\Library\" } }'\n        data = parse(text)\n        self.assertEqual(data[\"libraryfolders\"][\"0\"][\"path\"], \"C:\\\\Steam\")\n        self.assertEqual(data[\"libraryfolders\"][\"1\"][\"path\"], \"D:\\\\Library\")\n\n    def test_old_style_entry(self):\n        text = r'\"LibraryFolders\" { \"1\" \"D:\\\\SteamLibrary\" }'\n        data = parse(text)\n        self.assertEqual(data[\"LibraryFolders\"][\"1\"], \"D:\\\\SteamLibrary\")\n\n    def test_escaped_quote(self):\n        text = r'\"key\" \"say \\\"hi\\\"\"'\n        data = parse(text)\n        self.assertEqual(data[\"key\"], 'say \"hi\"')\n\n    def test_empty(self):\n        self.assertEqual(parse(\"\"), {})\n\n    def test_bad_value(self):\n        with self.assertRaises(ValueError):\n            parse('\"key\" {')\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+  "digest": "blake3:030590812706ac6e7ed71f2d79aaf040da73343fc7516043e5333acc572a11a2",
+  "held": true,
+  "lines": 32,
+  "path": "F:\\Documents\\deadlock-classic\\tests\\test_vdf.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

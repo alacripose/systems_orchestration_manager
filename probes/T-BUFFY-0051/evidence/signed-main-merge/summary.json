@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-29T07:50:11.400Z",
+  "real_main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "real_main_after": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "throwaway_main": "3b510a7031841b13e11d2755ed1776b9e3200708",
+  "scratch_main": "8aca1327705722092e16ea2b1c1294417865ccc8",
+  "checks": [
+    {
+      "name": "step1 self-test",
+      "expected": "main-merge-branch-is-main",
+      "held": false
+    },
+    {
+      "name": "step1 good signed merge",
+      "expected": "held true",
+      "held": true
+    },
+    {
+      "name": "step1 replay through route",
+      "expected": "route-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step1 replay at door",
+      "expected": "main-merge-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step1 bad signature route",
+      "expected": "route-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "step1 bad signature door",
+      "expected": "main-merge-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "step1 old timestamp route",
+      "expected": "route-request-stale",
+      "held": false
+    },
+    {
+      "name": "step1 old timestamp door",
+      "expected": "main-merge-request-stale",
+      "held": false
+    },
+    {
+      "name": "step1 stale/missing ticket",
+      "expected": "main-merge-ticket-absent",
+      "held": false
+    },
+    {
+      "name": "step1 unknown branch",
+      "expected": "main-merge-branch-absent",
+      "held": false
+    },
+    {
+      "name": "step1 checked-out main",
+      "expected": "main-merge-main-checked-out",
+      "held": false
+    },
+    {
+      "name": "step1 dirty tree",
+      "expected": "main-merge-tree-dirty",
+      "held": false
+    },
+    {
+      "name": "step1 non-fast-forward",
+      "expected": "main-merge-not-fast-forward",
+      "held": false
+    },
+    {
+      "name": "step2 bad signature",
+      "expected": "route-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "step2 old timestamp",
+      "expected": "route-request-stale",
+      "held": false
+    },
+    {
+      "name": "step2 stale/missing ticket",
+      "expected": "main-merge-ticket-absent",
+      "held": false
+    },
+    {
+      "name": "step2 unknown branch",
+      "expected": "main-merge-branch-absent",
+      "held": false
+    },
+    {
+      "name": "step2 dirty tree",
+      "expected": "main-merge-tree-dirty",
+      "held": false
+    },
+    {
+      "name": "step2 replay through route",
+      "expected": "route-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step2 replay at door",
+      "expected": "main-merge-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step2 checked-out main",
+      "expected": "main-merge-main-checked-out",
+      "held": false
+    },
+    {
+      "name": "step2 real main unchanged",
+      "expected": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "held": true
+    },
+    {
+      "name": "step3 accepted fast-forward",
+      "expected": "held true",
+      "held": true
+    }
+  ],
+  "all_held": true
+}

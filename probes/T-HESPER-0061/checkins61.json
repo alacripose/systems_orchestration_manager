@@ -1,0 +1,14 @@
+[
+  {
+    "to": "marlowe",
+    "exit": 1,
+    "stdout": "{\n  \"detail\": \"192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)\",\n  \"held\": false,\n  \"refusal\": \"lifestream-not-answering\",\n  \"route\": \"lifestream\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "to": "oriel",
+    "exit": 1,
+    "stdout": "{\n  \"detail\": \"192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)\",\n  \"held\": false,\n  \"refusal\": \"lifestream-not-answering\",\n  \"route\": \"lifestream\"\n}\n",
+    "stderr": ""
+  }
+]

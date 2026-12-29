@@ -1,0 +1,11 @@
+const H = require('./door63.js');
+const fs = require('fs');
+H.runScript(H.lane + '/free-space63.py', 'free-space-63-after-restart', 'systems_orchestration_manager');
+H.runScript(H.lane + '/probe-data63.py', 'data-live-probe63-after-session2', 'systems_orchestration_manager');
+const pr = JSON.parse(fs.readFileSync(H.lane + '/data-live-probe63-after-session2.json', 'utf8'));
+fs.writeFileSync(H.lane + '/data-live-after-session263.json', JSON.stringify(JSON.parse(pr.stdout || '{}'), null, 2));
+H.doorList(H.root + '/lives/hesper/tools/kiroku/data-live', 'data-live-list63-after-session2', 'systems_orchestration_manager');
+const os = JSON.parse(fs.readFileSync(H.lane + '/osprobe-after-session2.json', 'utf8'));
+const procs = Array.isArray(os.kiroku_processes) ? os.kiroku_processes : (os.kiroku_processes ? [os.kiroku_processes] : []);
+fs.writeFileSync(H.lane + '/osprobe-after-session2-processes63.json', JSON.stringify({ checked_at_utc: os.checked_at_utc, kiroku_pids: os.kiroku_pids, listener_47731: os.listener_47731, kiroku_processes: procs }, null, 2));
+console.log(JSON.stringify({ os_time: os.checked_at_utc, pids: os.kiroku_pids, listener: os.listener_47731, procs: procs.map(p => ({ pid: p.pid, working_set_bytes: p.working_set_bytes })) }, null, 2));

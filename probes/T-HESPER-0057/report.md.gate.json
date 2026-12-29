@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 111,
+  "files_walked": 1,
+  "prose_strings": 54,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 9,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0056 at 8e250141. Port"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Cover every branch; count grammar rules/helper functions entered and n"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "sentence-budget 25",
+      "text": "Open separate defect ticket for D-56-01 through door with own number, "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "sentence-budget 23",
+      "text": "Live wiring decision: Antigravity/Gemini only, binary path lives/hespe"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "paragraph-budget 14",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0056 at 8e250141. Port"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 10,
+      "rule": "read-aloud: spacing",
+      "text": "' ,'"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 12,
+      "rule": "sentence-budget 48",
+      "text": "port body.mjs to Blood under lives/hesper/tree/blood/body using shared"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 13,
+      "rule": "no-semicolon",
+      "text": "code; lane code; tree code through door for blood/body, shared corpus "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 13,
+      "rule": "sentence-budget 24",
+      "text": "code; lane code; tree code through door for blood/body, shared corpus "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 13,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "door read, list, hash, write, prove-write, record, envelope, ticket, c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 14,
+      "rule": "sentence-budget 32",
+      "text": "door read, list, hash, write, prove-write, record, envelope, ticket, c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "contract revision 1.2; language file; own AGENTS; body.mjs and every i"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 15,
+      "rule": "sentence-budget 29",
+      "text": "contract revision 1.2; language file; own AGENTS; body.mjs and every i"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 16,
+      "rule": "no-semicolon",
+      "text": "door; prose writer/gate; WSL Debian carrier with node; physical Debian"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/report.md",
+      "line": 16,
+      "rule": "sentence-budget 29",
+      "text": "door; prose writer/gate; WSL Debian carrier with node; physical Debian"
+    }
+  ]
+}

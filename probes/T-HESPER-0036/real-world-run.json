@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-blake3.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-blake3.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "row real-restore-manifest ok op hex bytes 3601 blake3 1c9c70bd7b67875d25c5a472662049fbf86a5981c3361acddef9f6ef2d7c41b8\n",
+  "stdout_digest": "blake3:c49c4e8e90d8dfbe3750dd37d3a8711dd1940f44ccb29b4d4ebd1f4667816296",
+  "ticket": "T-HESPER-0036 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

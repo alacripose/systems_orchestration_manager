@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 22338,
+  "digest": "blake3:f9353d29af07670c5e684fe471d1f9e10b55731dab71d2c8eb597dd3cb096164",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0051.md",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0051.md|blake3:f9353d29af07670c5e684fe471d1f9e10b55731dab71d2c8eb597dd3cb096164|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+    "proof": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\ticket-claim-7nadf5\\proof.json",
+    "signers": 2,
+    "verified": "5d16b1e2e22d4d65564edef6c246a63b713385c37283a3400334f0b1d301161d signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager"
+}

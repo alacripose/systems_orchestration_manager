@@ -1,0 +1,45 @@
+{
+  "count": 7,
+  "digest": "blake3:eb9bde70d688dc7ff9f8416fa73320bd6eadeea7249aa3695a36c44339defc97",
+  "entries": [
+    {
+      "bytes": 492038,
+      "dir": false,
+      "name": "DESIGN-ANALYSIS-v9.md"
+    },
+    {
+      "bytes": 10899,
+      "dir": false,
+      "name": "GAMEPLAY-DEGREES.md"
+    },
+    {
+      "bytes": 5532,
+      "dir": false,
+      "name": "MANIFEST.json"
+    },
+    {
+      "bytes": 29007,
+      "dir": false,
+      "name": "OPENLOCK-CONFLUENT-DREAMS-INTERLINE-REV06.md"
+    },
+    {
+      "bytes": 16024,
+      "dir": false,
+      "name": "V9-FINDINGS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "adr"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "vectors"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\contract",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

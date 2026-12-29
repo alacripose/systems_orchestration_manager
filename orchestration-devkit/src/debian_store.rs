@@ -71,6 +71,16 @@ pub fn act(action: &str, app: &str, revision: u64, ticket: &str) -> Value {
     if !matches!(action, "list" | "install" | "remove" | "subscribe") {
         return refusal("debian-store-act-refused", format!("{action} is not a store action"));
     }
+    // The name and the revision are static facts, so they are judged before the machine is read. A
+    // host that cannot answer must not decide whether a name is a name.
+    if action != "list" {
+        if !app_allowed(app) {
+            return refusal("debian-store-app-refused", format!("{app:?} is not an app name"));
+        }
+        if revision == 0 {
+            return refusal("debian-store-revision-refused", "a store act names a positive revision");
+        }
+    }
     let public = debian::read(STORE, ticket);
     if public["held"].as_bool() != Some(true) {
         return public;

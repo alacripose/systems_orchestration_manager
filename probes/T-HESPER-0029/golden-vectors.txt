@@ -1,0 +1,36 @@
+float-zero	3	blake3:7903dac489f2c03abc3a1c48e5aae6ddcc6be979739ca5764f32aab72acdee9e	0.0
+float-neg-zero	4	blake3:d79fad4210b23fe0acd772f71d46037f0aaabe0217950ae8471baf2478f60297	-0.0
+float-0.1	3	blake3:db893290c1df49e08dc1a0ea78db0ccf987a4f7e685a549e8da86143c5f98adc	0.1
+float-one	3	blake3:ecf87622ea5c78b2b1f44016ea95d14feb3bd825f7544e7201862f3d12b4cd1b	1.0
+float-123456789.125	13	blake3:fb397f8aec351ee17c8de13603fd4bfe5715752dce7a74ccec3905c655ed2932	123456789.125
+float-1e-6	5	blake3:99130892bd3379071ac84f67e41f9287177e405721131d02c3a86070ae1fbae3	1e-06
+float-1e-5	5	blake3:b43604da54eaea9ed589544cdd23ac0d2d79c9c6af22fc9b48e57f38f181539d	1e-05
+float-1e-4	6	blake3:4316daf4dc848c3b564cc6caf57d0be0b99fba9860baf0fd3c3f9786e0d0e2b0	0.0001
+float-1e15	18	blake3:f099c307a880bbcc2f0131232254265185d85555833dad09ab103bac3f3fad7d	1000000000000000.0
+float-1e16	5	blake3:6740883d834758cd98640d2ea39b3f8f2eb7a2ef3f7e1bfa2bc39629dc264a6a	1e+16
+float-1e17	5	blake3:3b6afeaa1586d607c9979a102b52c4e8c33fb834745eea753c3ebc9409a85619	1e+17
+float-max	23	blake3:da99a8e4a1992e0406c3dfe6b4a15434e5adb231842565cb4b7065e8e130ddd0	1.7976931348623157e+308
+float-min-positive	6	blake3:85dffffd8b8e577571f2dc4f0a2795fdeb8b6f63882fb9cb14da5d20aa46ff16	5e-324
+float-neg-max	24	blake3:344f9bb4fa99dbf248bd296ed0764b10a2aac46a7074b829a53009db6a806f6c	-1.7976931348623157e+308
+special-nan	3	blake3:20590bfaf159fb719ae252e62c072160efe6e065ae426050240cd36d4b40bbdc	NaN
+special-inf	8	blake3:31bb943c39a46ea6ee69ca6438e99acfe8b7b5e21878e976bc8d6d142ff4d773	Infinity
+special-neg-inf	9	blake3:4592fc19eadc8cc5b66a7b0b13ced54bb292fd201c2f674d41774d12f3fdd267	-Infinity
+big-63minus1	19	blake3:e58f700796e29eb028a4173a0bbc4dd9444ba3b97429986a350c3498965bdf51	9223372036854775807
+big-2pow63	19	blake3:7e9db9037394d1e681c3e89e795ab46131055154f958ba2db40102f9ab57437e	9223372036854775808
+big-2pow64	20	blake3:3d880c79170e3be04ae8c753b4eeaa2095e61e8fc44c15c89719e1aebe089959	18446744073709551616
+big-neg-2pow63minus1	20	blake3:2d97cacbff98e53778a44a9690c98edb52397e773b1178dab391e66795aca96c	-9223372036854775809
+big-200digit	200	blake3:f9bdfa4d8990771f59cae41f399065b7b4e1a95ef369d00c88c31e96f5b50ef3	99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+utf8-string	20	blake3:1f23bb3511ed7e9641e4555345549c14acaeeceff6a888982a6ca2e4489ae9b3	"café … 😀\n\t"
+json-dup-a	7	blake3:5fda73cb9b78d27ae30f2d84d0e26372e383616ea1315611b8cf320e7d7c5653	{"a":2}
+json-dup-nested	23	blake3:4dafd3433ab10676dcf9b818bd4f020bcfd8ac4353d6fbfe812b308280bfa9b7	{"a":false,"x":{"k":2}}
+dup-manifest-bytes	153	blake3:3605327f187ad772e2dec3562a86bf900056ad79146715e09b6d64701dbad57a	{"dependencies":[],"entry_points":["a.js"],"lengths":{"files":1,"payload":0},"name":"secure-shell-dup","revision":2,"schemas":["secure-shell.package/1"]}
+dup-manifest-package-digest	-	blake3:e850b660015655dba91933ba9f25f6b8b88814d061be49d9d61c3c683d7aa399	digest-only expected
+dup-manifest-loader	-	blake3:e850b660015655dba91933ba9f25f6b8b88814d061be49d9d61c3c683d7aa399	status held rc 0 name secure-shell-dup revision 2
+dup-manifest-loader-equal	-	-	value True
+ellipsis-bytes	99	blake3:07e5fbd512feb31d02aaaeb1275fb8740d387afe014e91e6355220dc1a14c6d2	refused manifest-malformed subject b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… reason value is not canonically serializable: Object of type bytes is not JSON serializable
+checkname-valid	18	blake3:965a88c687777090f9151187ec2e88db3d1e964ce96d63a9745d7b0ef9c0b635	secure-shell-store
+checkname-invalid	8	blake3:893f256e3fefc53bdcbae3f8162bd4cd487b223779e1eceeab4fb15e000ed8bb	refused name-invalid subject Bad_Name reason name must be lowercase hyphen-separated [a-z0-9-]
+real-manifest-bytes	213	blake3:9d499eee48c3c447b0857829a71c3c1aa84a0ac64670799afe7f897d329f5949	{"dependencies":[],"entry_points":["openlock_shell_data.js"],"lengths":{"files":1,"payload":184},"name":"secure-shell-openlock-shell-data","revision":1,"schemas":["secure-shell.package/1","secure-shell.stream/1"]}
+real-manifest-package-digest	-	blake3:682d5fe37b0061d9ae7dc063b8894677484564ea201a8a33ffca0d73b630bb4c	digest-only expected
+real-manifest-canonical-digest	-	blake3:682d5fe37b0061d9ae7dc063b8894677484564ea201a8a33ffca0d73b630bb4c	digest-only expected
+real-manifest-chunked-digest	-	blake3:682d5fe37b0061d9ae7dc063b8894677484564ea201a8a33ffca0d73b630bb4c	digest-only expected

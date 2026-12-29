@@ -1,0 +1,296 @@
+// hesper-maze: T-HESPER-0038 Blood port of brass-meridian tools/maze.mjs
+// mazeBytes(rows) -> BMMP map bytes: magic 42 4d 4d 50, version 1, kind 1,
+// wall count byte, then one byte pair (gx, gz) per '#' cell, zero-based.
+// Grid rows here are lines of UTF-8 text split on newline (0x0a).
+// brass-meridian is read-only for this slice.
+
+namespace hesper_maze
+
+fn as_bytes(s: str) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    b.push_str(s)
+    b.into_vec()
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn valid_utf8(data: [u8]) -> bool {
+    let n = data.len()
+    let i: u64 = 0
+    while i < n {
+        let b = data[i]
+        if b < 0x80 {
+            i += 1
+            continue
+        }
+        if b >= 0xC2 && b <= 0xDF {
+            if i + 1 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            if c1 < 0x80 || c1 > 0xBF {
+                return false
+            }
+            i += 2
+            continue
+        }
+        if b == 0xE0 {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0xA0 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if (b >= 0xE1 && b <= 0xEC) || (b >= 0xEE && b <= 0xEF) {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xED {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0x9F || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xF0 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x90 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b >= 0xF1 && b <= 0xF3 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b == 0xF4 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0x8F || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        return false
+    }
+    true
+}
+
+// Scan rows split on LF. JS spread [...row] counts Unicode code points, so gx
+// advances once per non-continuation UTF-8 byte. Coordinates and the wall count
+// are stored in a Uint8Array in the original, so they wrap modulo 256.
+fn grid_bytes(data: [u8]) -> Vec<u8> {
+    let cells = Vec.new<u8>()
+    let gz: u64 = 0
+    let start: u64 = 0
+    let i: u64 = 0
+    while i <= data.len() {
+        let at_end = i == data.len()
+        let is_nl = false
+        if !at_end {
+            if data[i] == 10 {
+                is_nl = true
+            }
+        }
+        if at_end || is_nl {
+            let gx: u64 = 0
+            let j: u64 = start
+            while j < i {
+                let b = data[j]
+                let cont = b >= 0x80 && b <= 0xBF
+                if !cont {
+                    if b == 35 {
+                        cells.push((gx % 256).to_u8())
+                        cells.push((gz % 256).to_u8())
+                    }
+                    gx += 1
+                }
+                j += 1
+            }
+            gz += 1
+            start = i + 1
+        }
+        i += 1
+    }
+    let out = Vec.new<u8>()
+    out.push(0x42)
+    out.push(0x4d)
+    out.push(0x4d)
+    out.push(0x50)
+    out.push(1)
+    out.push(1)
+    out.push(((cells.len() / 2) % 256).to_u8())
+    for k in 0..cells.len() {
+        out.push(cells[k])
+    }
+    out
+}
+
+struct HexResult {
+    ok: bool
+    bytes: Vec<u8>
+    detail: str
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 {
+        return c - 48
+    }
+    if c >= 97 && c <= 102 {
+        return c - 97 + 10
+    }
+    if c >= 65 && c <= 70 {
+        return c - 65 + 10
+    }
+    255
+}
+
+fn hex_bytes(text: str) -> HexResult {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return HexResult { ok: false, bytes: out, detail: "odd hex length" }
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi == 255 || lo == 255 {
+            return HexResult { ok: false, bytes: out, detail: "bad hex digit" }
+        }
+        out.push(hi * 16 + lo)
+    }
+    HexResult { ok: true, bytes: out, detail: "" }
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 124 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-maze <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let invalid_hex = hex_text(as_bytes("invalid utf-8 input"))
+    let out = ""
+    for line in lines {
+        if line.len() == 0 {
+            continue
+        }
+        let parts = split_row(line)
+        let label = parts[0].clone()
+        let op = ""
+        if parts.len() > 1 {
+            op = parts[1].clone()
+        }
+        if op == "" {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 1\n")
+            continue
+        }
+        if parts.len() <= 2 {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 2\n")
+            continue
+        }
+        if op != "grid" {
+            out.push("row ${label} refused op ${op} code malformed-input detail unknown op ${op}\n")
+            continue
+        }
+        let h = hex_bytes(parts[2].clone())
+        if !h.ok {
+            out.push("row ${label} refused op ${op} code malformed-input detail ${h.detail}\n")
+            continue
+        }
+        if !valid_utf8(h.bytes) {
+            out.push("row ${label} refused op ${op} code invalid-utf8 message ${invalid_hex}\n")
+            continue
+        }
+        let bytes = grid_bytes(h.bytes)
+        out.push("row ${label} ok grid bytes ${h.bytes.len()} result ${hex_text(bytes)}\n")
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

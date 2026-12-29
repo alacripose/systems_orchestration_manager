@@ -1,0 +1,10 @@
+{
+  "bytes": 341,
+  "content": "#!/usr/bin/env python3\nfrom __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nsys.path.insert(0, str(ROOT))\n\nimport app_base\n\n\ndef main() -> int:\n    target = app_base.write_controls(ROOT / \"ui\")\n    print(target)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "digest": "blake3:f730d8db003bfa55f4755757bb58414e6d07500c25a7799560d44c864bb2741c",
+  "held": true,
+  "lines": 20,
+  "path": "F:\\Documents\\popit-shell\\tools\\controls_write.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

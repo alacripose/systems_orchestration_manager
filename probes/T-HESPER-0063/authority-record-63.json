@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 6024,
+  "digest": "blake3:0fda445de3d32a0d85477c226332195de0ba7ab6cf61a14e8e85c60dcc4f6877",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-26-hesper-kiroku-data-live.jsonl",
+  "refusal": null,
+  "ticket": "T-HESPER-0063 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

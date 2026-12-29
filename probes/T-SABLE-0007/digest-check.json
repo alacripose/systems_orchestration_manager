@@ -1,0 +1,11 @@
+{
+  "ticket": "T-SABLE-0007",
+  "rows_checked": 200,
+  "collision_rows": 100,
+  "breach_rows": 100,
+  "digest_matches": 200,
+  "signature_rows_checked": 200,
+  "signatures_checked": 400,
+  "signature_failures": 0,
+  "findings": []
+}

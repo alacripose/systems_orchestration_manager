@@ -1,0 +1,12 @@
+const fs = require('fs');
+const H = require('./door.js');
+H.doorRead('tickets/T-HESPER-0053.md', 'read-ticket-open', 'systems_orchestration_manager');
+H.doorRead('F:/Documents/civilians/contracts/development_contract.md', 'contract-read', 'civilians');
+H.doorRead('C:/Users/ala/Documents/shploingus-clean/AGENT-language.md', 'agent-language-read', 'shploingus-clean');
+H.doorRead(H.root + '/AGENTS.md', 'own-agents-read', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/AGENTS.md', 'own-hesper-agents-read', 'systems_orchestration_manager');
+H.doorRead('.', 'scope-list', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0052/free-space-after.json', 'free-space-before', 'systems_orchestration_manager');
+fs.mkdirSync(H.lane + '/data', { recursive: true });
+fs.mkdirSync(H.lane + '/intermediate', { recursive: true });
+console.log('lane dirs ready');

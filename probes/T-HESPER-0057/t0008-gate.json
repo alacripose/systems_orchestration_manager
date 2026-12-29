@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 64,
+  "files_walked": 1,
+  "prose_strings": 10,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Separate defect ticket opened through door prove-write first: tickets/"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "passive-voice",
+      "text": "is fixed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 19",
+      "text": "Separate defect ticket opened through door prove-write first: tickets/"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "paragraph-budget 4",
+      "text": "Separate defect ticket opened through door prove-write first: tickets/"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0058"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "2909"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "4466"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Points at T-HESPER-0055 ticket digest blake3:fde3c07e8e174a48a771cbfd2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "is omitted"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "is recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 26",
+      "text": "Plain fault: frame.mjs empty-token early return calls frame() with 12 "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "paragraph-budget 6",
+      "text": "Points at T-HESPER-0055 ticket digest blake3:fde3c07e8e174a48a771cbfd2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "{ }"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0055"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "6250"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Opened through door prove-write first: tickets/T-HESPER-0057.md openin"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 10,
+      "rule": "paragraph-budget 6",
+      "text": "Opened through door prove-write first: tickets/T-HESPER-0057.md openin"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "0057"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0057/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "5455"
+    }
+  ]
+}

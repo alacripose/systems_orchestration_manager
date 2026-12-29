@@ -1,0 +1,14 @@
+{
+  "status": 1,
+  "answer": {
+    "detail": "this nonce was already used",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "refusal": "main-push-nonce-replayed",
+    "returned_bytes": 27,
+    "route": "main-push",
+    "total_bytes": 27,
+    "truncated": false
+  },
+  "stderr": ""
+}

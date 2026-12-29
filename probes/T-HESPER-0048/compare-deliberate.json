@@ -1,0 +1,16 @@
+{
+  "label": "deliberate",
+  "oracle_file": "oracle-deliberate.out",
+  "oracle_digest": "blake3:7d08af726a9c6e358c4081453125b1c021c49431fc09dd248cefb8fcbfc69f32",
+  "oracle_bytes": 1743,
+  "port_file": "port-deliberate.out",
+  "port_digest": "blake3:7d08af726a9c6e358c4081453125b1c021c49431fc09dd248cefb8fcbfc69f32",
+  "port_bytes": 1743,
+  "rows": 68,
+  "exact_matches": 68,
+  "mismatches": [],
+  "rows_real_R_total": 25,
+  "rows_real_R_exact": 25,
+  "rows_edge_F_total": 43,
+  "rows_edge_F_exact": 43
+}

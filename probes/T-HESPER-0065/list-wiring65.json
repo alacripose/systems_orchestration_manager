@@ -1,0 +1,20 @@
+{
+  "count": 2,
+  "digest": "blake3:93251efdea94cfe4f5e757b24ee77b04aeff8f9afa53e4de4b256299c358cb6d",
+  "entries": [
+    {
+      "bytes": 2420,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mcp_config.pre"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\kiroku-wiring",
+  "refusal": null,
+  "ticket": "T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

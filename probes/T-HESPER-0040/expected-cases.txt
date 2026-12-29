@@ -1,0 +1,63 @@
+row real-hash-contour ok hash id 6f70656e6c6f636b2e636f6e746f75722f3638313033363861346138356661666235633565393531383833653835613136
+row real-hash-family-look ok hash id 6f70656e6c6f636b2e66616d696c792d6c6f6f6b2f3737386363623639353232353237356461306230653133653632343533646364
+row real-hash-family-baseline ok hash id 6f70656e6c6f636b2e66616d696c792d626173656c696e652f6163336431363435613031333966653762376133663334633063383439623136
+row real-hash-popit-elements ok hash id 6f70656e6c6f636b2e706f7069742d656c656d656e74732f3637633031303034333132343537366232366665356538383834386639373436
+row real-hash-popit-pairs ok hash id 6f70656e6c6f636b2e706f7069742d70616972732f6637653531386364656364313361366535303635313837313461336235313261
+row real-hash-shell-build ok hash id 6f70656e6c6f636b2e7368656c6c2d6275696c642f3766303038646136663561313935386130366333356134643336336166306537
+row real-hash-manifest ok hash id 6f70656e6c6f636b2e6d616e69666573742f3439663962313464613136643937646233633936643736323338326562666531
+row real-hash-motd ok hash id 6f70656e6c6f636b2e6d6f74642f3839383264383134343165306265323263663832373564373333333533653361
+row real-hash-LICENSE ok hash id 6f70656e6c6f636b2e4c4943454e53452f3366653166323137373234656335643164623432643532353437613531616363
+row real-hash-README ok hash id 6f70656e6c6f636b2e524541444d452f6632653366393562313536643938623439663130316234653335383364383834
+row real-hash-gen-popit-pairs ok hash id 6f70656e6c6f636b2e67656e2d706f7069742d70616972732f6536316539616539323031366238666633353563366462633161363264623338
+row real-classify-build-current ok classify match Current
+row real-classify-baseline-legacy ok classify match Legacy
+row real-classify-popit-mismatch ok classify match Mismatch
+row real-classify-manifest-notformat ok classify match NotFormat
+row edge-hash-empty ok hash id 2f6533623063343432393866633163313439616662663463383939366662393234
+row edge-hash-ascii ok hash id 6f70656e6c6f636b2e64656d6f2f3263663234646261356662306133306532366538336232616335623965323965
+row edge-hash-utf8 ok hash id 6f70656e6c6f636b2e64656d6f2f3865663761653932383238383064303034333661303838346234626535356162
+row edge-hash-nl-nul ok hash id 6f70656e6c6f636b2e64656d6f2f3839363134346431643434313935653839613765643332623830653836653563
+row edge-hash-family-empty-unicode ok hash id e5bc80e585b32f6261373831366266386630316366656134313431343064653564616532323233
+row edge-hash-family-slash ok hash id 612f622f6261373831366266386630316366656134313431343064653564616532323233
+row edge-hash-long-preimage ok hash id 6f70656e6c6f636b2e6c6f6e672f3434663833353434393461356261303362613137393261386433653963353334
+row edge-classify-empty ok classify match Current
+row edge-classify-hashed-then-numeric ok classify match Mismatch
+row edge-classify-trailing-slash ok classify match NotFormat
+row edge-classify-uppercase-hex ok classify match NotFormat
+row edge-classify-mixed-hex ok classify match NotFormat
+row edge-family-no-slash ok family out 
+row edge-family-leading-slash ok family out 
+row edge-family-trailing-slash ok family out 66616d
+row edge-family-multi-slash ok family out 612f62
+row edge-suffix-no-slash ok suffix out 
+row edge-suffix-leading-slash ok suffix out 
+row edge-suffix-trailing-slash ok suffix out 
+row edge-suffix-multi-slash ok suffix out 63
+row edge-isnumeric-numeric ok isnumeric out true
+row edge-isnumeric-zero ok isnumeric out true
+row edge-isnumeric-empty-suffix ok isnumeric out false
+row edge-isnumeric-leading-slash ok isnumeric out false
+row edge-isnumeric-hashed-all-digits ok isnumeric out false
+row edge-ishashed-lower ok ishashed out true
+row edge-ishashed-upper ok ishashed out false
+row edge-ishashed-short ok ishashed out false
+row edge-ishashed-empty-suffix ok ishashed out false
+row edge-isfamily-good ok isfamily out true
+row edge-isfamily-hyphen ok isfamily out true
+row edge-isfamily-uppercase ok isfamily out false
+row edge-isfamily-double-hyphen ok isfamily out false
+row edge-isfamily-empty-part ok isfamily out false
+row edge-isfamily-leading-digit ok isfamily out false
+row edge-isfamily-empty ok isfamily out false
+row edge-samefamily-same ok samefamily out true
+row edge-samefamily-diff ok samefamily out false
+row edge-samefamily-trailing ok samefamily out true
+row edge-unicode-classify ok classify match Legacy
+row invalid-utf8-hash refused op hash code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row invalid-utf8-classify refused op classify code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row malformed-missing-op refused op  code malformed-input detail missing field arg 1
+row malformed-unknown-op refused op frobnicate code malformed-input detail unknown op frobnicate
+row malformed-missing-arg refused op hash code malformed-input detail missing field arg 2
+row malformed-hash-missing-arg3 refused op hash code malformed-input detail missing field arg 3
+row malformed-bad-hex refused op hash code malformed-input detail bad hex digit
+row malformed-odd-hex refused op hash code malformed-input detail odd hex length

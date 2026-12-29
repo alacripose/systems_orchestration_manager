@@ -4,20 +4,32 @@
 # `prose-gate-evidence-exempt` and skips the prose document gate.
 set -e
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
-evidence=$(printf '%s\n' "$staged" | grep -v -E '^(tools/|probes/|logs/authority/|docs/audits/|projects/prose-audit/|devkit/|\.githooks/)' || true)
+evidence=$(printf "%s\n" "$staged" | grep -v -E "^(tools/|probes/|logs/authority/|docs/audits/|projects/prose-audit/|devkit/|\.githooks/)" || true)
 if [ -z "$evidence" ]; then
   echo "prose-gate-evidence-exempt: gate, hook and evidence only"
 else
-  prose=$(printf '%s\n' "$staged" | grep -E '\.(md|txt|html?)$' || true)
+  prose=$(printf "%s\n" "$staged" | grep -E "\.(md|txt|html?)$" || true)
   if [ -n "$prose" ]; then
     # The list goes through a file, one path per line, never through the argument list. Measured: a
     # staged name split into two arguments, and this shell converted one of them, so the gate received
     # `bGVnYWN5LWRldmtpdA==` welded to a Windows path and raised OSError 22.
     list="$(git rev-parse --git-dir)/prose-list.$$"
-    printf '%s\n' "$prose" > "$list"
-    # The host's `python` is the Windows Store stub: it cannot execute on this machine.
+    # Find the shared tool in the main checkout, not beside the linked worktree. A linked worktree
+    # has no prose-fundamentals sibling beside its toplevel, so a tool found there misses the gate.
+    common="$(git rev-parse --git-common-dir)"
+    case "$common" in
+      /*) ;;
+      *) common="$(cd "$common" && pwd)" ;;
+    esac
+    common="$(cd "$common" && pwd -W 2>/dev/null || printf "%s" "$common")"
+    shared="$(dirname "$common")"
+    script="$(MSYS2_ARG_CONV_EXCL="*" wsl.exe wslpath -u "$shared/tools/prose_check.py" | tr -d "\r")"
+    echo "prose-checker-common: $common"
+    echo "prose-checker-script: $script"
+    printf "%s\n" "$prose" > "$list"
+    # The host `python` is the Windows Store stub: it cannot execute on this machine.
     # The check runs in Debian on the transport, with the list presented as a WSL path.
-    MSYS2_ARG_CONV_EXCL='*' wsl.exe -d Debian -e python3 /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py --paths-file "$(MSYS2_ARG_CONV_EXCL='*' wsl.exe wslpath -u "$list" | tr -d '')"
+    MSYS2_ARG_CONV_EXCL="*" wsl.exe -d Debian -e python3 "$script" --paths-file "$(MSYS2_ARG_CONV_EXCL="*" wsl.exe wslpath -u "$list" | tr -d "\r")"
     rm -f "$list"
   fi
 fi

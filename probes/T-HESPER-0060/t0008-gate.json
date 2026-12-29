@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 36,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "**Ticket:** final digest code, 16862 B; opening code, 4,492 B. Branch "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "16862"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "4,492"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "**Free space first through door:** 1,404,440,576 B = 1.308 GiB at 2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 20",
+      "text": "**Free space first through door:** 1,404,440,576 B = 1.308 GiB at 2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "* ="
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "1,404,440,576"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "308"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "1,382,567,936"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "288"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 7,
+      "rule": "no-semicolon",
+      "text": "**Sweep result:** still matching 9, source moved 0, port regression 0,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 7,
+      "rule": "sentence-budget 40",
+      "text": "All nine built binaries ran through door without rebuild on accepted c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 7,
+      "rule": "paragraph-budget 5",
+      "text": "**Sweep result:** still matching 9, source moved 0, port regression 0,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 7,
+      "rule": "read-aloud: symbol",
+      "text": "* ="
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "**Store setup note:** accepted fixture root staged through door from T"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 8,
+      "rule": "passive-voice",
+      "text": "was replaced"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 30",
+      "text": "**Store setup note:** accepted fixture root staged through door from T"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0060/t0008-section.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 168960,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:b456588bf010824974e2e55945c9ebecb33d2b0dc5995ea1f35d8ad513730d2c",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-pathfinder.exe",
+  "refusal": "read-binary-refused"
+}

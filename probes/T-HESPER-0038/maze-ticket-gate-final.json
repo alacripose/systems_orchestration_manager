@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 123,
+  "files_walked": 1,
+  "prose_strings": 49,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her). Project: syst"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "be confirmed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, created 2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "been attacked"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "was picked"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "were rejected"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 22",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, created 2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 24",
+      "text": "Open the ticket first with its clause 17 table, then take the root fro"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 29",
+      "text": "Measure free space through the door first and put the number in the ti"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 34",
+      "text": "Inventory the real tree through the door and pick the smallest module "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 22",
+      "text": "Prove the twin on at least 8 real inputs from the tree plus edge cases"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 44",
+      "text": "If the module touches tiles or contour levels, match the original on a"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 43",
+      "text": "Real-world sanity check: one real file or one real call with input dig"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 28",
+      "text": "Record ticket, gate digest and pin, authority lines ending at the push"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 25",
+      "text": "Act only through the door, own tools only for drafts under code, no te"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 12,
+      "rule": "paragraph-budget 14",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, created 2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0038/t0038-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 92",
+      "text": "read code through the door read-only, measure free space before and af"
+    }
+  ]
+}

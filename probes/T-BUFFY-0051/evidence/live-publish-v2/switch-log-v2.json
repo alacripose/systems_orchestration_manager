@@ -1,0 +1,266 @@
+{
+  "schema": "popit.live-door-switch/2",
+  "ticket": "T-BUFFY-0051",
+  "actor": "Wick",
+  "started_at": "2026-12-29T07:18:49Z",
+  "finished_at": "2026-12-29T07:18:50Z",
+  "outcome": "switched",
+  "old_shipped_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "old_backup_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old",
+  "old_marker_backup_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.old",
+  "older_517340b9_binary": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-517340b9",
+  "older_517340b9_marker": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.old-517340b9",
+  "new_binary_source": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.new",
+  "new_marker_source": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/live-publish-v2/marker-final.json",
+  "checks_before": {
+    "candidate_marker": {
+      "status": 0,
+      "output": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5",
+        "emitted_at": "2026-12-29T07:17:58Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:1937f4e531a81bfde5f6c9a48938ac798b61207f610235db1a7f815cebf4e22d",
+        "total_bytes": 69,
+        "truncated": false
+      }
+    },
+    "candidate_version": {
+      "status": 0,
+      "output": {
+        "door_digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5",
+        "held": true,
+        "name": "devkit-example",
+        "parent_commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+        "refusal": null,
+        "route": "version",
+        "source_digest": "blake3:1937f4e531a81bfde5f6c9a48938ac798b61207f610235db1a7f815cebf4e22d",
+        "version": "0.1.0"
+      }
+    },
+    "candidate_outbox": {
+      "status": 0,
+      "output": {
+        "action": "status",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "refusal": null,
+        "returned_bytes": 330,
+        "route": "outbox",
+        "rows": [
+          {
+            "act": "T-BUFFY-0051 outbox route probe: queued from candidate",
+            "actor": "Wick",
+            "attempts": 0,
+            "last_refusal": null,
+            "row_id": "r-outbox-route-probe-1",
+            "state": "pending",
+            "text": "I am Wick. I did T-BUFFY-0051 outbox route probe: queued from candidate. Row r-outbox-route-probe-1 at 2026-12-29T07:16:58Z.",
+            "time": "2026-12-29T07:16:58Z"
+          }
+        ],
+        "sent": 0,
+        "sent_file": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/version-outbox/outbox-route-state.sent.jsonl",
+        "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/version-outbox/outbox-route-state.jsonl",
+        "summary": "1 row(s) waiting",
+        "total": 1,
+        "total_bytes": 330,
+        "truncated": false,
+        "waiting": 1,
+        "warnings": [
+          "account missing for Wick: F:/Documents/systems_orchestration_manager\\private/commons\\wick.json"
+        ]
+      }
+    },
+    "candidate_wrong_identity": {
+      "status": 1,
+      "output": {
+        "branch": "wick/buffy-main-merge",
+        "commons": {
+          "actor": "Wick",
+          "flush": {
+            "action": "flush",
+            "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+            "held": false,
+            "refusal": "outbox-address-absent",
+            "route": "outbox",
+            "sent": 0,
+            "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+            "summary": "181 row(s) waiting",
+            "waiting": 181
+          },
+          "held": true,
+          "row_id": "r-mainmerge-18f5a84df24c7a10",
+          "row_time": "2026-12-29T07:17:59Z",
+          "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+        },
+        "detail": "main is merged by Buffy, never by an agent",
+        "held": false,
+        "hint": "answer returned whole; no next page.",
+        "identity": "wick",
+        "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "refusal": "merge-would-touch-main",
+        "returned_bytes": 42,
+        "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "total_bytes": 42,
+        "truncated": false
+      }
+    },
+    "candidate_hash": {
+      "status": 0,
+      "digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5"
+    }
+  },
+  "swap": [
+    {
+      "step": "rename-live-to-old",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old"
+    },
+    {
+      "step": "rename-new-to-live",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.new",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    {
+      "step": "rename-live-marker-to-old",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.old"
+    },
+    {
+      "step": "rename-new-marker-to-live",
+      "from": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/live-publish-v2/marker-final.json",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+    }
+  ],
+  "checks_after": {
+    "live_drift_check": {
+      "status": 0,
+      "output": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5",
+        "emitted_at": "2026-12-29T07:17:58Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:1937f4e531a81bfde5f6c9a48938ac798b61207f610235db1a7f815cebf4e22d",
+        "total_bytes": 69,
+        "truncated": false
+      }
+    },
+    "live_version": {
+      "status": 0,
+      "output": {
+        "door_digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5",
+        "held": true,
+        "name": "devkit-example",
+        "parent_commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+        "refusal": null,
+        "route": "version",
+        "source_digest": "blake3:1937f4e531a81bfde5f6c9a48938ac798b61207f610235db1a7f815cebf4e22d",
+        "version": "0.1.0"
+      }
+    },
+    "live_hash": {
+      "status": 0,
+      "digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5"
+    },
+    "live_outbox_status": {
+      "status": 0,
+      "output": {
+        "action": "status",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "refusal": null,
+        "returned_bytes": 330,
+        "route": "outbox",
+        "rows": [
+          {
+            "act": "T-BUFFY-0051 outbox route probe: queued from candidate",
+            "actor": "Wick",
+            "attempts": 0,
+            "last_refusal": null,
+            "row_id": "r-outbox-route-probe-1",
+            "state": "pending",
+            "text": "I am Wick. I did T-BUFFY-0051 outbox route probe: queued from candidate. Row r-outbox-route-probe-1 at 2026-12-29T07:16:58Z.",
+            "time": "2026-12-29T07:16:58Z"
+          }
+        ],
+        "sent": 0,
+        "sent_file": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/version-outbox/outbox-route-state.sent.jsonl",
+        "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/version-outbox/outbox-route-state.jsonl",
+        "summary": "1 row(s) waiting",
+        "total": 1,
+        "total_bytes": 330,
+        "truncated": false,
+        "waiting": 1,
+        "warnings": [
+          "account missing for Wick: F:/Documents/systems_orchestration_manager\\private/commons\\wick.json"
+        ]
+      }
+    },
+    "live_wrong_identity": {
+      "status": 1,
+      "output": {
+        "branch": "wick/buffy-main-merge",
+        "commons": {
+          "actor": "Wick",
+          "flush": {
+            "action": "flush",
+            "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+            "held": false,
+            "refusal": "outbox-address-absent",
+            "route": "outbox",
+            "sent": 0,
+            "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+            "summary": "182 row(s) waiting",
+            "waiting": 182
+          },
+          "held": true,
+          "row_id": "r-mainmerge-18f5a859eadfe314",
+          "row_time": "2026-12-29T07:18:50Z",
+          "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+        },
+        "detail": "main is merged by Buffy, never by an agent",
+        "held": false,
+        "hint": "answer returned whole; no next page.",
+        "identity": "wick",
+        "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "refusal": "merge-would-touch-main",
+        "returned_bytes": 42,
+        "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "total_bytes": 42,
+        "truncated": false
+      }
+    }
+  },
+  "rollback": null,
+  "failure": null,
+  "old_version": {
+    "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+    "door_digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614",
+    "source_digest": "blake3:dc9a011f04edaf873f876f0e1f88da1f0b265cf39af551227b2c55274f7f5d99",
+    "emitted_at": "2026-12-29T07:03:23Z"
+  },
+  "new_version": {
+    "parent_commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+    "door_digest": "blake3:3ce43346fae7b5fc1208aff43ce7e14ba3d6612d004f979f698aafe759ced4a5",
+    "source_digest": "blake3:1937f4e531a81bfde5f6c9a48938ac798b61207f610235db1a7f815cebf4e22d",
+    "emitted_at": "2026-12-29T07:17:58Z"
+  },
+  "new_head": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+  "commit": "f028b0ab5cb30183c07a1eb09a724b41b05ed3f2",
+  "proof_line": "MSYS2_ARG_CONV_EXCL='*' ./orchestration-devkit/target/release/devkit-example.exe version"
+}

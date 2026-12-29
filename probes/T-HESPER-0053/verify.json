@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"ack_seq\": 0,\n  \"anomalies\": [],\n  \"anomalies_truncated\": false,\n  \"anomaly_count\": 0,\n  \"heads\": {\n    \"hesper\": {\n      \"algo\": \"sha256\",\n      \"head_hash\": \"eca2318eab6b4b6a2a2e65a124145a352b3a02174a75acdca01c185cf46de54f\",\n      \"head_short\": \"eca2318e\",\n      \"seq\": 5\n    },\n    \"marlowe\": {\n      \"algo\": \"sha256\",\n      \"head_hash\": \"a6e83e53f639ea8c5f3ab32c0d73b2cfeae8aac9e56b7a07877f53ca0ccde9b5\",\n      \"head_short\": \"a6e83e53\",\n      \"seq\": 4\n    }\n  },\n  \"key_fingerprint\": \"\",\n  \"latest_reseal_reason\": \"\",\n  \"latest_reseal_seq\": 0,\n  \"ledger_entries_checked\": 5,\n  \"live_items_checked\": 5,\n  \"mode\": \"sha256\",\n  \"ok\": true,\n  \"raw_turns_checked\": 0,\n  \"reseal_count\": 0,\n  \"snapshots_checked\": 5,\n  \"unreviewed_reseal_count\": 0\n}\n",
+  "stdout_digest": "blake3:07b64567f1f0529189cca79c1fd20035351f128357e13c24f583ddfa151b53ed",
+  "ticket": "T-HESPER-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

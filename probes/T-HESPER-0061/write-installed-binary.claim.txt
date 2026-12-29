@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\lives\hesper\tools\kiroku\kiroku.exe|blake3:109bfbf4a75c20b6e3d5a76e91f95f002c2c5b111179cf2cfb1699d7cba2d313|T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

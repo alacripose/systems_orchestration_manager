@@ -1,0 +1,11 @@
+# fixture lexicon for T-HESPER-0049
+alpha	5
+beta	12
+gamma	0
+delta	-3
+epsilon	notnum
+zeta	7	extra
+dupe	2
+dupe	9
+spaced name	4
+ALPHA2	1

@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-axis-gate"
+    entry: "hesper_axis_gate.main"
+}

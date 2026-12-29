@@ -1,0 +1,27 @@
+T-RUAN-0026 back-reference sweep checks
+
+Office AGENTS.md before: 55274 bytes blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a
+Office AGENTS.md after: 55748 bytes blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059
+Worktree AGENTS.md after: blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059
+AGENTS register digest after: blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2
+
+Office AGENTS.md search AWSO_BSPT-main:
+count=4 complete=true
+line 118: `AWSO_BSPT-main`=`<home>/Downloads/AWSO_BSPT-main`
+line 140: **Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone and no live root covers it. The fixture row above stays readable.
+line 467: | `AWSO_BSPT-main` | `<home>/Downloads/AWSO_BSPT-main` | `none` | py:9, js:1, sh:1 | 0 | none | ed25519, gpg, sha-256, sha256 | yes |
+line 498: **Retired marks (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone. `deadlock-tech-transcripts` is retired under `T-RUAN-0025` because the transcri
+
+Office AGENTS.md search deadlock-tech-transcripts:
+count=1 complete=true
+line 498: **Retired marks (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone. `deadlock-tech-transcripts` is retired under `T-RUAN-0025` because the transcri
+
+Office AGENTS.md search Retired mark:
+count=2 complete=true
+line 140: **Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone and no live root covers it. The fixture row above stays readable.
+line 498: **Retired marks (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone. `deadlock-tech-transcripts` is retired under `T-RUAN-0025` because the transcri
+
+Pinned or historical files left unchanged:
+F:/Documents/bspt/AGENTS.md 32503 bytes blake3:3e25ff4be1de1766526e5d14a273b9db8f55e9aff50b3c2d502591eeac1da0f7 lines 118 and 268 still name AWSO_BSPT-main.
+F:/Documents/civilian-restore/docs/FAMILY-PROJECT-AUDIT.md canonical audit record is named by scope note digest blake3:a8e345d547a932231187a914da6aeb217a3c5a43b8f1f639b71e837bc609a688 and stays untouched.
+projects/basement-chat/contract copies and probes snapshots are historical evidence copies.

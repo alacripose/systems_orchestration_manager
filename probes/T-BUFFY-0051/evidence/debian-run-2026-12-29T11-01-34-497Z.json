@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-sSk",
+    "--max-time",
+    "3",
+    "-o",
+    "/dev/null",
+    "-w",
+    "%{http_code} %{time_total}\\n",
+    "https://127.0.0.1:8443/health"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sSk --max-time 3 -o /dev/null -w %{http_code} %{time_total}\\n https://127.0.0.1:8443/health|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1214,
+  "refusal": null,
+  "returned_bytes": 13,
+  "stderr": "",
+  "stdout": "200 0.127056\n",
+  "stdout_digest": "blake3:50771e41686c238073d174592de05026420053af709d1a501deb0bc69c9b8ff3",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 13,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "2df6c1734db0a65200185d36e262fd911f598ebf2933c38bd0c643bb56d00c98 signed by 2 distinct keys"
+}

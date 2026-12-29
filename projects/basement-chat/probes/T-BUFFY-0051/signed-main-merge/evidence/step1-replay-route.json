@@ -1,0 +1,9 @@
+{
+  "status": 401,
+  "text": "{\"detail\":\"this nonce was already used\",\"held\":false,\"refusal\":\"route-nonce-replayed\"}",
+  "json": {
+    "detail": "this nonce was already used",
+    "held": false,
+    "refusal": "route-nonce-replayed"
+  }
+}

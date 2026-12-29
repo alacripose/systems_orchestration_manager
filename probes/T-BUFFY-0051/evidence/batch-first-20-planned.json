@@ -1,0 +1,162 @@
+{
+  "before": {
+    "waiting": 200,
+    "sent": 1,
+    "counts": {
+      "Wick": 160,
+      "unknown": 16,
+      "Lives": 9,
+      "Sable": 5,
+      "Buffy": 10
+    },
+    "warnings": [
+      "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json",
+      "account missing for Buffy: F:/Documents/systems_orchestration_manager\\private/commons\\buffy.json"
+    ],
+    "sent_receipt_count": 1
+  },
+  "target_count": 20,
+  "timeout_seconds": 10,
+  "planned": [
+    {
+      "position": 1,
+      "row_id": "r-commit-18f56db7c2ecb328",
+      "actor": "Wick",
+      "time": "2026-12-28T13:24:22Z",
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045"
+    },
+    {
+      "position": 2,
+      "row_id": "r-push-18f56db9c0a6246c",
+      "actor": "Wick",
+      "time": "2026-12-28T13:24:30Z",
+      "act": "push branch wick/buffy-som-public-rewrite 7f2c4e689f6a861db37927f18eaa43a6253109ef"
+    },
+    {
+      "position": 3,
+      "row_id": "r-write-18f56e0f60f8b3e4",
+      "actor": "Wick",
+      "time": "2026-12-28T13:30:38Z",
+      "act": "write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-real-shape.md"
+    },
+    {
+      "position": 4,
+      "row_id": "r-commit-18f56e0ff0a1a208",
+      "actor": "Wick",
+      "time": "2026-12-28T13:30:40Z",
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045"
+    },
+    {
+      "position": 5,
+      "row_id": "r-push-18f56e11eb99054c",
+      "actor": "Wick",
+      "time": "2026-12-28T13:30:49Z",
+      "act": "push branch wick/buffy-som-public-rewrite 9c7ca53f3d3bc6c99ff5cf1114915a64b7e5ac96"
+    },
+    {
+      "position": 6,
+      "row_id": "r-write-18f56e7a6fba6da8",
+      "actor": "Wick",
+      "time": "2026-12-28T13:38:18Z",
+      "act": "write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-tunnel-day.md"
+    },
+    {
+      "position": 7,
+      "row_id": "r-commit-18f56e7adc2dc034",
+      "actor": "Wick",
+      "time": "2026-12-28T13:38:20Z",
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045"
+    },
+    {
+      "position": 8,
+      "row_id": "r-push-18f56e7c97984a14",
+      "actor": "Wick",
+      "time": "2026-12-28T13:38:27Z",
+      "act": "push branch wick/buffy-som-public-rewrite e15661bee07b5036a519bb4f675558e894e2e021"
+    },
+    {
+      "position": 9,
+      "row_id": "r-issue-18f570a802b84600",
+      "actor": "Wick",
+      "time": "2026-12-28T14:18:13Z",
+      "act": "issue alacripose/cua-clientside-control T-BUFFY-0046: CUA page act left-open items: 3000 ms target, halo capture and driver gaps"
+    },
+    {
+      "position": 10,
+      "row_id": "r-issue-18f570a83340fb00",
+      "actor": "Wick",
+      "time": "2026-12-28T14:18:13Z",
+      "act": "issue alacripose/civilian-restore T-BUFFY-0047: Civilians world model left-open items: sweep, page, prose gate, signature and Debian rows"
+    },
+    {
+      "position": 11,
+      "row_id": "r-ticket-18f570b3dab31a84",
+      "actor": "Wick",
+      "time": "2026-12-28T14:19:03Z",
+      "act": "ticket tickets/T-BUFFY-0046.md"
+    },
+    {
+      "position": 12,
+      "row_id": "r-ticket-18f570b3e6381594",
+      "actor": "Wick",
+      "time": "2026-12-28T14:19:04Z",
+      "act": "ticket tickets/T-BUFFY-0047.md"
+    },
+    {
+      "position": 13,
+      "row_id": "r-write-18f570bbf8152344",
+      "actor": "Wick",
+      "time": "2026-12-28T14:19:38Z",
+      "act": "write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-tunnel-day.md"
+    },
+    {
+      "position": 14,
+      "row_id": "r-commit-18f570ff58639058",
+      "actor": "Wick",
+      "time": "2026-12-28T14:24:28Z",
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045"
+    },
+    {
+      "position": 15,
+      "row_id": "r-push-18f571036aa5dac4",
+      "actor": "Wick",
+      "time": "2026-12-28T14:24:45Z",
+      "act": "push branch wick/buffy-som-public-rewrite 9a397c5efb2c9d8165b8fa2f456ed211be0f9794"
+    },
+    {
+      "position": 16,
+      "row_id": "r-issue-18f571a9964d5d18",
+      "actor": "Wick",
+      "time": "2026-12-28T14:36:39Z",
+      "act": "issue alacripose/basement-chat T-BUFFY-0048: Basement Chat image route left-open items: sed edit, 8443 check, reload and local vision caller"
+    },
+    {
+      "position": 17,
+      "row_id": "r-issue-18f571a9cbbbc0ac",
+      "actor": "Wick",
+      "time": "2026-12-28T14:36:40Z",
+      "act": "issue alacripose/civilians T-BUFFY-0049: Civilians game Phase 0 left-open items: provider 503, uncommitted edits, page prose, controller and collab exchange"
+    },
+    {
+      "position": 18,
+      "row_id": "r-issue-18f571a9ffe52760",
+      "actor": "Wick",
+      "time": "2026-12-28T14:36:41Z",
+      "act": "issue alacripose/civilians T-BUFFY-0050: Civilians player controller and prose CUA left-open items: temp path, four faults, split evidence, commit and CI"
+    },
+    {
+      "position": 19,
+      "row_id": "r-ticket-18f571baf368f898",
+      "actor": "Wick",
+      "time": "2026-12-28T14:37:53Z",
+      "act": "ticket tickets/T-BUFFY-0048.md"
+    },
+    {
+      "position": 20,
+      "row_id": "r-ticket-18f571bb01f2ce0c",
+      "actor": "Wick",
+      "time": "2026-12-28T14:37:54Z",
+      "act": "ticket tickets/T-BUFFY-0049.md"
+    }
+  ]
+}

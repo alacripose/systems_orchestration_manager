@@ -1,0 +1,13 @@
+const H = require('./door57.js');
+H.doorRead('tickets/T-HESPER-0057.md', 'read-t56-ticket-open', 'systems_orchestration_manager');
+H.doorRead('tickets/T-HESPER-0058.md', 'read-t58-ticket-open', 'systems_orchestration_manager');
+H.doorRead('F:/Documents/civilians/contracts/development_contract.md', 'contract-read', 'civilians');
+H.doorRead('C:/Users/ala/Documents/shploingus-clean/AGENT-language.md', 'agent-language-read', 'shploingus-clean');
+H.doorRead(H.root + '/AGENTS.md', 'own-agents-read', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/AGENTS.md', 'own-hesper-agents-read', 'systems_orchestration_manager');
+H.doorRead('tickets/T-HESPER-0055.md', 'read-t57-t55-ticket', 'systems_orchestration_manager');
+H.doorRead('tickets/T-HESPER-0056.md', 'read-t57-t56-ticket', 'systems_orchestration_manager');
+H.doorList('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/src', 'list-residents-src', 'ala_civ_bots_prototype');
+H.doorRead('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/src/body.mjs', 'read-body-mjs', 'ala_civ_bots_prototype');
+H.doorRead('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/src/corpus.mjs', 'read-corpus-mjs', 'ala_civ_bots_prototype');
+H.doorList(H.root + '/lives/hesper/tree/blood', 'list-blood-tree', 'systems_orchestration_manager');

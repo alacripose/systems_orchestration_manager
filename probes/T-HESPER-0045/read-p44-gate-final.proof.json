@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\probes\\T-HESPER-0045\\read-p44-gate-final.json|blake3:2590a63ea90e1ffeda2a04b603886fe7cce33220a9654f92c14b6c729fb9611b|T-HESPER-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "81a0d9d82f7efbeb8d06985644317bebe5170c6a8c931a933fe2ae87fd965572",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2a2b90f00f542e241131bdad823cfed91c9b882d14a328aab85fe82dca01b07ca01b54f57c84c3b87354c1e1f8961b3ab1ea04ef84cb73f1b170e9a22f2dbd07",
+    "22e2eea6a4db4d285a99f6786a217d96b73ccb1237688adab9602b6102dbdb36116ef5cc2b719ab2c6d80ae590bdd5d609a8cbd9f951b7f0c1068b235c70e202"
+  ]
+}

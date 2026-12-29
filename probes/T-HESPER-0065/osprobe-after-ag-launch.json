@@ -1,0 +1,72 @@
+{
+  "method": "PowerShell Get-CimInstance Win32_Process Name=kiroku.exe and Antigravity/language_server/agentapi processes + Get-Process WorkingSet64/PeakWorkingSet64/PrivateMemorySize64/Handles/Threads + Get-NetTCPConnection State Listen LocalPort 47717",
+  "checked_at_utc": "2026-12-26T21:45:28.3004796Z",
+  "kiroku_processes": [
+    {
+      "pid": 14540,
+      "name": "kiroku.exe",
+      "command_line": "\"F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe\" --data-dir F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live daemon",
+      "executable_path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe",
+      "creation_date": "/Date(1798321514231)/",
+      "working_set_bytes": 10600448,
+      "peak_working_set_bytes": 10874880,
+      "private_memory_bytes": 1986560,
+      "handles": 115,
+      "threads": 8,
+      "start_time": "2026-12-26T21:45:14.2312097Z"
+    }
+  ],
+  "listener_47717": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 14540,
+      "state": 2
+    }
+  ],
+  "kiroku_pids": [
+    14540
+  ],
+  "listeners_owned_by_kiroku": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 14540,
+      "state": 2
+    }
+  ],
+  "antigravity_processes": [
+    {
+      "pid": 12300,
+      "name": "Antigravity.exe",
+      "command_line": "\"C:\\Users\\ala\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe\" "
+    },
+    {
+      "pid": 9644,
+      "name": "Antigravity.exe",
+      "command_line": "\"C:\\Users\\ala\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\ala\\AppData\\Roaming\\Antigravity\" --gpu-preferences=SAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --field-trial-handle=1604,i,14820990700997674990,1871756112591238144,262144 --enable-features=EnableTransparentHwndEnlargement,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1640,i,9164711333991402154,14960677871794096957,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1600 /prefetch:2"
+    },
+    {
+      "pid": 14116,
+      "name": "Antigravity.exe",
+      "command_line": "\"C:\\Users\\ala\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\ala\\AppData\\Roaming\\Antigravity\" --standard-schemes=plugin --secure-schemes=plugin --cors-schemes=plugin --fetch-schemes=plugin --service-worker-schemes=plugin --code-cache-schemes=plugin --field-trial-handle=1604,i,14820990700997674990,1871756112591238144,262144 --enable-features=EnableTransparentHwndEnlargement,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1640,i,9164711333991402154,14960677871794096957,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=1988 /prefetch:11"
+    },
+    {
+      "pid": 8064,
+      "name": "Antigravity.exe",
+      "command_line": "\"C:\\Users\\ala\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\ala\\AppData\\Roaming\\Antigravity\" --standard-schemes=plugin --secure-schemes=plugin --cors-schemes=plugin --fetch-schemes=plugin --service-worker-schemes=plugin --code-cache-schemes=plugin --field-trial-handle=1604,i,14820990700997674990,1871756112591238144,262144 --enable-features=EnableTransparentHwndEnlargement,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1640,i,9164711333991402154,14960677871794096957,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=3012 /prefetch:12"
+    },
+    {
+      "pid": 8884,
+      "name": "Antigravity.exe",
+      "command_line": "\"C:\\Users\\ala\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe\" --type=utility --utility-sub-type=video_capture.mojom.VideoCaptureService --lang=en-US --service-sandbox-type=none --video-capture-use-gpu-memory-buffer --user-data-dir=\"C:\\Users\\ala\\AppData\\Roaming\\Antigravity\" --standard-schemes=plugin --secure-schemes=plugin --cors-schemes=plugin --fetch-schemes=plugin --service-worker-schemes=plugin --code-cache-schemes=plugin --field-trial-handle=1604,i,14820990700997674990,1871756112591238144,262144 --enable-features=EnableTransparentHwndEnlargement,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1640,i,9164711333991402154,14960677871794096957,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=3760 /prefetch:14"
+    },
+    {
+      "pid": 12272,
+      "name": "Antigravity-x64.exe",
+      "command_line": "C:\\Users\\ala\\AppData\\Local\\antigravity-updater\\pending\\Antigravity-x64.exe --updated /S"
+    }
+  ],
+  "label": "after-ag-launch",
+  "exit": 0
+}

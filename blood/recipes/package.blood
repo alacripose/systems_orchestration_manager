@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-recipes"
+    entry: "hesper_recipes.main"
+}

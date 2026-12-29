@@ -1,0 +1,8 @@
+{
+  "source": "debian_view.py",
+  "file_digest": "blake3:f5891e2fd3785d7811391d83b7969793df8ed2fc9393e7a7090f534d9dc19246",
+  "file_bytes": 6436,
+  "call": "return unavailable(\"debian_view\", binary=binary) with binary True",
+  "module": "debian_view",
+  "binary": true
+}

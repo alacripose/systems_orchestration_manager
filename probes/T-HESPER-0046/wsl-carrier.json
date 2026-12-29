@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0046\\wsl-carrier.py|blake3:81c8174d241ab3a9433b71139268d04776e1fe2ba518a5ad866c0bd5f2a72713|T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0046\\\\wsl-carrier.py|blake3:81c8174d241ab3a9433b71139268d04776e1fe2ba518a5ad866c0bd5f2a72713|T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"8baa49385b7fc381a61f4695fb345756b6ebe303169145fb43262d6a1539db32\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"0495e456a33ab10d6a5824cb589866e89f737e98ad20709b831dd5103301d2a804f295c07232054371e11b7b8c1e43c8cc3542b87b275c8744107c680d40b908\",\n    \"6e964a4d9254c67f1c488bb6e169e20777f6f2d4082e1df0666976466913d9c02f8370845bfc5524282ba635b802f4da487e58eea0ce18c5b0c3b365fc6c500e\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "8baa49385b7fc381a61f4695fb345756b6ebe303169145fb43262d6a1539db32 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0046\\wsl-carrier.py",
+  "script_digest": "blake3:81c8174d241ab3a9433b71139268d04776e1fe2ba518a5ad866c0bd5f2a72713",
+  "seconds": 0.417,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n \"carrier\": \"wsl.exe -d Debian -e python3\",\n \"os_release\": [\n  \"PRETTY_NAME=\\\"Debian GNU/Linux 13 (trixie)\\\"\",\n  \"NAME=\\\"Debian GNU/Linux\\\"\",\n  \"VERSION_ID=\\\"13\\\"\",\n  \"VERSION=\\\"13 (trixie)\\\"\",\n  \"VERSION_CODENAME=trixie\",\n  \"DEBIAN_VERSION_FULL=13.5\",\n  \"ID=debian\",\n  \"HOME_URL=\\\"https://www.debian.org/\\\"\",\n  \"SUPPORT_URL=\\\"https://www.debian.org/support\\\"\",\n  \"BUG_REPORT_URL=\\\"https://bugs.debian.org/\\\"\"\n ],\n \"python\": \"3.13.5\",\n \"uname\": \"Linux DESKTOP-1PSLSA3 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 \",\n \"exists /usr/local/bin/node\": true,\n \"exists /usr/bin/node\": false,\n \"exists /usr/bin/python3\": true,\n \"exists /usr/bin/java\": false,\n \"exists /usr/bin/javac\": false,\n \"node_version\": \"v22.23.4\"\n}\n",
+  "stdout_digest": "blake3:9413f6be0192a76fb863e05ed491c8890c149d7281c9552a9512708480acb299",
+  "ticket": "T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

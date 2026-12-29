@@ -1,0 +1,32 @@
+row real-selection-load-188 ok op load role tail-motion source clip per target clip | rule same-label when the source hero has the label, else the source clip with the highest measured tail_swing | metric tail_swing from tools/tail_swing_probe.py over the complete staged source set | candidates 188
+row real-selection-load-none ok op load role tail-motion source clip per target clip | rule same-label when the source hero has the label, else the source clip with the highest measured tail_swing | metric tail_swing from tools/tail_swing_probe.py over the complete staged source set | candidates 188
+row real-selection-load-189 refused op load code selection-incomplete detail haze-tail-source-selection.json scored 188 candidates against 189 shipped clips; a choice made over a partial set is a guess
+row real-selection-load-150 ok op load role tail-motion source clip per target clip | rule same-label when the source hero has the label, else the source clip with the highest measured tail_swing | metric tail_swing from tools/tail_swing_probe.py over the complete staged source set | candidates 188
+row real-selection-require-188 ok op require role tail-motion source clip per target clip | rule same-label when the source hero has the label, else the source clip with the highest measured tail_swing | metric tail_swing from tools/tail_swing_probe.py over the complete staged source set | candidates 188
+row real-clip-bones refused op load code selection-rule-missing detail clip-bones.json names no rule or no metric
+row real-gate-clips refused op load code selection-rule-missing detail haze-gate-clips.json names no rule or no metric
+row real-gate-aligned refused op load code selection-rule-missing detail haze-gate-aligned-selected.json names no rule or no metric
+row real-custom-chain refused op load code selection-rule-missing detail custom-chain-tail.json names no rule or no metric
+row real-tail-less refused op load code selection-rule-missing detail _tail_less_classes.json names no rule or no metric
+row real-tailed-check refused op load code selection-rule-missing detail _tailed-check.json names no rule or no metric
+row real-tailprobe refused op load code selection-rule-missing detail _tailprobe.json names no rule or no metric
+row real-agents-audit refused op load code selection-rule-missing detail agents-audit.json names no rule or no metric
+row edge-good-load ok op load role edge test | rule max swing | metric tail_swing | candidates 3
+row edge-good-shipped-4 refused op load code selection-incomplete detail good.json scored 3 candidates against 4 shipped clips; a choice made over a partial set is a guess
+row edge-good-require-3 ok op require role edge test | rule max swing | metric tail_swing | candidates 3
+row edge-bare refused op load code selection-rule-missing detail bare.json names no rule or no metric
+row edge-empty-rule refused op load code selection-rule-missing detail empty-rule.json names no rule or no metric
+row edge-empty-metric refused op load code selection-rule-missing detail empty-metric.json names no rule or no metric
+row edge-zero-shipped1 refused op load code selection-incomplete detail zero-candidates.json scored 0 candidates against 1 shipped clips; a choice made over a partial set is a guess
+row edge-zero-no-shipped ok op load role  | rule r | metric m | candidates 0
+row edge-string-candidates-12 ok op load role  | rule r | metric m | candidates 12
+row edge-string-candidates-13 refused op load code selection-incomplete detail string-candidates.json scored 12 candidates against 13 shipped clips; a choice made over a partial set is a guess
+row edge-null-candidates-1 refused op load code selection-incomplete detail null-candidates.json scored None candidates against 1 shipped clips; a choice made over a partial set is a guess
+row edge-numeric-rule refused op load code selection-rule-missing detail numeric-rule.json names no rule or no metric
+row edge-large-500 ok op load role large edge | rule max swing | metric tail_swing | candidates 500
+row edge-large-501 refused op load code selection-incomplete detail large.json scored 500 candidates against 501 shipped clips; a choice made over a partial set is a guess
+row edge-missing-path refused op load code hand-picked-input detail no selection receipt at probes/T-HESPER-0034/fixtures/missing.json; a chosen input must be derived and recorded
+row edge-require-none refused op require code hand-picked-input detail this input was passed without --selection; an invented pick is not a measurement
+row edge-require-empty-string refused op require code hand-picked-input detail this input was passed without --selection; an invented pick is not a measurement
+row edge-require-missing refused op require code hand-picked-input detail no selection receipt at probes/T-HESPER-0034/fixtures/missing.json; a chosen input must be derived and recorded
+row edge-require-missing-shipped refused op require code hand-picked-input detail this input was passed without --selection; an invented pick is not a measurement

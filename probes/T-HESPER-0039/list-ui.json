@@ -1,0 +1,245 @@
+{
+  "count": 47,
+  "digest": "blake3:fae819f8d3039aa5104941d8e087488e742cd869106c99968dcaa8572f0020dd",
+  "entries": [
+    {
+      "bytes": 1779,
+      "dir": false,
+      "name": "agent-line.css"
+    },
+    {
+      "bytes": 2199,
+      "dir": false,
+      "name": "agent-line.html"
+    },
+    {
+      "bytes": 9926,
+      "dir": false,
+      "name": "agent-line.js"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "app-bodies"
+    },
+    {
+      "bytes": 9494,
+      "dir": false,
+      "name": "app-store.js"
+    },
+    {
+      "bytes": 5589,
+      "dir": false,
+      "name": "app.js"
+    },
+    {
+      "bytes": 6454,
+      "dir": false,
+      "name": "bar.css"
+    },
+    {
+      "bytes": 1673,
+      "dir": false,
+      "name": "bar.html"
+    },
+    {
+      "bytes": 11267,
+      "dir": false,
+      "name": "bar.js"
+    },
+    {
+      "bytes": 3446,
+      "dir": false,
+      "name": "bridge.html"
+    },
+    {
+      "bytes": 4508,
+      "dir": false,
+      "name": "bridge.js"
+    },
+    {
+      "bytes": 4476,
+      "dir": false,
+      "name": "chrome.js"
+    },
+    {
+      "bytes": 8891,
+      "dir": false,
+      "name": "contour-theme.css"
+    },
+    {
+      "bytes": 13916,
+      "dir": false,
+      "name": "contour.js"
+    },
+    {
+      "bytes": 1510,
+      "dir": false,
+      "name": "contour.json"
+    },
+    {
+      "bytes": 5480,
+      "dir": false,
+      "name": "controls.css"
+    },
+    {
+      "bytes": 2769,
+      "dir": false,
+      "name": "family-audio.js"
+    },
+    {
+      "bytes": 6673,
+      "dir": false,
+      "name": "family-roster.json"
+    },
+    {
+      "bytes": 947,
+      "dir": false,
+      "name": "index.html"
+    },
+    {
+      "bytes": 606,
+      "dir": false,
+      "name": "manifest.webmanifest"
+    },
+    {
+      "bytes": 8688,
+      "dir": false,
+      "name": "package.js"
+    },
+    {
+      "bytes": 13611,
+      "dir": false,
+      "name": "phone-calls.js"
+    },
+    {
+      "bytes": 575,
+      "dir": false,
+      "name": "phone-manifest.webmanifest"
+    },
+    {
+      "bytes": 1521,
+      "dir": false,
+      "name": "phone-sw.js"
+    },
+    {
+      "bytes": 18862,
+      "dir": false,
+      "name": "phone.css"
+    },
+    {
+      "bytes": 5793,
+      "dir": false,
+      "name": "phone.html"
+    },
+    {
+      "bytes": 23990,
+      "dir": false,
+      "name": "phone.js"
+    },
+    {
+      "bytes": 7532,
+      "dir": false,
+      "name": "popit-icon-512.png"
+    },
+    {
+      "bytes": 336,
+      "dir": false,
+      "name": "popit-icon.svg"
+    },
+    {
+      "bytes": 6500,
+      "dir": false,
+      "name": "popit-pairs.json"
+    },
+    {
+      "bytes": 1300,
+      "dir": false,
+      "name": "popit-sw.js"
+    },
+    {
+      "bytes": 41086,
+      "dir": false,
+      "name": "popit.ico"
+    },
+    {
+      "bytes": 4622,
+      "dir": false,
+      "name": "settings.css"
+    },
+    {
+      "bytes": 3336,
+      "dir": false,
+      "name": "settings.html"
+    },
+    {
+      "bytes": 5224,
+      "dir": false,
+      "name": "settings.js"
+    },
+    {
+      "bytes": 3920,
+      "dir": false,
+      "name": "signin.css"
+    },
+    {
+      "bytes": 2982,
+      "dir": false,
+      "name": "signin.html"
+    },
+    {
+      "bytes": 5204,
+      "dir": false,
+      "name": "signin.js"
+    },
+    {
+      "bytes": 6809,
+      "dir": false,
+      "name": "style.css"
+    },
+    {
+      "bytes": 1614,
+      "dir": false,
+      "name": "sw.js"
+    },
+    {
+      "bytes": 80739,
+      "dir": false,
+      "name": "toast.css"
+    },
+    {
+      "bytes": 18312,
+      "dir": false,
+      "name": "toast.html"
+    },
+    {
+      "bytes": 158900,
+      "dir": false,
+      "name": "toast.js"
+    },
+    {
+      "bytes": 2926,
+      "dir": false,
+      "name": "tray.css"
+    },
+    {
+      "bytes": 3010,
+      "dir": false,
+      "name": "tray.html"
+    },
+    {
+      "bytes": 4309,
+      "dir": false,
+      "name": "tray.js"
+    },
+    {
+      "bytes": 7315,
+      "dir": false,
+      "name": "ui-audit.js"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\ui",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

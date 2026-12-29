@@ -1,0 +1,13 @@
+{
+  "status": 1,
+  "answer": {
+    "detail": "main is never pushed by an agent; the gate merges it",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "refusal": "gate-push-to-main-refused",
+    "returned_bytes": 52,
+    "total_bytes": 52,
+    "truncated": false
+  },
+  "stderr": ""
+}

@@ -1,0 +1,40 @@
+{
+  "count": 6,
+  "digest": "blake3:49b1cd46b3d0ff339d155728a85f83cac1b4050a03dbc33afe24b8e90b792db1",
+  "entries": [
+    {
+      "bytes": 1520,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 5029,
+      "dir": false,
+      "name": "driver_turn.py"
+    },
+    {
+      "bytes": 946,
+      "dir": false,
+      "name": "find_path.py"
+    },
+    {
+      "bytes": 4104,
+      "dir": false,
+      "name": "secure_client.py"
+    },
+    {
+      "bytes": 7126,
+      "dir": false,
+      "name": "test_envelope_tls.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\driver",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

@@ -1,0 +1,1 @@
+  dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71  <--  goose.mod/0aae19884ea41415867d1385deea60e3 / goose.vanilla/109e73f54aaaa7e072bbcb452569ebde modules

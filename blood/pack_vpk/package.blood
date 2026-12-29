@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-pack-vpk"
+    entry: "hesper_pack_vpk.main"
+}

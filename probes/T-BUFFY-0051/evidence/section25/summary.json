@@ -1,0 +1,9 @@
+{
+  "target": "tickets/T-BUFFY-0051.md",
+  "source_bytes": 52338,
+  "source_digest": "blake3:7cd5f74920f9b5bc7a7d39ca927d47600257d8b8a046fb43c271c8570242b0ac",
+  "held": true,
+  "refusal": null,
+  "bytes": 52338,
+  "digest": "blake3:7cd5f74920f9b5bc7a7d39ca927d47600257d8b8a046fb43c271c8570242b0ac"
+}
