@@ -1,0 +1,12 @@
+[Unit]
+Description=Health-check the Basement Chat quick-tunnel address every minute
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=basement-chat-tunnel-watch.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

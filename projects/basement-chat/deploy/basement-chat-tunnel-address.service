@@ -1,0 +1,8 @@
+[Unit]
+Description=Publish the current Basement Chat quick-tunnel address (T-BUFFY-0035)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/basement-chat-tunnel-address.py
+NoNewPrivileges=yes
+PrivateTmp=yes

@@ -1,0 +1,18 @@
+[Unit]
+Description=Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)
+After=network-online.target popit-basement-chat.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --url https://localhost:8443 --no-tls-verify --metrics 127.0.0.1:20241
+Restart=always
+RestartSec=3
+StandardOutput=append:/srv/basement-chat/data/tunnel.log
+StandardError=append:/srv/basement-chat/data/tunnel.log
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

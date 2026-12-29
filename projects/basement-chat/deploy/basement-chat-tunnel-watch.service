@@ -1,0 +1,10 @@
+[Unit]
+Description=Health-check the Basement Chat quick-tunnel address every minute (T-SABLE-0074)
+After=network-online.target popit-basement-chat-tunnel.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/basement-chat-tunnel-watch.py
+NoNewPrivileges=yes
+PrivateTmp=yes

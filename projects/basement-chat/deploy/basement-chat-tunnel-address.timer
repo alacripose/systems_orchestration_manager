@@ -1,0 +1,12 @@
+[Unit]
+Description=Publish the current Basement Chat quick-tunnel address every 20 s
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=20s
+AccuracySec=2s
+Unit=basement-chat-tunnel-address.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target
