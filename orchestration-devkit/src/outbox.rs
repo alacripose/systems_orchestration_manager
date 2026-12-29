@@ -536,19 +536,238 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
     Ok((false, "outbox-send-failed".to_string()))
 }
 
+const LOAD_GATE_IO_LIMIT: f64 = 40.0;
+const LOAD_GATE_IO_GAP_SECS: u64 = 30;
+const LOAD_GATE_HEALTH_LIMIT_SECS: f64 = 2.0;
+const LOAD_GATE_FINISHED_WINDOW_MINUTES: i64 = 15;
+const LOAD_GATE_FINISHED_SQL: &str = "select count(*) from turns where state in ('done','failed') and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes');";
+
+fn outbox_base_url(url: &str) -> String {
+    let trimmed = url.trim().trim_end_matches('/');
+    if let Some(base) = trimmed.strip_suffix("/api/chat") {
+        base.to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
+
+fn outbox_is_loopback(url: &str) -> bool {
+    let lower = url.trim().to_ascii_lowercase();
+    ["http://127.0.0.1", "https://127.0.0.1", "http://localhost", "https://localhost"]
+        .iter()
+        .any(|prefix| lower.starts_with(prefix))
+}
+
+fn shell_quote(word: &str) -> String {
+    let one = char::from(39u8);
+    let back = char::from(92u8);
+    let escaped = word.replace(one, &format!("{one}{back}{one}{one}"));
+    format!("{one}{escaped}{one}")
+}
+
+fn debian_gate_output(program: &str, args: &[String]) -> Result<std::process::Output, String> {
+    let host = std::fs::read_to_string(crate::debian::HOST_FILE)
+        .map_err(|error| format!("{}: {error}", crate::debian::HOST_FILE))?
+        .trim()
+        .to_string();
+    if host.is_empty() || !host.chars().all(|ch| ch.is_ascii_digit() || ch == '.') {
+        return Err(format!("{} holds {host:?}", crate::debian::HOST_FILE));
+    }
+    let mut argv = vec![program.to_string()];
+    argv.extend(args.iter().cloned());
+    let remote = argv.iter().map(|word| shell_quote(word)).collect::<Vec<_>>().join(" ");
+    std::process::Command::new("wsl.exe")
+        .args(["-d", crate::debian::DISTRO, "-u", "root", "--", "/usr/bin/ssh",
+            "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10",
+            "-i", crate::debian::KEY])
+        .arg(format!("root@{host}"))
+        .arg(remote)
+        .output()
+        .map_err(|error| format!("wsl.exe: {error}"))
+}
+
+fn debian_gate_text(program: &str, args: &[String]) -> Result<String, String> {
+    let output = debian_gate_output(program, args)?;
+    if !output.status.success() {
+        let said = String::from_utf8_lossy(&output.stderr).trim().to_string();
+        return Err(format!("exit {:?}: {said}", output.status.code()));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout).to_string())
+}
+
+fn local_curl_text(url: &str) -> Result<String, String> {
+    let output = std::process::Command::new("curl")
+        .args(["-sSk", "--max-time", "3", url])
+        .output()
+        .map_err(|error| format!("curl: {error}"))?;
+    if !output.status.success() {
+        let said = String::from_utf8_lossy(&output.stderr).trim().to_string();
+        return Err(format!("curl exit {:?}: {said}", output.status.code()));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout).to_string())
+}
+
+fn parse_io_some_avg10(text: &str) -> Result<f64, String> {
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix("some ") {
+            for part in rest.split_whitespace() {
+                if let Some(value) = part.strip_prefix("avg10=") {
+                    return value.parse::<f64>().map_err(|error| format!("io avg10 parse: {error}"));
+                }
+            }
+        }
+    }
+    Err("io some avg10 absent".to_string())
+}
+
+fn io_reading(base: &str, loopback: bool) -> Result<f64, String> {
+    let text = if loopback {
+        local_curl_text(&format!("{base}/gate/io"))?
+    } else {
+        debian_gate_text("/bin/cat", &["/proc/pressure/io".to_string()])?
+    };
+    parse_io_some_avg10(&text)
+}
+
+struct HealthRead {
+    code: String,
+    seconds: Option<f64>,
+    ok: bool,
+    error: Option<String>,
+}
+
+fn health_from_output(result: Result<std::process::Output, String>) -> HealthRead {
+    let output = match result {
+        Ok(output) => output,
+        Err(error) => return HealthRead { code: "000".to_string(), seconds: None, ok: false, error: Some(error) },
+    };
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
+    let line = stdout.lines().map(str::trim).filter(|line| !line.is_empty()).last().unwrap_or("");
+    let parts: Vec<&str> = line.split_whitespace().collect();
+    let code = parts.first().copied().unwrap_or("000").to_string();
+    let seconds = parts.get(1).and_then(|value| value.parse::<f64>().ok());
+    let ok = output.status.success()
+        && code == "200"
+        && seconds.map(|value| value < LOAD_GATE_HEALTH_LIMIT_SECS).unwrap_or(false);
+    let error = if ok {
+        None
+    } else if !stderr.is_empty() {
+        Some(stderr)
+    } else {
+        Some(format!("curl exit {:?}", output.status.code()))
+    };
+    HealthRead { code, seconds, ok, error }
+}
+
+fn health_reading(base: &str, loopback: bool) -> HealthRead {
+    if loopback {
+        let result = std::process::Command::new("curl")
+            .args(["-sSk", "--connect-timeout", "2", "--max-time", "3", "-o", "NUL", "-w", "%{http_code} %{time_total}", &format!("{base}/health")])
+            .output()
+            .map_err(|error| format!("curl: {error}"));
+        health_from_output(result)
+    } else {
+        let args = vec![
+            "-sSk".to_string(), "--max-time".to_string(), "3".to_string(),
+            "-o".to_string(), "/dev/null".to_string(),
+            "-w".to_string(), "%{http_code} %{time_total}".to_string(),
+            "https://127.0.0.1:8443/health".to_string(),
+        ];
+        health_from_output(debian_gate_output("/usr/bin/curl", &args))
+    }
+}
+
+fn finished_turns_last_15m(base: &str, loopback: bool) -> Result<i64, String> {
+    if loopback {
+        let text = local_curl_text(&format!("{base}/gate/finished15"))?;
+        return text.trim().parse::<i64>().map_err(|error| format!("finished count parse: {error}"));
+    }
+    let args = vec![
+        "-readonly".to_string(), "-cmd".to_string(), ".timeout 15000".to_string(),
+        "/srv/basement-chat/data/chat.db".to_string(), LOAD_GATE_FINISHED_SQL.to_string(),
+    ];
+    let text = debian_gate_text("/usr/bin/sqlite3", &args)?;
+    text.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .last()
+        .and_then(|line| line.parse::<i64>().ok())
+        .ok_or_else(|| format!("finished count unreadable: {}", text.trim()))
+}
+
+/// The three-part load gate for a batch: IO pressure on two readings 30 seconds apart, `/health`
+/// 200 under 2 seconds, and at least one finished turn in the last 15 minutes. Live readings use the
+/// Debian box; a loopback target is the stand-in and serves gate fixtures over HTTP.
+fn run_load_gate(url: &str) -> Value {
+    let loopback = outbox_is_loopback(url);
+    let base = outbox_base_url(url);
+    let io1 = io_reading(&base, loopback);
+    std::thread::sleep(std::time::Duration::from_secs(LOAD_GATE_IO_GAP_SECS));
+    let io2 = io_reading(&base, loopback);
+    let health = health_reading(&base, loopback);
+    let finished = finished_turns_last_15m(&base, loopback);
+    let io_ok = matches!((&io1, &io2), (Ok(one), Ok(two)) if *one <= LOAD_GATE_IO_LIMIT && *two <= LOAD_GATE_IO_LIMIT);
+    let health_ok = health.ok;
+    let finished_ok = matches!(finished, Ok(count) if count >= 1);
+    let passed = io_ok && health_ok && finished_ok;
+    let io_text = |reading: &Result<f64, String>| match reading {
+        Ok(value) => format!("{value:.2}"),
+        Err(error) => format!("unavailable ({error})"),
+    };
+    let health_seconds_text = health.seconds.map(|value| format!("{value:.6}s")).unwrap_or_else(|| "unavailable".to_string());
+    let finished_text = match &finished {
+        Ok(count) => count.to_string(),
+        Err(error) => format!("unavailable ({error})"),
+    };
+    let detail = format!(
+        "load gate {}: io some avg10 reading 1 {} and reading 2 {} (limit 40 on two readings 30 seconds apart); /health {} in {} (need 200 under 2 seconds); finished turns last 15m {} (need at least 1)",
+        if passed { "passed" } else { "refused" }, io_text(&io1), io_text(&io2), health.code, health_seconds_text, finished_text
+    );
+    let mut failed_checks: Vec<&str> = Vec::new();
+    if !io_ok { failed_checks.push("io_some_avg10"); }
+    if !health_ok { failed_checks.push("health"); }
+    if !finished_ok { failed_checks.push("finished_turns_15m"); }
+    json!({
+        "skipped": false,
+        "passed": passed,
+        "detail": detail,
+        "readings": {
+            "io_some_avg10_reading_1": match &io1 { Ok(value) => json!(value), Err(_) => Value::Null },
+            "io_some_avg10_reading_2": match &io2 { Ok(value) => json!(value), Err(_) => Value::Null },
+            "io_reading_1_error": match &io1 { Ok(_) => Value::Null, Err(error) => json!(error) },
+            "io_reading_2_error": match &io2 { Ok(_) => Value::Null, Err(error) => json!(error) },
+            "io_limit": LOAD_GATE_IO_LIMIT,
+            "io_gap_seconds": LOAD_GATE_IO_GAP_SECS,
+            "health_http_code": health.code,
+            "health_seconds": health.seconds,
+            "health_limit_seconds": LOAD_GATE_HEALTH_LIMIT_SECS,
+            "health_error": health.error,
+            "finished_turns_last_15m": match &finished { Ok(count) => json!(count), Err(_) => Value::Null },
+            "finished_error": match &finished { Ok(_) => Value::Null, Err(error) => json!(error) },
+            "finished_window_minutes": LOAD_GATE_FINISHED_WINDOW_MINUTES,
+            "finished_minimum": 1,
+        },
+        "checks": { "io": io_ok, "health": health_ok, "finished": finished_ok },
+        "failed_checks": failed_checks,
+    })
+}
+
 /// Try to send each pending row once. A row that lands moves from the queue to the sent file and is
 /// never sent again by this outbox. The row id travels in the request, so the receiver can also drop
-/// a repeat after a crash between the answer and the move.
-pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, one: bool) -> Value {
-    flush_at(root, timeout_from_flag, state_override, account_override, None, one, None)
+/// a repeat after a crash between the answer and the move. The load gate runs once before the first
+/// row of the batch; `skip_load_gate` bypasses it only when the caller asks by name.
+pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, one: bool, skip_load_gate: bool) -> Value {
+    flush_at(root, timeout_from_flag, state_override, account_override, None, one, None, skip_load_gate)
 }
 
-/// Flush one queued row by id and leave every other pending row untouched.
+/// Flush one queued row by id and leave every other pending row untouched. The gate always runs.
 pub fn flush_row(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, row_id: &str) -> Value {
-    flush_at(root, timeout_from_flag, state_override, account_override, None, false, Some(row_id))
+    flush_at(root, timeout_from_flag, state_override, account_override, None, false, Some(row_id), false)
 }
 
-fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, address_override: Option<&str>, one: bool, only_row: Option<&str>) -> Value {
+fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, address_override: Option<&str>, one: bool, only_row: Option<&str>, skip_load_gate: bool) -> Value {
     let path = state_path(root, state_override);
     let sent_file = sent_path(root, state_override);
     let lock = lock_path(root, state_override);
@@ -605,6 +824,19 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
             "refusal": "outbox-url-insecure", "detail": "only https addresses, or a loopback stand-in, are allowed",
             "state": path.display().to_string() });
     }
+    let load_gate = if skip_load_gate {
+        json!({ "skipped": true, "passed": Value::Null, "detail": "load gate skipped by --skip-load-gate" })
+    } else {
+        let gate = run_load_gate(&url);
+        if gate["passed"].as_bool() != Some(true) {
+            let detail = gate["detail"].as_str().unwrap_or("load gate refused").to_string();
+            return json!({ "held": false, "route": "outbox", "action": "flush", "sent": 0, "waiting": waiting,
+                "summary": format!("{waiting} row(s) waiting; load gate refused"),
+                "refusal": "outbox-load-gate-refused", "detail": detail, "load_gate": gate,
+                "url": url, "state": path.display().to_string(), "sent_file": sent_file.display().to_string() });
+        }
+        gate
+    };
     let mut sent_now = 0u64;
     let mut failures = 0u64;
     let mut last_refusal_code = String::new();
@@ -689,7 +921,7 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
     let refusal = if failures == 0 { Value::Null } else { json!(if last_refusal_code.is_empty() { "outbox-send-failed".to_string() } else { last_refusal_code }) };
     json!({ "held": failures == 0, "route": "outbox", "action": "flush", "sent": sent_now, "failed": failures,
         "waiting": waiting_now, "summary": format!("{waiting_now} row(s) waiting"),
-        "refusal": refusal, "url": url, "state": path.display().to_string(),
+        "refusal": refusal, "load_gate": load_gate, "url": url, "state": path.display().to_string(),
         "sent_file": sent_file.display().to_string() })
 }
 
@@ -784,7 +1016,7 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
     if queued["held"].as_bool() != Some(true) {
         return fail("queue-accept", queued.to_string());
     }
-    let flushed = flush_at(root, 5, &accept_state, &account_text, Some(&url), true, None);
+    let flushed = flush_at(root, 5, &accept_state, &account_text, Some(&url), true, None, true);
     let received_rows = read_rows(&received_file).unwrap_or_default();
     let accepted = flushed["held"].as_bool() == Some(true)
         && flushed["sent"].as_u64() == Some(1)
@@ -795,7 +1027,7 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
     let dup_state = run_dir.join("state-dup.jsonl").to_string_lossy().to_string();
     let dup_queued = enqueue(root, "Wick", "posted a probe row through the local signed stand-in", accept_id, &dup_state);
     let dup_flushed = if dup_queued["held"].as_bool() == Some(true) {
-        flush_at(root, 5, &dup_state, &account_text, Some(&url), true, None)
+        flush_at(root, 5, &dup_state, &account_text, Some(&url), true, None, true)
     } else {
         dup_queued
     };
@@ -927,7 +1159,7 @@ mod tests {
         assert_eq!(again["refusal"], "outbox-row-exists");
         let shown = status(&root, &override_path, "");
         assert_eq!(shown["waiting"], 1);
-        let missing = flush(&root, 2, &override_path, "", false);
+        let missing = flush(&root, 2, &override_path, "", false, false);
         assert_eq!(missing["refusal"], "outbox-address-absent");
         assert_eq!(missing["waiting"], 1);
         let _ = std::fs::remove_dir_all(dir);

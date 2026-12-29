@@ -2491,6 +2491,7 @@ fn main() {
             let mut flush = false;
             let mut status = false;
             let mut one = false;
+            let mut skip_load_gate = false;
             let mut actor = String::new();
             let mut act = String::new();
             let mut row_id = String::new();
@@ -2505,6 +2506,7 @@ fn main() {
                     "--flush" => flush = true,
                     "--status" => status = true,
                     "--one" => one = true,
+                    "--skip-load-gate" => skip_load_gate = true,
                     "--actor" => actor = rest.next().cloned().unwrap_or_default(),
                     "--act" => act = rest.next().cloned().unwrap_or_default(),
                     "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
@@ -2526,7 +2528,7 @@ fn main() {
             } else if queue {
                 outbox::enqueue(&root, &actor, &act, &row_id, &state)
             } else if flush {
-                outbox::flush(&root, timeout_s, &state, &account, one)
+                outbox::flush(&root, timeout_s, &state, &account, one, skip_load_gate)
             } else {
                 outbox::status(&root, &state, &account)
             };
