@@ -65,15 +65,19 @@ The ignore file first added one row for that fingerprint. Then refs moved and th
 
 The commit stays reachable by id. Main now reaches more distinct old hits in the same triaged families. Each gets one ignore row and one comment naming its ticket, path, line, rule, commit and reason.
 
+Buffy then asked Sable to merge local `main` into the branch through the door. The merge commit is `b0a01497`, with parents `62761be1` and `771939a4`. No rebase ran and history was not rewritten.
+
+The merge added three working-tree hits and no new git hits. Each is a public signing-key fingerprint in a door stderr log. Each gets one working-tree row with its reason.
+
 During the raw pass, the checker moves `.gitleaksignore` aside. It restores the file before the scan that uses the ignore file. The raw pass therefore sees every ignored finding.
 
 | Real-repository item | Count |
 |---|---:|
 | Git findings from the redacted scan | 262 |
 | Git distinct fingerprints | 191 |
-| Working-tree findings from the redacted scan | 28 |
-| Working-tree distinct fingerprints | 12 |
-| Union distinct fingerprints in `.gitleaksignore` | 200 |
+| Working-tree findings from the redacted scan | 31 |
+| Working-tree distinct fingerprints | 15 |
+| Union distinct fingerprints in `.gitleaksignore` | 203 |
 | Stale ignore rows | 0 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |
