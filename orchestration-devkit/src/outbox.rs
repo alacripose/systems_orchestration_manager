@@ -770,15 +770,15 @@ fn run_load_gate(url: &str) -> Value {
 /// a repeat after a crash between the answer and the move. The load gate runs once before the first
 /// row of the batch; `skip_load_gate` bypasses it only when the caller asks by name.
 pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, one: bool, skip_load_gate: bool) -> Value {
-    flush_at(root, timeout_from_flag, state_override, account_override, None, one, None, skip_load_gate)
+    flush_at(root, timeout_from_flag, state_override, account_override, None, one, None, skip_load_gate, None, false)
 }
 
 /// Flush one queued row by id and leave every other pending row untouched. The gate always runs.
 pub fn flush_row(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, row_id: &str) -> Value {
-    flush_at(root, timeout_from_flag, state_override, account_override, None, false, Some(row_id), false)
+    flush_at(root, timeout_from_flag, state_override, account_override, None, false, Some(row_id), false, None, false)
 }
 
-fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, address_override: Option<&str>, one: bool, only_row: Option<&str>, skip_load_gate: bool) -> Value {
+fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, address_override: Option<&str>, one: bool, only_row: Option<&str>, skip_load_gate: bool, batch_limit: Option<usize>, atomic_batch: bool) -> Value {
     let path = state_path(root, state_override);
     let sent_file = sent_path(root, state_override);
     let lock = lock_path(root, state_override);
@@ -815,6 +815,7 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
         }
     }
     let waiting = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
+    let waiting_before_batch = waiting;
     let url = match address_override {
         Some(url) => url.to_string(),
         None => address(root),
@@ -849,6 +850,8 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
         gate
     };
     let mut sent_now = 0u64;
+    let mut sent_row_ids: Vec<String> = Vec::new();
+    let mut processed_pending = 0usize;
     let mut failures = 0u64;
     let mut last_refusal_code = String::new();
     let mut keep: Vec<Value> = Vec::new();
@@ -870,6 +873,13 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
                 continue;
             }
         }
+        if let Some(limit) = batch_limit {
+            if processed_pending >= limit {
+                keep.push(row);
+                continue;
+            }
+        }
+        processed_pending += 1;
         if sent_rows.iter().any(|sent| sent.get("row_id").and_then(Value::as_str) == Some(row_id.as_str())) || sent_ids.iter().any(|id| id == &row_id) {
             // The sent file already holds this row id: drop the queue copy, never send it again.
             sent_now += 1;
@@ -907,6 +917,7 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
                     continue;
                 }
                 sent_rows.push(receipt);
+                sent_row_ids.push(row_id.clone());
                 sent_now += 1;
             }
             Ok((false, detail)) => {
@@ -924,6 +935,14 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
         }
     }
     keep.extend(rest_after_one);
+    if atomic_batch && failures > 0 {
+        let refusal = json!(if last_refusal_code.is_empty() { "outbox-send-failed".to_string() } else { last_refusal_code });
+        return json!({ "held": false, "route": "outbox", "action": "flush", "sent": sent_now, "failed": failures,
+            "sent_row_ids": sent_row_ids, "waiting": waiting_before_batch,
+            "summary": format!("{waiting_before_batch} row(s) waiting; batch refused; queue unchanged"),
+            "queue_unchanged": true, "refusal": refusal, "load_gate": load_gate, "url": url,
+            "state": path.display().to_string(), "sent_file": sent_file.display().to_string() });
+    }
     if let Err(detail) = write_rows(&path, &keep) {
         return json!({ "held": false, "route": "outbox", "action": "flush", "refusal": "outbox-state-unwritable",
             "detail": detail, "state": path.display().to_string() });
@@ -931,9 +950,131 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
     let waiting_now = keep.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
     let refusal = if failures == 0 { Value::Null } else { json!(if last_refusal_code.is_empty() { "outbox-send-failed".to_string() } else { last_refusal_code }) };
     json!({ "held": failures == 0, "route": "outbox", "action": "flush", "sent": sent_now, "failed": failures,
-        "waiting": waiting_now, "summary": format!("{waiting_now} row(s) waiting"),
+        "sent_row_ids": sent_row_ids, "waiting": waiting_now, "summary": format!("{waiting_now} row(s) waiting"),
         "refusal": refusal, "load_gate": load_gate, "url": url, "state": path.display().to_string(),
         "sent_file": sent_file.display().to_string() })
+}
+
+const DRAIN_BATCH_LIMIT: usize = 20;
+const DRAIN_MAX_BATCHES: u64 = 3;
+const DRAIN_DEFAULT_DEADLINE_SECS: u64 = 90 * 60;
+const DRAIN_DEFAULT_WAIT_SECS: u64 = 30;
+
+fn drain_env_secs(name: &str, default: u64) -> u64 {
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .filter(|value| *value > 0)
+        .unwrap_or(default)
+}
+
+fn pending_count(root: &Path, state_override: &str) -> Result<usize, String> {
+    let rows = read_rows(&state_path(root, state_override))?;
+    Ok(rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count())
+}
+
+/// Check the normal load gate, flush at most 20 rows, wait, and check again. Stop after 3 batches,
+/// after 90 minutes, or on the first refusal. Never skips the gate. Each batch is one atomic flush:
+/// waiting rows change only after every row in the batch lands, and the sent receipt is appended
+/// only after the door confirms the row. One commons row under the actor names batches, row ids and
+/// the stop reason.
+pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, ticket: &str, actor: &str, skip_load_gate: bool, one: bool) -> Value {
+    if skip_load_gate {
+        return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet",
+            "refusal": "outbox-drain-skip-refused",
+            "detail": "--skip-load-gate is not allowed with --drain-when-quiet; every batch uses the load gate" });
+    }
+    if one {
+        return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet",
+            "refusal": "outbox-drain-one-refused",
+            "detail": "--one is not allowed with --drain-when-quiet; each batch flushes at most 20 rows" });
+    }
+    let deadline_secs = drain_env_secs("DEVKIT_OUTBOX_DRAIN_DEADLINE_SECS", DRAIN_DEFAULT_DEADLINE_SECS);
+    let wait_secs = drain_env_secs("DEVKIT_OUTBOX_DRAIN_WAIT_SECS", DRAIN_DEFAULT_WAIT_SECS);
+    let started = std::time::Instant::now();
+    let mut batches = 0u64;
+    let mut sent_total = 0u64;
+    let mut sent_ids: Vec<String> = Vec::new();
+    let mut stop_reason = "outbox-drain-empty";
+    let mut stop_refusal = Value::Null;
+    let mut stop_detail = String::new();
+    let mut last_load_gate = Value::Null;
+    loop {
+        if started.elapsed().as_secs() >= deadline_secs {
+            stop_reason = "outbox-drain-time-limit";
+            stop_detail = format!("stopped after {} second(s) of the {} second budget", started.elapsed().as_secs(), deadline_secs);
+            break;
+        }
+        let pending = match pending_count(root, state_override) {
+            Ok(count) => count,
+            Err(detail) => {
+                stop_reason = "outbox-drain-state-unreadable";
+                stop_refusal = json!("outbox-state-unreadable");
+                stop_detail = detail;
+                break;
+            }
+        };
+        if pending == 0 {
+            stop_reason = "outbox-drain-empty";
+            stop_detail = "no pending rows remain".to_string();
+            break;
+        }
+        let result = flush_at(root, timeout_from_flag, state_override, account_override, None, false, None, false, Some(DRAIN_BATCH_LIMIT), true);
+        last_load_gate = result.get("load_gate").cloned().unwrap_or(Value::Null);
+        if result["held"].as_bool() != Some(true) {
+            let code = result["refusal"].as_str().unwrap_or("outbox-send-failed").to_string();
+            stop_reason = if code == "outbox-load-gate-refused" { "outbox-drain-gate-refused" } else { "outbox-drain-batch-refused" };
+            stop_detail = result["detail"].as_str().unwrap_or("batch refused").to_string();
+            stop_refusal = json!(code);
+            break;
+        }
+        batches += 1;
+        sent_total += result["sent"].as_u64().unwrap_or(0);
+        if let Some(ids) = result["sent_row_ids"].as_array() {
+            for id in ids {
+                if let Some(text) = id.as_str() {
+                    sent_ids.push(text.to_string());
+                }
+            }
+        }
+        if batches >= DRAIN_MAX_BATCHES {
+            stop_reason = "outbox-drain-batch-limit";
+            stop_detail = format!("stopped after {} batches of at most {} rows", DRAIN_MAX_BATCHES, DRAIN_BATCH_LIMIT);
+            break;
+        }
+        let elapsed = started.elapsed().as_secs();
+        if elapsed >= deadline_secs {
+            stop_reason = "outbox-drain-time-limit";
+            stop_detail = format!("stopped after {} second(s) of the {} second budget", elapsed, deadline_secs);
+            break;
+        }
+        let remaining = deadline_secs - elapsed;
+        let pause = wait_secs.min(remaining);
+        std::thread::sleep(std::time::Duration::from_secs(pause));
+    }
+    let ids_text = if sent_ids.is_empty() { "none".to_string() } else { sent_ids.join(",") };
+    let notice_id = new_row_id("outboxdrain");
+    let notice_time = crate::utc_now_iso();
+    let notice_act = format!(
+        "outbox drain-when-quiet stopped: {} batch(es), {} row(s) sent, row ids {}, reason {} ({}); ticket {}",
+        batches, sent_total, ids_text, stop_reason, stop_detail, ticket
+    );
+    let notice_body = row_body(actor, &notice_act, &notice_id, &notice_time);
+    let queued = enqueue(root, actor, &notice_act, &notice_id, state_override);
+    if queued["held"].as_bool() != Some(true) {
+        return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
+            "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
+            "refusal": "outbox-drain-notice-refused", "detail": queued.to_string(),
+            "state": state_path(root, state_override).display().to_string() });
+    }
+    let waiting = queued["waiting"].as_u64().unwrap_or(0);
+    json!({ "held": true, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
+        "sent": sent_total, "row_ids": sent_ids, "waiting": waiting,
+        "waiting_before_notice": waiting.saturating_sub(1), "stop_reason": stop_reason,
+        "stop_refusal": stop_refusal, "detail": stop_detail, "load_gate": last_load_gate,
+        "notice": { "row_id": notice_id, "actor": actor, "act": notice_act, "time": notice_time, "text": notice_body },
+        "state": state_path(root, state_override).display().to_string(),
+        "sent_file": sent_path(root, state_override).display().to_string(), "refusal": Value::Null })
 }
 
 fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
@@ -1235,7 +1376,7 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
     if queued["held"].as_bool() != Some(true) {
         return fail("queue-accept", queued.to_string());
     }
-    let flushed = flush_at(root, 5, &accept_state, &account_text, Some(&url), true, None, true);
+    let flushed = flush_at(root, 5, &accept_state, &account_text, Some(&url), true, None, true, None, false);
     let received_rows = read_rows(&received_file).unwrap_or_default();
     let accepted = flushed["held"].as_bool() == Some(true)
         && flushed["sent"].as_u64() == Some(1)
@@ -1246,7 +1387,7 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
     let dup_state = run_dir.join("state-dup.jsonl").to_string_lossy().to_string();
     let dup_queued = enqueue(root, "Wick", "posted a probe row through the local signed stand-in", accept_id, &dup_state);
     let dup_flushed = if dup_queued["held"].as_bool() == Some(true) {
-        flush_at(root, 5, &dup_state, &account_text, Some(&url), true, None, true)
+        flush_at(root, 5, &dup_state, &account_text, Some(&url), true, None, true, None, false)
     } else {
         dup_queued
     };
