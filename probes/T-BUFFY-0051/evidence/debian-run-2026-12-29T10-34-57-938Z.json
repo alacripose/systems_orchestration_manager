@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "pragma busy_timeout=15000; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select 'running', count(*) from turns where state='running'; select 'touched5', count(*) from turns where state='running' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-5 minutes'); select 'sample', id, state, created_at, updated_at from turns where state='running' order by updated_at desc limit 5;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db pragma busy_timeout=15000; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select 'running', count(*) from turns where state='running'; select 'touched5', count(*) from turns where state='running' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-5 minutes'); select 'sample', id, state, created_at, updated_at from turns where state='running' order by updated_at desc limit 5;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 253,
+  "refusal": null,
+  "returned_bytes": 475,
+  "stderr": "",
+  "stdout": "15000\nnow|2026-12-29T10:34:57Z\nrunning|303\ntouched5|27\nsample|t-24869a32981fd5becd306955|running|2026-12-29T04:35:50Z|2026-12-29T10:34:56Z\nsample|t-b345b5a1db765978eb3df711|running|2026-12-29T05:48:44Z|2026-12-29T10:34:55Z\nsample|t-6c5fe157e80b20471da8fb46|running|2026-12-29T05:39:02Z|2026-12-29T10:34:54Z\nsample|t-6283600c546094ecace0a15a|running|2026-12-29T05:50:14Z|2026-12-29T10:34:35Z\nsample|t-9d81bc16ba8c1fa601f6888a|running|2026-12-29T10:33:38Z|2026-12-29T10:33:38Z\n",
+  "stdout_digest": "blake3:d075777f8726b403dd8c93e52aafe8a220883ec5c4d53d8871ad51cb0ff2fd84",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 475,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "9740f4130cc73dfa4ee6a81efb37f0ee554d1869c9a0f88a1604bee91ec77f7d signed by 2 distinct keys"
+}

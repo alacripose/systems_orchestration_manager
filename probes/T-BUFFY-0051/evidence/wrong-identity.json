@@ -1,0 +1,18 @@
+{
+  "branch": "scratch-ok",
+  "commons": {
+    "held": true,
+    "row_id": "r-mainmerge-18f5a198a1938160",
+    "row_time": "2026-12-29T05:15:03Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox.jsonl"
+  },
+  "detail": "main is merged by Buffy, never by an agent",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "identity": "wick",
+  "refusal": "merge-would-touch-main",
+  "returned_bytes": 42,
+  "ticket": "T-BUFFY-0051",
+  "total_bytes": 42,
+  "truncated": false
+}

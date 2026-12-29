@@ -1,0 +1,119 @@
+{
+  "root": "/mnt/f/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+  "exists": true,
+  "checked_at_utc": "2026-12-26T21:48:11.846852+00:00",
+  "file_count": 11,
+  "total_bytes": 584584,
+  "dirs": [
+    "extracted",
+    "markdown",
+    "markdown/episodes",
+    "markdown/episodes/2026-12-26",
+    "markdown/episodes/2026-12-26/hesper",
+    "markdown/episodes/2026-12-26/marlowe"
+  ],
+  "files": [
+    {
+      "rel": ".daemon.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": ".http_token",
+      "bytes": 65,
+      "sha256": "5990ab291082d90a3da07a7b49312154c2f783641b3612e8b3b892126bcbaf1f",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": ".integrity_heads.json",
+      "bytes": 531,
+      "sha256": "2368a5bac26c6d29a32e6b3f63d06142ad2b115d33de4f318d937ea2006a566a",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "config.toml",
+      "bytes": 8089,
+      "sha256": "4abce7c8a8cdf8db30fa5e4b268b097d75d0c1530505f1ef8589f5f37eb3b954",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "kiroku.db",
+      "bytes": 327680,
+      "sha256": "178eff139126ffc896ccba019adac7d067a57597d3fa05cd031c7ad0dd08cf04",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "kiroku.db-shm",
+      "bytes": 32768,
+      "sha256": "1702cfcd3b422237bf098165ff261cfccd91c67dbf5effdf177d45afc44ab475",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "kiroku.db-wal",
+      "bytes": 214272,
+      "sha256": "a72fe99317a2ca9ca23dae3e2ef0b5a8a3d90561a88cd1c6a2cf20821f260690",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-192fe8.md",
+      "bytes": 587,
+      "sha256": "cc70196c3dbcae8c16b64094219002a1aa941407c178893625662349fd9b80f6",
+      "readable": true,
+      "read_error": null
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-private-99405e.md",
+      "bytes": 592,
+      "sha256": "16bf4c7a673a84d5a690e0280f694df38575b756a7f01659d889a7fa8a56ac6b",
+      "readable": true,
+      "read_error": null
+    }
+  ],
+  "lock_files": [
+    {
+      "rel": ".daemon.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "has_content": false
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "has_content": false
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": true,
+      "has_content": false
+    }
+  ],
+  "lock_content_files": [],
+  "unreadable_files": []
+}

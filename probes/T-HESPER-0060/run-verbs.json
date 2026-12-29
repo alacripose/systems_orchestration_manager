@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-verbs.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-verbs.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tsize\tL\t1337\n2\tcount\tL\t906\n3\tcount\tL\t906\n4\tcount\tL\t0\n5\tcount\tL\t0\n6\tcount\tL\t0\n7\tisVerb\tL\ttrue\n8\tisVerb\tL\tfalse\n9\tattests\tL\ttrue\n10\tattests\tL\ttrue\n11\tattests\tL\tfalse\n12\tattests\tL\ttrue\n13\tattests\tL\tfalse\n14\twordsOf\tL\t686172766573742c74726565\n15\tverbFor\tL\t68617276657374\n16\tphrase\tL\t686172766573742074726565\n17\tbasis\tL\tlexicon:4\n18\twordsOf\tL\t63686f702c776f6f64\n19\tverbFor\tL\t776f6f64\n20\tphrase\tL\t776f6f642063686f70\n21\tbasis\tL\tlexicon:5\n22\twordsOf\tL\t612c62\n23\twordsOf\tL\t63616e2c74\n24\twordsOf\tL\t~\n25\twordsOf\tL\t~\n26\tverbFor\tL\t~\n27\tphrase\tL\t~\n28\tbasis\tL\tunattested\n29\tunattested\tL\t~\n30\tunattestedWords\tL\t~\n31\tunattested\tL\t~\n32\tunattested\tL\t~\n33\tunattested\tL\t~\n34\tunattested\tL\t~\n35\tunattestedWords\tL\t~\n36\tverbFor\tL\t70617373\n37\tverbFor\tL\t676f\n38\tphrase\tL\t7061737320676f\n39\twordsOf\tL\t706173732c676f\n40\tcount\tL\t0\n41\tbasis\tL\tunattested\n42\twordsOf\tL\t612c62\n43\tunattested\tL\t612762\n44\tunattested\tL\t~\n45\twordsOf\tL\t69\n46\tsize\tF1\t19\n47\tcount\tF1\t12\n48\tcount\tF1\t12\n49\tcount\tF1\t0\n50\tisVerb\tF1\tfalse\n51\tcount\tF1\t-3\n52\tisVerb\tF1\tfalse\n53\tcount\tF1\t7\n54\tcount\tF1\t1\n55\tcount\tF1\t0\n56\tcount\tF1\t0\n57\tcount\tF1\t4\n58\tcount\tF1\t7\n59\tcount\tF1\t0\n60\tcount\tF1\t0\n61\tcount\tF1\t9\n62\tcount\tF1\t0\n63\tcount\tF1\t6\n64\tcount\tF1\t0\n65\tcount\tF1\t0\n66\tcount\tF1\t2\n67\tcount\tF1\t5\n68\tcount\tF1\t0\n69\tcount\tF1\t8\n70\tcount\tF1\t0\n71\tcount\tF1\t-5\n72\tcount\tF1\t5\n73\tattests\tF1\ttrue\n74\tattests\tF1\tfalse\n75\tattests\tF1\tfalse\n76\tattests\tF1\tfalse\n77\tattests\tF1\tfalse\n78\tattests\tF1\ttrue\n79\tattests\tF1\ttrue\n80\tattests\tF1\ttrue\n81\tattests\tF1\tfalse\n82\twordsOf\tF1\t612c62\n83\tverbFor\tF1\t647570\n84\tphrase\tF1\t64757020676f\n85\tbasis\tF1\tlexicon:9\n86\tverbFor\tF1\t74696561\n87\tphrase\tF1\t746965612074696562\n88\tverbFor\tF1\t~\n89\tphrase\tF1\t676f206f6e6c79\n90\tbasis\tF1\tunattested\n91\tunattested\tF1\t636f6d652c63616e2774\n92\tunattestedWords\tF1\t7a7a2c7a7a2c7a7a\n93\tunattested\tF1\t7a7a\n94\tsize\tM\terr\tcompiled corpus missing: missing-dir/prose_verbs.tsv\n95\tcount\tM\terr\tcompiled corpus missing: missing-dir/prose_verbs.tsv\n",
+  "stdout_digest": "blake3:f7fb553835e8bfbb841e7bb96960320df2d3e3d8343368626134996db5dd126a",
+  "ticket": "T-HESPER-0060 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,13 @@
+{
+  "status": 1,
+  "answer": {
+    "detail": "request time is outside 300 seconds: now 1798530604, sent 1798530303",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "refusal": "main-merge-request-stale",
+    "returned_bytes": 68,
+    "total_bytes": 68,
+    "truncated": false
+  },
+  "stderr": ""
+}

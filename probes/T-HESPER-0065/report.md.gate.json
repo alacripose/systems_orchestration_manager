@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 184,
+  "files_walked": 1,
+  "prose_strings": 83,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 9,
+      "rule": "sentence-budget 25",
+      "text": "T-HESPER-0065, systems_orchestration_manager, with the live settings p"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 9,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Buffy corrected brief 2026-12-26 after accepting T-HESPER-0064 at cddb"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "be made"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "is closed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "be proved"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "sentence-budget 36",
+      "text": "Close the Antigravity line with one row: Ala does not use Antigravity,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "sentence-budget 43",
+      "text": "Write one short Freebuff family agent runbook that a reader can follow"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "sentence-budget 54",
+      "text": "Write the ticket for the kiroku route to the Basement Chat PWA with Ma"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "sentence-budget 20",
+      "text": "Start no new program on Ala's computer; if a step would need one, stop"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 10,
+      "rule": "paragraph-budget 10",
+      "text": "Buffy corrected brief 2026-12-26 after accepting T-HESPER-0064 at cddb"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "record one row closing the Antigravity line by Ala decision; keep live"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 12,
+      "rule": "sentence-budget 60",
+      "text": "record one row closing the Antigravity line by Ala decision; keep live"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 13,
+      "rule": "no-semicolon",
+      "text": "code; lane code; data dir code; tree code through door for tickets, tr"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 13,
+      "rule": "sentence-budget 38",
+      "text": "code; lane code; data dir code; tree code through door for tickets, tr"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "door read/list/hash/write/prove-write/record/envelope/ticket/commit/pu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 14,
+      "rule": "sentence-budget 33",
+      "text": "door read/list/hash/write/prove-write/record/envelope/ticket/commit/pu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/report.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "contract revision 1.2; language file; own AGENTS; accepted T-HESPER-00"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "detail": "host 127.0.0.1 ping reachable true; port 8842 refused",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "127.0.0.1",
+  "ping": {
+    "exit": 0,
+    "millis": 28,
+    "reachable": true,
+    "stderr": "",
+    "stdout": "\r\nPinging 127.0.0.1 with 32 bytes of data:\r\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\r\n\r\nPing statistics for 127.0.0.1:\r\n    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),\r\nApproximate round trip times in milli-seconds:\r\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms\r\n"
+  },
+  "port": 8842,
+  "port_check": {
+    "error": "No connection could be made because the target machine actively refused it. (os error 10061)",
+    "millis": 2031,
+    "open": false,
+    "state": "refused"
+  },
+  "refusal": null,
+  "returned_bytes": 53,
+  "ticket": "T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 53,
+  "truncated": false
+}

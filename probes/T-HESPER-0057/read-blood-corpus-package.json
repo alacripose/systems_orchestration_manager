@@ -1,0 +1,10 @@
+{
+  "bytes": 70,
+  "content": "Package {\n    name: \"hesper-corpus\"\n    entry: \"hesper_corpus.main\"\n}\n",
+  "digest": "blake3:ef037100a58c96a4073ccdf23ceaceedd1d6c7a9197b538c2af622ffcb5ca340",
+  "held": true,
+  "lines": 4,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\blood\\corpus\\package.blood",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

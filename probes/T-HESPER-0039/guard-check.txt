@@ -1,0 +1,5 @@
+ALLOW F:\Documents\systems_orchestration_manager\probes\T-HESPER-0039 inside lane F:\Documents\systems_orchestration_manager\probes\T-HESPER-0039
+ALLOW F:\Documents\systems_orchestration_manager\probes\T-HESPER-0039\path-guard.js inside lane F:\Documents\systems_orchestration_manager\probes\T-HESPER-0039
+REFUSE F:/Documents/systems_orchestration_manager/probes/T-HESPER-0039/../T-HESPER-0038 -> F:\Documents\systems_orchestration_manager\probes\T-HESPER-0038: outside lane F:\Documents\systems_orchestration_manager\probes\T-HESPER-0039
+REFUSE F:/Documents/systems_orchestration_manager/probes/T-HESPER-0039/../T-HESPER-0039-missing: cannot resolve path
+exit=1

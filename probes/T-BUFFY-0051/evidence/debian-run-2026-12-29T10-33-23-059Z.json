@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "pragma busy_timeout=15000; select id, state, created_at from turns where id in ('r-commit-18f56db7c2ecb328','r-push-18f56db9c0a6246c','r-write-18f56e0f60f8b3e4','r-commit-18f56e0ff0a1a208','r-push-18f56e11eb99054c','r-write-18f56e7a6fba6da8','r-commit-18f56e7adc2dc034','r-push-18f56e7c97984a14','r-issue-18f570a802b84600','r-issue-18f570a83340fb00','r-ticket-18f570b3dab31a84','r-ticket-18f570b3e6381594','r-write-18f570bbf8152344','r-commit-18f570ff58639058','r-push-18f571036aa5dac4','r-issue-18f571a9964d5d18','r-issue-18f571a9cbbbc0ac','r-issue-18f571a9ffe52760','r-ticket-18f571baf368f898','r-ticket-18f571bb01f2ce0c') order by id;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db pragma busy_timeout=15000; select id, state, created_at from turns where id in ('r-commit-18f56db7c2ecb328','r-push-18f56db9c0a6246c','r-write-18f56e0f60f8b3e4','r-commit-18f56e0ff0a1a208','r-push-18f56e11eb99054c','r-write-18f56e7a6fba6da8','r-commit-18f56e7adc2dc034','r-push-18f56e7c97984a14','r-issue-18f570a802b84600','r-issue-18f570a83340fb00','r-ticket-18f570b3dab31a84','r-ticket-18f570b3e6381594','r-write-18f570bbf8152344','r-commit-18f570ff58639058','r-push-18f571036aa5dac4','r-issue-18f571a9964d5d18','r-issue-18f571a9cbbbc0ac','r-issue-18f571a9ffe52760','r-ticket-18f571baf368f898','r-ticket-18f571bb01f2ce0c') order by id;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 737,
+  "refusal": null,
+  "returned_bytes": 1090,
+  "stderr": "",
+  "stdout": "15000\nr-commit-18f56db7c2ecb328|running|2026-12-29T10:30:29Z\nr-commit-18f56e0ff0a1a208|running|2026-12-29T10:30:40Z\nr-commit-18f56e7adc2dc034|running|2026-12-29T10:30:49Z\nr-commit-18f570ff58639058|running|2026-12-29T10:31:10Z\nr-issue-18f570a802b84600|running|2026-12-29T10:30:57Z\nr-issue-18f570a83340fb00|running|2026-12-29T10:30:59Z\nr-issue-18f571a9964d5d18|running|2026-12-29T10:31:14Z\nr-issue-18f571a9cbbbc0ac|running|2026-12-29T10:31:15Z\nr-issue-18f571a9ffe52760|running|2026-12-29T10:31:17Z\nr-push-18f56db9c0a6246c|running|2026-12-29T10:30:33Z\nr-push-18f56e11eb99054c|running|2026-12-29T10:30:43Z\nr-push-18f56e7c97984a14|running|2026-12-29T10:30:52Z\nr-push-18f571036aa5dac4|running|2026-12-29T10:31:12Z\nr-ticket-18f570b3dab31a84|running|2026-12-29T10:31:03Z\nr-ticket-18f570b3e6381594|running|2026-12-29T10:31:05Z\nr-ticket-18f571baf368f898|running|2026-12-29T10:31:20Z\nr-ticket-18f571bb01f2ce0c|running|2026-12-29T10:31:23Z\nr-write-18f56e0f60f8b3e4|running|2026-12-29T10:30:37Z\nr-write-18f56e7a6fba6da8|running|2026-12-29T10:30:46Z\nr-write-18f570bbf8152344|running|2026-12-29T10:31:07Z\n",
+  "stdout_digest": "blake3:530235162691fa0bd13836f5c36177ad826e64301ac2ed20b6d3543ce8a261b3",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 1090,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c1854694416abead27b83726ed2ba2459272b1fb84d593aafcaad1bf3cbfebc7 signed by 2 distinct keys"
+}

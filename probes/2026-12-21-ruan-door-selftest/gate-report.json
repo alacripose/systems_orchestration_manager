@@ -1,0 +1,14 @@
+{
+  "ticket": "T-RUAN-0023",
+  "ticket_path": "tickets/T-RUAN-0023.md",
+  "ticket_digest": "blake3:c600f23be9ceaa964eb8a173c2be68328c7128cfb703beded8c46f0e4950cdaf",
+  "gate": "F:/Documents/prose-fundamentals/tools/family_prose_gate.py",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_root": "probes/2026-12-21-ruan-door-selftest/gate",
+  "gate_root_note": "holds a byte-identical copy of tickets/T-RUAN-0023.md with the same digest",
+  "writer_dry_run_changed": false,
+  "state": "pass",
+  "findings": 0
+}

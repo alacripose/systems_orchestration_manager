@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-29T10:35:35.878Z",
+  "ticket": "T-BUFFY-0051",
+  "batch": "next-20-oldest-eligible",
+  "before_gate": {
+    "measured_at_utc": "2026-12-29T10:34:57Z",
+    "io_some_avg10": 55.66,
+    "io_full_avg10": 54.92,
+    "io_pressure_raw": "some avg10=55.66 avg60=55.90 avg300=48.28 total=23372510131\nfull avg10=54.92 avg60=55.03 avg300=47.40 total=22633478303",
+    "running_turns": 303,
+    "running_turns_touched_last_5m": 27,
+    "touched_ratio": 0.0891089108910891,
+    "touched_percent": 8.91,
+    "running_half_threshold": 151.5
+  },
+  "gate_rules": {
+    "io_some_avg10_limit": 40,
+    "io_rule": "stop if some avg10 > 40",
+    "freshness_rule": "stop if fewer than half of running turns were touched in the last five minutes",
+    "io_pass": false,
+    "touched_pass": false,
+    "gate_passed": false,
+    "failure_reasons": [
+      "io-some-avg10-above-40",
+      "fewer-than-half-running-turns-touched-in-last-five-minutes"
+    ]
+  },
+  "decision": "stop-before-batch",
+  "batch_started": false,
+  "rows_sent_this_batch": 0,
+  "outbox_after_stop": {
+    "waiting": 180,
+    "sent": 21,
+    "counts": {
+      "Wick": 140,
+      "unknown": 16,
+      "Lives": 9,
+      "Sable": 5,
+      "Buffy": 10
+    },
+    "warnings": [
+      "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json",
+      "account missing for Buffy: F:/Documents/systems_orchestration_manager\\private/commons\\buffy.json"
+    ]
+  }
+}

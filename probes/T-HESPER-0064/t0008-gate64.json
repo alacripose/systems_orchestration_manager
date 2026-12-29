@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 71,
+  "files_walked": 1,
+  "prose_strings": 11,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "**Ticket:** final digest blake3:bcef10c1b55d15d5b214ae4ef9450e594708e7"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 4,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "15209"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "5,429"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0063"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "**Port change:** code through door before 8,089 B digest code bind cod"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 5,
+      "rule": "sentence-budget 29",
+      "text": "**Port change:** code through door before 8,089 B digest code bind cod"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "47731"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "47717"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "**One start and one clean stop on 47717:** launch shape from live sett"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "was recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "sentence-budget 38",
+      "text": "**One start and one clean stop on 47717:** launch shape from live sett"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "sentence-budget 26",
+      "text": "Daemon pid 7828 auto-spawned code; OS probe code WorkingSet 11,272,192"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "sentence-budget 22",
+      "text": "Post-stop and final OS probes no kiroku process and no listener 47717;"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "sentence-budget 19",
+      "text": "code change on reopen is normal SQLite shared-memory behavior and was "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "paragraph-budget 5",
+      "text": "**One start and one clean stop on 47717:** launch shape from live sett"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "18,515,968"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/t0008-section64.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2024"
+    }
+  ]
+}

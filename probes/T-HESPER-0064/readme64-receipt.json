@@ -1,0 +1,38 @@
+{
+  "gate": {
+    "status": 1,
+    "findings": 15,
+    "prose": 13,
+    "receipt": "blake3:1719663903d106d648c12bb56010e41218cb11669250db88f40966c5cae373fe",
+    "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+    "files_walked": 1,
+    "floor": 1
+  },
+  "write": {
+    "held": true,
+    "digest": "blake3:743227b1883e07dfef48664306500e2615f029ad5c2c02518fc5708662512826",
+    "bytes": 2420
+  },
+  "readback": {
+    "held": true,
+    "digest": "blake3:743227b1883e07dfef48664306500e2615f029ad5c2c02518fc5708662512826",
+    "bytes": 2420
+  },
+  "backup": {
+    "held": false,
+    "bytes": 0
+  },
+  "listing": [
+    {
+      "bytes": 2420,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mcp_config.pre"
+    }
+  ]
+}

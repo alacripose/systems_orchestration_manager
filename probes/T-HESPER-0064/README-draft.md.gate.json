@@ -1,0 +1,103 @@
+{
+  "state": "refused",
+  "findings": 15,
+  "files_walked": 1,
+  "prose_strings": 13,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "was added"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 5,
+      "rule": "sentence-budget 39",
+      "text": "An empty file is the exact original state of code before the kiroku en"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "The kept backup code is 0 bytes. Its digest is code, and its sha256 is"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "378"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 7,
+      "rule": "sentence-budget 21",
+      "text": "Antigravity App, IDE and CLI share that one file, and each reads it at"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 13,
+      "rule": "sentence-budget 26",
+      "text": "Replace code with this kept 0-byte code to restore the empty original "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "Stop any kiroku daemon running for code by writing an empty code file "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 15,
+      "rule": "passive-voice",
+      "text": "was dropped"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 15,
+      "rule": "sentence-budget 33",
+      "text": "Stop any kiroku daemon running for code by writing an empty code file "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "passive-voice",
+      "text": "be restarted"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "passive-voice",
+      "text": "been started"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "sentence-budget 20",
+      "text": "The kiroku entry runs the installed binary code (version 1.4.12, 18,51"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "paragraph-budget 4",
+      "text": "The current wired live settings file is 378 bytes with digest code. Th"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "number-unsourced",
+      "text": "378"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/README-draft.md",
+      "line": 20,
+      "rule": "number-unsourced",
+      "text": "18,515,968"
+    }
+  ]
+}

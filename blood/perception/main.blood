@@ -1,0 +1,778 @@
+// hesper-perception: T-HESPER-0050 Blood port of ala_civ_bots_prototype tools/residents/src/perception.mjs
+// perceive(bot, mc, recipes), dropOf, isHostile and inventoryCount, driven by shared text cases.
+// The target module is read-only and never modified; real, edge and refusal rows are counted apart.
+
+namespace hesper_perception
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn split_ch(line: str, sep: u8) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == sep {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn sf64(s: str) -> f64 {
+    let n = s.len()
+    if n == 3 && s.byte(0) == 78 && s.byte(1) == 97 && s.byte(2) == 78 {
+        let z: f64 = 0.0
+        return z / z
+    }
+    let i: u64 = 0
+    let neg = false
+    if i < n && s.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && s.byte(i) == 43 {
+        i += 1
+    }
+    let v: f64 = 0.0
+    while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+        v = v * 10.0 + (s.byte(i) - 48).to_f64()
+        i += 1
+    }
+    if i < n && s.byte(i) == 46 {
+        i += 1
+        let scale: f64 = 0.1
+        while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+            v = v + (s.byte(i) - 48).to_f64() * scale
+            scale = scale * 0.1
+            i += 1
+        }
+    }
+    if neg {
+        return 0.0 - v
+    }
+    v
+}
+
+fn si64(s: str) -> i64 {
+    let n = s.len()
+    let i: u64 = 0
+    let neg = false
+    if i < n && s.byte(i) == 45 {
+        neg = true
+        i += 1
+    }
+    let v: i64 = 0
+    while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+        v = v * 10 + (s.byte(i) - 48).to_i64()
+        i += 1
+    }
+    if neg { 0 - v } else { v }
+}
+
+fn fmt_num(v: f64) -> str {
+    if v != v {
+        return "NaN"
+    }
+    if v == 0.0 {
+        return "0"
+    }
+    let iv = v.to_i64()
+    if iv.to_f64() == v {
+        return "${iv}"
+    }
+    "${v}"
+}
+
+fn ends_with(s: str, suf: str) -> bool {
+    if s.len() < suf.len() {
+        return false
+    }
+    let off = s.len() - suf.len()
+    for i in 0..suf.len() {
+        if s.byte(off + i) != suf.byte(i) {
+            return false
+        }
+    }
+    true
+}
+
+fn sqrtf(x: f64) -> f64 {
+    if x <= 0.0 {
+        return 0.0
+    }
+    std.f64.sqrt(x)
+}
+
+struct Def {
+    id: i64
+    name: str
+    diggable: bool
+    bbox: str
+    dk: i64
+    dv: i64
+    ds: str
+}
+
+struct WBlk {
+    id: i64
+    x: f64
+    y: f64
+    z: f64
+}
+
+struct Item {
+    typ: i64
+    name: str
+    count: i64
+    slot: i64
+}
+
+struct Edef {
+    name: str
+    typ: str
+    kind: str
+}
+
+struct Ent {
+    is_null: bool
+    self_ent: bool
+    no_pos: bool
+    name: str
+    username: str
+    typ: str
+    kind: str
+    x: f64
+    y: f64
+    z: f64
+}
+
+struct ResRow {
+    item_id: i64
+    name: str
+    block_name: str
+    count: i64
+    distance: f64
+}
+
+struct Place {
+    name: str
+    distance: f64
+}
+
+struct Mob {
+    name: str
+    distance: f64
+    x: f64
+    y: f64
+    z: f64
+}
+
+struct Game {
+    id: str
+    kind: str
+    px: f64
+    py: f64
+    pz: f64
+    age: f64
+    tod: f64
+    time_p: bool
+    game_p: bool
+    dim: str
+    health: f64
+    food: f64
+    air_p: bool
+    air: f64
+    in_lava_p: bool
+    in_lava: bool
+    in_water_p: bool
+    in_water: bool
+    on_ground: bool
+    no_entity: bool
+    no_find: bool
+    no_useful: bool
+    no_inventory: bool
+    has_self: bool
+    defs: Vec<Def>
+    world: Vec<WBlk>
+    items: Vec<Item>
+    iname_ids: Vec<i64>
+    iname_names: Vec<str>
+    ib_names: Vec<str>
+    ib_ids: Vec<i64>
+    useful: Vec<i64>
+    edefs: Vec<Edef>
+    ents: Vec<Ent>
+}
+
+fn iname_name(g: Game, id: i64) -> str {
+    for i in 0..g.iname_ids.len() {
+        if g.iname_ids[i] == id {
+            return g.iname_names[i].clone()
+        }
+    }
+    ""
+}
+
+fn ib_id(g: Game, name: str) -> i64 {
+    for i in 0..g.ib_names.len() {
+        if g.ib_names[i] == name {
+            return g.ib_ids[i]
+        }
+    }
+    -1
+}
+
+fn has_useful(g: Game, id: i64) -> bool {
+    for i in 0..g.useful.len() {
+        if g.useful[i] == id {
+            return true
+        }
+    }
+    false
+}
+
+fn def_of(g: Game, id: i64) -> i64 {
+    for i in 0..g.defs.len() {
+        if g.defs[i].id == id {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+// Map from the case list: a later block at the same position replaces an earlier one.
+fn world_at(g: Game, x: f64, y: f64, z: f64) -> i64 {
+    let n = g.world.len()
+    for k in 0..n {
+        let i = n - 1 - k
+        if g.world[i].x == x && g.world[i].y == y && g.world[i].z == z {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+fn edef_of(g: Game, name: str) -> i64 {
+    for i in 0..g.edefs.len() {
+        if g.edefs[i].name == name {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+fn id_in_ids(ids: Vec<i64>, id: i64) -> bool {
+    for i in 0..ids.len() {
+        if ids[i] == id {
+            return true
+        }
+    }
+    false
+}
+
+// dropOf(block, mc): drops number, drops string lookup (missing is null and stops), drops object id,
+// empty drops fall through; stone falls back to cobblestone; then item by block name. -1 is null.
+fn drop_of(g: Game, def: Def, block_name: str) -> i64 {
+    if def.dk == 1 {
+        return def.dv
+    }
+    if def.dk == 3 {
+        return def.dv
+    }
+    if def.dk == 2 {
+        return ib_id(g, def.ds.clone())
+    }
+    if block_name == "stone" {
+        return ib_id(g, "cobblestone")
+    }
+    ib_id(g, block_name.clone())
+}
+
+fn parse_drops(enc: str) -> Vec<str> {
+    let parts = split_row(enc)
+    parts
+}
+
+fn sort_places(mut arr: Vec<Place>) -> Vec<Place> {
+    let n = arr.len()
+    if n > 1 {
+        for i in 1..n {
+            let key = Place { name: arr[i].name.clone(), distance: arr[i].distance }
+            let j = i
+            while j > 0 && arr[j - 1].distance > key.distance {
+                arr[j].name = arr[j - 1].name.clone()
+                arr[j].distance = arr[j - 1].distance
+                j -= 1
+            }
+            arr[j].name = key.name.clone()
+            arr[j].distance = key.distance
+        }
+    }
+    arr.clone()
+}
+
+fn sort_mobs(mut arr: Vec<Mob>) -> Vec<Mob> {
+    let n = arr.len()
+    if n > 1 {
+        for i in 1..n {
+            let key = Mob { name: arr[i].name.clone(), distance: arr[i].distance, x: arr[i].x, y: arr[i].y, z: arr[i].z }
+            let j = i
+            while j > 0 && arr[j - 1].distance > key.distance {
+                arr[j].name = arr[j - 1].name.clone()
+                arr[j].distance = arr[j - 1].distance
+                arr[j].x = arr[j - 1].x
+                arr[j].y = arr[j - 1].y
+                arr[j].z = arr[j - 1].z
+                j -= 1
+            }
+            arr[j].name = key.name.clone()
+            arr[j].distance = key.distance
+            arr[j].x = key.x
+            arr[j].y = key.y
+            arr[j].z = key.z
+        }
+    }
+    arr.clone()
+}
+
+struct Cand {
+    wi: u64
+    distance: f64
+}
+
+fn sort_cands(mut arr: Vec<Cand>) -> Vec<Cand> {
+    let n = arr.len()
+    if n > 1 {
+        for i in 1..n {
+            let key = Cand { wi: arr[i].wi, distance: arr[i].distance }
+            let j = i
+            while j > 0 && arr[j - 1].distance > key.distance {
+                arr[j].wi = arr[j - 1].wi
+                arr[j].distance = arr[j - 1].distance
+                j -= 1
+            }
+            arr[j].wi = key.wi
+            arr[j].distance = key.distance
+        }
+    }
+    arr.clone()
+}
+
+fn is_hostile(g: Game, e: Ent) -> bool {
+    let ei = edef_of(g, e.name.clone())
+    if ei >= 0 {
+        let typ = g.edefs[ei.to_u64()].typ.clone()
+        if typ.len() > 0 {
+            return typ == "hostile" || typ == "Hostile mobs"
+        }
+    }
+    e.typ == "hostile" || e.kind == "Hostile mobs"
+}
+
+fn throw_line(g: Game, msg: str) -> str {
+    "${g.id}\t${g.kind}\tTHROW\t${msg}\n"
+}
+
+fn run_case(g: Game) -> str {
+    if g.no_entity {
+        return throw_line(g, "Cannot read properties of undefined (reading 'position')")
+    }
+    if g.no_inventory {
+        return throw_line(g, "Cannot read properties of undefined (reading 'items')")
+    }
+    let px = g.px
+    let py = g.py
+    let pz = g.pz
+    // inventory aggregate map in insertion order and held list
+    let inv_keys = Vec.new<i64>()
+    let inv_vals = Vec.new<i64>()
+    let held = Vec.new<str>()
+    for i in 0..g.items.len() {
+        let it = g.items[i]
+        let found: i64 = -1
+        for j in 0..inv_keys.len() {
+            if inv_keys[j] == it.typ {
+                found = j.to_i64()
+            }
+        }
+        if found >= 0 {
+            let k = found.to_u64()
+            inv_vals[k] = inv_vals[k] + it.count
+        } else {
+            inv_keys.push(it.typ)
+            inv_vals.push(it.count)
+        }
+        held.push("${it.typ}:${it.name}:${it.count}:${it.slot}")
+    }
+    // ids = blocksArray filter diggable && boundingBox === "block" && id !== 0
+    let ids = Vec.new<i64>()
+    for i in 0..g.defs.len() {
+        let d = g.defs[i]
+        if d.diggable && d.bbox == "block" && d.id != 0 {
+            ids.push(d.id)
+        }
+    }
+    if g.no_find {
+        return throw_line(g, "bot.findBlocks is not a function or its return value is not iterable")
+    }
+    let cands = Vec.new<Cand>()
+    for i in 0..g.world.len() {
+        let w = g.world[i]
+        if !id_in_ids(ids, w.id) {
+            continue
+        }
+        let dx = w.x - px
+        let dy = w.y - py
+        let dz = w.z - pz
+        let dist = sqrtf(dx * dx + dy * dy + dz * dz)
+        if dist <= 24.0 {
+            cands.push(Cand { wi: i, distance: dist })
+        }
+    }
+    let sorted = sort_cands(mut cands)
+    let limit = if sorted.len() > 512 { 512 } else { sorted.len() }
+    let resources = Vec.new<ResRow>()
+    let containers = Vec.new<Place>()
+    let tables = Vec.new<Place>()
+    for ci in 0..limit {
+        let wpos = g.world[sorted[ci].wi]
+        // blockAt(position): the block is looked up by position, last entry wins.
+        let li = world_at(g, wpos.x, wpos.y, wpos.z)
+        if li < 0 {
+            continue
+        }
+        let w = g.world[li.to_u64()]
+        let di = def_of(g, w.id)
+        if di < 0 {
+            continue
+        }
+        let def = g.defs[di.to_u64()]
+        let block_name = def.name.clone()
+        if block_name == "air" || block_name == "cave_air" {
+            continue
+        }
+        let above_i = world_at(g, w.x, w.y + 1.0, w.z)
+        let above_name = ""
+        if above_i >= 0 {
+            let adi = def_of(g, g.world[above_i.to_u64()].id)
+            if adi >= 0 {
+                above_name = g.defs[adi.to_u64()].name.clone()
+            }
+        }
+        if block_name == "water" || block_name == "lava"
+            || above_name == "water" || above_name == "lava" {
+            continue
+        }
+        let dx = w.x - px
+        let dy = w.y - py
+        let dz = w.z - pz
+        let distance = sqrtf(dx * dx + dy * dy + dz * dz)
+        if ends_with(block_name.clone(), "chest") || block_name == "barrel" || ends_with(block_name.clone(), "shulker_box") {
+            containers.push(Place { name: block_name.clone(), distance: distance })
+        }
+        if ends_with(block_name.clone(), "crafting_table") {
+            tables.push(Place { name: block_name.clone(), distance: distance })
+        }
+        let item_id = drop_of(g, def, block_name.clone())
+        let usable = false
+        if item_id >= 0 {
+            if g.no_useful {
+                return throw_line(g, "Cannot read properties of undefined (reading 'has')")
+            }
+            usable = has_useful(g, item_id)
+        }
+        if !usable {
+            continue
+        }
+        let ri: i64 = -1
+        for j in 0..resources.len() {
+            if resources[j].item_id == item_id {
+                ri = j.to_i64()
+            }
+        }
+        if ri >= 0 {
+            let k = ri.to_u64()
+            resources[k].count = resources[k].count + 1
+            if distance < resources[k].distance {
+                resources[k].distance = distance
+            }
+        } else {
+            let nm = iname_name(g, item_id)
+            let shown = if nm.len() > 0 { nm } else { block_name.clone() }
+            resources.push(ResRow { item_id: item_id, name: shown, block_name: block_name.clone(), count: 1, distance: distance })
+        }
+    }
+    let players = Vec.new<Mob>()
+    let hostiles = Vec.new<Mob>()
+    for i in 0..g.ents.len() {
+        let e = g.ents[i]
+        if e.is_null || e.self_ent || e.no_pos {
+            continue
+        }
+        let dx = e.x - px
+        let dy = e.y - py
+        let dz = e.z - pz
+        let distance = sqrtf(dx * dx + dy * dy + dz * dz)
+        if distance > 24.0 {
+            continue
+        }
+        if e.typ == "player" || e.username.len() > 0 {
+            let nm = if e.username.len() > 0 { e.username.clone() } else { e.name.clone() }
+            players.push(Mob { name: nm, distance: distance, x: e.x, y: e.y, z: e.z })
+        } else if is_hostile(g, e) {
+            hostiles.push(Mob { name: e.name.clone(), distance: distance, x: e.x, y: e.y, z: e.z })
+        }
+    }
+    let players_s = sort_mobs(mut players)
+    let hostiles_s = sort_mobs(mut hostiles)
+    let containers_s = sort_places(mut containers)
+    let tables_s = sort_places(mut tables)
+
+    let tick = if g.time_p { g.age } else { 0.0 }
+    let tod = if g.time_p { g.tod } else { 0.0 }
+    let dim = if g.game_p { g.dim.clone() } else { "minecraft:overworld" }
+    let air = if g.air_p { g.air } else { 300.0 }
+    let on_fire = g.in_lava_p && g.in_lava
+    let in_water = g.in_water_p && g.in_water
+    let is_night = tod >= 13000.0 && tod <= 23000.0
+
+    let inv = ""
+    for i in 0..inv_keys.len() {
+        if i > 0 { inv.push(";") }
+        inv.push("${inv_keys[i]}:${inv_vals[i]}")
+    }
+    let held_s = ""
+    for i in 0..held.len() {
+        if i > 0 { held_s.push(";") }
+        held_s.push(held[i].clone())
+    }
+    let res_s = ""
+    for i in 0..resources.len() {
+        if i > 0 { res_s.push(";") }
+        let r = resources[i]
+        res_s.push("${r.item_id}:${r.name}:${r.block_name}:${r.count}:${fmt_num(r.distance)}")
+    }
+    let cont_s = ""
+    for i in 0..containers_s.len() {
+        if i > 0 { cont_s.push(";") }
+        cont_s.push("${containers_s[i].name}:${fmt_num(containers_s[i].distance)}")
+    }
+    let tab_s = ""
+    for i in 0..tables_s.len() {
+        if i > 0 { tab_s.push(";") }
+        tab_s.push("${tables_s[i].name}:${fmt_num(tables_s[i].distance)}")
+    }
+    let pl_s = ""
+    for i in 0..players_s.len() {
+        if i > 0 { pl_s.push(";") }
+        let m = players_s[i]
+        pl_s.push("${m.name}:${fmt_num(m.distance)}:${fmt_num(m.x)},${fmt_num(m.y)},${fmt_num(m.z)}")
+    }
+    let ho_s = ""
+    for i in 0..hostiles_s.len() {
+        if i > 0 { ho_s.push(";") }
+        let m = hostiles_s[i]
+        ho_s.push("${m.name}:${fmt_num(m.distance)}:${fmt_num(m.x)},${fmt_num(m.y)},${fmt_num(m.z)}")
+    }
+    let count_ids = [1i64, 2i64, 3i64, 4i64, 10i64, 64i64, 99i64]
+    let cnt_s = ""
+    for i in 0..count_ids.len() {
+        if i > 0 { cnt_s.push(";") }
+        let idv = count_ids[i]
+        let total: i64 = 0
+        for j in 0..inv_keys.len() {
+            if inv_keys[j] == idv {
+                total = inv_vals[j]
+            }
+        }
+        cnt_s.push("${idv}:${total}")
+    }
+    let b_onfire = if on_fire { "true" } else { "false" }
+    let b_inwater = if in_water { "true" } else { "false" }
+    let b_onground = if g.on_ground { "true" } else { "false" }
+    let b_night = if is_night { "true" } else { "false" }
+    "${g.id}\t${g.kind}\t${fmt_num(tick)}\t${fmt_num(px)},${fmt_num(py)},${fmt_num(pz)}\t${dim}\t${fmt_num(g.health)}\t${fmt_num(g.food)}\t${fmt_num(air)}\t${b_onfire}\t${b_inwater}\t${b_onground}\t${fmt_num(tod)}\t${b_night}\t${inv}\t${held_s}\t${res_s}\t${cont_s}\t${tab_s}\t${pl_s}\t${ho_s}\t${fmt_num(px)},${fmt_num(py)},${fmt_num(pz)}\t${cnt_s}\n"
+}
+
+fn empty_game() -> Game {
+    Game {
+        id: "", kind: "", px: 0.0, py: 0.0, pz: 0.0, age: 0.0, tod: 0.0, time_p: false, game_p: false,
+        dim: "", health: 0.0, food: 0.0, air_p: false, air: 0.0, in_lava_p: false, in_lava: false,
+        in_water_p: false, in_water: false, on_ground: false, no_entity: false, no_find: false,
+        no_useful: false, no_inventory: false, has_self: false, defs: Vec.new<Def>(), world: Vec.new<WBlk>(),
+        items: Vec.new<Item>(), iname_ids: Vec.new<i64>(), iname_names: Vec.new<str>(),
+        ib_names: Vec.new<str>(), ib_ids: Vec.new<i64>(), useful: Vec.new<i64>(),
+        edefs: Vec.new<Edef>(), ents: Vec.new<Ent>()
+    }
+}
+
+fn decode_drops(enc: str, mut dk: i64, mut dv: i64, mut ds: str) {
+    if enc == "none" {
+        dk = 0
+    } else if ends_with(enc.clone(), ":0") && enc[0..4] == "list" {
+        dk = 4
+    } else {
+        let parts = split_ch(enc.clone(), 58)
+        let k = parts[0].clone()
+        let v = parts[1].clone()
+        if k == "num" {
+            dk = 1
+            dv = si64(v)
+        } else if k == "str" {
+            dk = 2
+            ds = v
+        } else if k == "obj" {
+            dk = 3
+            dv = si64(v)
+        } else {
+            // list:1 and list:2 start with the string "x"
+            dk = 2
+            ds = "x"
+        }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-perception <cases-file>")
+        return 2
+    }
+    let cases_text = std.sys.Fs.read_text(args[0].clone())?
+    let out = ""
+    let g = empty_game()
+    let active = false
+    for line in lines_of(cases_text) {
+        if line.len() == 0 {
+            continue
+        }
+        if line.len() > 5 && line[0..5] == "CASE " {
+            if active {
+                out.push(run_case(g))
+            }
+            g = empty_game()
+            active = true
+            let cp = split_ch(line[5..line.len()].clone(), 124)
+            g.id = cp[0].clone()
+            g.kind = cp[1].clone()
+            g.dim = "minecraft:overworld".clone()
+            continue
+        }
+        let sp: i64 = -1
+        for i in 0..line.len() {
+            if line.byte(i) == 32 {
+                sp = i.to_i64()
+                break
+            }
+        }
+        let tag = if sp < 0 { line.clone() } else { line[0..sp.to_u64()].clone() }
+        let rest = if sp < 0 { "" } else { line[(sp.to_u64() + 1)..line.len()].clone() }
+        let f = split_ch(rest.clone(), 124)
+        if tag == "POS" {
+            g.px = sf64(f[0].clone())
+            g.py = sf64(f[1].clone())
+            g.pz = sf64(f[2].clone())
+        } else if tag == "STATE" {
+            g.time_p = f[2] == "1"
+            g.game_p = f[3] == "1"
+            g.dim = f[4].clone()
+            g.health = sf64(f[5].clone())
+            g.food = sf64(f[6].clone())
+            g.air_p = f[7] == "1"
+            g.air = if f[8].len() > 0 { sf64(f[8].clone()) } else { 0.0 }
+            g.in_lava_p = f[9] == "1"
+            g.in_lava = f[10] == "1"
+            g.in_water_p = f[11] == "1"
+            g.in_water = f[12] == "1"
+            g.on_ground = f[13] == "1"
+            if g.time_p {
+                g.age = if f[0].len() > 0 && f[0] != "-" { sf64(f[0].clone()) } else { 0.0 }
+                g.tod = if f[1].len() > 0 && f[1] != "-" { sf64(f[1].clone()) } else { 0.0 }
+            }
+        } else if tag == "BLOCKDEF" {
+            let dk: i64 = 0
+            let dv: i64 = 0
+            let ds = ""
+            decode_drops(f[4].clone(), mut dk, mut dv, mut ds)
+            g.defs.push(Def { id: si64(f[0].clone()), name: f[1].clone(), diggable: f[2] == "1", bbox: f[3].clone(), dk: dk, dv: dv, ds: ds })
+        } else if tag == "WORLDBLK" {
+            g.world.push(WBlk { id: si64(f[0].clone()), x: sf64(f[1].clone()), y: sf64(f[2].clone()), z: sf64(f[3].clone()) })
+        } else if tag == "ITEM" {
+            g.items.push(Item { typ: si64(f[0].clone()), name: f[1].clone(), count: si64(f[2].clone()), slot: si64(f[3].clone()) })
+        } else if tag == "INAME" {
+            g.iname_ids.push(si64(f[0].clone()))
+            g.iname_names.push(f[1].clone())
+        } else if tag == "IBNAME" {
+            g.ib_names.push(f[0].clone())
+            g.ib_ids.push(si64(f[1].clone()))
+        } else if tag == "USEFUL" {
+            g.useful.push(si64(f[0].clone()))
+        } else if tag == "EDEF" {
+            let t = if f[1] == "-" { "" } else { f[1].clone() }
+            let k = if f[1] == "-" { "" } else { f[2].clone() }
+            g.edefs.push(Edef { name: f[0].clone(), typ: t, kind: k })
+        } else if tag == "ENT" {
+            let self_flag = f[7] == "1"
+            let nopos = f[8] == "1"
+            if self_flag && !g.has_self {
+                g.has_self = true
+                g.px = sf64(f[4].clone())
+                g.py = sf64(f[5].clone())
+                g.pz = sf64(f[6].clone())
+            }
+            g.ents.push(Ent {
+                is_null: false, self_ent: self_flag, no_pos: nopos, name: f[0].clone(),
+                username: if f[1] == "-" { "" } else { f[1].clone() },
+                typ: if f[2] == "-" { "" } else { f[2].clone() },
+                kind: if f[3] == "-" { "" } else { f[3].clone() },
+                x: sf64(f[4].clone()), y: sf64(f[5].clone()), z: sf64(f[6].clone())
+            })
+        } else if tag == "NULLENT" {
+            g.ents.push(Ent { is_null: true, self_ent: false, no_pos: false, name: "", username: "", typ: "", kind: "", x: 0.0, y: 0.0, z: 0.0 })
+        } else if tag == "FLAG" {
+            if f[0] == "noEntity" { g.no_entity = true }
+            if f[0] == "noFindBlocks" { g.no_find = true }
+            if f[0] == "noUseful" { g.no_useful = true }
+            if f[0] == "noInventory" { g.no_inventory = true }
+        }
+    }
+    if active {
+        out.push(run_case(g))
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

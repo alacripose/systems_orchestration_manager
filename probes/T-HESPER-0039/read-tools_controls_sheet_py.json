@@ -1,0 +1,10 @@
+{
+  "bytes": 800,
+  "content": "\"\"\"Write `ui/controls.css` from the pinned record, never by hand.\n\nThe sheet is a served file an app declares, so its bytes are what a signature covers. Rendering it\nhere means the record in `app_base.CONTROLS` is the one source: a change to the pin is a change to\nthe sheet, and a sheet edited by hand is `controls-sheet-stale` in the gate.\n\n    python tools/controls_sheet.py\n\"\"\"\nfrom __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nsys.path.insert(0, str(ROOT))\n\nimport app_base  # noqa: E402\n\n\ndef main() -> int:\n    target = app_base.write_controls(ROOT / \"ui\")\n    print(f\"wrote {Path(target).name} from {app_base.CONTROLS['schema']} {app_base.controls_digest()}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "digest": "blake3:8b467d1f381b55abad99589132e8f7ef2e2972e5762969f08e472bec8dca6d3d",
+  "held": true,
+  "lines": 27,
+  "path": "F:\\Documents\\popit-shell\\tools\\controls_sheet.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

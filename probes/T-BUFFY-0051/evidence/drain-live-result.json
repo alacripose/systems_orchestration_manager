@@ -1,0 +1,59 @@
+{
+  "action": "drain-when-quiet",
+  "batches": 0,
+  "detail": "load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "load_gate": {
+    "checks": {
+      "finished": true,
+      "health": true,
+      "io": false
+    },
+    "detail": "load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)",
+    "failed_checks": [
+      "io_some_avg10"
+    ],
+    "passed": false,
+    "readings": {
+      "finished_error": null,
+      "finished_minimum": 1,
+      "finished_turns_last_15m": 2,
+      "finished_window_minutes": 15,
+      "health_error": null,
+      "health_http_code": "200",
+      "health_limit_seconds": 2.0,
+      "health_seconds": 0.106939,
+      "io_gap_seconds": 30,
+      "io_limit": 40.0,
+      "io_reading_1_error": null,
+      "io_reading_2_error": null,
+      "io_some_avg10_reading_1": 62.01,
+      "io_some_avg10_reading_2": 60.82
+    },
+    "skipped": false
+  },
+  "notice": {
+    "act": "outbox drain-when-quiet stopped: 0 batch(es), 0 row(s) sent, row ids none, reason outbox-drain-gate-refused (load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-outboxdrain-18f5bc562ef48b44",
+    "state": "pending",
+    "text": "I am Wick. I did outbox drain-when-quiet stopped: 0 batch(es), 0 row(s) sent, row ids none, reason outbox-drain-gate-refused (load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bc562ef48b44 at 2026-12-29T13:25:04Z.",
+    "time": "2026-12-29T13:25:04Z"
+  },
+  "refusal": null,
+  "returned_bytes": 210,
+  "route": "outbox",
+  "row_ids": [],
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "stop_reason": "outbox-drain-gate-refused",
+  "stop_refusal": "outbox-load-gate-refused",
+  "total_bytes": 210,
+  "truncated": false,
+  "waiting": 169,
+  "waiting_before_notice": 168
+}

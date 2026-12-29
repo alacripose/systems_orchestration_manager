@@ -1,0 +1,9 @@
+{
+  "detail": "C:/Program Files/Git/usr/bin/cat is not an absolute program path this carrier may run",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "debian-program-refused",
+  "returned_bytes": 85,
+  "total_bytes": 85,
+  "truncated": false
+}

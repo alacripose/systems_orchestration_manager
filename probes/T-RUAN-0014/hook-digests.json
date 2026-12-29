@@ -1,0 +1,15 @@
+{
+  "ticket": "T-RUAN-0014",
+  "issue": 96,
+  "reused_ticket": "T-TAMSIN-0007",
+  "reuse_reason": "The Tamsin commit aligned the hook with the pinned gate and the checker pin. The pin and checker content still hold. The hook path now finds the shared checker through the git common directory parent.",
+  "hook_before": "blake3:dbdc79cd5195835ded95756eb6962b6dec1be65bf3548e0fdf3ff5e69aaa22f7",
+  "hook_after": "blake3:5486b396ed60cb8c38adde125116ea11f0c039ab27d361393275ccd51d421617",
+  "checker_worktree_before": "blake3:0ba8231dae128371537206d5fd9d3f20fbcd043395427ae34668eb3392c6c7ca",
+  "checker_worktree_after": "blake3:0ba8231dae128371537206d5fd9d3f20fbcd043395427ae34668eb3392c6c7ca",
+  "checker_shared": "blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "plain_env_commit_proof": "real git commit through door with PROSE_FUNDAMENTALS_GATE and WSLENV unset; hook exits zero",
+  "ssdf": ["PO.5", "PW.4", "PW.7", "RV.1"]
+}

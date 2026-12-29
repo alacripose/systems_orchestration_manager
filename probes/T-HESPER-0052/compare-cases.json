@@ -1,0 +1,289 @@
+{
+  "cases": 16,
+  "rows": 16,
+  "rows_exact": 16,
+  "real_R": 3,
+  "edge_F": 13,
+  "refusal_B": 0,
+  "real_R_exact": 3,
+  "edge_F_exact": 13,
+  "refusal_B_exact": 0,
+  "files_compared": 16,
+  "files_exact": 16,
+  "rows_detail": [
+    {
+      "id": "r1",
+      "kind": "R",
+      "oracle": "r1\tR\tOK",
+      "port": "r1\tR\tOK",
+      "exact": true
+    },
+    {
+      "id": "r2",
+      "kind": "R",
+      "oracle": "r2\tR\tOK",
+      "port": "r2\tR\tOK",
+      "exact": true
+    },
+    {
+      "id": "r3",
+      "kind": "R",
+      "oracle": "r3\tR\tOK",
+      "port": "r3\tR\tOK",
+      "exact": true
+    },
+    {
+      "id": "f1",
+      "kind": "F",
+      "oracle": "f1\tF\tOK",
+      "port": "f1\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f2",
+      "kind": "F",
+      "oracle": "f2\tF\tOK",
+      "port": "f2\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f3",
+      "kind": "F",
+      "oracle": "f3\tF\tOK",
+      "port": "f3\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f4",
+      "kind": "F",
+      "oracle": "f4\tF\tOK",
+      "port": "f4\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f5",
+      "kind": "F",
+      "oracle": "f5\tF\tOK",
+      "port": "f5\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f6",
+      "kind": "F",
+      "oracle": "f6\tF\tOK",
+      "port": "f6\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f7",
+      "kind": "F",
+      "oracle": "f7\tF\tOK",
+      "port": "f7\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f8",
+      "kind": "F",
+      "oracle": "f8\tF\tOK",
+      "port": "f8\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f9",
+      "kind": "F",
+      "oracle": "f9\tF\tOK",
+      "port": "f9\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f10",
+      "kind": "F",
+      "oracle": "f10\tF\tOK",
+      "port": "f10\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f11",
+      "kind": "F",
+      "oracle": "f11\tF\tOK",
+      "port": "f11\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f12",
+      "kind": "F",
+      "oracle": "f12\tF\tOK",
+      "port": "f12\tF\tOK",
+      "exact": true
+    },
+    {
+      "id": "f13",
+      "kind": "F",
+      "oracle": "f13\tF\tOK",
+      "port": "f13\tF\tOK",
+      "exact": true
+    }
+  ],
+  "files_detail": [
+    {
+      "id": "r1",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 348,
+      "port_bytes": 348,
+      "exact": true,
+      "file": "ash.client.jsonl",
+      "type": "R"
+    },
+    {
+      "id": "r2",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 971,
+      "port_bytes": 971,
+      "exact": true,
+      "file": "ash.client.jsonl",
+      "type": "R"
+    },
+    {
+      "id": "r3",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 490,
+      "port_bytes": 490,
+      "exact": true,
+      "file": "ash.client.jsonl",
+      "type": "R"
+    },
+    {
+      "id": "f1",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 884,
+      "port_bytes": 884,
+      "exact": true,
+      "file": "rich.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f2",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1719,
+      "port_bytes": 1719,
+      "exact": true,
+      "file": "cap.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f3",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1121,
+      "port_bytes": 1121,
+      "exact": true,
+      "file": "noent.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f4",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1434,
+      "port_bytes": 1434,
+      "exact": true,
+      "file": "audio.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f5",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1295,
+      "port_bytes": 1295,
+      "exact": true,
+      "file": "hard.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f6",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 547,
+      "port_bytes": 547,
+      "exact": true,
+      "file": "ui.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f7",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 338,
+      "port_bytes": 338,
+      "exact": true,
+      "file": "say.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f8",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 733,
+      "port_bytes": 733,
+      "exact": true,
+      "file": "omit.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f9",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 355,
+      "port_bytes": 355,
+      "exact": true,
+      "file": "defaults.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f10",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1349,
+      "port_bytes": 1349,
+      "exact": true,
+      "file": "stable.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f11",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 1044,
+      "port_bytes": 1044,
+      "exact": true,
+      "file": "twelve.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f12",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 339,
+      "port_bytes": 339,
+      "exact": true,
+      "file": "negzero.client.jsonl",
+      "type": "F"
+    },
+    {
+      "id": "f13",
+      "oracle_exists": true,
+      "port_exists": true,
+      "oracle_bytes": 377,
+      "port_bytes": 377,
+      "exact": true,
+      "file": "win.client.jsonl",
+      "type": "F"
+    }
+  ]
+}

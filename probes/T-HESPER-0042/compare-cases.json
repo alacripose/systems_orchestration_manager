@@ -1,0 +1,12 @@
+{
+  "label": "cases",
+  "oracle_file": "oracle-cases.out",
+  "oracle_digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5",
+  "oracle_bytes": 19426,
+  "port_file": "port-cases.out",
+  "port_digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5",
+  "port_bytes": 19426,
+  "rows": 186,
+  "exact_matches": 186,
+  "mismatches": []
+}

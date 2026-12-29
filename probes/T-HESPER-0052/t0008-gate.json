@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 30,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Opened through door first: tickets/T-HESPER-0052.md opening digest bla"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 19",
+      "text": "Registers read: contract blake3:ac4a8497980eeeb4cd2729784f65b8a3853363"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0052"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "17596"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "observation.mjs digest blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 43",
+      "text": "observation.mjs digest blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "5041"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Cases 16 rows counted apart: real R 3, edge F 13, refusal B 0. observa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 37",
+      "text": "Current project run directory absent (door read-domain read-failed os "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 8,
+      "rule": "paragraph-budget 4",
+      "text": "Cases 16 rows counted apart: real R 3, edge F 13, refusal B 0. observa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "40,74,36"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "0051"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Run: status rows 16, 16 exact (R 3/3, F 13/13, B 0/0); client jsonl fi"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Flush and rename: old module uses appendFileSync and mkdirSync only, n"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 12,
+      "rule": "sentence-budget 33",
+      "text": "Flush and rename: old module uses appendFileSync and mkdirSync only, n"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 12,
+      "rule": "sentence-budget 44",
+      "text": "Known gaps: fake emitter not live bot; port models used Vec3 math only"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 12,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 12,
+      "rule": "number-unsourced",
+      "text": "2345"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/t0008-section.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "Debian: WSL carrier answered PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)"
+    }
+  ]
+}

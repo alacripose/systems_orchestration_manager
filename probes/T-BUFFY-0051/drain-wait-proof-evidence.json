@@ -1,0 +1,58 @@
+{
+  "held": true,
+  "at": "2026-12-29T13:30:28.718Z",
+  "candidate_door_sha256": "678c8ebce0725c148008e1818088fec8688848c65f465d26494f3743c088e4a9",
+  "candidate_marker_sha256": "f7f0a4fef415ceb5ac395b2b47ce43d4e10ef395e3d13c92dfb6b08782ff43d9",
+  "candidate_marker": {
+    "door_digest": "blake3:3ac8488380723c98a651863c5b0689b5ff1fcff54360dbdc5bafb3ca41149a32",
+    "emitted_at": "2026-12-29T13:28:50Z",
+    "parent_commit": "11af7598a111e757ce73c44ea282629035c8bf7e",
+    "schema": "popit.door-drift/1",
+    "signatures": [
+      "decd75e9664b710b3db966d5885da216f1d70951852cd308be20177d4e888f6606918674d349e99831d881fefb07fcf2495061066f959cf333f9866a43ecf70a",
+      "217b579c3cebd5955da6d907d3e558eacb065df3a8f40ffa69ef5af911e08e659a2425672564073394b64ae25e8a5d45e85676504423e71d9db85a8b3932220f"
+    ],
+    "signed_claim_digest": "f666af2cbdc5fd01e9e9535dff68b4827d847799b65245df6974b071ecb2311f",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:c5c15e762d9192adfab55ea9cfc0595e8c10042f7885ad8462b1de0bb979428d"
+  },
+  "case": {
+    "simulated_gate": "check 1 refuses (io=99); check 2 passes; wait=1s for proof; run called with --max-batches 1",
+    "before": {
+      "waiting": 65,
+      "sent": 0,
+      "waiting_sha256": "25a4d4d2a10f9d8b2c14316a3eb0a3a90d96646ec30ed7db46896d0a9d6a007f",
+      "sent_sha256": null
+    },
+    "after": {
+      "waiting": 46,
+      "sent": 20,
+      "waiting_sha256": "18523f1bef6e317fca9ab08a75d1c2af70c08baa08f5e84287db0348d3f08dc7",
+      "sent_sha256": "d60f212c86ca79446d8870aea1a13c5a7316b418718d9787a8940dd4531d600c"
+    },
+    "elapsed_seconds": null,
+    "max_batches": 1,
+    "batches": 1,
+    "sent": 20,
+    "waiting_after": 46,
+    "stop_reason": "outbox-drain-batch-limit",
+    "gate_checks": 2,
+    "gate_refusals": 1,
+    "row_ids_count": 20,
+    "first_row_id": "r-drainproof-0001",
+    "last_row_id": "r-drainproof-0020",
+    "notice": {
+      "row_id": "r-outboxdrain-18f5bca1a49bba98",
+      "actor": "Wick",
+      "state": "pending"
+    },
+    "fake_gate": {
+      "io_calls": 4,
+      "chat_calls": 20
+    },
+    "max_batches_zero_refusal": "outbox-drain-batches-invalid"
+  }
+}

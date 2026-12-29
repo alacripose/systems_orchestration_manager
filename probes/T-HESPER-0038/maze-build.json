@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/maze-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/maze' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:0022cef2613e9186d7677c94e7cc0762c1b7e5115eac57880670e8d14369c7d5",
+  "stdout": "ok: built hesper_maze.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-maze.exe\n",
+  "stdout_digest": "blake3:43ef3b4a1595840ecd6625fcf8fc41638204e874c2f4218b433c547c09d405d2",
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

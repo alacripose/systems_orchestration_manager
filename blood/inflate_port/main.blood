@@ -1,0 +1,530 @@
+// hesper-inflate-port: T-HESPER-0031 Blood port of testport1 src/inflate.rs
+// (inflate_raw, zlib, adler32) with the project's own error strings.
+// Arrow: original testport1 -> Blood port. testport1 is not modified.
+
+namespace hesper_inflate_port
+
+@derive(Copy)
+struct Bits {
+    pos: u64
+    bit: u64
+    truncated: bool
+}
+
+struct Huff {
+    ok: bool
+    kind: str
+    count: Vec<u64>
+    symbol: Vec<u64>
+}
+
+struct Decoded {
+    ok: bool
+    symbol: u64
+    kind: str
+}
+
+struct Tables {
+    literals: Huff
+    distances: Huff
+}
+
+struct Raw {
+    ok: bool
+    out: Vec<u8>
+    consumed: u64
+    kind: str
+}
+
+struct ZOut {
+    ok: bool
+    out: Vec<u8>
+    kind: str
+    claimed: u64
+    actual: u64
+}
+
+const ORDER: [u64; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
+const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
+const DIST_BASE: [u64; 30] = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577]
+const DIST_EXTRA: [u64; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
+
+fn u64_text(n: u64) -> str {
+    let s = ""
+    std.text.push_u64(mut s, n)
+    s
+}
+
+fn u64_suffix(prefix: str, n: u64) -> str {
+    let s = prefix.clone()
+    s.push(u64_text(n))
+    s
+}
+
+fn zlib_adler_message(claimed: u64, actual: u64) -> str {
+    let s = "zlib-adler-mismatch: trailer "
+    s.push(hex8(claimed))
+    s.push(", output ")
+    s.push(hex8(actual))
+    s
+}
+
+fn hex8(x: u64) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for shift in 0..8 {
+        let at = 7 - shift
+        let hi = (x >> (at * 4)) & 15
+        out.push(digits[hi..hi + 1].clone())
+    }
+    out
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn hex_digit(c: u8) -> u64 {
+    if c >= 48 && c <= 57 { (c - 48).to_u64() }
+    else if c >= 97 && c <= 102 { (c - 97 + 10).to_u64() }
+    else if c >= 65 && c <= 70 { (c - 65 + 10).to_u64() }
+    else { 0 }
+}
+
+fn hex_to_vec(s: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    let i: u64 = 0
+    while i + 1 < s.len() {
+        let hi = hex_digit(s.byte(i))
+        let lo = hex_digit(s.byte(i + 1))
+        out.push((hi * 16 + lo).to_u8())
+        i += 2
+    }
+    out
+}
+
+fn parse_u64_text(s: str) -> u64 {
+    let v: u64 = 0
+    for i in 0..s.len() {
+        v = v * 10 + (s.byte(i) - 48).to_u64()
+    }
+    v
+}
+
+fn bad_huff(kind: str) -> Huff {
+    Huff { ok: false, kind: kind.clone(), count: [], symbol: [] }
+}
+
+fn bad_tables(kind: str) -> Tables {
+    Tables { literals: bad_huff(kind.clone()), distances: bad_huff(kind.clone()) }
+}
+
+fn raw_bad(kind: str, move out: Vec<u8>) -> Raw {
+    Raw { ok: false, out: out, consumed: 0, kind: kind.clone() }
+}
+
+fn zbad(kind: str, move out: Vec<u8>, claimed: u64, actual: u64) -> ZOut {
+    ZOut { ok: false, out: out, kind: kind.clone(), claimed: claimed, actual: actual }
+}
+
+fn bits(data: [u8], mut st: Bits, need: u64) -> u64 {
+    let value: u64 = 0
+    for index in 0..need {
+        if st.pos >= data.len() {
+            st.truncated = true
+            return value
+        }
+        let b = (data[st.pos].to_u64() >> st.bit) & 1
+        value |= b << index
+        st.bit += 1
+        if st.bit == 8 {
+            st.bit = 0
+            st.pos += 1
+        }
+    }
+    value
+}
+
+fn from_lengths(lengths: [u64]) -> Huff {
+    let count = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        count.push(0)
+    }
+    for l in lengths {
+        if l > 15 {
+            return bad_huff("deflate-huffman-over-subscribed: length over 15")
+        }
+        count.items.set(l, count[l] + 1)
+    }
+    count.items.set(0, 0)
+    let left: i64 = 1
+    for length in 1..16 {
+        left <<= 1
+        left -= count[length].to_i64()
+        if left < 0 {
+            return bad_huff("deflate-huffman-over-subscribed")
+        }
+    }
+    let offsets = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        offsets.push(0)
+    }
+    for length in 1..15 {
+        offsets.items.set(length + 1, offsets[length] + count[length])
+    }
+    let symbol = Vec.with_capacity<u64>(lengths.len())
+    for _ in 0..lengths.len() {
+        symbol.push(0)
+    }
+    for index in 0..lengths.len() {
+        let l = lengths[index]
+        if l != 0 {
+            let at = offsets[l]
+            symbol.items.set(at, index)
+            offsets.items.set(l, at + 1)
+        }
+    }
+    Huff { ok: true, kind: "ok", count: count, symbol: symbol }
+}
+
+fn decode(data: [u8], mut st: Bits, h: Huff) -> Decoded {
+    if !h.ok {
+        return Decoded { ok: false, symbol: 0, kind: h.kind.clone() }
+    }
+    let code: i64 = 0
+    let first: i64 = 0
+    let index: i64 = 0
+    for length in 1..16 {
+        code |= bits(data, mut st, 1).to_i64()
+        if st.truncated {
+            return Decoded { ok: false, symbol: 0, kind: "deflate-truncated" }
+        }
+        let count = h.count[length].to_i64()
+        if code - count < first {
+            let slot = index + (code - first)
+            if slot < 0 || slot.to_u64() >= h.symbol.len() {
+                return Decoded { ok: false, symbol: 0, kind: "deflate-code-invalid" }
+            }
+            return Decoded { ok: true, symbol: h.symbol[slot.to_u64()], kind: "ok" }
+        }
+        index += count
+        first += count
+        first <<= 1
+        code <<= 1
+    }
+    Decoded { ok: false, symbol: 0, kind: "deflate-code-invalid" }
+}
+
+fn fixed_tables() -> Tables {
+    let lit = Vec.with_capacity<u64>(288)
+    for i in 0..288 {
+        if i <= 143 {
+            lit.push(8)
+        } else if i <= 255 {
+            lit.push(9)
+        } else if i <= 279 {
+            lit.push(7)
+        } else {
+            lit.push(8)
+        }
+    }
+    let dist = Vec.with_capacity<u64>(32)
+    for _ in 0..32 {
+        dist.push(5)
+    }
+    Tables { literals: from_lengths(lit), distances: from_lengths(dist) }
+}
+
+fn dynamic_tables(data: [u8], mut st: Bits) -> Tables {
+    let lit_count = bits(data, mut st, 5) + 257
+    let dist_count = bits(data, mut st, 5) + 1
+    let code_count = bits(data, mut st, 4) + 4
+    if st.truncated {
+        return bad_tables("deflate-truncated")
+    }
+    let cl = Vec.with_capacity<u64>(19)
+    for _ in 0..19 {
+        cl.push(0)
+    }
+    for i in 0..code_count {
+        cl.items.set(ORDER[i], bits(data, mut st, 3))
+    }
+    let cl_huff = from_lengths(cl)
+    if !cl_huff.ok {
+        return bad_tables(cl_huff.kind)
+    }
+    let total = lit_count + dist_count
+    let lengths = Vec.with_capacity<u64>(total)
+    while lengths.len() < total {
+        let dec = decode(data, mut st, cl_huff)
+        if !dec.ok {
+            return bad_tables(dec.kind)
+        }
+        if dec.symbol <= 15 {
+            lengths.push(dec.symbol)
+        } else if dec.symbol == 16 {
+            if lengths.len() == 0 {
+                return bad_tables("deflate-repeat-without-a-previous-length")
+            }
+            let previous = lengths[lengths.len() - 1]
+            let repeat = bits(data, mut st, 2) + 3
+            for _ in 0..repeat {
+                lengths.push(previous)
+            }
+        } else if dec.symbol == 17 {
+            let repeat = bits(data, mut st, 3) + 3
+            for _ in 0..repeat {
+                lengths.push(0)
+            }
+        } else if dec.symbol == 18 {
+            let repeat = bits(data, mut st, 7) + 11
+            for _ in 0..repeat {
+                lengths.push(0)
+            }
+        } else {
+            return bad_tables(u64_suffix("deflate-code-length-refused: ", dec.symbol))
+        }
+        if st.truncated {
+            return bad_tables("deflate-truncated")
+        }
+    }
+    let lit = Vec.with_capacity<u64>(lit_count)
+    for i in 0..lit_count {
+        lit.push(lengths[i])
+    }
+    let dst = Vec.with_capacity<u64>(dist_count)
+    for i in 0..dist_count {
+        dst.push(lengths[lit_count + i])
+    }
+    let literals = from_lengths(lit)
+    if !literals.ok {
+        return bad_tables(literals.kind)
+    }
+    let distances = from_lengths(dst)
+    if !distances.ok {
+        return bad_tables(distances.kind)
+    }
+    Tables { literals: literals, distances: distances }
+}
+
+fn inflate_raw(data: [u8], limit: u64) -> Raw {
+    let st = Bits { pos: 0, bit: 0, truncated: false }
+    let out: Vec<u8> = Vec.new()
+    let done = false
+    while !done {
+        let last = bits(data, mut st, 1)
+        let block_type = bits(data, mut st, 2)
+        if st.truncated {
+            return raw_bad("deflate-truncated", out)
+        }
+        if block_type == 0 {
+            if st.bit != 0 {
+                st.bit = 0
+                st.pos += 1
+            }
+            let length = bits(data, mut st, 8) | (bits(data, mut st, 8) << 8)
+            let complement = bits(data, mut st, 8) | (bits(data, mut st, 8) << 8)
+            if st.truncated {
+                return raw_bad("deflate-truncated", out)
+            }
+            if length != (complement ^ 65535) {
+                return raw_bad("deflate-stored-length-mismatch", out)
+            }
+            for _ in 0..length {
+                if st.pos >= data.len() {
+                    return raw_bad("deflate-truncated", out)
+                }
+                if out.len() >= limit {
+                    return raw_bad("deflate-output-limit", out)
+                }
+                out.push(data[st.pos])
+                st.pos += 1
+            }
+        } else if block_type == 1 || block_type == 2 {
+            let tables = if block_type == 1 { fixed_tables() } else { dynamic_tables(data, mut st) }
+            if !tables.literals.ok {
+                return raw_bad(tables.literals.kind, out)
+            }
+            if !tables.distances.ok {
+                return raw_bad(tables.distances.kind, out)
+            }
+            let ended = false
+            while !ended {
+                let dec = decode(data, mut st, tables.literals)
+                if !dec.ok {
+                    return raw_bad(dec.kind, out)
+                }
+                if dec.symbol <= 255 {
+                    if out.len() >= limit {
+                        return raw_bad("deflate-output-limit", out)
+                    }
+                    out.push(dec.symbol.to_u8())
+                } else if dec.symbol == 256 {
+                    ended = true
+                } else if dec.symbol <= 285 {
+                    let index = dec.symbol - 257
+                    let length = LENGTH_BASE[index]
+                    if LENGTH_EXTRA[index] != 0 {
+                        length += bits(data, mut st, LENGTH_EXTRA[index])
+                    }
+                    let dd = decode(data, mut st, tables.distances)
+                    if !dd.ok {
+                        return raw_bad(dd.kind, out)
+                    }
+                    if dd.symbol >= 30 {
+                        return raw_bad("deflate-distance-code-refused", out)
+                    }
+                    let di = dd.symbol
+                    let distance = DIST_BASE[di]
+                    if DIST_EXTRA[di] != 0 {
+                        distance += bits(data, mut st, DIST_EXTRA[di])
+                    }
+                    if st.truncated {
+                        return raw_bad("deflate-truncated", out)
+                    }
+                    if distance == 0 || distance > out.len() {
+                        return raw_bad("deflate-distance-refused", out)
+                    }
+                    let start = out.len() - distance
+                    for offset in 0..length {
+                        let byte = out[start + offset]
+                        if out.len() >= limit {
+                            return raw_bad("deflate-output-limit", out)
+                        }
+                        out.push(byte)
+                    }
+                } else {
+                    return raw_bad(u64_suffix("deflate-literal-code-refused: ", dec.symbol), out)
+                }
+            }
+        } else {
+            return raw_bad("deflate-block-type-refused", out)
+        }
+        if last == 1 {
+            done = true
+        }
+    }
+    let consumed = st.pos + if st.bit > 0 { 1 } else { 0 }
+    Raw { ok: true, out: out, consumed: consumed, kind: "ok" }
+}
+
+fn adler32(bytes: [u8]) -> u64 {
+    let a: u64 = 1
+    let b: u64 = 0
+    for byte in bytes {
+        a = (a + byte.to_u64()) % 65521
+        b = (b + a) % 65521
+    }
+    (b << 16) | a
+}
+
+fn zlib(data: [u8], limit: u64) -> ZOut {
+    if data.len() < 6 {
+        return zbad("zlib-truncated", [], 0, 0)
+    }
+    let cmf = data[0].to_u64()
+    let flg = data[1].to_u64()
+    if (cmf & 15) != 8 {
+        return zbad(u64_suffix("zlib-compression-method-refused: CM = ", cmf & 15), [], 0, 0)
+    }
+    if (((cmf << 8) | flg) % 31) != 0 {
+        return zbad("zlib-header-check-failed", [], 0, 0)
+    }
+    if (flg & 32) != 0 {
+        return zbad("zlib-preset-dictionary-refused", [], 0, 0)
+    }
+    let raw = inflate_raw(data[2..], limit)
+    if !raw.ok {
+        return zbad(raw.kind, raw.out, 0, 0)
+    }
+    let trailer = 2 + raw.consumed
+    if data.len() < trailer + 4 {
+        return zbad("zlib-truncated", raw.out, 0, 0)
+    }
+    let claimed = (data[trailer].to_u64() << 24) | (data[trailer + 1].to_u64() << 16) | (data[trailer + 2].to_u64() << 8) | data[trailer + 3].to_u64()
+    let actual = adler32(raw.out)
+    if claimed != actual {
+        return zbad(zlib_adler_message(claimed, actual), raw.out, claimed, actual)
+    }
+    ZOut { ok: true, out: raw.out, kind: "ok", claimed: claimed, actual: actual }
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            if end > start {
+                lines.push(text[start..end].clone())
+            }
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        if end > start {
+            lines.push(text[start..end].clone())
+        }
+    }
+    lines
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let text = std.sys.Fs.read_text("probes/T-HESPER-0031/cases.txt")?
+    let lines = lines_of(text)
+    let out = ""
+    for line in lines {
+        let p1: u64 = line.len()
+        let p2: u64 = line.len()
+        let p3: u64 = line.len()
+        for i in 0..line.len() {
+            if line.byte(i) == 124 {
+                if p1 == line.len() {
+                    p1 = i
+                } else if p2 == line.len() {
+                    p2 = i
+                } else if p3 == line.len() {
+                    p3 = i
+                }
+            }
+        }
+        let label = line[0..p1].clone()
+        let mode = line[p1 + 1..p2].clone()
+        let limit = parse_u64_text(line[p2 + 1..p3].clone())
+        let data = hex_to_vec(line[p3 + 1..line.len()].clone())
+        if mode == "zlib" {
+            let z = zlib(data, limit)
+            if z.ok {
+                out.push("row ${label} ok mode zlib outlen ${z.out.len()} outhex ${hex_text(z.out)}\n")
+            } else {
+                out.push("row ${label} refused mode zlib error ${z.kind}\n")
+            }
+        } else {
+            let raw = inflate_raw(data, limit)
+            if raw.ok {
+                out.push("row ${label} ok mode raw outlen ${raw.out.len()} consumed ${raw.consumed} outhex ${hex_text(raw.out)}\n")
+            } else {
+                out.push("row ${label} refused mode raw error ${raw.kind}\n")
+            }
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

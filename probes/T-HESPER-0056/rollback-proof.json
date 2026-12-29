@@ -1,0 +1,38 @@
+{
+  "note": "rollback drill ran only on lane copies; live C:/Users/ala/.gemini/config/mcp_config.json was not changed",
+  "file": "C:/Users/ala/.gemini/config/mcp_config.json",
+  "backup_file": "probes/T-HESPER-0056/backup/mcp_config.pre",
+  "pre_bytes": 0,
+  "pre_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "pre_json_parses": false,
+  "pre_json_parse_error": "Unexpected end of JSON input",
+  "on_state": {
+    "mcpServers": {
+      "kiroku": {
+        "command": "C:\\Users\\ala\\.local\\bin\\kiroku.exe",
+        "args": [
+          "mcp"
+        ],
+        "env": {
+          "KIROKU_DATA_DIR": "C:\\Users\\ala\\AppData\\Local\\kiroku",
+          "KIROKU_AGENT_ID": "hesper",
+          "KIROKU_BRIEF_BUDGET": "8192"
+        }
+      }
+    }
+  },
+  "on_bytes": 314,
+  "on_digest": "blake3:2c5458f7bc151559b1b64220745532e548b5e857eb802ceaefb6c8e8a5abd856",
+  "switch_key": "mcpServers.kiroku",
+  "switch_present_after_on": true,
+  "restored_bytes": 0,
+  "restored_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "restored_equals_pre_bytes": true,
+  "switch_present_after_restore": false,
+  "restored_json_parses": false,
+  "config_json_path": "C:/Users/ala/.gemini/config/config.json",
+  "config_json_pre_digest": "blake3:da1b81354df48db6cfe30bfec73fbddebdcd05b187b4f78a7561080db683b48c",
+  "config_json_after_digest": "blake3:da1b81354df48db6cfe30bfec73fbddebdcd05b187b4f78a7561080db683b48c",
+  "config_json_unchanged": true,
+  "rollback_proved": true
+}

@@ -1,0 +1,45 @@
+{
+  "count": 7,
+  "digest": "blake3:d513c181aa1698462fbbdbe1c2a145808a36b55286f1fd3e9f536571bf6132d2",
+  "entries": [
+    {
+      "bytes": 92,
+      "dir": false,
+      "name": ".integrity_heads.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".integrity_heads.lock"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".restore.lock"
+    },
+    {
+      "bytes": 8087,
+      "dir": false,
+      "name": "config.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "extracted"
+    },
+    {
+      "bytes": 327680,
+      "dir": false,
+      "name": "kiroku.db"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "markdown"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\data-live",
+  "refusal": null,
+  "ticket": "T-HESPER-0063 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

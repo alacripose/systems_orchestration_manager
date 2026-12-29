@@ -1,0 +1,6 @@
+# fixture baseline for T-HESPER-0049
+EXECUTE	Procedure	DO	14
+RECORD	Fact	HOLDS	abc
+WAIT	Condition	IF-THEN	7	extra
+ONLYTHREE	Kind	Mod	3
+LOW	Kind	Mod	-5

@@ -1,0 +1,68 @@
+{
+  "contour": {
+    "path": "docs/contour.json",
+    "digest": "blake3:5f5f16eb0534b0c434837152f0007c95f0489d6bb86de8ba587d329a52bb7a20",
+    "bytes": 645,
+    "copy": "inputs/docs_contour.json"
+  },
+  "family-look": {
+    "path": "docs/family-look.json",
+    "digest": "blake3:adabecf80597c03c7646bda83352fcddf531bd10fb8ceb8ce0cd2e616707ea80",
+    "bytes": 529,
+    "copy": "inputs/docs_family-look.json"
+  },
+  "family-baseline": {
+    "path": "docs/family-baseline.json",
+    "digest": "blake3:c01910528e64e9ffefdc7467d23069e64454306dde9346b80803e17074638620",
+    "bytes": 397,
+    "copy": "inputs/docs_family-baseline.json"
+  },
+  "popit-elements": {
+    "path": "docs/popit-elements.json",
+    "digest": "blake3:130b901c540760dc05570aef603815f23e25e9694da52c74b27428f75299003c",
+    "bytes": 13447,
+    "copy": "inputs/docs_popit-elements.json"
+  },
+  "popit-pairs": {
+    "path": "shell/alpha-shell/popit-pairs.json",
+    "digest": "blake3:901068271e338984ee4a68fa242090934cc368fda580a483338d2ffd2bb7390e",
+    "bytes": 10837,
+    "copy": "inputs/shell_alpha-shell_popit-pairs.json"
+  },
+  "shell-build": {
+    "path": "shell/alpha-shell/build.json",
+    "digest": "blake3:fb7e6c899a7e0237e09e409783fe321f653dd4180da966b8c9b3146866229412",
+    "bytes": 1037,
+    "copy": "inputs/shell_alpha-shell_build.json"
+  },
+  "manifest": {
+    "path": "openlock.manifest.json",
+    "digest": "blake3:1f08b4162bb969357269852ac40cf4ea2a26b8b97d873e89d8e9681c17049063",
+    "bytes": 1606,
+    "copy": "inputs/openlock.manifest.json"
+  },
+  "motd": {
+    "path": "examples/motd-addon/motd.txt",
+    "digest": "blake3:da0c157bf0e5d28758e0f6464389bdba9bada5043266ce68a4102e052ded57f7",
+    "bytes": 99,
+    "copy": "inputs/examples_motd-addon_motd.txt"
+  },
+  "LICENSE": {
+    "path": "LICENSE",
+    "digest": "blake3:6a1e16e7963d740fc51ec3ccaf9a48cbcf4a4c47fbbc4a3bc86ba0c8079e4cfb",
+    "bytes": 1067,
+    "copy": "inputs/LICENSE"
+  },
+  "README": {
+    "path": "README.md",
+    "digest": "blake3:6b1a82c83cee84c9a8431b0e797e92a74cddc7e7ca9b1b49c9b0d60258e92a14",
+    "bytes": 28687,
+    "copy": "inputs/README.md"
+  },
+  "gen-popit-pairs": {
+    "path": "tools/gen_popit_pairs.py",
+    "digest": "blake3:996cf98653ed0c41e74b313cfd558b7eca7e9ae3423a824ba5aa4189004e8caf",
+    "bytes": 8115,
+    "copy": "inputs/tools_gen_popit_pairs.py"
+  }
+}

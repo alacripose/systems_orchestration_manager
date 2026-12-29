@@ -1,0 +1,115 @@
+{
+  "count": 21,
+  "digest": "blake3:ac65f428bc7cf9c2d34521db4d9e950cc6f0b3b33a1b1fd17438890fcf914adb",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 194,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 27868,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 8222,
+      "dir": false,
+      "name": "Cargo.lock"
+    },
+    {
+      "bytes": 777,
+      "dir": false,
+      "name": "Cargo.toml"
+    },
+    {
+      "bytes": 1067,
+      "dir": false,
+      "name": "LICENSE"
+    },
+    {
+      "bytes": 901,
+      "dir": false,
+      "name": "NOTICE"
+    },
+    {
+      "bytes": 2477,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 1814,
+      "dir": false,
+      "name": "build.rs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "crates"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "generated"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "inputs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "shaders"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "vendor"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\testport1",
+  "refusal": null,
+  "ticket": "T-HESPER-0031 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@testport1"
+}

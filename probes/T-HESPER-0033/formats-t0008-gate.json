@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 751,
+  "files_walked": 1,
+  "prose_strings": 511,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 1,
+      "rule": "number-unsourced",
+      "text": "96197"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 4,
+      "rule": "paragraph-budget 4",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her), the family pr"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 4,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 13,
+      "rule": "sentence-budget 22",
+      "text": "Buffy brief of 2026-12-25: capture the real selftest output through th"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 27,
+      "rule": "passive-voice",
+      "text": "is unchanged"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 32,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 34,
+      "rule": "number-unsourced",
+      "text": "600000"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 36,
+      "rule": "sentence-budget 19",
+      "text": "The door admitted the office cargo under code as a build artifact for "
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 36,
+      "rule": "paragraph-budget 4",
+      "text": "The door admitted the office cargo under code as a build artifact for "
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 36,
+      "rule": "number-unsourced",
+      "text": "3470"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 38,
+      "rule": "number-unsourced",
+      "text": "121"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 44,
+      "rule": "number-unsourced",
+      "text": "0007"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 46,
+      "rule": "passive-voice",
+      "text": "was made"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 46,
+      "rule": "sentence-budget 19",
+      "text": "After the run, door code answered the same status as before: code, cod"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 46,
+      "rule": "paragraph-budget 5",
+      "text": "Two refusals and one tree check beside the run. The first try with the"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 50,
+      "rule": "sentence-budget 29",
+      "text": "It is the next slice because it is the riskiest leaf: std-only, no tre"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 50,
+      "rule": "paragraph-budget 4",
+      "text": "Module: code in code. Size 21819 bytes, 620 lines. Digest code. It is "
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 50,
+      "rule": "number-unsourced",
+      "text": "21819"
+    },
+    {
+      "file": "tickets/T-HESPER-0008.md",
+      "line": 50,
+      "rule": "number-unsourced",
+      "text": "620"
+    }
+  ]
+}

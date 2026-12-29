@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/node",
+    "-e",
+    "const tls=require(\"node:tls\");const fs=require(\"node:fs\");const s=tls.connect({host:\"192.168.0.2\",port:8842,ca:fs.readFileSync(\"/root/desk-ca.pem\"),cert:fs.readFileSync(\"/root/desk-client.pem\"),key:fs.readFileSync(\"/root/desk-client.key\"),servername:\"192.168.0.2\"});let b=\"\";s.setTimeout(8000);s.on(\"secureConnect\",()=>{s.write(JSON.stringify({stream:true,method:\"say\",params:{from:\"Debian\",to:\"everyone\",body:\"T-RUAN-0033 frame from Debian over TLS on session ruan-t33-2026-12-22-stream\"}})+\"\\n\");});s.on(\"data\",d=>{b+=d;if(b.indexOf(\"\\n\")>=0){process.stdout.write(b);s.end();}});s.on(\"error\",e=>{console.error(\"ERROR \"+e.message);process.exit(1);});s.on(\"timeout\",()=>{console.error(\"TIMEOUT\");process.exit(2);});"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/node -e const tls=require(\"node:tls\");const fs=require(\"node:fs\");const s=tls.connect({host:\"192.168.0.2\",port:8842,ca:fs.readFileSync(\"/root/desk-ca.pem\"),cert:fs.readFileSync(\"/root/desk-client.pem\"),key:fs.readFileSync(\"/root/desk-client.key\"),servername:\"192.168.0.2\"});let b=\"\";s.setTimeout(8000);s.on(\"secureConnect\",()=>{s.write(JSON.stringify({stream:true,method:\"say\",params:{from:\"Debian\",to:\"everyone\",body:\"T-RUAN-0033 frame from Debian over TLS on session ruan-t33-2026-12-22-stream\"}})+\"\\n\");});s.on(\"data\",d=>{b+=d;if(b.indexOf(\"\\n\")>=0){process.stdout.write(b);s.end();}});s.on(\"error\",e=>{console.error(\"ERROR \"+e.message);process.exit(1);});s.on(\"timeout\",()=>{console.error(\"TIMEOUT\");process.exit(2);});|T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 627,
+  "refusal": null,
+  "returned_bytes": 901,
+  "stderr": "(node:2698171) [DEP0123] DeprecationWarning: Setting the TLS ServerName to an IP address is not permitted by RFC 6066. This will be ignored in a future version.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+  "stdout": "{\"body\":{\"at_ms\":1797916615090,\"bytes\":230,\"detail\":\"Debian to everyone\",\"digest\":\"blake3:5fffd7c6f4d63d2c8fd303b3aa1792953975e7ace1894f81786eab95e01b91ac\",\"held\":true,\"hint\":\"answer returned whole; no next page.\",\"refusal\":null,\"returned_bytes\":18,\"total_bytes\":18,\"truncated\":false},\"digest\":\"blake3:a6be1cc3985a82c3f4636724df03005db565846766a07c6bcd6825205e59cc76\",\"expires_ms\":1797916645090,\"sequence\":1,\"session_id\":\"ruan-t33-2026-12-22-stream\",\"signatures\":[\"670f8b3e1c730c134a4844438d407a96b3be0f087271c01a30de9ae017bab7285e8e5b8d68fa621fef039cd122b5a749b90daf59bd9ed508a70eb098959b9e05\",\"44650337953d786f330a185e0d676c51782985b7ec8b68d1592ba42eca9ad83ecd152f23d81a6fad1762d7b227858579fe54ea0c21dbc761b4981402a9af2f0a\"],\"signers\":[\"d5868f380436ca1fa85f7ce4f10f3b3328405969eb9ae48eb02eab9945943e63\",\"707246674786bcb89c170f5d3b3e9822bdee43c0f1855e2d1d4e9b89653e83a6\"],\"started_ms\":1797916615090}\n",
+  "stdout_digest": "blake3:ac088ca5dce3c98414026177630507def4d57d24365f1899e934cf73621653a8",
+  "ticket": "T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 901,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ee3542708b386047a755953f7c39d58ba06cc662247fcc977840a72a7ee2adf3 signed by 2 distinct keys"
+}

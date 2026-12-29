@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kiroku": {
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+      "args": ["mcp"],
+      "env": {
+        "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+        "KIROKU_AGENT_ID": "hesper",
+        "KIROKU_BRIEF_BUDGET": "8192"
+      }
+    }
+  }
+}

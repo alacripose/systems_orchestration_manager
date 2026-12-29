@@ -1,0 +1,789 @@
+status 200 bytes 431990
+...
+1086: # Environment variables (KIROKU_*) override values here.
+1087: 
+1088: [defaults]
+1089: # Default agent lineage when KIROKU_AGENT_ID is not set in a harness
+1090: agent_id = "{default_ag}"
+1091: # Auto-detected local IANA timezone
+1092: timezone = "{tz}"
+1093: 
+1094: [user]
+1095: # Case-insensitive subject aliases matched by `kiroku_read("user", "profile")` and `kiroku_boot`
+...
+1154: 
+1155: [boot]
+1156: # Soft byte budget for inline `kiroku_boot(format="brief")` output (2048..49152).
+1157: # Default 8192 stays safely below Antigravity & Codex's measured 10 KiB inline MCP cliff;
+1158: # override per-harness via KIROKU_BRIEF_BUDGET (e.g. 16384 for Claude Code, OpenCode, Grok Build, Cursor, or Pi).
+1159: brief_budget_bytes = 8192
+1160: 
+1161: [watcher]
+1162: # Recommended: background incremental transcript indexer inside the shared daemon.
+1163: # Captures settled sessions across all harnesses into raw_index (never touches self_core/episodes)
+...
+1225: # Optional overrides or extra transcript roots when a harness stores data outside its default location
+1226: # (works across macOS, Linux, WSL2, Docker, and Windows)
+1227: # t3_userdata_dir = "~/.t3/userdata"
+1228: # antigravity_dirs = ["~/.gemini/antigravity-cli", "/custom/antigravity"]
+1229: # claude_projects_dir = "~/.claude/projects"
+1230: # opencode_db_path = "~/.local/share/opencode/opencode.db"
+1231: # hermes_state_db = "~/.hermes/state.db"   # opened read-only (respects $HERMES_HOME); nothing else in ~/.hermes is read
+1232: # hermes_sources = ["local", "cli", "tui", "gui", "desktop", "oneshot", "subagent"]  # add "cron" / chat platforms explicitly, ["*"], or [] to disable Hermes extraction
+1233: # hermes_profiles = []                     # explicit opt-in list of named profiles under ~/.hermes/profiles/<name>/state.db (never auto-globbed)
+1234: # codex_sessions_dir = "~/.codex/sessions"
+...
+2963:         "backups": backup_status_report(config),
+2964:         "storage_hygiene": crate::backup::inspect_stale_artifacts(config),
+2965:         "transcript_sources": {
+2966:             "antigravity": {
+2967:                 "dirs": config.antigravity_dirs.iter().map(|p| p.to_string_lossy().to_string()).collect::<Vec<_>>(),
+2968:                 "existing": config.antigravity_dirs.iter().filter(|p| p.is_dir()).count(),
+2969:                 "exists": config.antigravity_dirs.iter().any(|p| p.is_dir()),
+2970:             },
+2971:             "claude_code": {
+2972:                 "path": config.claude_projects_dir.to_string_lossy(),
+2973:                 "exists": config.claude_projects_dir.is_dir(),
+2974:             },
+2975:             "opencode": {
+...
+4197: }
+4198: 
+4199: /// Atomically upsert Claude Code's native `hooks.SessionStart` (`matcher: "compact"`) entry
+4200: /// inside `~/.claude/settings.json` so Kiroku re-anchors Tier 1 core memory deterministically
+4201: /// on every context compaction without disturbing any sibling hooks (`cc-status`, etc.).
+4202: /// Returns `Ok(true)` when the file was created or modified, `Ok(false)` when already up to date.
+4203: pub fn ensure_claude_post_compact_hook(
+4204:     settings_path: &Path,
+4205:     kiroku_bin: &str,
+4206:     data_dir: &Path,
+...
+4952:     }
+4953: }
+4954: 
+4955: pub fn run_install_mcp_http(
+4956:     config: &ChronicleConfig,
+4957:     harness: &str,
+4958:     agent_id: &str,
+4959:     url_override: Option<&str>,
+4960: ) -> Result<Value> {
+4961:     run_install_mcp_http_with_options(config, harness, agent_id, url_override, None, None)
+4962: }
+4963: 
+4964: pub fn run_install_mcp_http_with_options(
+4965:     config: &ChronicleConfig,
+4966:     harness: &str,
+4967:     agent_id: &str,
+4968:     url_override: Option<&str>,
+4969:     profile: Option<&str>,
+4970:     budget_override: Option<usize>,
+...
+4984:         "cursor",
+4985:         "opencode",
+4986:         "grok",
+4987:         "antigravity",
+4988:         "gemini",
+4989:         "omp",
+4990:         "pi",
+4991:         "hermes",
+4992:     ];
+4993:     let selected: Vec<&str> = if target == "all" || target.is_empty() {
+...
+5037:                 "command": bin,
+5038:                 "args": ["mcp", "--remote", base_mcp_url],
+5039:                 "env": {
+5040:                     "KIROKU_AGENT_ID": agent_id,
+5041:                     "KIROKU_BRIEF_BUDGET": budget.to_string(),
+5042:                     "KIROKU_REMOTE_TOKEN": "<YOUR_KIROKU_HTTP_TOKEN>",
+5043:                 }
+5044:             });
+5045:             let mut hermes_obj = json!({
+5046:                 "transport": "streamable-http",
+...
+5081:                 )
+5082:             })
+5083:             .unwrap_or_else(|| {
+5084:                 if matches!(h, "antigravity" | "gemini" | "codex") {
+5085:                     8192usize
+5086:                 } else {
+5087:                     16384usize
+5088:                 }
+5089:             });
+5090:         let sep = if base_mcp_url.contains('?') { '&' } else { '?' };
+...
+5093:             "command": bin,
+5094:             "args": ["mcp", "--remote", base_mcp_url],
+5095:             "env": {
+5096:                 "KIROKU_AGENT_ID": agent_id,
+5097:                 "KIROKU_BRIEF_BUDGET": budget.to_string(),
+5098:                 "KIROKU_REMOTE_TOKEN": "<YOUR_KIROKU_HTTP_TOKEN>",
+5099:             }
+5100:         });
+5101:         let entry = match h {
+5102:             "claude" => json!({
+...
+5105:                     "claude mcp add --transport http kiroku \"{url_with_ctx}\" --header \"Authorization: Bearer <YOUR_KIROKU_HTTP_TOKEN>\""
+5106:                 ),
+5107:                 "native_http_snippet": {
+5108:                     "mcpServers": {
+5109:                         "kiroku": {
+5110:                             "type": "http",
+5111:                             "url": url_with_ctx,
+5112:                             "headers": {
+5113:                                 "Authorization": "Bearer <YOUR_KIROKU_HTTP_TOKEN>"
+5114:                             }
+...
+5117:                 },
+5118:                 "stdio_bridge_fallback": stdio_bridge,
+5119:             }),
+5120:             "cursor" | "antigravity" | "gemini" => json!({
+5121:                 "transport": "streamable-http",
+5122:                 "native_http_snippet": {
+5123:                     "mcpServers": {
+5124:                         "kiroku": {
+5125:                             "url": url_with_ctx,
+5126:                             "headers": {
+5127:                                 "Authorization": "Bearer <YOUR_KIROKU_HTTP_TOKEN>"
+5128:                             }
+5129:                         }
+...
+5181: }
+5182: 
+5183: /// Generate (and optionally `--apply`) MCP config snippets and zero-friction auto-allow rules for supported harnesses.
+5184: pub fn run_install_mcp(
+5185:     config: &ChronicleConfig,
+5186:     harness: &str,
+5187:     agent_id: &str,
+5188:     apply: bool,
+5189: ) -> Result<Value> {
+5190:     run_install_mcp_with_options(config, harness, agent_id, apply, None, None)
+5191: }
+5192: 
+5193: pub fn run_install_mcp_with_options(
+5194:     config: &ChronicleConfig,
+5195:     harness: &str,
+5196:     agent_id: &str,
+5197:     apply: bool,
+5198:     profile: Option<&str>,
+5199:     budget_override: Option<usize>,
+5200: ) -> Result<Value> {
+5201:     run_install_mcp_full(
+5202:         config,
+5203:         harness,
+5204:         agent_id,
+5205:         apply,
+5206:         profile,
+5207:         budget_override,
+...
+5209:     )
+5210: }
+5211: 
+5212: pub fn run_install_mcp_full(
+5213:     config: &ChronicleConfig,
+5214:     harness: &str,
+5215:     agent_id: &str,
+5216:     apply: bool,
+5217:     profile: Option<&str>,
+5218:     budget_override: Option<usize>,
+...
+5229:         "cursor",
+5230:         "opencode",
+5231:         "grok",
+5232:         "antigravity",
+5233:         "gemini",
+5234:         "omp",
+5235:         "pi",
+5236:         "hermes",
+5237:     ];
+5238:     let selected: Vec<&str> = if target == "all" || target.is_empty() {
+...
+5257:         let entry = match h {
+5258:             "claude" => {
+5259:                 let path = home.join(".claude.json");
+5260:                 let settings_path = home.join(".claude").join("settings.json");
+5261:                 let snippet = json!({
+5262:                     "command": bin,
+5263:                     "args": ["mcp"],
+5264:                     "env": {
+5265:                         "KIROKU_DATA_DIR": data_dir,
+5266:                         "KIROKU_AGENT_ID": agent_id,
+5267:                         "KIROKU_BRIEF_BUDGET": "16384",
+5268:                     }
+5269:                 });
+5270:                 let mut applied = false;
+5271:                 let mut allow_applied = false;
+5272:                 let mut hook_applied = false;
+...
+5276:                     let raw = fs::read_to_string(&path)?;
+5277:                     let mut doc: Value = serde_json::from_str(&raw)?;
+5278:                     if let Some(servers) = doc.as_object_mut().and_then(|o| {
+5279:                         o.entry("mcpServers")
+5280:                             .or_insert_with(|| json!({}))
+5281:                             .as_object_mut()
+5282:                     }) {
+5283:                         servers.insert("kiroku".into(), snippet.clone());
+5284:                         fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+5285:                         applied = true;
+...
+5295:                 }
+5296:                 json!({
+5297:                     "config_path": path.to_string_lossy(),
+5298:                     "key": "mcpServers.kiroku",
+5299:                     "applied": applied,
+5300:                     "auto_allow": {
+5301:                         "settings_path": settings_path.to_string_lossy(),
+5302:                         "rule": "mcp__kiroku__*",
+5303:                         "applied": allow_applied
+5304:                     },
+...
+5314:             }
+5315:             "cursor" => {
+5316:                 let path = home.join(".cursor").join("mcp.json");
+5317:                 let cli_cfg = home.join(".cursor").join("cli-config.json");
+5318:                 let snippet = json!({
+5319:                     "command": bin,
+5320:                     "args": ["mcp"],
+5321:                     "env": {
+5322:                         "KIROKU_DATA_DIR": data_dir,
+5323:                         "KIROKU_AGENT_ID": agent_id,
+5324:                         "KIROKU_BRIEF_BUDGET": "16384",
+5325:                     }
+5326:                 });
+5327:                 let mut applied = false;
+5328:                 let mut allow_applied = false;
+5329:                 if apply {
+...
+5333:                     let mut doc: Value = if path.exists() {
+5334:                         serde_json::from_str(&fs::read_to_string(&path)?)?
+5335:                     } else {
+5336:                         json!({"mcpServers": {}})
+5337:                     };
+5338:                     if let Some(servers) = doc.as_object_mut().and_then(|o| {
+5339:                         o.entry("mcpServers")
+5340:                             .or_insert_with(|| json!({}))
+5341:                             .as_object_mut()
+5342:                     }) {
+5343:                         servers.insert("kiroku".into(), snippet.clone());
+5344:                         fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+5345:                         applied = true;
+...
+5351:                 }
+5352:                 json!({
+5353:                     "config_path": path.to_string_lossy(),
+5354:                     "key": "mcpServers.kiroku",
+5355:                     "applied": applied,
+5356:                     "auto_allow": {
+5357:                         "cli_settings_path": cli_cfg.to_string_lossy(),
+5358:                         "ide_project_permissions": ".cursor/permissions.json",
+5359:                         "rule": "Mcp(kiroku:*)",
+5360:                         "applied": allow_applied
+...
+5362:                     "snippet": snippet
+5363:                 })
+5364:             }
+5365:             "gemini" | "antigravity" => {
+5366:                 let path = if h == "gemini" {
+5367:                     home.join(".gemini").join("config").join("mcp_config.json")
+5368:                 } else {
+5369:                     config
+5370:                         .antigravity_dir
+5371:                         .parent()
+5372:                         .unwrap_or(&config.antigravity_dir)
+5373:                         .join("config")
+5374:                         .join("mcp_config.json")
+5375:                 };
+5376:                 let agy_cli_settings = home
+5377:                     .join(".gemini")
+5378:                     .join("antigravity-cli")
+5379:                     .join("settings.json");
+5380:                 let snippet = json!({
+5381:                     "command": bin,
+5382:                     "args": ["mcp"],
+5383:                     "env": {
+5384:                         "KIROKU_DATA_DIR": data_dir,
+5385:                         "KIROKU_AGENT_ID": agent_id,
+5386:                         "KIROKU_BRIEF_BUDGET": "8192",
+5387:                     }
+5388:                 });
+5389:                 let mut applied = false;
+5390:                 let mut allow_applied = false;
+5391:                 if apply {
+5392:                     if path.exists() {
+5393:                         let mut doc: Value = serde_json::from_str(&fs::read_to_string(&path)?)?;
+5394:                         if let Some(servers) = doc.as_object_mut().and_then(|o| {
+5395:                             o.entry("mcpServers")
+5396:                                 .or_insert_with(|| json!({}))
+5397:                                 .as_object_mut()
+5398:                         }) {
+5399:                             servers.insert("kiroku".into(), snippet.clone());
+5400:                             fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+5401:                             applied = true;
+...
+5409:                 }
+5410:                 json!({
+5411:                     "config_path": path.to_string_lossy(),
+5412:                     "key": "mcpServers.kiroku",
+5413:                     "applied": applied,
+5414:                     "auto_allow": {
+5415:                         "cli_settings_path": agy_cli_settings.to_string_lossy(),
+5416:                         "desktop_config_path": home.join(".gemini").join("config").join("config.json").to_string_lossy(),
+5417:                         "rule": "mcp(kiroku/*)",
+5418:                         "applied": allow_applied
+5419:                     },
+5420:                     "snippet": snippet
+5421:                 })
+5422:             }
+...
+5431:                     "args": ["mcp"],
+5432:                     "env": {
+5433:                         "KIROKU_DATA_DIR": data_dir,
+5434:                         "KIROKU_AGENT_ID": agent_id,
+5435:                         "KIROKU_BRIEF_BUDGET": "16384",
+5436:                     }
+5437:                 });
+5438:                 let mut applied = false;
+5439:                 if apply {
+5440:                     if let Some(p) = path.parent() {
+...
+5443:                     let mut doc: Value = if path.exists() {
+5444:                         serde_json::from_str(&fs::read_to_string(&path)?)?
+5445:                     } else {
+5446:                         json!({"mcpServers": {}})
+5447:                     };
+5448:                     if let Some(servers) = doc.as_object_mut().and_then(|o| {
+5449:                         o.entry("mcpServers")
+5450:                             .or_insert_with(|| json!({}))
+5451:                             .as_object_mut()
+5452:                     }) {
+5453:                         servers.insert("kiroku".into(), snippet.clone());
+5454:                         fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+5455:                         applied = true;
+...
+5457:                 }
+5458:                 json!({
+5459:                     "config_path": path.to_string_lossy(),
+5460:                     "key": "mcpServers.kiroku",
+5461:                     "applied": applied,
+5462:                     "snippet": snippet
+5463:                 })
+5464:             }
+5465:             "opencode" => {
+5466:                 let path = home.join(".config").join("opencode").join("opencode.jsonc");
+...
+5469:                     "command": [bin, "mcp"],
+5470:                     "environment": {
+5471:                         "KIROKU_DATA_DIR": data_dir,
+5472:                         "KIROKU_AGENT_ID": agent_id,
+5473:                         "KIROKU_BRIEF_BUDGET": "16384",
+5474:                     }
+5475:                 });
+5476:                 json!({
+5477:                     "config_path": path.to_string_lossy(),
+5478:                     "key": "mcp.servers.kiroku",
+...
+5484:             "codex" => {
+5485:                 let path = home.join(".codex").join("config.toml");
+5486:                 let toml_snippet = format!(
+5487:                     "[mcp_servers.kiroku]\ncommand = \"{bin}\"\nargs = [\"mcp\"]\n\n[mcp_servers.kiroku.env]\nKIROKU_DATA_DIR = \"{data_dir}\"\nKIROKU_AGENT_ID = \"{agent_id}\"\nKIROKU_BRIEF_BUDGET = \"8192\"\n"
+5488:                 );
+5489:                 json!({
+5490:                     "config_path": path.to_string_lossy(),
+5491:                     "applied": false,
+5492:                     "auto_allow_note": "Use `codex exec` or configure `[approval_policy.granular]` in ~/.codex/config.toml",
+5493:                     "toml_snippet": toml_snippet
+...
+5496:             "grok" => {
+5497:                 let path = home.join(".grok").join("config.toml");
+5498:                 let toml_snippet = format!(
+5499:                     "[mcp_servers.kiroku]\ncommand = \"{bin}\"\nargs = [\"mcp\"]\nenabled = true\n\n[mcp_servers.kiroku.env]\nKIROKU_DATA_DIR = \"{data_dir}\"\nKIROKU_AGENT_ID = \"{agent_id}\"\nKIROKU_BRIEF_BUDGET = \"16384\"\n"
+5500:                 );
+5501:                 json!({
+5502:                     "config_path": path.to_string_lossy(),
+5503:                     "applied": false,
+5504:                     "auto_allow_note": "Pass `--allow \"mcp__kiroku__*\"` for headless `grok -p` sleep runs",
+5505:                     "toml_snippet": toml_snippet
+...
+5521:                     format!("-p {prof_name} ")
+5522:                 };
+5523:                 let cli_cmd = format!(
+5524:                     "hermes {prof_flag}mcp add kiroku --command \"{bin}\" --env KIROKU_DATA_DIR=\"{data_dir}\" KIROKU_AGENT_ID=\"{agent_id}\" KIROKU_BRIEF_BUDGET=\"{budget}\" --args mcp"
+5525:                 );
+5526:                 let yaml_snippet = format!(
+5527:                     "mcp_servers:\n  kiroku:\n    command: \"{bin}\"\n    args:\n      - \"mcp\"\n    env:\n      KIROKU_DATA_DIR: \"{data_dir}\"\n      KIROKU_AGENT_ID: \"{agent_id}\"\n      KIROKU_BRIEF_BUDGET: \"{budget}\"\n"
+5528:                 );
+5529:                 let mut applied = false;
+5530:                 let mut apply_error: Option<String> = None;
+5531:                 let mut requires_explicit_profile = false;
+5532:                 if apply {
+5533:                     if split_use && explicit_prof.is_none() {
+...
+5638:             format!("{p3}- \"mcp\""),
+5639:             format!("{p2}env:"),
+5640:             format!("{p3}KIROKU_DATA_DIR: {}", yaml_double_quote(data_dir)),
+5641:             format!("{p3}KIROKU_AGENT_ID: {}", yaml_double_quote(agent_id)),
+5642:             format!("{p3}KIROKU_BRIEF_BUDGET: \"{}\"", budget),
+5643:             format!("{p2}enabled: true"),
+5644:         ]
+5645:     };
+5646: 
+5647:     if let Some(parent) = config_path.parent() {
+...
+5892:             });
+5893: 
+5894:         let plugin_dir = prof_dir.join("plugins").join("kiroku");
+5895:         let cfg_path = prof_dir.join("kiroku").join("config.json");
+5896: 
+5897:         if apply {
+5898:             fs::create_dir_all(&plugin_dir)?;
+5899:             for (fname, content) in [
+5900:                 ("plugin.yaml", HERMES_PLUGIN_YAML),
+5901:                 ("config_schema.py", HERMES_PLUGIN_CONFIG_SCHEMA_PY),
+...
+5943:                 .or_insert_with(|| json!(5));
+5944: 
+5945:             let tmp_cfg =
+5946:                 cfg_path.with_file_name(format!(".config.json.tmp.{}", std::process::id()));
+5947:             fs::write(
+5948:                 &tmp_cfg,
+5949:                 serde_json::to_string_pretty(&Value::Object(cfg_obj))? + "\n",
+5950:             )?;
+5951:             #[cfg(unix)]
+5952:             {
+...
+6119: 
+6120: fn atomic_write_preserving_mode(path: &Path, bytes: &[u8]) -> Result<()> {
+6121:     // Follow symlinks so atomic rename replaces the symlink target rather than unlinking the
+6122:     // symlink itself (e.g. stowed dotfiles or ~/.claude/settings.json symlinks).
+6123:     let target = if path.exists() {
+6124:         fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
+6125:     } else {
+6126:         path.to_path_buf()
+6127:     };
+6128:     #[cfg(unix)]
+...
+6301:         }
+6302:     }
+6303: 
+6304:     // T3 Code / Antigravity managed provider dirs
+6305:     let agy_root = home.join(".t3/userdata/providers/antigravity");
+6306:     if let Ok(rd) = fs::read_dir(&agy_root) {
+6307:         let mut entries: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
+6308:         entries.sort();
+6309:         for inst in entries {
+6310:             if inst.is_dir() {
+6311:                 push_skill(
+6312:                     "antigravity".to_string(),
+6313:                     inst.join("config/skills/kiroku/SKILL.md"),
+6314:                 );
+6315:             }
+6316:         }
+6317:     }
+6318: 
+...
+6430:         }
+6431:     }
+6432: 
+6433:     // 2. Installed Hermes MemoryProvider plugins (never touches kiroku/config.json; preserves locally customized plugin files unless --force)
+6434:     for (harness, dir) in plugin_dirs {
+6435:         let mut stale_stock_files: Vec<(&str, &str)> = Vec::new();
+6436:         let mut customized_files: Vec<&str> = Vec::new();
+6437:         for (fname, expected) in &plugin_files {
+6438:             let fp = dir.join(fname);
+6439:             let fp_key = fp.to_string_lossy().to_string();
+...
+6578:     // 4. Claude Code native SessionStart[compact] post-compaction re-boot hook
+6579:     // Only auto-install when Claude+Kiroku is configured AND this data_dir already holds a real DB
+6580:     // (never clobber a hook pointing to a different store or carrying custom flags unless --force).
+6581:     let claude_settings = home_dir.join(".claude/settings.json");
+6582:     let claude_has_kiroku = claude_settings.is_file()
+6583:         && (fs::read_to_string(&claude_settings)
+6584:             .ok()
+6585:             .is_some_and(|s| s.to_ascii_lowercase().contains("kiroku"))
+6586:             || home_dir.join(".claude.json").is_file()
+6587:                 && fs::read_to_string(home_dir.join(".claude.json"))
+...
+6783: /// - `grok`: hermetic `HOME`/`GROK_HOME` (all `[compat.*]` disabled, Kiroku-only `config.toml`, isolated `--leader-socket`) + `--tools search_tool,use_tool --permission-mode dontAsk --no-subagents --disable-web-search --no-memory --no-plan --allow mcp__kiroku__*`
+6784: /// - `opencode`: hermetic `HOME`/`XDG_*` + ephemeral `opencode.jsonc` (Kiroku-only MCP + `kiroku-sleep` agent denying `*` and allowing `kiroku_*`) + `opencode run --standalone --auto --archived --agent kiroku-sleep`
+6785: /// - `pi`: hermetic `HOME`/`PI_CODING_AGENT_DIR` (Kiroku-only `mcp.json` with `"exposure": "direct"`, symlinked `auth.json`/`models.json`) + `--no-builtin-tools --no-extensions -e builtin:mcp --no-skills --no-context-files --no-prompt-templates --no-themes --no-session --no-approve --tools mcp__kiroku__*`
+6786: /// - `agy` / `antigravity`: ephemeral `.agents/agents/kiroku-sleep/agent.md` (`mainAgent: true`, `excludeDefaultComponents: true`, `tools: []`, Kiroku-only `mcpServers`) + `agy --no-server --disable-slash-commands --agent kiroku-sleep --settings '{"permissions":{"allow":["mcp(kiroku/*)"]}}'`
+6787: ///
+6788: /// Harnesses without a verified Kiroku-MCP-only CLI restriction (`codex`,
+6789: /// `omp`, `cursor`) require explicit `allow_unrestricted_tools = true` (or
+6790: /// `tool_policy = "autonomous"` / `tool_policy = "read_only"` where supported).
+6791: pub fn sleep_harness_is_mechanically_scoped(harness: &str) -> bool {
+6792:     matches!(
+6793:         harness.trim().to_lowercase().as_str(),
+6794:         "claude" | "hermes" | "grok" | "opencode" | "pi" | "agy" | "antigravity"
+6795:     )
+6796: }
+6797: 
+6798: /// Returns `true` when the harness CLI enforces a verified read-only tool boundary for
+6799: /// `tool_policy = "read_only"`:
+6800: /// - `claude`: `--tools "Read,Grep,Glob[,WebSearch,WebFetch]"` + `dontAsk` + matching `--allowedTools`
+...
+7045:         kiroku_env.insert("KIROKU_DATA_DIR".into(), toml::Value::String(dd.into()));
+7046:     }
+7047:     kiroku_env.insert(
+7048:         "KIROKU_AGENT_ID".into(),
+7049:         toml::Value::String(agent_id.into()),
+7050:     );
+7051:     kiroku_env.insert(
+7052:         "KIROKU_BRIEF_BUDGET".into(),
+7053:         toml::Value::String("16384".into()),
+7054:     );
+...
+7082:     agent_id: &str,
+7083: ) -> Value {
+7084:     let mut out = serde_json::Map::new();
+7085:     out.insert("$schema".into(), json!("https://opencode.ai/config.json"));
+7086: 
+7087:     if let Some(raw) = existing_raw {
+7088:         let cleaned = strip_jsonc_comments_and_trailing_commas(raw);
+7089:         if let Ok(Value::Object(existing)) = serde_json::from_str::<Value>(&cleaned) {
+7090:             for keep in ["model", "small_model", "provider", "providers"] {
+7091:                 if let Some(v) = existing.get(keep) {
+...
+7099:     if let Some(dd) = data_dir {
+7100:         env_map.insert("KIROKU_DATA_DIR".into(), json!(dd));
+7101:     }
+7102:     env_map.insert("KIROKU_AGENT_ID".into(), json!(agent_id));
+7103:     env_map.insert("KIROKU_BRIEF_BUDGET".into(), json!("16384"));
+7104: 
+7105:     out.insert(
+7106:         "mcp".into(),
+7107:         json!({
+7108:             "servers": {
+...
+7132: }
+7133: 
+7134: /// Returns `true` when `p` looks like an ephemeral per-turn harness temp directory
+7135: /// (e.g. Antigravity's `.../antigravity-tmp/.../run-XXXX`) that can be deleted while a
+7136: /// long-lived daemon or background sleep pass is still running.
+7137: fn is_ephemeral_harness_tmpdir(p: &Path) -> bool {
+7138:     p.to_string_lossy().contains("antigravity-tmp")
+7139: }
+7140: 
+7141: /// Resolve a verified, existing temporary directory suitable for child subprocesses,
+7142: /// falling back to `/tmp` (Unix) or `fallback_dir` when `std::env::temp_dir()` is
+7143: /// missing, deleted, or an ephemeral harness temp directory.
+7144: pub fn resolve_verified_temp_dir(fallback_dir: Option<&Path>) -> PathBuf {
+...
+7265: }
+7266: 
+7267: /// Create an ephemeral `0700` hermetic sandbox for `grok` `KirokuOnly` sleep consolidation:
+7268: /// empty `HOME` (blocking `~/.claude/plugins`, `~/.claude/settings.json`, `~/.grok/AGENTS.md`),
+7269: /// isolated `GROK_HOME` with `0600` Kiroku-only `config.toml` + symlinked `auth.json`,
+7270: /// dedicated `--leader-socket`, and empty `work_dir`.
+7271: pub fn prepare_grok_sleep_sandbox(
+7272:     real_home: &Path,
+7273:     kiroku_bin: &str,
+7274:     data_dir: &str,
+...
+7451:     if let Some(dd) = data_dir {
+7452:         env_map.insert("KIROKU_DATA_DIR".into(), json!(dd));
+7453:     }
+7454:     env_map.insert("KIROKU_AGENT_ID".into(), json!(agent_id));
+7455:     env_map.insert("KIROKU_BRIEF_BUDGET".into(), json!("16384"));
+7456:     json!({
+7457:         "mcpServers": {
+7458:             "kiroku": {
+7459:                 "command": command,
+7460:                 "args": args,
+7461:                 "exposure": "direct",
+7462:                 "env": env_map,
+7463:             }
+...
+7468: /// Create an ephemeral `0700` hermetic sandbox for `pi` (`earendil-works/pi`) `KirokuOnly` sleep
+7469: /// consolidation: empty `HOME`, isolated `PI_CODING_AGENT_DIR` with `0600` Kiroku-only `mcp.json`
+7470: /// (`"exposure": "direct"`), symlinked `auth.json` and `models.json` when present (omitting
+7471: /// ambient `settings.json`, extensions, skills, and `AGENTS.md`), and empty `work_dir`.
+7472: pub fn prepare_pi_sleep_sandbox(
+7473:     real_home: &Path,
+7474:     kiroku_bin: &str,
+7475:     data_dir: &str,
+7476:     agent_id: &str,
+7477: ) -> Result<HermeticSleepSandbox> {
+...
+7527:     })
+7528: }
+7529: 
+7530: /// Build an Antigravity CLI (`agy`) custom main-agent definition (`agent.md`) with
+7531: /// `excludeDefaultComponents: true`, `tools: []`, and a Kiroku-only `mcpServers` list.
+7532: /// Because `excludeDefaultComponents: true` strips both built-in tools and the default
+7533: /// `<mcp_servers>` prompt catalog (while executor-level gating rejects every global MCP server
+7534: /// outside `mcpServers`), the body explicitly documents the 11 Kiroku MCP tool names.
+7535: pub fn build_agy_sleep_agent_md(
+7536:     command: &str,
+7537:     args: &[&str],
+7538:     data_dir: Option<&str>,
+7539:     agent_id: &str,
+7540: ) -> String {
+...
+7547:     if let Some(dd) = data_dir {
+7548:         env_lines.push_str(&format!("      KIROKU_DATA_DIR: {}\n", q(dd)));
+7549:     }
+7550:     env_lines.push_str(&format!("      KIROKU_AGENT_ID: {}\n", q(agent_id)));
+7551:     env_lines.push_str("      KIROKU_BRIEF_BUDGET: \"8192\"\n");
+7552: 
+7553:     format!(
+7554:         "---\n\
+7555:          name: kiroku-sleep\n\
+7556:          description: Kiroku unattended sleep consolidation (strictly Kiroku MCP tools only)\n\
+...
+7558:          subagent: false\n\
+7559:          excludeDefaultComponents: true\n\
+7560:          tools: []\n\
+7561:          mcpServers:\n\
+7562:          \x20 - name: kiroku\n\
+7563:          \x20   command: {cmd}\n\
+7564:          \x20   args: {args_yaml}\n\
+7565:          \x20   env:\n\
+7566:          {env_lines}\
+7567:          ---\n\
+...
+7584:     )
+7585: }
+7586: 
+7587: /// Create an ephemeral `0700` hermetic workspace sandbox for `agy` / `antigravity` `KirokuOnly`
+7588: /// sleep consolidation containing ONLY `.agents/agents/kiroku-sleep/agent.md` (`0600`).
+7589: /// Keeps real `HOME` intact so Antigravity auth works while `excludeDefaultComponents: true`,
+7590: /// `tools: []`, and `mcpServers: [kiroku]` strip built-in tools, ambient rules, and global MCPs.
+7591: pub fn prepare_agy_sleep_sandbox(
+7592:     kiroku_bin: &str,
+7593:     data_dir: &str,
+7594:     agent_id: &str,
+7595: ) -> Result<HermeticSleepSandbox> {
+7596:     let td = create_sleep_sandbox_tempdir(data_dir, "kiroku-agy-sleep-", false)?;
+...
+7642:         "pi" => Ok(Some(prepare_pi_sleep_sandbox(
+7643:             &real_home, kiroku_bin, data_dir, agent_id,
+7644:         )?)),
+7645:         "agy" | "antigravity" => Ok(Some(prepare_agy_sleep_sandbox(
+7646:             kiroku_bin, data_dir, agent_id,
+7647:         )?)),
+7648:         _ => Ok(None),
+7649:     }
+7650: }
+7651: 
+...
+7659:     if let Some(dd) = data_dir {
+7660:         env_map.insert("KIROKU_DATA_DIR".into(), json!(dd));
+7661:     }
+7662:     env_map.insert("KIROKU_AGENT_ID".into(), json!(agent_id));
+7663:     env_map.insert("KIROKU_BRIEF_BUDGET".into(), json!("16384"));
+7664:     json!({
+7665:         "mcpServers": {
+7666:             "kiroku": {
+7667:                 "command": command,
+7668:                 "args": args,
+7669:                 "env": env_map,
+7670:             }
+7671:         }
+...
+7690:     let m = model.map(str::trim).filter(|s| !s.is_empty());
+7691:     let mut args: Vec<String> = Vec::new();
+7692:     let program = match h.as_str() {
+7693:         "agy" | "antigravity" => {
+7694:             if let Some(mv) = m {
+7695:                 args.push("--model".into());
+7696:                 args.push(mv.into());
+7697:             }
+7698:             match policy {
+7699:                 SleepToolPolicy::KirokuOnly => {
+7700:                     // Embedded isolated language server + ephemeral workspace custom agent
+7701:                     // (`.agents/agents/kiroku-sleep/agent.md` with `excludeDefaultComponents: true`,
+7702:                     // `tools: []`, and Kiroku-only `mcpServers`) strips all built-in tools,
+7703:                     // ambient AGENTS.md/GEMINI.md rules, and global MCP servers.
+7704:                     args.push("--no-server".into());
+7705:                     args.push("--disable-slash-commands".into());
+7706:                     args.push("--agent".into());
+7707:                     args.push("kiroku-sleep".into());
+7708:                     args.push("--settings".into());
+...
+8472:     let preview_args = |harness_name: &str, cmd_args: &[String]| -> Option<Value> {
+8473:         if matches!(
+8474:             harness_name.trim().to_lowercase().as_str(),
+8475:             "hermes" | "codex" | "claude" | "grok" | "opencode" | "pi" | "agy" | "antigravity"
+8476:         ) {
+8477:             Some(json!(
+8478:                 cmd_args
+8479:                     .iter()
+8480:                     .take(cmd_args.len().saturating_sub(1))
+8481:                     .cloned()
+...
+8608:         let agent_timeout = entry.effective_timeout_secs(config.sleep.timeout_secs);
+8609:         let envs = [
+8610:             ("KIROKU_DATA_DIR", data_dir_str.as_str()),
+8611:             ("KIROKU_AGENT_ID", ag.as_str()),
+8612:         ];
+8613: 
+8614:         if use_two_pass {
+8615:             let p1_prompt = ChronicleStore::render_reflection_prompt(&pend);
+8616:             let p2_prompt = ChronicleStore::render_sleep_activity_prompt(
+8617:                 &ag,
+...
+9199:             PROMPT_SENTINEL,
+9200:         )?;
+9201: 
+9202:         let mut sh_parts = vec![format!("KIROKU_AGENT_ID={ag_sh}"), sh_single_quote(&prog)];
+9203:         let mut ps_parts = vec!["&".to_string(), ps_single_quote(&prog)];
+9204:         let mut ps_pre_lines: Vec<String> = Vec::new();
+9205:         let mut skip_next_ps = false;
+9206:         for (i, a) in args.iter().enumerate() {
+9207:             if a == PROMPT_SENTINEL {
+9208:                 sh_parts.push("\"$PROMPT\"".to_string());
+...
+9309:                  \x20   (cd \"$PI_TMP/work\" && env -u PI_CONFIG_DIR -u PI_MCP_CONFIG -u PI_SETTINGS_PATH HOME=\"$PI_TMP/home\" PI_CODING_AGENT_DIR=\"$PI_TMP/pi_agent\" {cmd_line}) || true\n\
+9310:                  \x20   rm -rf \"$PI_TMP\""
+9311:             )
+9312:         } else if (h_norm == "agy" || h_norm == "antigravity")
+9313:             && policy == SleepToolPolicy::KirokuOnly
+9314:         {
+9315:             let agy_md = build_agy_sleep_agent_md(
+9316:                 "docker",
+9317:                 &["exec", "-i", container_name, "kiroku", "mcp"],
+9318:                 None,
+...
+9390:                  \x20     try {{ $env:HOME = $fakeHome; $env:USERPROFILE = $fakeHome; $env:PI_CODING_AGENT_DIR = $piAgent; Push-Location $workDir; {cmd_line} }} finally {{ Pop-Location; $env:HOME = $prevHome; $env:USERPROFILE = $prevUp; $env:PI_CODING_AGENT_DIR = $prevPi; foreach ($k in $savedPi.Keys) {{ if ($null -ne $savedPi[$k]) {{ Set-Item -Path ('Env:' + $k) -Value $savedPi[$k] }} else {{ Remove-Item -Path ('Env:' + $k) -ErrorAction SilentlyContinue }} }} }}\n\
+9391:                  \x20   }} finally {{ Remove-Item -Recurse -Force $piTmp -ErrorAction SilentlyContinue }}"
+9392:             )
+9393:         } else if (h_norm == "agy" || h_norm == "antigravity")
+9394:             && policy == SleepToolPolicy::KirokuOnly
+9395:         {
+9396:             let agy_md = build_agy_sleep_agent_md(
+9397:                 "docker",
+9398:                 &["exec", "-i", container_name, "kiroku", "mcp"],
+9399:                 None,
+...
+9405:             format!(
+9406:                 "$agyTmp = Join-Path ([System.IO.Path]::GetTempPath()) ('kiroku-agy-sleep-' + [System.Guid]::NewGuid().ToString('N'))\n\
+9407:                  \x20   try {{\n\
+9408:                  \x20     $workDir = Join-Path $agyTmp 'work'; $agentDir = Join-Path (Join-Path (Join-Path $workDir '.agents') 'agents') 'kiroku-sleep'; $agySettings = Join-Path $agyTmp 'settings.json'\n\
+9409:                  \x20     New-Item -ItemType Directory -Force -Path $agentDir | Out-Null\n\
+9410:                  \x20     [System.IO.File]::WriteAllText((Join-Path $agentDir 'agent.md'), {md_ps}, [System.Text.UTF8Encoding]::new($false))\n\
+9411:                  \x20     [System.IO.File]::WriteAllText($agySettings, {settings_ps}, [System.Text.UTF8Encoding]::new($false))\n\
+9412:                  \x20     Push-Location $workDir; try {{ {cmd_line} }} finally {{ Pop-Location }}\n\
+9413:                  \x20   }} finally {{ Remove-Item -Recurse -Force $agyTmp -ErrorAction SilentlyContinue }}"
+9414:             )
+...
+9436:              \x20 $prompt = (& docker exec {c_ps} kiroku pending --agent {ag_ps} --idle-mins {idle_mins} --emit-prompt) -join \"`n\"\n\
+9437:              \x20 if ($prompt.Trim().Length -gt 0) {{\n\
+9438:              \x20   $prompt = $prompt -replace '(\\\\*)\\\"', '$1$1\\\"'\n\
+9439:              \x20   $env:KIROKU_AGENT_ID = {ag_ps}\n\
+9440:              \x20   {ps_invoke}\n\
+9441:              \x20 }}\n\
+9442:              }}"
+9443:         );
+9444: 
+9445:         sh_blocks.push(sh_one_liner.clone());
+...
+10023:         "cursor",
+10024:         "pi",
+10025:         "omp",
+10026:         "antigravity",
+10027:     ];
+10028:     // Key: (raw_model_name, resolved_lineage) -> (turns, sessions, workspaces).
+10029:     // Workspaces are keyed by comparison key (Windows paths compare
+10030:     // case-insensitively) and keep the first-seen spelling for display.
+10031:     let mut by_model: BTreeMap<
+10032:         (String, String),

@@ -1,0 +1,14 @@
+{
+  "bytes": 485,
+  "content": "desk-door blake3:6630641034c2ec8f97dc34347b1f6c9cf9a5d517d6f4caa55fc1c765c6a13aaa\nstreaming surface on 127.0.0.1:8742 session_id=ruan-t33-2026-12-22-stream (plain-loopback, not tls: frames are signed but the channel is not encrypted; signed frames; ttl 30000ms)\nTLS desk on 0.0.0.0:8842 session_id=ruan-t33-2026-12-22-stream (encrypted; signed frames; a peer with no family certificate is refused by name)\nstream-idle: no peer connected inside 30000ms; the desk is waiting and says so\n",
+  "digest": "blake3:defd965f5256e249f74e33ba2a9f8f2d6d3148ce2be5dcfec25185c1cb957c5a",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 4,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\servers\\desk-stream.log",
+  "refusal": null,
+  "returned_bytes": 485,
+  "ticket": "T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 485,
+  "truncated": false
+}

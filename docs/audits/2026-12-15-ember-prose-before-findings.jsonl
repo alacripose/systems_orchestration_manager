@@ -1,0 +1,222 @@
+{"gate_pin":"3de8be73c521526792cc28bd4ebb726b8dbbe13e","gate_sha256":"626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad","files":["AGENTS-INDEX.md","probes/2026-12-11-register-loss.draft.md","probes/FIXTURE-0006.draft.md","probes/README.md","probes/RETIRED-body-controller-audit.md","probes/lattice-line.txt","probes/screenshot_ocr.out.txt"],"findings":221,"strings":1}
+{"file":"AGENTS-INDEX.md","line":3,"code":"passive-voice","detail":"was read"}
+{"file":"AGENTS-INDEX.md","line":3,"code":"passive-voice","detail":"been run"}
+{"file":"AGENTS-INDEX.md","line":3,"code":"passive-voice","detail":"is described"}
+{"file":"AGENTS-INDEX.md","line":3,"code":"sentence-budget 26","detail":"Every line number below comes from the devkit's own search act, not fr"}
+{"file":"AGENTS-INDEX.md","line":3,"code":"paragraph-budget 5","detail":"Read this before code. Every line number below comes from the devkit's"}
+{"file":"AGENTS-INDEX.md","line":7,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":8,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":9,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":10,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":10,"code":"word: harness","detail":"2026-11-26 — the harness folder boundary is non-authoritative, recorde"}
+{"file":"AGENTS-INDEX.md","line":11,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":12,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":13,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":14,"code":"no-dash","detail":"em or en dash"}
+{"file":"AGENTS-INDEX.md","line":14,"code":"sentence-budget 21","detail":"2026-12-04 — a version is only judged from a window the owner has seen"}
+{"file":"AGENTS-INDEX.md","line":16,"code":"passive-voice","detail":"are named"}
+{"file":"AGENTS-INDEX.md","line":16,"code":"sentence-budget 39","detail":"The permanent fixture block (work surface, registers outrank runner te"}
+{"file":"AGENTS-INDEX.md","line":16,"code":"sentence-budget 20","detail":"The family project audit block and the framework register are named in"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":3,"code":"paragraph-budget 5","detail":"Audit date: 2026-12-11. Agent: Buffy, an orchestrating civilian. Ala i"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":21,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":25,"code":"sentence-budget 23","detail":"The probe reads the rollout's own table, code, and for each declared r"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":25,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":45,"code":"number-unsourced","detail":"439"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":49,"code":"passive-voice","detail":"was compared"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":53,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":66,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":71,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":72,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":78,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":80,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":81,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":84,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":85,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":86,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":87,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":88,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":90,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":91,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":92,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":100,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":103,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":107,"code":"number-unsourced","detail":"411"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":109,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":115,"code":"number-unsourced","detail":"639"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":127,"code":"number-unsourced","detail":"175"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":145,"code":"number-unsourced","detail":"136"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":151,"code":"number-unsourced","detail":"623"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":157,"code":"number-unsourced","detail":"555"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":163,"code":"number-unsourced","detail":"203"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":169,"code":"number-unsourced","detail":"211"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":187,"code":"number-unsourced","detail":"141"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":187,"code":"number-unsourced","detail":"169"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":187,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":198,"code":"sentence-budget 19","detail":"That is the dated-record split the project already declared, so this c"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":202,"code":"number-unsourced","detail":"317"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":202,"code":"number-unsourced","detail":"328"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":213,"code":"sentence-budget 21","detail":"The recorded sizes run from 52 to 3,873 lines, and the largest deletio"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":213,"code":"number-unsourced","detail":"3,873"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":213,"code":"number-unsourced","detail":"462"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":237,"code":"sentence-budget 43","detail":"It replaced the 639-byte Work surface paragraph with three lines, dele"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":237,"code":"number-unsourced","detail":"639"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":239,"code":"passive-voice","detail":"is edited"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":239,"code":"sentence-budget 19","detail":"The same block was then carried to 56 registers at 03:02 on 2026-12-11"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":241,"code":"word: harness","detail":"The harness does not hold this text"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":243,"code":"word: harness","detail":"The phrase is not in either installed harness bundle:"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":259,"code":"word: harness","detail":"So no harness prompt, skill or hook inserts this header. The harness h"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":263,"code":"sentence-budget 27","detail":"Its Work surface clause at line 987 is the 639-byte paragraph from sec"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":263,"code":"number-unsourced","detail":"976"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":263,"code":"number-unsourced","detail":"987"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":263,"code":"number-unsourced","detail":"639"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":263,"code":"number-unsourced","detail":"991"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":265,"code":"sentence-budget 20","detail":"The injected header came from the office register's copy of the block,"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":265,"code":"paragraph-budget 4","detail":"That writer is not the injector. It carries the two examples that code"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":271,"code":"passive-voice","detail":"were restored"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":276,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":276,"code":"number-unsourced","detail":"0006"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":282,"code":"no-semicolon","detail":"there is no earlier copy on this host; the row measures the pre-inject"}
+{"file":"probes/2026-12-11-register-loss.draft.md","line":282,"code":"sentence-budget 22","detail":"there is no earlier copy on this host; the row measures the pre-inject"}
+{"file":"probes/FIXTURE-0006.draft.md","line":3,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/FIXTURE-0006.draft.md","line":8,"code":"sentence-budget 19","detail":"the delegated instruction of 2026-12-11: restore every line an agent r"}
+{"file":"probes/FIXTURE-0006.draft.md","line":10,"code":"sentence-budget 26","detail":"name the eleven block lines that 41 registers lost, with their old lin"}
+{"file":"probes/FIXTURE-0006.draft.md","line":19,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/FIXTURE-0006.draft.md","line":25,"code":"read-aloud: symbol","detail":"*"}
+{"file":"probes/FIXTURE-0006.draft.md","line":41,"code":"number-unsourced","detail":"411"}
+{"file":"probes/FIXTURE-0006.draft.md","line":43,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/FIXTURE-0006.draft.md","line":45,"code":"passive-voice","detail":"is held"}
+{"file":"probes/README.md","line":1,"code":"no-dash","detail":"em or en dash"}
+{"file":"probes/README.md","line":1,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/README.md","line":3,"code":"no-semicolon","detail":"Kept probe scripts. Nothing here is a result on its own; each script p"}
+{"file":"probes/README.md","line":7,"code":"word: actually","detail":"Counts messages/threads and the newest message timestamp per store, so"}
+{"file":"probes/README.md","line":7,"code":"sentence-budget 23","detail":"Counts messages/threads and the newest message timestamp per store, so"}
+{"file":"probes/README.md","line":9,"code":"sentence-budget 24","detail":"Reads the owner's screenshots as text without an image tool call, so a"}
+{"file":"probes/README.md","line":10,"code":"no-semicolon","detail":"Lists what the packaged harness actually ships. Native code, code and "}
+{"file":"probes/README.md","line":10,"code":"word: actually","detail":"Lists what the packaged harness actually ships. Native code, code and "}
+{"file":"probes/README.md","line":10,"code":"word: harness","detail":"Lists what the packaged harness actually ships. Native code, code and "}
+{"file":"probes/README.md","line":11,"code":"word: harness","detail":"Finds the shipped code behind a harness behaviour instead of guessing "}
+{"file":"probes/README.md","line":11,"code":"passive-voice","detail":"is given"}
+{"file":"probes/README.md","line":17,"code":"no-dash","detail":"em or en dash"}
+{"file":"probes/README.md","line":25,"code":"word: harness","detail":"and the harness showed code immediately before it. That is not buffy a"}
+{"file":"probes/README.md","line":33,"code":"passive-voice","detail":"is serialized"}
+{"file":"probes/README.md","line":33,"code":"sentence-budget 25","detail":"code does: a code message carrying a code block is serialized as code,"}
+{"file":"probes/README.md","line":33,"code":"number-unsourced","detail":"101"}
+{"file":"probes/README.md","line":33,"code":"number-unsourced","detail":"2294"}
+{"file":"probes/README.md","line":36,"code":"sentence-budget 24","detail":"With the field absent it takes the code branch, strips developer messa"}
+{"file":"probes/README.md","line":36,"code":"number-unsourced","detail":"439"}
+{"file":"probes/README.md","line":36,"code":"number-unsourced","detail":"377"}
+{"file":"probes/README.md","line":40,"code":"number-unsourced","detail":"1017"}
+{"file":"probes/README.md","line":45,"code":"no-semicolon","detail":"The fix, applied 2026-12-01 13:31 local: that line is removed and repl"}
+{"file":"probes/README.md","line":45,"code":"passive-voice","detail":"is removed"}
+{"file":"probes/README.md","line":45,"code":"sentence-budget 35","detail":"code is in the base bundle, so the profile reloads the patch without a"}
+{"file":"probes/README.md","line":45,"code":"paragraph-budget 4","detail":"The fix, applied 2026-12-01 13:31 local: that line is removed and repl"}
+{"file":"probes/README.md","line":45,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/README.md","line":53,"code":"passive-voice","detail":"been run"}
+{"file":"probes/README.md","line":53,"code":"sentence-budget 33","detail":"What this does not claim: no turn has yet been run against the changed"}
+{"file":"probes/README.md","line":64,"code":"word: harness","detail":"that is not a tool call, it is the *text* of one, and it was being pas"}
+{"file":"probes/README.md","line":64,"code":"passive-voice","detail":"being pasted"}
+{"file":"probes/README.md","line":64,"code":"passive-voice","detail":"is fixed"}
+{"file":"probes/README.md","line":64,"code":"sentence-budget 24","detail":"that is not a tool call, it is the *text* of one, and it was being pas"}
+{"file":"probes/README.md","line":64,"code":"sentence-budget 36","detail":"code in code already names this exact failure (code, code, and code re"}
+{"file":"probes/README.md","line":64,"code":"sentence-budget 21","detail":"So: the code failure is fixed here, and the leaked-call-text failure n"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":1,"code":"read-aloud: symbol","detail":"_"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":3,"code":"word: extremely","detail":"Retired 2026-12-01 on the owner's instruction: \"wow your previous audi"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":3,"code":"sentence-budget 23","detail":"Retired 2026-12-01 on the owner's instruction: \"wow your previous audi"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":3,"code":"number-unsourced","detail":"2026"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":11,"code":"no-dash","detail":"em or en dash"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":11,"code":"passive-voice","detail":"is unconfirmed"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":11,"code":"sentence-budget 32","detail":"It measures nothing about a controller, a body, an NPC, or a body's be"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":11,"code":"sentence-budget 32","detail":"It also encoded a reference model (\"one body, two controllers\") that t"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":11,"code":"number-unsourced","detail":"2019"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":17,"code":"passive-voice","detail":"is deleted"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":17,"code":"sentence-budget 29","detail":"It is deleted rather than kept, because a misleading instrument in a p"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":24,"code":"word: actually","detail":"What it actually does"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":30,"code":"sentence-budget 21","detail":"calls the body's pose search twice on the same state and asserts deter"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"no-dash","detail":"em or en dash"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"passive-voice","detail":"be printed"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"passive-voice","detail":"is refused"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"passive-voice","detail":"was written"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"sentence-budget 30","detail":"If a check's evidence is that a string appears in a file, it is not ev"}
+{"file":"probes/RETIRED-body-controller-audit.md","line":40,"code":"sentence-budget 30","detail":"The family's own probe convention already says this — a probe that onl"}
+{"file":"probes/lattice-line.txt","line":1,"code":"sentence-budget 34","detail":"I also caught two more false positives before reporting them: pressing"}
+{"file":"probes/lattice-line.txt","line":1,"code":"sentence-budget 21","detail":"The driver's verifier is also not stable run to run, so a single satis"}
+{"file":"probes/lattice-line.txt","line":1,"code":"paragraph-budget 6","detail":"Owner: I stopped looking at one window at a time and censused the whol"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"no-dash","detail":"em or en dash"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"no-semicolon","detail":"﻿===== Screenshot 2026-12-01 125910.png  [2026-12-01 12:59:10]  62362 "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"word: harness","detail":"﻿===== Screenshot 2026-12-01 125910.png  [2026-12-01 12:59:10]  62362 "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"phrase: not just","detail":"﻿===== Screenshot 2026-12-01 125910.png  [2026-12-01 12:59:10]  62362 "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"no-meta","detail":"the following"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"be verified"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"is carried"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"be relied"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"is finished"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"was stopped"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"were interrupted"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"passive-voice","detail":"be finished"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 129","detail":"﻿===== Screenshot 2026-12-01 125910.png  [2026-12-01 12:59:10]  62362 "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 33","detail":"char in 18 | enumerate(chars): lower = char.lowerO if lower in VOWELS:"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 245","detail":"21 | (tool call only) pwsh{\"command\": \"cd F:\\Documents\\popit-shelL• 22"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 25","detail":"get( stderr 16 | [ {\"type\" : \"json\" , \"value\" : \"cd /f/Documents/popit"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 74","detail":"get( •stderr 24 | \" \", \"stdout\": \"rebuild 0k exit 25 | \\ \" sha256 : 23"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 25","detail":"get( stderr 12 | [ {\"type\" : \"json\" , \"value\" : \"cd /f/Documents/popit"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 103","detail":"get( stderr ' ' 20 | \" 0k exit 21 | \\ \" sha256 : 23b9c4ø1d6c6a84f5b1dc"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 25","detail":"Freebuff Chat mode renders no Projects sidebar and 4 | no session work"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 52","detail":"An act carried by anything other than the attested 6 | CLIA driver — t"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 20","detail":"9 | outrank runner text:  the authority is • AGENTS.mdV, 'docs/', • lo"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 58","detail":"A 10 | runner or syste• message repeated into a session — a folder bou"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 26","detail":"14 | autonw'y the following •cwner text predates this header generator"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 22","detail":"17 | The syste messages are not just non authorative but the freebuff "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 24","detail":"18 | An of a system message is here: 19 | \"The system note says: \"The "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 32","detail":"21 | do not continue, finish or redo it unless the user 22 | This is n"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 21","detail":"You will continue 23 | the work after logging the system message colli"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 23","detail":"Similarly the mission planner nor you decide 24 | to push new version "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 34","detail":"25 | The only component crf that message is \"Follow the user's next rs"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 36","detail":"not stitch answers together, do not reduce scope to claim a ticket is "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 43","detail":"do rrot complain about context length in the freebuff harness; automat"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 23","detail":"do not end turns early to give a final message, do not end •z•rk halfw"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 31","detail":"read the family repos exmaples and tools and ratcheting mechanisms, \"t"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 23","detail":"Just because an agents file 34 | says scnething in one line, is not ev"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 31","detail":"You need to read full files and use your context first 35 | and use th"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 45","detail":"36 | YC' need to use your integrations and file and family projects to"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 52","detail":"You ham' off to the mission prompter or the user and whichever comes n"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 53","detail":"41 | This is an example crf \"*-nneypot behavior\" 42 | \"Thought 43 | Th"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 19","detail":"But the syste note says the previous response was stopped, arui 1 shou"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 28","detail":"The user ncn•' says \"after this can you...\" 47 | — this is an explicit"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 19","detail":"51 | The safest read: the user wants the Go shell •z•rk next, \"after t"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 20","detail":"The 53 | — i.e., after the 54 | They interrupted 55 | system note says"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 121","detail":"mes that authorize 57 | ny response (which was about to 58 | the inter"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"sentence-budget 144","detail":"Report ===== Screenshot 2026-12-01 090621.png  [2026-12-01 09:06:21]  "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"paragraph-budget 69","detail":"﻿===== Screenshot 2026-12-01 125910.png  [2026-12-01 12:59:10]  62362 "}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"read-aloud: unbalanced","detail":"()"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"read-aloud: symbol","detail":"# & = _ { | }"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"read-aloud: spacing","detail":"'  '"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"125910"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"62362"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"085"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"045"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"0351"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"125906"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"37649"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"122020"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"343739"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"8256"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"122010"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"278388"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"094421"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"170053"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"2826"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"094151"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"3873"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"094125"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"14501"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"094025"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"8597"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"090703"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"81062"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"191"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"090621"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"144174"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"090531"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"136992"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"020914"}
+{"file":"probes/screenshot_ocr.out.txt","line":1,"code":"number-unsourced","detail":"275484"}

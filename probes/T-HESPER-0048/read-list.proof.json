@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\probes\\T-HESPER-0048\\read-list.json|blake3:5ca063174d5a7447b2628ef6e302f4f6fa2a910a9366c399eaceaeadb3281281|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "917141834b45a4108006007e6b268ff0661880730674641e3d5550f71741faf0",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8aa35e5bb3c27ed4477d08b4c7d70d9820c2bde81ebf0142a511970adec853db99f938b952229387af4673fc1b955387ab393c592ded0b18c62c4e5fae3a750e",
+    "292e9c2e5c2dbb3c8449aaa89a4777fadc146d94095de5ec73dd961fa729231dff77b400d160feefc7f90e4e08cd369ba7dedbc25365a03d78ce345fe1d9e507"
+  ]
+}

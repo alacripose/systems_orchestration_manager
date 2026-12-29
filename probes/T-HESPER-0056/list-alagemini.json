@@ -1,0 +1,25 @@
+{
+  "count": 3,
+  "digest": "blake3:44688c8cb522d273b2238b2f650801f6c5be59698e190b198d00418abd6a3329",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "antigravity"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "antigravity-ide"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "config"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\.gemini",
+  "refusal": null,
+  "ticket": "T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}

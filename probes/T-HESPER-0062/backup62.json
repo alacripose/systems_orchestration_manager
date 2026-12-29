@@ -1,0 +1,9 @@
+{
+  "source": "C:/Users/ala/.gemini/config/mcp_config.json",
+  "backup": "probes/T-HESPER-0062/backup/mcp_config.pre",
+  "backup_bytes": 0,
+  "backup_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "backup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_hex": "",
+  "pre_change_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+}

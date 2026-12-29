@@ -1,0 +1,33 @@
+{
+  "method": "lane node spawnSync of exact installed kiroku.exe (absolute path from live settings) with init args and config env; FTS-only --skip-model --no-watcher --user-aliases user,hesper",
+  "exe": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+  "args": [
+    "init",
+    "--data-dir",
+    "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+    "--skip-model",
+    "--no-watcher",
+    "--user-aliases",
+    "user,hesper"
+  ],
+  "env_values_from_settings": {
+    "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+    "KIROKU_AGENT_ID": "hesper",
+    "KIROKU_BRIEF_BUDGET": "8192"
+  },
+  "isolation_env": {
+    "HOME": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+    "USERPROFILE": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+    "LOCALAPPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Local",
+    "APPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Roaming",
+    "TMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+    "TEMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+    "TMPDIR": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch"
+  },
+  "started_utc": "2026-12-26T13:19:50.142Z",
+  "finished_utc": "2026-12-26T13:19:50.712Z",
+  "exit": 0,
+  "signal": null,
+  "stdout": "{\n  \"config_created\": true,\n  \"config_embedder_updated\": false,\n  \"config_toml\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live\\\\config.toml\",\n  \"config_upgraded_to_onnx\": false,\n  \"daemon_stopped_for_reload\": false,\n  \"data_dir\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live\",\n  \"db_path\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live\\\\kiroku.db\",\n  \"downloaded_model_files\": [],\n  \"embed_backend\": \"none\",\n  \"embed_dims\": null,\n  \"embed_model\": \"BAAI/bge-base-en-v1.5\",\n  \"embed_preset\": \"none\",\n  \"embedded_existing_rows\": 0,\n  \"initialized\": true,\n  \"mode\": \"fts_only (run `kiroku init` without --skip-model for hybrid semantic search)\",\n  \"next_steps\": [\n    \"Run `kiroku doctor` to verify installation & hardware headroom\",\n    \"Run `kiroku install-mcp` to generate or apply MCP configs for your coding harnesses\",\n    \"Optional: run `kiroku backfill-prepare` to let your agents ingest their past session history\"\n  ],\n  \"onnx_ready\": false,\n  \"ort_library\": \"skipped\",\n  \"user_aliases\": [\n    \"user\",\n    \"hesper\"\n  ],\n  \"warning\": null\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,6 @@
+{
+  "addon_content": "C:\\Users\\ala\\Downloads\\Reduced_CSDK_13\\content\\citadel_addons\\haze_tail",
+  "admitted": false,
+  "refused": "clip-joint-list-differs",
+  "detail": "clips carry [107] joints against a 131-joint skeleton (e.g. ability_bullet_flurry.dmx); the client binds a clip by index, so the pose is wrong and the tail drops"
+}

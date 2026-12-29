@@ -1,0 +1,10 @@
+{
+  "door_digest": "blake3:f085065f25079a3d2edfc07a9c59e0e0d6b81a73894b9fd531e7fb0aa2556553",
+  "held": true,
+  "name": "devkit-example",
+  "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+  "refusal": null,
+  "route": "version",
+  "source_digest": "blake3:5c27e136b418eb4ab5ab21bb5cd03aa66578cb0a62736c76ed54462c03429edf",
+  "version": "0.1.0"
+}

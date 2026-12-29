@@ -1,0 +1,272 @@
+// hesper-posix-port: T-HESPER-0039 Blood port of popit-shell posix_port.py
+// unavailable(module, *, binary=False) -> the named refusal shape a host
+// without a WSL transport returns: args [module], returncode 1, stdout empty
+// (bytes when binary is true, text when false), stderr
+// "<module>: wsl-transport-is-the-windows-client".
+// popit-shell is read-only for this slice.
+
+namespace hesper_posix_port
+
+fn as_bytes(s: str) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    b.push_str(s)
+    b.into_vec()
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn valid_utf8(data: [u8]) -> bool {
+    let n = data.len()
+    let i: u64 = 0
+    while i < n {
+        let b = data[i]
+        if b < 0x80 {
+            i += 1
+            continue
+        }
+        if b >= 0xC2 && b <= 0xDF {
+            if i + 1 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            if c1 < 0x80 || c1 > 0xBF {
+                return false
+            }
+            i += 2
+            continue
+        }
+        if b == 0xE0 {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0xA0 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if (b >= 0xE1 && b <= 0xEC) || (b >= 0xEE && b <= 0xEF) {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xED {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0x9F || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xF0 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x90 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b >= 0xF1 && b <= 0xF3 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b == 0xF4 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0x8F || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        return false
+    }
+    true
+}
+
+fn stderr_bytes(module: [u8]) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    for i in 0..module.len() {
+        out.push(module[i])
+    }
+    let suffix = as_bytes(": wsl-transport-is-the-windows-client")
+    for i in 0..suffix.len() {
+        out.push(suffix[i])
+    }
+    out
+}
+
+struct HexResult {
+    ok: bool
+    bytes: Vec<u8>
+    detail: str
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 {
+        return c - 48
+    }
+    if c >= 97 && c <= 102 {
+        return c - 97 + 10
+    }
+    if c >= 65 && c <= 70 {
+        return c - 65 + 10
+    }
+    255
+}
+
+fn hex_bytes(text: str) -> HexResult {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return HexResult { ok: false, bytes: out, detail: "odd hex length" }
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi == 255 || lo == 255 {
+            return HexResult { ok: false, bytes: out, detail: "bad hex digit" }
+        }
+        out.push(hi * 16 + lo)
+    }
+    HexResult { ok: true, bytes: out, detail: "" }
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 124 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-posix-port <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let invalid_hex = hex_text(as_bytes("invalid utf-8 input"))
+    let out = ""
+    for line in lines {
+        if line.len() == 0 {
+            continue
+        }
+        let parts = split_row(line)
+        let label = parts[0].clone()
+        let op = ""
+        if parts.len() > 1 {
+            op = parts[1].clone()
+        }
+        if op == "" {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 1\n")
+            continue
+        }
+        if parts.len() <= 2 {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 2\n")
+            continue
+        }
+        if op != "unavailable" {
+            out.push("row ${label} refused op ${op} code malformed-input detail unknown op ${op}\n")
+            continue
+        }
+        let h = hex_bytes(parts[2].clone())
+        if !h.ok {
+            out.push("row ${label} refused op ${op} code malformed-input detail ${h.detail}\n")
+            continue
+        }
+        if !valid_utf8(h.bytes) {
+            out.push("row ${label} refused op ${op} code invalid-utf8 message ${invalid_hex}\n")
+            continue
+        }
+        if parts.len() <= 3 {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 3\n")
+            continue
+        }
+        let flag = parts[3].clone()
+        if flag != "0" && flag != "1" {
+            out.push("row ${label} refused op ${op} code malformed-input detail invalid binary flag ${flag}\n")
+            continue
+        }
+        let kind = "text"
+        if flag == "1" {
+            kind = "bytes"
+        }
+        let err = stderr_bytes(h.bytes)
+        out.push("row ${label} ok unavailable rc 1 args 1 stdout-kind ${kind} stdout-bytes 0 stderr ${hex_text(err)}\n")
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

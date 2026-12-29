@@ -1,0 +1,10 @@
+{
+  "bytes": 116,
+  "content": "{\n  \"id\":  \"outside-of-project\",\n  \"name\":  \"Outside of Project\",\n  \"updatedAt\":  \"2026-08-09T23:25:38.209320100Z\"\n}",
+  "digest": "blake3:81ef44595441ae041e07f4a001faecb29b4e3073be5cc6c57146321db9e04332",
+  "held": true,
+  "lines": 5,
+  "path": "C:\\Users\\ala\\.gemini\\config\\projects\\outside-of-project.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}

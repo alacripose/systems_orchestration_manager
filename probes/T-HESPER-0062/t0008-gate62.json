@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 38,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "**Ticket:** final digest code, 14554 B; opening code, 5,913 B. Branch "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "14554"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "5,913"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "**Live config:** read through door before change: 0 B, digest code. Ke"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "sentence-budget 24",
+      "text": "Wrote valid JSON one-key code block: command installed kiroku binary, "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0062"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "8192"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "378"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 7,
+      "rule": "no-semicolon",
+      "text": "**Rollback and final state:** restored 0-byte backup through door, rea"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 7,
+      "rule": "sentence-budget 33",
+      "text": "**Rollback and final state:** restored 0-byte backup through door, rea"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 7,
+      "rule": "sentence-budget 23",
+      "text": "Switch on when code present, off when absent; Antigravity App, IDE and"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 7,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 7,
+      "rule": "number-unsourced",
+      "text": "378"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "**Not proved:** no Antigravity session was started or restarted, so li"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 8,
+      "rule": "passive-voice",
+      "text": "was started"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 8,
+      "rule": "passive-voice",
+      "text": "are stated"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 8,
+      "rule": "sentence-budget 38",
+      "text": "**Not proved:** no Antigravity session was started or restarted, so li"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/t0008-section62.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "method": "PowerShell Get-CimInstance Win32_Process Name=kiroku.exe + Get-Process WorkingSet64/PeakWorkingSet64/PrivateMemorySize64/Handles/Threads + Get-NetTCPConnection State Listen LocalPort 47717",
+  "checked_at_utc": "2026-12-26T21:27:47.3168328Z",
+  "kiroku_processes": [
+    {
+      "pid": 7828,
+      "name": "kiroku.exe",
+      "command_line": "\"F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe\" --data-dir F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live daemon",
+      "executable_path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe",
+      "creation_date": "/Date(1798320259331)/",
+      "working_set_bytes": 11272192,
+      "peak_working_set_bytes": 11403264,
+      "private_memory_bytes": 2101248,
+      "handles": 127,
+      "threads": 5,
+      "start_time": "2026-12-26T21:24:19.3319270Z"
+    }
+  ],
+  "listener_47717": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 7828,
+      "state": 2
+    }
+  ],
+  "kiroku_pids": [
+    7828
+  ],
+  "listeners_owned_by_kiroku": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 7828,
+      "state": 2
+    }
+  ],
+  "label": "running64",
+  "exit": 0
+}

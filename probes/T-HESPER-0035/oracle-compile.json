@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "cargo",
+  "refusal": null,
+  "resolved_program": "cargo",
+  "state": "completed",
+  "stderr": "   Compiling budget-oracle v0.1.0 (F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0035\\oracle-project)\n    Finished `release` profile [optimized] target(s) in 0.77s\n",
+  "stderr_digest": "blake3:4bc4f9ec36dcbbc15e0d14240e0085d2cca4a198299e7e05d3c9a06bbf9739ec",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-HESPER-0035 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

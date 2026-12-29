@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/javac",
+    "-version"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/javac -version|T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "exit": 255,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2929,
+  "refusal": null,
+  "stderr": "ssh: connect to host 192.168.0.15 port 22: No route to host\r\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "d1ac4fcea1de08f9a9ca3407eefea8393c1897f39ce9a0de69c3857a6ec14f28 signed by 2 distinct keys"
+}

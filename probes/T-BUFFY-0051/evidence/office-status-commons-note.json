@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "Office root status read through live door: 5167 dirty entries (96 modified, 722 deleted, 4349 untracked); before and after digest blake3:c39a7c8a0ec2de7d7bfdad99556772c442df9a82dbadf6abb3e75f88a72807a6. Wick paths from tonight kept: devkit-marker.json and two marker backups, tickets/T-BUFFY-0051.md, logs/records/commons-outbox.jsonl. No removable Wick temp dirty path; removed nothing and restored nothing. Stopped because 5162 entries are other people's work, including projects/prose-audit/ember-2026-12-29/; full list in office-status-report.md.",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798532456",
+    "state": "pending",
+    "text": "I am Wick. I did Office root status read through live door: 5167 dirty entries (96 modified, 722 deleted, 4349 untracked); before and after digest blake3:c39a7c8a0ec2de7d7bfdad99556772c442df9a82dbadf6abb3e75f88a72807a6. Wick paths from tonight kept: devkit-marker.json and two marker backups, tickets/T-BUFFY-0051.md, logs/records/commons-outbox.jsonl. No removable Wick temp dirty path; removed nothing and restored nothing. Stopped because 5162 entries are other people's work, including projects/prose-audit/ember-2026-12-29/; full list in office-status-report.md.. Row r-note-1798532456 at 2026-12-29T08:20:56Z.",
+    "time": "2026-12-29T08:20:56Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "189 row(s) waiting",
+  "waiting": 189
+}

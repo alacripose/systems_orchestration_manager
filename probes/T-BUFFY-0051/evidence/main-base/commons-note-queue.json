@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "handback T-BUFFY-0051: branch wick/buffy-main-merge commit 3647cc64 pushed; main-merge candidate proves guards; route local-only; evidence in probes/T-BUFFY-0051/evidence/main-base",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798523215",
+    "state": "pending",
+    "text": "I am Wick. I did handback T-BUFFY-0051: branch wick/buffy-main-merge commit 3647cc64 pushed; main-merge candidate proves guards; route local-only; evidence in probes/T-BUFFY-0051/evidence/main-base. Row r-note-1798523215 at 2026-12-29T05:46:55Z.",
+    "time": "2026-12-29T05:46:55Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "165 row(s) waiting",
+  "waiting": 165
+}

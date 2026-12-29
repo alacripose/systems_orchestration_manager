@@ -1,0 +1,30 @@
+{
+  "count": 4,
+  "digest": "blake3:08d5f4e53e2e7211e97101144320222b803ddf07ea5497cb9fa10ab7ab2748da",
+  "entries": [
+    {
+      "bytes": 1823,
+      "dir": false,
+      "name": "farWasm.test.ts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "fixtures"
+    },
+    {
+      "bytes": 1464,
+      "dir": false,
+      "name": "kitWrite.test.ts"
+    },
+    {
+      "bytes": 16530,
+      "dir": false,
+      "name": "sim.test.ts"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\tests",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

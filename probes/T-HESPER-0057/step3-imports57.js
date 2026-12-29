@@ -1,0 +1,16 @@
+const fs = require('fs');
+const H = require('./door57.js');
+H.doorRead('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/src/pathfinder.mjs', 'read-pathfinder-mjs', 'ala_civ_bots_prototype');
+H.doorRead('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/package.json', 'read-residents-package', 'ala_civ_bots_prototype');
+H.doorList('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents', 'list-residents', 'ala_civ_bots_prototype');
+H.doorRead('C:/Users/ala/Documents/ala_civ_bots_prototype/tools/residents/src/recipes.mjs', 'read-recipes-mjs', 'ala_civ_bots_prototype');
+H.doorList(H.root + '/lives/hesper/tree/blood/corpus', 'list-blood-corpus', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/blood/corpus/main.blood', 'read-blood-corpus-main', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/blood/corpus/package.blood', 'read-blood-corpus-package', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/blood/frame/main.blood', 'read-blood-frame-main', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/blood/frame/package.blood', 'read-blood-frame-package', 'systems_orchestration_manager');
+const body = JSON.parse(fs.readFileSync(H.lane + '/read-body-mjs.json', 'utf8')).content;
+fs.writeFileSync(H.lane + '/body-src.mjs', body);
+const pf = JSON.parse(fs.readFileSync(H.lane + '/read-pathfinder-mjs.json', 'utf8')).content;
+fs.writeFileSync(H.lane + '/pathfinder-src.mjs', pf);
+console.log('wrote body-src', Buffer.byteLength(body), 'pathfinder-src', Buffer.byteLength(pf));

@@ -1,0 +1,68 @@
+1	R	name	807
+2	R	name	269
+3	R	name	99999
+4	R	name	0
+5	R	item	6f616b5f706c616e6b73
+6	R	item	646566696e6974656c795f6e6f745f616e5f6974656d
+7	R	blockFor	23
+8	R	blockFor	807
+9	R	blockFor	278
+10	R	recipesFor	23
+11	R	recipesFor	269
+12	R	recipesFor	689
+13	R	recipesFor	99999
+14	R	craftableNow	23	3131303a332c32323a382c3736323a322c3831343a33
+15	R	craftableNow	807	3131303a332c32323a382c3736323a322c3831343a33
+16	R	craftableNow	280	3131303a332c32323a382c3736323a322c3831343a33
+17	R	craftableNow	815	3131303a332c32323a382c3736323a322c3831343a33
+18	R	craftableNow	269	3736323a32
+19	R	craftableNow	23	-
+20	R	craftable	23	3131303a332c32323a382c3736323a322c3831343a33
+21	R	craftable	799	3131303a332c32323a382c3736323a322c3831343a33
+22	R	craftable	779	3131303a332c32323a382c3736323a322c3831343a33
+23	R	craftable	807	3131303a332c32323a382c3736323a322c3831343a33
+24	R	craftable	269	3131303a312c3736323a31
+25	R	craftable	23	-
+26	F	name	0
+27	F	name	1
+28	F	name	10
+29	F	name	999
+30	F	name	3
+31	F	item	6c6f67
+32	F	item	737469636b
+33	F	item	6d697373696e67
+34	F	blockFor	1
+35	F	blockFor	2
+36	F	blockFor	3
+37	F	blockFor	46
+38	F	recipesFor	0
+39	F	recipesFor	2
+40	F	recipesFor	4
+41	F	recipesFor	5
+42	F	recipesFor	6
+43	F	recipesFor	8
+44	F	recipesFor	9
+45	F	recipesFor	27
+46	F	recipesFor	32
+47	F	recipesFor	30
+48	F	craftableNow	2	313a31
+49	F	craftableNow	4	323a33
+50	F	craftableNow	4	323a34
+51	F	craftableNow	5	323a332c333a32
+52	F	craftableNow	5	323a332c333a31
+53	F	craftableNow	6	323a32
+54	F	craftableNow	0	373a31
+55	F	craftableNow	8	373a31
+56	F	craftableNow	8	373a32
+57	F	craftableNow	2	-
+58	F	craftableNow	32	373a35
+59	F	craftable	25	313a31
+60	F	craftable	26	313a31
+61	F	craftable	26	32363a31
+62	F	craftable	30	-
+63	F	craftable	31	-
+64	F	craftable	7	333a35
+65	F	craftable	7	333a34
+66	F	craftable	6	323a32
+67	F	craftable	32	333a31
+68	F	craftableNow	32	333a31

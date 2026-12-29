@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/axis-gate-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/axis_gate' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:8c9e91b221e8a18d70eb0ac8ec52086d5a2da211a7534267b7de5277c8fad88a",
+  "stdout": "ok: built hesper_axis_gate.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-axis-gate.exe\n",
+  "stdout_digest": "blake3:ec1030c3b00754936b3f076561b802b47a756cede43743b7e1de6a4a45287710",
+  "ticket": "T-HESPER-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

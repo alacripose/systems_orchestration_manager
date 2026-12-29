@@ -1,0 +1,8 @@
+{
+  "held": true,
+  "refusal": null,
+  "exit": 28,
+  "stdout": "000 3.001865\n",
+  "stderr": "curl: (28) Operation timed out after 3001 milliseconds with 0 bytes received\n",
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sSk --max-time 3 -o /dev/null -w %{http_code} %{time_total}\\n https://127.0.0.1:8443/health|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager"
+}
