@@ -83,11 +83,11 @@ The family already rotated and removed that password. The real git scan and work
 
 | Item | Count |
 |---|---:|
-| Real git findings | 184 |
-| Real git distinct fingerprints | 121 |
+| Real git findings | 185 |
+| Real git distinct fingerprints | 122 |
 | Real working-tree findings | 28 |
 | Real working-tree distinct fingerprints | 12 |
-| Unique fingerprints in `.gitleaksignore` | 133 |
+| Unique fingerprints in `.gitleaksignore` | 134 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |
 | Checker state | pass |
@@ -95,6 +95,21 @@ The family already rotated and removed that password. The real git scan and work
 The checker sits at `probes/T-SABLE-0072/check-gitleaks-ignore.rs` with compiled binary `probes/T-SABLE-0072/check-gitleaks-ignore.exe`. The checker reruns both scans and exits non-zero when any ignore row stops matching a finding. A history rewrite changes commit ids, so a stale row fails loudly instead of dying silently.
 
 The ignore file uses fingerprints, so no dead secret enters a committable file. No directory joins the allowlist, and the commit message carries the reasons. Sable adds no unredacted baseline.
+
+The checker stays on all refs by Buffy's ruling. An unignored old hit takes one ignore row with its reason, not a narrower check.
+
+The all-refs raw pass found one more `private-key` hit on `origin/wick/buffy-main-merge`. The value is a fake unit-test PKCS8 key literal, not a secret.
+
+| Field | Value |
+|---|---|
+| Ticket | `T-BUFFY-0051` |
+| Commit | `3647cc64216170dd717ccc5e1072291069395d92` |
+| Path | `orchestration-devkit/src/outbox.rs` |
+| Line | `882` |
+| Fingerprint | `3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882` |
+| Reason | Fake unit-test PKCS8 key literal. Wick replaced it with a seed-built fake key in `4ffe6db9`. |
+
+The ignore file now holds that fingerprint as one row. Comment lines above the row name the ticket, commit, path, line and reason.
 
 ## Six: clause 17 window
 

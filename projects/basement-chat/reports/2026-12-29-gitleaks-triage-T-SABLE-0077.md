@@ -44,15 +44,34 @@ The real git scan finds the same expired GitHub signed-image tokens in two paths
 
 The checker reruns both scans and compares every ignore row with the fresh fingerprints. A stale row makes the checker exit non-zero. The filtered scans with the ignore file return zero findings.
 
+Buffy ruled that the checker stays on all refs. An unignored old hit takes one ignore row with its reason. A narrower check is not the answer.
+
+The all-refs raw pass found one more `private-key` hit in a commit on `origin/wick/buffy-main-merge`. The value is a fake unit-test PKCS8 key literal, not a secret. Wick later replaced it with a seed-built fake key.
+
+| Field | Value |
+|---|---|
+| Ticket | `T-BUFFY-0051` |
+| Commit | `3647cc64216170dd717ccc5e1072291069395d92` |
+| Path | `orchestration-devkit/src/outbox.rs` |
+| Line | `882` |
+| Rule | `private-key` |
+| Fingerprint | `3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882` |
+| Verdict | not a secret |
+| Reason | Fake unit-test PKCS8 key literal. Wick replaced it with a seed-built fake key in `4ffe6db9`. |
+
+The ignore file now carries that fingerprint as one row. Comment lines above the row name the ticket, commit, path, line and reason. The checker skips `#` comment lines, as gitleaks does.
+
+No second old hit of the same kind exists on another ref.
+
 During the raw pass, the checker moves `.gitleaksignore` aside. It restores the file before the scan that uses the ignore file. The raw pass therefore sees every ignored finding.
 
 | Real-repository item | Count |
 |---|---:|
-| Git findings from the redacted scan | 184 |
-| Git distinct fingerprints | 121 |
+| Git findings from the redacted scan | 185 |
+| Git distinct fingerprints | 122 |
 | Working-tree findings from the redacted scan | 28 |
 | Working-tree distinct fingerprints | 12 |
-| Union distinct fingerprints in `.gitleaksignore` | 133 |
+| Union distinct fingerprints in `.gitleaksignore` | 134 |
 | Stale ignore rows | 0 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |

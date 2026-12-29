@@ -33,6 +33,10 @@
 224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
 318d1363c45779f19aa414ca5d24d6e889c19263:runlogs/publish/devkit-example/world/state/dev.key:private-key:1
 337466ba10110ba2220b65e41a1fb15b06cde223:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
+# T-BUFFY-0051: fake unit-test PKCS8 key literal, not a secret.
+# Commit 3647cc64216170dd717ccc5e1072291069395d92, path orchestration-devkit/src/outbox.rs, line 882.
+# Wick replaced it with a fake key built from a seed in 4ffe6db9. Ignored for the all-refs history scan.
+3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882
 396a9ee63bb15254bed095f9b28e89b012456109:orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
