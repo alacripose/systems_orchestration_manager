@@ -1,0 +1,45 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798536902",
+    "x-buffy-nonce": "b54d1d78fa3cc9e98d64b35e7c1a1bed",
+    "x-buffy-signature": "O2yzx83ApR6HBk9WZLtciW3qCJ8MnvFsWTfjFz3Y9fTJ1Lt1FSe8lLSLLUISSIA7aOGwiq+UASF8g9EhtXCWCA=="
+  },
+  "status": 200,
+  "text": "{\"commons\":{\"actor\":\"Buffy\",\"flush\":{\"action\":\"flush\",\"detail\":\"no address in orchestration-devkit/outbox-address.txt; the rows stay queued\",\"held\":false,\"refusal\":\"outbox-address-absent\",\"route\":\"outbox\",\"sent\":0,\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\main-push-commons-outbox.jsonl\",\"summary\":\"3 row(s) waiting\",\"waiting\":3},\"held\":true,\"row_id\":\"r-mainpush-18f5afc8bca03fdc\",\"row_time\":\"2026-12-29T09:35:02Z\",\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\main-push-commons-outbox.jsonl\"},\"detail\":\"local main is 7a508c0ed33efafbb044a880bc1352332b7409db, not new 8a67a013290a9009e32a35af5d477a39f6d847d0; nothing was pushed\",\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"identity\":\"buffy\",\"local_main\":\"7a508c0ed33efafbb044a880bc1352332b7409db\",\"new\":\"8a67a013290a9009e32a35af5d477a39f6d847d0\",\"old\":\"8a67a013290a9009e32a35af5d477a39f6d847d0\",\"refusal\":\"main-push-local-main-mismatch\",\"repo\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/main-push-throwaway/door\",\"returned_bytes\":124,\"route\":\"main-push\",\"ticket\":\"T-BUFFY-0051\",\"total_bytes\":124,\"truncated\":false}",
+  "json": {
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl",
+        "summary": "3 row(s) waiting",
+        "waiting": 3
+      },
+      "held": true,
+      "row_id": "r-mainpush-18f5afc8bca03fdc",
+      "row_time": "2026-12-29T09:35:02Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl"
+    },
+    "detail": "local main is 7a508c0ed33efafbb044a880bc1352332b7409db, not new 8a67a013290a9009e32a35af5d477a39f6d847d0; nothing was pushed",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "local_main": "7a508c0ed33efafbb044a880bc1352332b7409db",
+    "new": "8a67a013290a9009e32a35af5d477a39f6d847d0",
+    "old": "8a67a013290a9009e32a35af5d477a39f6d847d0",
+    "refusal": "main-push-local-main-mismatch",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/main-push-throwaway/door",
+    "returned_bytes": 124,
+    "route": "main-push",
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 124,
+    "truncated": false
+  }
+}

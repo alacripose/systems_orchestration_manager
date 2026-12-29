@@ -1,0 +1,9 @@
+{
+  "target": "orchestration-devkit/outbox-address.txt",
+  "source_bytes": 35,
+  "source_digest": "blake3:428b7cb7a7d1038337626891c01b1ad2e511bef1a61a016259cba985c6fc6461",
+  "held": true,
+  "refusal": null,
+  "bytes": 35,
+  "digest": "blake3:428b7cb7a7d1038337626891c01b1ad2e511bef1a61a016259cba985c6fc6461"
+}

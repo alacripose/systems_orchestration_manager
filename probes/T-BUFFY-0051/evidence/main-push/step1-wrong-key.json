@@ -1,0 +1,18 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAFKkKmFM1JsoGEyR7T/lba+G2FDY1xjID5WtBVDaurE0=",
+    "x-buffy-time": "1798536902",
+    "x-buffy-nonce": "f25efab94ef5ee4553fc509c1a9c9ad4",
+    "x-buffy-signature": "ca62U7DEHYEfQrLV/OyAZpkCc0uPnEDFAh8P6Mtsn+W7TVQ7v1jQuBsZ0tlGAsxPL13XlrYDtmLR1HWmhJfvCA=="
+  },
+  "status": 403,
+  "text": "{\"detail\":\"only the pinned Buffy route key fingerprint is admitted\",\"expected_fingerprint\":\"SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY\",\"held\":false,\"presented_fingerprint\":\"SHA256:yYq4ASpfk+0vvLmg3jqKzFTDXHMM79HTfhF1g0Qo1pI\",\"refusal\":\"route-key-refused\"}",
+  "json": {
+    "detail": "only the pinned Buffy route key fingerprint is admitted",
+    "expected_fingerprint": "SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY",
+    "held": false,
+    "presented_fingerprint": "SHA256:yYq4ASpfk+0vvLmg3jqKzFTDXHMM79HTfhF1g0Qo1pI",
+    "refusal": "route-key-refused"
+  }
+}

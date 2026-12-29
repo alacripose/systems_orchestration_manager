@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "1",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json",
+    "short": ".M orchestration-devkit/devkit-marker.json",
+    "xy": ".M"
+  },
+  {
+    "kind": "1",
+    "orig_path": null,
+    "path": "orchestration-devkit/evidence/act-receipts.jsonl",
+    "short": ".M orchestration-devkit/evidence/act-receipts.jsonl",
+    "xy": ".M"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "logs/records/commons-outbox.jsonl",
+    "short": "?? logs/records/commons-outbox.jsonl",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.before-2026-12-16-swap",
+    "short": "?? orchestration-devkit/devkit-marker.json.before-2026-12-16-swap",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.before-2026-12-17-tamsin-identity-swap",
+    "short": "?? orchestration-devkit/devkit-marker.json.before-2026-12-17-tamsin-identity-swap",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.old",
+    "short": "?? orchestration-devkit/devkit-marker.json.old",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.old-517340b9",
+    "short": "?? orchestration-devkit/devkit-marker.json.old-517340b9",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.old-865b362c",
+    "short": "?? orchestration-devkit/devkit-marker.json.old-865b362c",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.pending",
+    "short": "?? orchestration-devkit/devkit-marker.json.pending",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.json.rollback-95d7259a",
+    "short": "?? orchestration-devkit/devkit-marker.json.rollback-95d7259a",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/devkit-marker.next.json",
+    "short": "?? orchestration-devkit/devkit-marker.next.json",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/routes.json",
+    "short": "?? orchestration-devkit/routes.json",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "orchestration-devkit/target-new/",
+    "short": "?? orchestration-devkit/target-new/",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0035/route-test/probe-fingerprint.txt",
+    "short": "?? probes/T-BUFFY-0035/route-test/probe-fingerprint.txt",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/key-enrolled.pub",
+    "short": "?? probes/T-BUFFY-0036/route-test/key-enrolled.pub",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/probe-fingerprint.txt",
+    "short": "?? probes/T-BUFFY-0036/route-test/probe-fingerprint.txt",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/probe-other-key.pem",
+    "short": "?? probes/T-BUFFY-0036/route-test/probe-other-key.pem",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/probe-other-key.pub",
+    "short": "?? probes/T-BUFFY-0036/route-test/probe-other-key.pub",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/probe-test-key.pem",
+    "short": "?? probes/T-BUFFY-0036/route-test/probe-test-key.pem",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/probe-test-key.pub",
+    "short": "?? probes/T-BUFFY-0036/route-test/probe-test-key.pub",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/public-client.mjs",
+    "short": "?? probes/T-BUFFY-0036/route-test/public-client.mjs",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "probes/T-BUFFY-0036/route-test/public-readme.md",
+    "short": "?? probes/T-BUFFY-0036/route-test/public-readme.md",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "route/keys/",
+    "short": "?? route/keys/",
+    "xy": "??"
+  },
+  {
+    "kind": "?",
+    "orig_path": null,
+    "path": "tickets/T-BUFFY-0051.md",
+    "short": "?? tickets/T-BUFFY-0051.md",
+    "xy": "??"
+  }
+]

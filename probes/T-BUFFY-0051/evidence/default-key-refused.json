@@ -1,0 +1,16 @@
+{
+  "commons": {
+    "held": true,
+    "row_id": "r-mainmerge-18f5a199040c8210",
+    "row_time": "2026-12-29T05:15:04Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox.jsonl"
+  },
+  "detail": "the key does not match Buffy's key; main is merged by Buffy, never by an agent",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "main-merge-buffy-key-refused",
+  "returned_bytes": 78,
+  "ticket": "T-BUFFY-0051",
+  "total_bytes": 78,
+  "truncated": false
+}

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-sSk",
+    "--max-time",
+    "3",
+    "-o",
+    "/dev/null",
+    "-w",
+    "%{http_code} %{time_total}\\n",
+    "https://127.0.0.1:8443/health"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sSk --max-time 3 -o /dev/null -w %{http_code} %{time_total}\\n https://127.0.0.1:8443/health|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 28,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3868,
+  "refusal": null,
+  "returned_bytes": 13,
+  "stderr": "curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received\n",
+  "stdout": "000 3.002519\n",
+  "stdout_digest": "blake3:b7eb2e08def0edca7b317d62c59f0435d0a911d038fd6d320e0dc76e95e17ef1",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 13,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "2df6c1734db0a65200185d36e262fd911f598ebf2933c38bd0c643bb56d00c98 signed by 2 distinct keys"
+}

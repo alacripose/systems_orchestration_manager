@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "answer": {
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl",
+        "summary": "5 row(s) waiting",
+        "waiting": 5
+      },
+      "held": true,
+      "row_id": "r-mainpush-18f5afc959d3d1c4",
+      "row_time": "2026-12-29T09:35:05Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl"
+    },
+    "detail": null,
+    "held": true,
+    "identity": "buffy",
+    "local_main": "7a508c0ed33efafbb044a880bc1352332b7409db",
+    "new": "7a508c0ed33efafbb044a880bc1352332b7409db",
+    "old": "8a67a013290a9009e32a35af5d477a39f6d847d0",
+    "refusal": null,
+    "remote_main": "7a508c0ed33efafbb044a880bc1352332b7409db",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/main-push-throwaway/door",
+    "route": "main-push",
+    "ticket": "T-BUFFY-0051"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798536904",
+    "x-buffy-nonce": "3984493cc3077be2098349d765be2e6c",
+    "x-buffy-signature": "3JKXmI+NrmCPE3ycRSxP5htX9pj013m89v15n8uccBX4wgCVhiRGDNPkygRwdLrWnWC3wbScmBhrIO/p9brtBQ=="
+  }
+}

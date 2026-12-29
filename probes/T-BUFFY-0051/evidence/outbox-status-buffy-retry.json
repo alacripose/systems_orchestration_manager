@@ -1,0 +1,1842 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 85205,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "ticket tickets/T-BUFFY-0050.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-ticket-18f571bb0ce24cc0",
+      "state": "pending",
+      "text": "I am Wick. I did ticket tickets/T-BUFFY-0050.md. Row r-ticket-18f571bb0ce24cc0 at 2026-12-28T14:37:54Z.",
+      "time": "2026-12-28T14:37:54Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-buffy-ticket-list.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f571bb1847dd3c",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-buffy-ticket-list.md. Row r-write-18f571bb1847dd3c at 2026-12-28T14:37:54Z.",
+      "time": "2026-12-28T14:37:54Z"
+    },
+    {
+      "act": "ticket tickets/T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-ticket-18f571be53118d34",
+      "state": "pending",
+      "text": "I am Wick. I did ticket tickets/T-BUFFY-0046.md. Row r-ticket-18f571be53118d34 at 2026-12-28T14:38:08Z.",
+      "time": "2026-12-28T14:38:08Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f571c25d0a9f34",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f571c25d0a9f34 at 2026-12-28T14:38:25Z.",
+      "time": "2026-12-28T14:38:25Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 96497321434bc59014b9b0f8d9a18bb1d96072e6",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f571c4fca2f5e4",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 96497321434bc59014b9b0f8d9a18bb1d96072e6. Row r-push-18f571c4fca2f5e4 at 2026-12-28T14:38:37Z.",
+      "time": "2026-12-28T14:38:37Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f575ca313e4e94",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f575ca313e4e94 at 2026-12-28T15:52:17Z.",
+      "time": "2026-12-28T15:52:17Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f575d54292d90c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f575d54292d90c at 2026-12-28T15:53:05Z.",
+      "time": "2026-12-28T15:53:05Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite d5af253605e782e2c165a75c117be5a6f62e2b30",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f575d81c3e9fcc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite d5af253605e782e2c165a75c117be5a6f62e2b30. Row r-push-18f575d81c3e9fcc at 2026-12-28T15:53:17Z.",
+      "time": "2026-12-28T15:53:17Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f575e180dad62c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f575e180dad62c at 2026-12-28T15:53:57Z.",
+      "time": "2026-12-28T15:53:57Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite ffd9a6077b53581e7ab10be442f5f58dcf6b3f0c",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f575e1f8bd19fc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite ffd9a6077b53581e7ab10be442f5f58dcf6b3f0c. Row r-push-18f575e1f8bd19fc at 2026-12-28T15:53:59Z.",
+      "time": "2026-12-28T15:53:59Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f578efb56e2388",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f578efb56e2388 at 2026-12-28T16:49:57Z.",
+      "time": "2026-12-28T16:49:57Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite cfd765bc38781691ec05b612e535614de298a6c7",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f578f4211379b8",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite cfd765bc38781691ec05b612e535614de298a6c7. Row r-push-18f578f4211379b8 at 2026-12-28T16:50:16Z.",
+      "time": "2026-12-28T16:50:16Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f579018ae0cc80",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f579018ae0cc80 at 2026-12-28T16:51:13Z.",
+      "time": "2026-12-28T16:51:13Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite c37b95802535240a54a54d09b62988e609215b6b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f579042c123254",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite c37b95802535240a54a54d09b62988e609215b6b. Row r-push-18f579042c123254 at 2026-12-28T16:51:25Z.",
+      "time": "2026-12-28T16:51:25Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f57a19578dd33c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f57a19578dd33c at 2026-12-28T17:11:15Z.",
+      "time": "2026-12-28T17:11:15Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f57a1e52915ac0",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f57a1e52915ac0 at 2026-12-28T17:11:36Z.",
+      "time": "2026-12-28T17:11:36Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 47184709b55d442f6f89bbe0d75e26d9a49aee3b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f57a2142fee14c",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 47184709b55d442f6f89bbe0d75e26d9a49aee3b. Row r-push-18f57a2142fee14c at 2026-12-28T17:11:49Z.",
+      "time": "2026-12-28T17:11:49Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f57b37737ba8d4",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f57b37737ba8d4 at 2026-12-28T17:31:44Z.",
+      "time": "2026-12-28T17:31:44Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 8edf01a44778955a2d607938227a520f8f86256c",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f57b3adf5ff304",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 8edf01a44778955a2d607938227a520f8f86256c. Row r-push-18f57b3adf5ff304 at 2026-12-28T17:31:58Z.",
+      "time": "2026-12-28T17:31:58Z"
+    },
+    {
+      "act": "remove-tree F:/gpui-probe/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c1e2be2b340",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/gpui-probe/target. Row r-removetree-18f57c1e2be2b340 at 2026-12-28T17:48:15Z.",
+      "time": "2026-12-28T17:48:15Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/archive_settle/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c20e83abf7c",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/archive_settle/target. Row r-removetree-18f57c20e83abf7c at 2026-12-28T17:48:26Z.",
+      "time": "2026-12-28T17:48:26Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/fixture_check/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c21066b1b40",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/fixture_check/target. Row r-removetree-18f57c21066b1b40 at 2026-12-28T17:48:27Z.",
+      "time": "2026-12-28T17:48:27Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/prose_pin_row/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c215c901f20",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/prose_pin_row/target. Row r-removetree-18f57c215c901f20 at 2026-12-28T17:48:28Z.",
+      "time": "2026-12-28T17:48:28Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/ratchet/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c2174fae2d4",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/ratchet/target. Row r-removetree-18f57c2174fae2d4 at 2026-12-28T17:48:29Z.",
+      "time": "2026-12-28T17:48:29Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/registry_sweep/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c218d00e8b0",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/registry_sweep/target. Row r-removetree-18f57c218d00e8b0 at 2026-12-28T17:48:29Z.",
+      "time": "2026-12-28T17:48:29Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/session_archive/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c21a421bc54",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/session_archive/target. Row r-removetree-18f57c21a421bc54 at 2026-12-28T17:48:30Z.",
+      "time": "2026-12-28T17:48:30Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/T-HESPER-0035/oracle-project/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c21b98afc54",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/T-HESPER-0035/oracle-project/target. Row r-removetree-18f57c21b98afc54 at 2026-12-28T17:48:30Z.",
+      "time": "2026-12-28T17:48:30Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c21f52a8dc4",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target. Row r-removetree-18f57c21f52a8dc4 at 2026-12-28T17:48:31Z.",
+      "time": "2026-12-28T17:48:31Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/systems_orchestration_manager/orchestration-devkit/nvbridge/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c220cc29c10",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/systems_orchestration_manager/orchestration-devkit/nvbridge/target. Row r-removetree-18f57c220cc29c10 at 2026-12-28T17:48:31Z.",
+      "time": "2026-12-28T17:48:31Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/AWA3D/godot_demo/hyperskill-semantic-diffusion-prototype/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c222f145ad8",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/AWA3D/godot_demo/hyperskill-semantic-diffusion-prototype/target. Row r-removetree-18f57c222f145ad8 at 2026-12-28T17:48:32Z.",
+      "time": "2026-12-28T17:48:32Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/civilians/core/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c224c8c1ec0",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/civilians/core/target. Row r-removetree-18f57c224c8c1ec0 at 2026-12-28T17:48:32Z.",
+      "time": "2026-12-28T17:48:32Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/deadlock-classic/native/PveBuild/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c227bfaa5dc",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/deadlock-classic/native/PveBuild/target. Row r-removetree-18f57c227bfaa5dc at 2026-12-28T17:48:33Z.",
+      "time": "2026-12-28T17:48:33Z"
+    },
+    {
+      "act": "remove-tree F:/Documents/deadlock-model-forge-bridge/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c233bad8958",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/Documents/deadlock-model-forge-bridge/target. Row r-removetree-18f57c233bad8958 at 2026-12-28T17:48:36Z.",
+      "time": "2026-12-28T17:48:36Z"
+    },
+    {
+      "act": "remove-tree F:/planet-shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c2493c94810",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/planet-shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target. Row r-removetree-18f57c2493c94810 at 2026-12-28T17:48:42Z.",
+      "time": "2026-12-28T17:48:42Z"
+    },
+    {
+      "act": "remove-tree F:/shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-removetree-18f57c250033313c",
+      "state": "pending",
+      "text": "I am Wick. I did remove-tree F:/shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target. Row r-removetree-18f57c250033313c at 2026-12-28T17:48:44Z.",
+      "time": "2026-12-28T17:48:44Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f57c52bb291484",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f57c52bb291484 at 2026-12-28T17:52:00Z.",
+      "time": "2026-12-28T17:52:00Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 1c32a44d6ec0f96fe1eeeda546560965dfa686d6",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f57c57066759fc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 1c32a44d6ec0f96fe1eeeda546560965dfa686d6. Row r-push-18f57c57066759fc at 2026-12-28T17:52:19Z.",
+      "time": "2026-12-28T17:52:19Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f57f5b7ac4828c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f57f5b7ac4828c at 2026-12-28T18:47:37Z.",
+      "time": "2026-12-28T18:47:37Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 85076f6f35259515686c1217c9dabe5c8ddfc93a",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f57f6081366acc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 85076f6f35259515686c1217c9dabe5c8ddfc93a. Row r-push-18f57f6081366acc at 2026-12-28T18:47:58Z.",
+      "time": "2026-12-28T18:47:58Z"
+    },
+    {
+      "act": "certified page_act prewarm check: 10 of 10 act under 3000 ms, median act 1270.5 ms, baseline 6 of 10; quiet machine load 0.7 to 3.5 busy cores of 16; total median 4529.5 ms and prewarm 2028.5 ms",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-certified-prewarm-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did certified page_act prewarm check: 10 of 10 act under 3000 ms, median act 1270.5 ms, baseline 6 of 10; quiet machine load 0.7 to 3.5 busy cores of 16; total median 4529.5 ms and prewarm 2028.5 ms. Row r-certified-prewarm-20261228 at 2026-12-28T19:05:19Z.",
+      "time": "2026-12-28T19:05:19Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5805db206cea0",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f5805db206cea0 at 2026-12-28T19:06:06Z.",
+      "time": "2026-12-28T19:06:06Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f580656cbdc454",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f580656cbdc454 at 2026-12-28T19:06:39Z.",
+      "time": "2026-12-28T19:06:39Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite e013bf7e368d2a83d3e64a2b491ff8e003800c6c",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5806a3faba058",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite e013bf7e368d2a83d3e64a2b491ff8e003800c6c. Row r-push-18f5806a3faba058 at 2026-12-28T19:07:00Z.",
+      "time": "2026-12-28T19:07:00Z"
+    },
+    {
+      "act": "cold prewarm cost check: median total 4295.5 ms, 93 ms below 4388.5 baseline; act median 1226.5 ms, 10 of 10 under 3000 ms; prewarm median 1819.5 ms",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-prewarm-cost-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did cold prewarm cost check: median total 4295.5 ms, 93 ms below 4388.5 baseline; act median 1226.5 ms, 10 of 10 under 3000 ms; prewarm median 1819.5 ms. Row r-prewarm-cost-20261228 at 2026-12-28T19:46:17Z.",
+      "time": "2026-12-28T19:46:17Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f582b04f522084",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f582b04f522084 at 2026-12-28T19:48:39Z.",
+      "time": "2026-12-28T19:48:39Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f582c07eddc5c8",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f582c07eddc5c8 at 2026-12-28T19:49:49Z.",
+      "time": "2026-12-28T19:49:49Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 524856e7fb59df4869a1fb82b866caf188fef981",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f582c32d2c0d54",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 524856e7fb59df4869a1fb82b866caf188fef981. Row r-push-18f582c32d2c0d54 at 2026-12-28T19:50:00Z.",
+      "time": "2026-12-28T19:50:00Z"
+    },
+    {
+      "act": "first-paint floor check: no setting lowered paint_wait median; unchanged route total median 4484.5 ms, 189 ms above 4295.5 ms and 96 ms above 4388.5 ms baseline",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-first-paint-floor-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did first-paint floor check: no setting lowered paint_wait median; unchanged route total median 4484.5 ms, 189 ms above 4295.5 ms and 96 ms above 4388.5 ms baseline. Row r-first-paint-floor-20261228 at 2026-12-28T20:01:09Z.",
+      "time": "2026-12-28T20:01:09Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5837ed0afeed0",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f5837ed0afeed0 at 2026-12-28T20:03:26Z.",
+      "time": "2026-12-28T20:03:26Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 2b27969fb8171a5f71ca3bbdcb4f1f1f16949f5e",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58380fe4d1d70",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 2b27969fb8171a5f71ca3bbdcb4f1f1f16949f5e. Row r-push-18f58380fe4d1d70 at 2026-12-28T20:03:36Z.",
+      "time": "2026-12-28T20:03:36Z"
+    },
+    {
+      "act": "spread study: 30 certified runs, total usually 3.7 to 4.5 s, worst about 5.0 s; slow tail tracks browser frame wait, busy cores do not drive it; no code change kept",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-spread-study-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did spread study: 30 certified runs, total usually 3.7 to 4.5 s, worst about 5.0 s; slow tail tracks browser frame wait, busy cores do not drive it; no code change kept. Row r-spread-study-20261228 at 2026-12-28T20:21:21Z.",
+      "time": "2026-12-28T20:21:21Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58489e5ae5fb8",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58489e5ae5fb8 at 2026-12-28T20:22:34Z.",
+      "time": "2026-12-28T20:22:34Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 4494bd6ac929635f72f1250bd1b7262a92cd1435",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5848c4b27ece0",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 4494bd6ac929635f72f1250bd1b7262a92cd1435. Row r-push-18f5848c4b27ece0 at 2026-12-28T20:22:44Z.",
+      "time": "2026-12-28T20:22:44Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5853c68bc17e4",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f5853c68bc17e4 at 2026-12-28T20:35:20Z.",
+      "time": "2026-12-28T20:35:20Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite d8bda999ccd5f5613d5f3922ff7ec13d3f261a9f",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f585401c3cc900",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite d8bda999ccd5f5613d5f3922ff7ec13d3f261a9f. Row r-push-18f585401c3cc900 at 2026-12-28T20:35:36Z.",
+      "time": "2026-12-28T20:35:36Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58630e9d727ac",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58630e9d727ac at 2026-12-28T20:52:50Z.",
+      "time": "2026-12-28T20:52:50Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 7afb5ec9a3a09740ccadba0b81b3aa48682f795b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5863383cfb2dc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 7afb5ec9a3a09740ccadba0b81b3aa48682f795b. Row r-push-18f5863383cfb2dc at 2026-12-28T20:53:02Z.",
+      "time": "2026-12-28T20:53:02Z"
+    },
+    {
+      "act": "Wick cursor proof on Sable skydive surface: Wick session with name label, bubble read by short-lived Lark test reader, annotated capture, sample-weighted timing decay 0.6 no history, clean stop; roster fix on branch; head 7afb5ec",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-windows-cursor-proof-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick cursor proof on Sable skydive surface: Wick session with name label, bubble read by short-lived Lark test reader, annotated capture, sample-weighted timing decay 0.6 no history, clean stop; roster fix on branch; head 7afb5ec. Row r-windows-cursor-proof-20261228 at 2026-12-28T20:53:17Z.",
+      "time": "2026-12-28T20:53:17Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f589219026dee8",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f589219026dee8 at 2026-12-28T21:46:43Z.",
+      "time": "2026-12-28T21:46:43Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 03036f5505e3d49a05131cbe2278bda762754fcf",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5894033c76db0",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 03036f5505e3d49a05131cbe2278bda762754fcf. Row r-push-18f5894033c76db0 at 2026-12-28T21:48:55Z.",
+      "time": "2026-12-28T21:48:55Z"
+    },
+    {
+      "act": "Wick fast cursor branch: cursor sample latency split and cut (stream per-sample median 39.79 ms, one-shot median 110.21 ms; old 1673 ms), 10 moves spacing median 96 ms, live-page motion before 3716.6 ms change gap and 4.26 px max step vs after 16.7 ms gap and 0.525 px max step, fresh annotated capture, Lark test reader read bubble, clean stop; commit 03036f5 on branch wick/buffy-som-public-rewrite pushed through door",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-fast-cursor-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick fast cursor branch: cursor sample latency split and cut (stream per-sample median 39.79 ms, one-shot median 110.21 ms; old 1673 ms), 10 moves spacing median 96 ms, live-page motion before 3716.6 ms change gap and 4.26 px max step vs after 16.7 ms gap and 0.525 px max step, fresh annotated capture, Lark test reader read bubble, clean stop; commit 03036f5 on branch wick/buffy-som-public-rewrite pushed through door. Row r-wick-fast-cursor-20261228 at 2026-12-28T21:49:12Z.",
+      "time": "2026-12-28T21:49:12Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58a408a2fc3a4",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58a408a2fc3a4 at 2026-12-28T22:07:16Z.",
+      "time": "2026-12-28T22:07:16Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite f65ead6e53cfda75c6752e9e59407d684cbc6f4b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58a44ea8c9bec",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite f65ead6e53cfda75c6752e9e59407d684cbc6f4b. Row r-push-18f58a44ea8c9bec at 2026-12-28T22:07:34Z.",
+      "time": "2026-12-28T22:07:34Z"
+    },
+    {
+      "act": "Wick fast cursor room proof: two live sessions at once (Wick at work, Lark test reader) via one-command launcher cursor.mjs with own ports 8960/8961 and 8962/8963, own log+pid, shared room merge with own colours #6ae3d6/#f0c454; both moved at 60.2 fps, step max 0.702/0.682 px, 0 jumps over 2 px; cross-read bubbles; one annotated capture with two names and two bubbles; commit f65ead6 on wick/buffy-som-public-rewrite; commons outbox held while tunnel down.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-room-cursor-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick fast cursor room proof: two live sessions at once (Wick at work, Lark test reader) via one-command launcher cursor.mjs with own ports 8960/8961 and 8962/8963, own log+pid, shared room merge with own colours #6ae3d6/#f0c454; both moved at 60.2 fps, step max 0.702/0.682 px, 0 jumps over 2 px; cross-read bubbles; one annotated capture with two names and two bubbles; commit f65ead6 on wick/buffy-som-public-rewrite; commons outbox held while tunnel down.. Row r-wick-room-cursor-20261228 at 2026-12-28T22:07:35Z.",
+      "time": "2026-12-28T22:07:35Z"
+    },
+    {
+      "act": "commit lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58bf6ebaa7248",
+      "state": "pending",
+      "text": "I am Wick. I did commit lives/wick/T-BUFFY-0045. Row r-commit-18f58bf6ebaa7248 at 2026-12-28T22:38:38Z.",
+      "time": "2026-12-28T22:38:38Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 8c30ce9143de827804cda3078fce503156c4aed0",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58bfd8b547cac",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 8c30ce9143de827804cda3078fce503156c4aed0. Row r-push-18f58bfd8b547cac at 2026-12-28T22:39:07Z.",
+      "time": "2026-12-28T22:39:07Z"
+    },
+    {
+      "act": "Wick fast branch: cursor follows a real door page act in a real desktop Edge window; one read per turn under Wick; translate3d rAF drawing proof committed 8c30ce91 at reports/windows-cursor-door-proof/.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-door-follow-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick fast branch: cursor follows a real door page act in a real desktop Edge window; one read per turn under Wick; translate3d rAF drawing proof committed 8c30ce91 at reports/windows-cursor-door-proof/.. Row r-wick-door-follow-20261228 at 2026-12-28T22:39:07Z.",
+      "time": "2026-12-28T22:39:07Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58dd0c166a264",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58dd0c166a264 at 2026-12-28T23:12:33Z.",
+      "time": "2026-12-28T23:12:33Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58de8e115d9dc",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58de8e115d9dc at 2026-12-28T23:14:17Z.",
+      "time": "2026-12-28T23:14:17Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 61ddbc668a2ad29753f652dfaf7311274cb970b8",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58dee8e1972c4",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 61ddbc668a2ad29753f652dfaf7311274cb970b8. Row r-push-18f58dee8e1972c4 at 2026-12-28T23:14:41Z.",
+      "time": "2026-12-28T23:14:41Z"
+    },
+    {
+      "act": "Wick cursor runbook piece: cursor.mjs one command set (start, bubble, turn, stop, status, list), door_turn folded in and deleted, docs/CURSOR-RUNBOOK.md prose-gate pass, clean real-window Edge proof with throwaway profile and family SPKI pin (no relay, no ignore-certificate-errors), runbook-only transcript 8 commands all held, commits c19ba76 and 61ddbc6 on wick/buffy-som-public-rewrite, Sable default untouched",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-cursor-runbook-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick cursor runbook piece: cursor.mjs one command set (start, bubble, turn, stop, status, list), door_turn folded in and deleted, docs/CURSOR-RUNBOOK.md prose-gate pass, clean real-window Edge proof with throwaway profile and family SPKI pin (no relay, no ignore-certificate-errors), runbook-only transcript 8 commands all held, commits c19ba76 and 61ddbc6 on wick/buffy-som-public-rewrite, Sable default untouched. Row r-wick-cursor-runbook-20261228 at 2026-12-28T23:14:56Z.",
+      "time": "2026-12-28T23:14:56Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58dfd84f39058",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58dfd84f39058 at 2026-12-28T23:15:46Z.",
+      "time": "2026-12-28T23:15:46Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite f98c75b90a2274b3bb8c447352b07169db3cedf9",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58dfdf797b42c",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite f98c75b90a2274b3bb8c447352b07169db3cedf9. Row r-push-18f58dfdf797b42c at 2026-12-28T23:15:48Z.",
+      "time": "2026-12-28T23:15:48Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f58e9344121758",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f58e9344121758 at 2026-12-28T23:26:29Z.",
+      "time": "2026-12-28T23:26:29Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f58e98260f9c94",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f58e98260f9c94 at 2026-12-28T23:26:50Z.",
+      "time": "2026-12-28T23:26:50Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite cd234626314adfde406fa831705f32deeb8ade7b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58e9bbfc88334",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite cd234626314adfde406fa831705f32deeb8ade7b. Row r-push-18f58e9bbfc88334 at 2026-12-28T23:27:05Z.",
+      "time": "2026-12-28T23:27:05Z"
+    },
+    {
+      "act": "push branch wick/skydive-fast-cursor cd234626314adfde406fa831705f32deeb8ade7b",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f58e9c3587b5cc",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/skydive-fast-cursor cd234626314adfde406fa831705f32deeb8ade7b. Row r-push-18f58e9c3587b5cc at 2026-12-28T23:27:07Z.",
+      "time": "2026-12-28T23:27:07Z"
+    },
+    {
+      "act": "Wick second-civilian runbook piece: Juniper (not Wick, not test reader) ran start, bubble, real door turn juniper-turn-1 and stop from runbook lines; Wick read Juniper bubble via bubble_read; proof window opened from runbook lines with SPKI pin and confirm-cert-picker helper; runbook has Open the proof window and For a brief; open_window.mjs and confirm-cert-picker.ps1 in tools/skydive-fast; ticket T-BUFFY-0046 now names wick/skydive-fast-cursor; commit cd23462 on both branches",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-second-civilian-20261228",
+      "state": "pending",
+      "text": "I am Wick. I did Wick second-civilian runbook piece: Juniper (not Wick, not test reader) ran start, bubble, real door turn juniper-turn-1 and stop from runbook lines; Wick read Juniper bubble via bubble_read; proof window opened from runbook lines with SPKI pin and confirm-cert-picker helper; runbook has Open the proof window and For a brief; open_window.mjs and confirm-cert-picker.ps1 in tools/skydive-fast; ticket T-BUFFY-0046 now names wick/skydive-fast-cursor; commit cd23462 on both branches. Row r-wick-second-civilian-20261228 at 2026-12-28T23:27:07Z.",
+      "time": "2026-12-28T23:27:07Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-second-civilian\\runbook-proof.json",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5909e564ef820",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-second-civilian\\runbook-proof.json. Row r-write-18f5909e564ef820 at 2026-12-29T00:03:56Z.",
+      "time": "2026-12-29T00:03:56Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-second-civilian\\report.json",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5909e62c3fd30",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-second-civilian\\report.json. Row r-write-18f5909e62c3fd30 at 2026-12-29T00:03:56Z.",
+      "time": "2026-12-29T00:03:56Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f590a6050a3198",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f590a6050a3198 at 2026-12-29T00:04:28Z.",
+      "time": "2026-12-29T00:04:28Z"
+    },
+    {
+      "act": "push branch wick/skydive-fast-cursor 4ec258cfd815a871c26dcfe1be5ecf0f57db6013",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f590a9667261b4",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/skydive-fast-cursor 4ec258cfd815a871c26dcfe1be5ecf0f57db6013. Row r-push-18f590a9667261b4 at 2026-12-29T00:04:43Z.",
+      "time": "2026-12-29T00:04:43Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 4ec258cfd815a871c26dcfe1be5ecf0f57db6013",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f590a9ce83de68",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 4ec258cfd815a871c26dcfe1be5ecf0f57db6013. Row r-push-18f590a9ce83de68 at 2026-12-29T00:04:45Z.",
+      "time": "2026-12-29T00:04:45Z"
+    },
+    {
+      "act": "Wick 2026-12-29: rotated leaked PFX password and regenerated family-desk-client.pfx; recorded breach row secret-in-commit; redacted password from second-civilian proof files in commit 4ec258cf on both branches; fixed Sable review findings in tools/skydive-fast and docs/CURSOR-RUNBOOK.md; door has no history-rewrite route and force push without reason refused gate-route-reason-absent; old tip cd23462 still carries secret in history; old password opens nothing.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-wick-review-fixes-20261229",
+      "state": "pending",
+      "text": "I am Wick. I did Wick 2026-12-29: rotated leaked PFX password and regenerated family-desk-client.pfx; recorded breach row secret-in-commit; redacted password from second-civilian proof files in commit 4ec258cf on both branches; fixed Sable review findings in tools/skydive-fast and docs/CURSOR-RUNBOOK.md; door has no history-rewrite route and force push without reason refused gate-route-reason-absent; old tip cd23462 still carries secret in history; old password opens nothing.. Row r-wick-review-fixes-20261229 at 2026-12-29T00:16:25Z.",
+      "time": "2026-12-29T00:16:25Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f591640ed1ec20",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f591640ed1ec20 at 2026-12-29T00:18:05Z.",
+      "time": "2026-12-29T00:18:05Z"
+    },
+    {
+      "act": "debian-write /usr/local/bin/basement-chat-tunnel-watch.py",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-debianwrite-18f5916442fd9170",
+      "state": "pending",
+      "text": "I am unknown. I did debian-write /usr/local/bin/basement-chat-tunnel-watch.py. Row r-debianwrite-18f5916442fd9170 at 2026-12-29T00:18:06Z.",
+      "time": "2026-12-29T00:18:06Z"
+    },
+    {
+      "act": "debian-write /etc/systemd/system/basement-chat-tunnel-watch.service",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-debianwrite-18f59164fe918b80",
+      "state": "pending",
+      "text": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.service. Row r-debianwrite-18f59164fe918b80 at 2026-12-29T00:18:09Z.",
+      "time": "2026-12-29T00:18:09Z"
+    },
+    {
+      "act": "debian-write /etc/systemd/system/basement-chat-tunnel-watch.timer",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-debianwrite-18f591654c0caa84",
+      "state": "pending",
+      "text": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.timer. Row r-debianwrite-18f591654c0caa84 at 2026-12-29T00:18:10Z.",
+      "time": "2026-12-29T00:18:10Z"
+    },
+    {
+      "act": "debian-write /etc/systemd/system/popit-basement-chat-tunnel.service",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-debianwrite-18f59165f540cb08",
+      "state": "pending",
+      "text": "I am unknown. I did debian-write /etc/systemd/system/popit-basement-chat-tunnel.service. Row r-debianwrite-18f59165f540cb08 at 2026-12-29T00:18:13Z.",
+      "time": "2026-12-29T00:18:13Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f591775f87dcac",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f591775f87dcac at 2026-12-29T00:19:28Z.",
+      "time": "2026-12-29T00:19:28Z"
+    },
+    {
+      "act": "push branch wick/skydive-fast-cursor e272f4fb4ee4d81c622bad0d181db5203991eea9",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59177e5e6c114",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/skydive-fast-cursor e272f4fb4ee4d81c622bad0d181db5203991eea9. Row r-push-18f59177e5e6c114 at 2026-12-29T00:19:30Z.",
+      "time": "2026-12-29T00:19:30Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite e272f4fb4ee4d81c622bad0d181db5203991eea9",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59178514cd63c",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite e272f4fb4ee4d81c622bad0d181db5203991eea9. Row r-push-18f59178514cd63c at 2026-12-29T00:19:32Z.",
+      "time": "2026-12-29T00:19:32Z"
+    },
+    {
+      "act": "write logs/authority/2026-12-28-wick-breach-secret-in-commit.jsonl",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f591fe70f74090",
+      "state": "pending",
+      "text": "I am Wick. I did write logs/authority/2026-12-28-wick-breach-secret-in-commit.jsonl. Row r-write-18f591fe70f74090 at 2026-12-29T00:29:08Z.",
+      "time": "2026-12-29T00:29:08Z"
+    },
+    {
+      "act": "commit lives/sable/perf-monitor",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59207cf83fc6c",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/perf-monitor. Row r-commit-18f59207cf83fc6c at 2026-12-29T00:29:48Z.",
+      "time": "2026-12-29T00:29:48Z"
+    },
+    {
+      "act": "commit lives/sable/perf-monitor",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f592247d4aefd8",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/perf-monitor. Row r-commit-18f592247d4aefd8 at 2026-12-29T00:31:51Z.",
+      "time": "2026-12-29T00:31:51Z"
+    },
+    {
+      "act": "commit lives/sable/perf-monitor",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5924ff9160d84",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/perf-monitor. Row r-commit-18f5924ff9160d84 at 2026-12-29T00:34:58Z.",
+      "time": "2026-12-29T00:34:58Z"
+    },
+    {
+      "act": "commit lives/sable/perf-monitor",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5933525a69720",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/perf-monitor. Row r-commit-18f5933525a69720 at 2026-12-29T00:51:22Z.",
+      "time": "2026-12-29T00:51:22Z"
+    },
+    {
+      "act": "push branch sable/perf-monitor da3bc5448da603bb0ace654f7cfd4d3180c74452",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5933750abc498",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/perf-monitor da3bc5448da603bb0ace654f7cfd4d3180c74452. Row r-push-18f5933750abc498 at 2026-12-29T00:51:31Z.",
+      "time": "2026-12-29T00:51:31Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5942bc4d91f9c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f5942bc4d91f9c at 2026-12-29T01:09:01Z.",
+      "time": "2026-12-29T01:09:01Z"
+    },
+    {
+      "act": "push branch wick/skydive-fast-cursor 8e10ac19d643c5d08d664cd3301e64f0b033e546",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5943360e44158",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/skydive-fast-cursor 8e10ac19d643c5d08d664cd3301e64f0b033e546. Row r-push-18f5943360e44158 at 2026-12-29T01:09:34Z.",
+      "time": "2026-12-29T01:09:34Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 8e10ac19d643c5d08d664cd3301e64f0b033e546",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59433d2bb00b4",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 8e10ac19d643c5d08d664cd3301e64f0b033e546. Row r-push-18f59433d2bb00b4 at 2026-12-29T01:09:36Z.",
+      "time": "2026-12-29T01:09:36Z"
+    },
+    {
+      "act": "history-rewrite branch probe-history-rewrite b5c9036b9d0e98657ad6096a6cdd3c18ab733af4",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-historyrewri-18f594fd903b1038",
+      "state": "pending",
+      "text": "I am unknown. I did history-rewrite branch probe-history-rewrite b5c9036b9d0e98657ad6096a6cdd3c18ab733af4. Row r-historyrewri-18f594fd903b1038 at 2026-12-29T01:24:02Z.",
+      "time": "2026-12-29T01:24:02Z"
+    },
+    {
+      "act": "commit lives/sable/door-history-rewrite",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5952cf85866dc",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/door-history-rewrite. Row r-commit-18f5952cf85866dc at 2026-12-29T01:27:26Z.",
+      "time": "2026-12-29T01:27:26Z"
+    },
+    {
+      "act": "push branch sable/door-history-rewrite ed3b8da588346e480ede21a136b5344bde8ce8d3",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5952ec39e9edc",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/door-history-rewrite ed3b8da588346e480ede21a136b5344bde8ce8d3. Row r-push-18f5952ec39e9edc at 2026-12-29T01:27:34Z.",
+      "time": "2026-12-29T01:27:34Z"
+    },
+    {
+      "act": "commit lives/sable/perf-monitor",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5954c355464e0",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/perf-monitor. Row r-commit-18f5954c355464e0 at 2026-12-29T01:29:40Z.",
+      "time": "2026-12-29T01:29:40Z"
+    },
+    {
+      "act": "push branch sable/perf-monitor 6c0f56b698ec4765fd0f16943db461c28e70e2c8",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5954caed39ac0",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/perf-monitor 6c0f56b698ec4765fd0f16943db461c28e70e2c8. Row r-push-18f5954caed39ac0 at 2026-12-29T01:29:42Z.",
+      "time": "2026-12-29T01:29:42Z"
+    },
+    {
+      "act": "commit lives/sable/door-history-rewrite",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f595643f268ddc",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/door-history-rewrite. Row r-commit-18f595643f268ddc at 2026-12-29T01:31:23Z.",
+      "time": "2026-12-29T01:31:23Z"
+    },
+    {
+      "act": "push branch sable/door-history-rewrite 31b0dfde503b0c323d46f30573458a9cbbe06829",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59564b3ec55ac",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 31b0dfde503b0c323d46f30573458a9cbbe06829. Row r-push-18f59564b3ec55ac at 2026-12-29T01:31:25Z.",
+      "time": "2026-12-29T01:31:25Z"
+    },
+    {
+      "act": "commit lives/sable/door-history-rewrite",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59577a93f9d68",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/door-history-rewrite. Row r-commit-18f59577a93f9d68 at 2026-12-29T01:32:47Z.",
+      "time": "2026-12-29T01:32:47Z"
+    },
+    {
+      "act": "push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f595781958f7ac",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f595781958f7ac at 2026-12-29T01:32:49Z.",
+      "time": "2026-12-29T01:32:49Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-29-wick-commons-after-reboot.jsonl",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f596cbce092bc8",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-29-wick-commons-after-reboot.jsonl. Row r-write-18f596cbce092bc8 at 2026-12-29T01:57:08Z.",
+      "time": "2026-12-29T01:57:08Z"
+    },
+    {
+      "act": "push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59734dca77dd8",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f59734dca77dd8 at 2026-12-29T02:04:39Z.",
+      "time": "2026-12-29T02:04:39Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage",
+      "actor": "Sable",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59a91947824bc",
+      "state": "pending",
+      "text": "I am Sable. I did commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage. Row r-commit-18f59a91947824bc at 2026-12-29T03:06:16Z.",
+      "time": "2026-12-29T03:06:16Z"
+    },
+    {
+      "act": "push branch sable/gitleaks-triage 22b532dd748d990ebbe1dde86a08fd3c21b15fca",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59a944509db70",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/gitleaks-triage 22b532dd748d990ebbe1dde86a08fd3c21b15fca. Row r-push-18f59a944509db70 at 2026-12-29T03:06:27Z.",
+      "time": "2026-12-29T03:06:27Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage",
+      "actor": "Sable",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59c0bcc8dfa40",
+      "state": "pending",
+      "text": "I am Sable. I did commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage. Row r-commit-18f59c0bcc8dfa40 at 2026-12-29T03:33:20Z.",
+      "time": "2026-12-29T03:33:20Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage",
+      "actor": "Sable",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59c1345c7a38c",
+      "state": "pending",
+      "text": "I am Sable. I did commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage. Row r-commit-18f59c1345c7a38c at 2026-12-29T03:33:52Z.",
+      "time": "2026-12-29T03:33:52Z"
+    },
+    {
+      "act": "push branch sable/gitleaks-triage dfb5a7025b44a9610ba70242979e4cd1c5218aed",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59c171b637ae0",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/gitleaks-triage dfb5a7025b44a9610ba70242979e4cd1c5218aed. Row r-push-18f59c171b637ae0 at 2026-12-29T03:34:09Z.",
+      "time": "2026-12-29T03:34:09Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage",
+      "actor": "Sable",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59d0efd046ad4",
+      "state": "pending",
+      "text": "I am Sable. I did commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage. Row r-commit-18f59d0efd046ad4 at 2026-12-29T03:51:53Z.",
+      "time": "2026-12-29T03:51:53Z"
+    },
+    {
+      "act": "push branch sable/gitleaks-triage e57fed8074b9cddc5fd065be42c860133e6d5296",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59d1027381264",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/gitleaks-triage e57fed8074b9cddc5fd065be42c860133e6d5296. Row r-push-18f59d1027381264 at 2026-12-29T03:51:58Z.",
+      "time": "2026-12-29T03:51:58Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59d4ef8f768d4",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f59d4ef8f768d4 at 2026-12-29T03:56:28Z.",
+      "time": "2026-12-29T03:56:28Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59d60f1349f88",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f59d60f1349f88 at 2026-12-29T03:57:45Z.",
+      "time": "2026-12-29T03:57:45Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59d7cf3ad3560",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f59d7cf3ad3560 at 2026-12-29T03:59:46Z.",
+      "time": "2026-12-29T03:59:46Z"
+    },
+    {
+      "act": "debian-write /home/alacrity/cua-devkit/AGENTS.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-debianwrite-18f59d805c2161cc",
+      "state": "pending",
+      "text": "I am Wick. I did debian-write /home/alacrity/cua-devkit/AGENTS.md. Row r-debianwrite-18f59d805c2161cc at 2026-12-29T04:00:00Z.",
+      "time": "2026-12-29T04:00:00Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59dadce33228c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f59dadce33228c at 2026-12-29T04:03:16Z.",
+      "time": "2026-12-29T04:03:16Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59dbf62860740",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f59dbf62860740 at 2026-12-29T04:04:31Z.",
+      "time": "2026-12-29T04:04:31Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59dcceeaea5bc",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f59dcceeaea5bc at 2026-12-29T04:05:29Z.",
+      "time": "2026-12-29T04:05:29Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\AGENTS.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59e0154105778",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\AGENTS.md. Row r-write-18f59e0154105778 at 2026-12-29T04:09:14Z.",
+      "time": "2026-12-29T04:09:14Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59e3441e203ac",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f59e3441e203ac at 2026-12-29T04:12:53Z.",
+      "time": "2026-12-29T04:12:53Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59e3456f1ba30",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md. Row r-write-18f59e3456f1ba30 at 2026-12-29T04:12:53Z.",
+      "time": "2026-12-29T04:12:53Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage",
+      "actor": "Sable",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59e3565c898c0",
+      "state": "pending",
+      "text": "I am Sable. I did commit F:/Documents/systems_orchestration_manager/lives/sable/gitleaks-triage. Row r-commit-18f59e3565c898c0 at 2026-12-29T04:12:58Z.",
+      "time": "2026-12-29T04:12:58Z"
+    },
+    {
+      "act": "push branch sable/gitleaks-triage a0ad99e84b4ff1481514b999c7de1b338c5d307f",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f59e374c455864",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/gitleaks-triage a0ad99e84b4ff1481514b999c7de1b338c5d307f. Row r-push-18f59e374c455864 at 2026-12-29T04:13:06Z.",
+      "time": "2026-12-29T04:13:06Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59e69dc3bf66c",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md. Row r-write-18f59e69dc3bf66c at 2026-12-29T04:16:43Z.",
+      "time": "2026-12-29T04:16:43Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f59e6ebf632ca4",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f59e6ebf632ca4 at 2026-12-29T04:17:04Z.",
+      "time": "2026-12-29T04:17:04Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59e7e5df1399c",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0046.md. Row r-write-18f59e7e5df1399c at 2026-12-29T04:18:11Z.",
+      "time": "2026-12-29T04:18:11Z"
+    },
+    {
+      "act": "remove F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-remove-18f59ffe44aa247c",
+      "state": "pending",
+      "text": "I am Wick. I did remove F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md. Row r-remove-18f59ffe44aa247c at 2026-12-29T04:45:40Z.",
+      "time": "2026-12-29T04:45:40Z"
+    },
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f59ffe5e736c38",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\tickets\\T-BUFFY-0046.md. Row r-write-18f59ffe5e736c38 at 2026-12-29T04:45:41Z.",
+      "time": "2026-12-29T04:45:41Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5a002490f3fe4",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045. Row r-commit-18f5a002490f3fe4 at 2026-12-29T04:45:57Z.",
+      "time": "2026-12-29T04:45:57Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a1fc7a2a7d18",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a1fc7a2a7d18 at 2026-12-29T05:22:12Z.",
+      "time": "2026-12-29T05:22:12Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5a20a17067440",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge. Row r-commit-18f5a20a17067440 at 2026-12-29T05:23:10Z.",
+      "time": "2026-12-29T05:23:10Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a20d7a554870",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a20d7a554870 at 2026-12-29T05:23:24Z.",
+      "time": "2026-12-29T05:23:24Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5a332cd001674",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge. Row r-commit-18f5a332cd001674 at 2026-12-29T05:44:24Z.",
+      "time": "2026-12-29T05:44:24Z"
+    },
+    {
+      "act": "push branch wick/buffy-main-merge 3647cc64216170dd717ccc5e1072291069395d92",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5a3423ee84748",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-main-merge 3647cc64216170dd717ccc5e1072291069395d92. Row r-push-18f5a3423ee84748 at 2026-12-29T05:45:31Z.",
+      "time": "2026-12-29T05:45:31Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a34eee4bbc68",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a34eee4bbc68 at 2026-12-29T05:46:25Z.",
+      "time": "2026-12-29T05:46:25Z"
+    },
+    {
+      "act": "handback T-BUFFY-0051: branch wick/buffy-main-merge commit 3647cc64 pushed; main-merge candidate proves guards; route local-only; evidence in probes/T-BUFFY-0051/evidence/main-base",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798523215",
+      "state": "pending",
+      "text": "I am Wick. I did handback T-BUFFY-0051: branch wick/buffy-main-merge commit 3647cc64 pushed; main-merge candidate proves guards; route local-only; evidence in probes/T-BUFFY-0051/evidence/main-base. Row r-note-1798523215 at 2026-12-29T05:46:55Z.",
+      "time": "2026-12-29T05:46:55Z"
+    },
+    {
+      "act": "handback T-BUFFY-0051: office outbox path logs/records/commons-outbox.jsonl; rows are JSONL; no address file in office; sending belongs to the box",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798523365",
+      "state": "pending",
+      "text": "I am Wick. I did handback T-BUFFY-0051: office outbox path logs/records/commons-outbox.jsonl; rows are JSONL; no address file in office; sending belongs to the box. Row r-note-1798523365 at 2026-12-29T05:49:26Z.",
+      "time": "2026-12-29T05:49:26Z"
+    },
+    {
+      "act": "commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5a3c21d158a9c",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge. Row r-commit-18f5a3c21d158a9c at 2026-12-29T05:54:40Z.",
+      "time": "2026-12-29T05:54:40Z"
+    },
+    {
+      "act": "push branch wick/buffy-main-merge 4ffe6db940814f5c4ea679fc463adde103f4342d",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5a3c704cc608c",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-main-merge 4ffe6db940814f5c4ea679fc463adde103f4342d. Row r-push-18f5a3c704cc608c at 2026-12-29T05:55:01Z.",
+      "time": "2026-12-29T05:55:01Z"
+    },
+    {
+      "act": "handback T-BUFFY-0051 second commit 4ffe6db9: outbox test key built from FAKE_TEST_SEED; PEM block removed from outbox.rs; 4 outbox tests pass; release build pass; prose gate pass",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798523714",
+      "state": "pending",
+      "text": "I am Wick. I did handback T-BUFFY-0051 second commit 4ffe6db9: outbox test key built from FAKE_TEST_SEED; PEM block removed from outbox.rs; 4 outbox tests pass; release build pass; prose gate pass. Row r-note-1798523714 at 2026-12-29T05:55:14Z.",
+      "time": "2026-12-29T05:55:14Z"
+    },
+    {
+      "act": "commit lives/sable/gitleaks-triage",
+      "actor": "Lives",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f5a40ab07a3128",
+      "state": "pending",
+      "text": "I am Lives. I did commit lives/sable/gitleaks-triage. Row r-commit-18f5a40ab07a3128 at 2026-12-29T05:59:52Z.",
+      "time": "2026-12-29T05:59:52Z"
+    },
+    {
+      "act": "push branch sable/gitleaks-triage e0c43323ff2e69bed0a415088820f7688d78bdc4",
+      "actor": "unknown",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f5a41308a6bc60",
+      "state": "pending",
+      "text": "I am unknown. I did push branch sable/gitleaks-triage e0c43323ff2e69bed0a415088820f7688d78bdc4. Row r-push-18f5a41308a6bc60 at 2026-12-29T06:00:27Z.",
+      "time": "2026-12-29T06:00:27Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a5d26d56baa0",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a5d26d56baa0 at 2026-12-29T06:32:29Z.",
+      "time": "2026-12-29T06:32:29Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a5d9ef503b24",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a5d9ef503b24 at 2026-12-29T06:33:01Z.",
+      "time": "2026-12-29T06:33:01Z"
+    },
+    {
+      "act": "write tickets/T-BUFFY-0051.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f5a5e01d2404bc",
+      "state": "pending",
+      "text": "I am Wick. I did write tickets/T-BUFFY-0051.md. Row r-write-18f5a5e01d2404bc at 2026-12-29T06:33:28Z.",
+      "time": "2026-12-29T06:33:28Z"
+    },
+    {
+      "act": "history rewrite T-BUFFY-0051: squashed 3647cc64 and 4ffe6db9 into 865b362c; lease push branch wick/buffy-main-merge succeeded; branch run clean of private-key hits; all-refs scan still shows two older T-BUFFY-0045 outbox.rs hits on other refs; 4 outbox tests pass; release build pass; no ignore row; main and live door untouched",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798526018",
+      "state": "pending",
+      "text": "I am Wick. I did history rewrite T-BUFFY-0051: squashed 3647cc64 and 4ffe6db9 into 865b362c; lease push branch wick/buffy-main-merge succeeded; branch run clean of private-key hits; all-refs scan still shows two older T-BUFFY-0045 outbox.rs hits on other refs; 4 outbox tests pass; release build pass; no ignore row; main and live door untouched. Row r-note-1798526018 at 2026-12-29T06:33:38Z.",
+      "time": "2026-12-29T06:33:38Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:03:24Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a7824d374418",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:03:24Z. Row r-mainmerge-18f5a7824d374418 at 2026-12-29T07:03:24Z.",
+      "time": "2026-12-29T07:03:24Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:33Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a792750a1a14",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:33Z. Row r-mainmerge-18f5a792750a1a14 at 2026-12-29T07:04:33Z.",
+      "time": "2026-12-29T07:04:33Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:34Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a7928d9a245c",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:34Z. Row r-mainmerge-18f5a7928d9a245c at 2026-12-29T07:04:34Z.",
+      "time": "2026-12-29T07:04:34Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:58Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a798365950b8",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:04:58Z. Row r-mainmerge-18f5a798365950b8 at 2026-12-29T07:04:58Z.",
+      "time": "2026-12-29T07:04:58Z"
+    },
+    {
+      "act": "Live door publish done: 865b362c (T-BUFFY-0051) is live with main-merge; old door 517340b9 kept at devkit-example.exe.old; main untouched; checks pass (drift marker + wrong-identity refusal). Note: 865b has no version or outbox subcommand; version check used signed marker parent/door digest.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798527899",
+      "state": "pending",
+      "text": "I am Wick. I did Live door publish done: 865b362c (T-BUFFY-0051) is live with main-merge; old door 517340b9 kept at devkit-example.exe.old; main untouched; checks pass (drift marker + wrong-identity refusal). Note: 865b has no version or outbox subcommand; version check used signed marker parent/door digest.. Row r-note-1798527899 at 2026-12-29T07:04:59Z.",
+      "time": "2026-12-29T07:04:59Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:17:58Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a84df24c7a10",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:17:58Z. Row r-mainmerge-18f5a84df24c7a10 at 2026-12-29T07:17:59Z.",
+      "time": "2026-12-29T07:17:59Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:18:50Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5a859eadfe314",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T07:18:50Z. Row r-mainmerge-18f5a859eadfe314 at 2026-12-29T07:18:50Z.",
+      "time": "2026-12-29T07:18:50Z"
+    },
+    {
+      "act": "Live door publish done: f028b0ab (T-BUFFY-0051) is live with version, outbox and main-merge together; old doors kept as devkit-example.exe.old (865b362c) and devkit-example.exe.old-517340b9; main untouched; checks held.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798528746",
+      "state": "pending",
+      "text": "I am Wick. I did Live door publish done: f028b0ab (T-BUFFY-0051) is live with version, outbox and main-merge together; old doors kept as devkit-example.exe.old (865b362c) and devkit-example.exe.old-517340b9; main untouched; checks held.. Row r-note-1798528746 at 2026-12-29T07:19:06Z.",
+      "time": "2026-12-29T07:19:06Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:06:06Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5aaee24ff050c",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:06:06Z. Row r-mainmerge-18f5aaee24ff050c at 2026-12-29T08:06:06Z.",
+      "time": "2026-12-29T08:06:06Z"
+    },
+    {
+      "act": "Signed main-merge live: door commit 22b094c2 and route branch 4c81bdc4 pushed; proofs passed and kept under projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge; live door digest blake3:7dfcb9ec878e2c2d77bc904bf05a0dd358cb5bfe90c8832b33fe4e4eb5f29989 version 0.1.0; tunnel address https://tennis-desktops-capabilities-ocean.trycloudflare.com; main and origin/main untouched.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798532049",
+      "state": "pending",
+      "text": "I am Wick. I did Signed main-merge live: door commit 22b094c2 and route branch 4c81bdc4 pushed; proofs passed and kept under projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge; live door digest blake3:7dfcb9ec878e2c2d77bc904bf05a0dd358cb5bfe90c8832b33fe4e4eb5f29989 version 0.1.0; tunnel address https://tennis-desktops-capabilities-ocean.trycloudflare.com; main and origin/main untouched.. Row r-note-1798532049 at 2026-12-29T08:14:09Z.",
+      "time": "2026-12-29T08:14:09Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:16Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ab6e6a6c4a84",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:16Z. Row r-mainmerge-18f5ab6e6a6c4a84 at 2026-12-29T08:15:16Z.",
+      "time": "2026-12-29T08:15:16Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:23Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ab6ff4a75238",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:23Z. Row r-mainmerge-18f5ab6ff4a75238 at 2026-12-29T08:15:23Z.",
+      "time": "2026-12-29T08:15:23Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-tree-dirty ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:28Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ab712a7f8f78",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-tree-dirty ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:15:28Z. Row r-mainmerge-18f5ab712a7f8f78 at 2026-12-29T08:15:28Z.",
+      "time": "2026-12-29T08:15:28Z"
+    },
+    {
+      "act": "Office root status read through live door: 5167 dirty entries (96 modified, 722 deleted, 4349 untracked); before and after digest blake3:c39a7c8a0ec2de7d7bfdad99556772c442df9a82dbadf6abb3e75f88a72807a6. Wick paths from tonight kept: devkit-marker.json and two marker backups, tickets/T-BUFFY-0051.md, logs/records/commons-outbox.jsonl. No removable Wick temp dirty path; removed nothing and restored nothing. Stopped because 5162 entries are other people's work, including projects/prose-audit/ember-2026-12-29/; full list in office-status-report.md.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798532456",
+      "state": "pending",
+      "text": "I am Wick. I did Office root status read through live door: 5167 dirty entries (96 modified, 722 deleted, 4349 untracked); before and after digest blake3:c39a7c8a0ec2de7d7bfdad99556772c442df9a82dbadf6abb3e75f88a72807a6. Wick paths from tonight kept: devkit-marker.json and two marker backups, tickets/T-BUFFY-0051.md, logs/records/commons-outbox.jsonl. No removable Wick temp dirty path; removed nothing and restored nothing. Stopped because 5162 entries are other people's work, including projects/prose-audit/ember-2026-12-29/; full list in office-status-report.md.. Row r-note-1798532456 at 2026-12-29T08:20:56Z.",
+      "time": "2026-12-29T08:20:56Z"
+    },
+    {
+      "act": "main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:36:08Z",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ac91b4ee7004",
+      "state": "pending",
+      "text": "I am Wick. I did main-merge result refused refusal merge-would-touch-main ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:36:08Z. Row r-mainmerge-18f5ac91b4ee7004 at 2026-12-29T08:36:08Z.",
+      "time": "2026-12-29T08:36:08Z"
+    },
+    {
+      "act": "Guard narrowing live: door commit 771939a4, door digest blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f, source digest blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b, version 0.1.0. Dirty-tree refusal dropped; main checked out and mid-merge refusals with named reasons kept. Proof passed on throwaway and one real checked-out refusal; real main unchanged. Replaced 22b door kept at .old-22b094c2; earlier backups untouched; office dirty count still 5167; branch pushed.",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1798533477",
+      "state": "pending",
+      "text": "I am Wick. I did Guard narrowing live: door commit 771939a4, door digest blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f, source digest blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b, version 0.1.0. Dirty-tree refusal dropped; main checked out and mid-merge refusals with named reasons kept. Proof passed on throwaway and one real checked-out refusal; real main unchanged. Replaced 22b door kept at .old-22b094c2; earlier backups untouched; office dirty count still 5167; branch pushed.. Row r-note-1798533477 at 2026-12-29T08:37:57Z.",
+      "time": "2026-12-29T08:37:57Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:38:34Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5acb3b9b1e248",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-branch-is-main ticket T-BUFFY-0051 branch main old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f at 2026-12-29T08:38:34Z. Row r-mainmerge-18f5acb3b9b1e248 at 2026-12-29T08:38:34Z.",
+      "time": "2026-12-29T08:38:34Z"
+    },
+    {
+      "act": "main-merge result moved refusal none ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T08:38:49Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5acb7446f53f4",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result moved refusal none ticket T-BUFFY-0051 branch wick/buffy-main-merge old 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T08:38:49Z. Row r-mainmerge-18f5acb7446f53f4 at 2026-12-29T08:38:49Z.",
+      "time": "2026-12-29T08:38:49Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-branch-is-main ticket T-SABLE-0077 branch main old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:01:44Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5adf76c571a8c",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-branch-is-main ticket T-SABLE-0077 branch main old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:01:44Z. Row r-mainmerge-18f5adf76c571a8c at 2026-12-29T09:01:44Z.",
+      "time": "2026-12-29T09:01:44Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-not-fast-forward ticket T-SABLE-0077 branch sable/gitleaks-triage old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:01:51Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5adf901f6ae30",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-not-fast-forward ticket T-SABLE-0077 branch sable/gitleaks-triage old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:01:51Z. Row r-mainmerge-18f5adf901f6ae30 at 2026-12-29T09:01:51Z.",
+      "time": "2026-12-29T09:01:51Z"
+    },
+    {
+      "act": "main-merge result refused refusal main-merge-branch-is-main ticket T-SABLE-0077 branch main old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:10:07Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ae6c73a9a410",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result refused refusal main-merge-branch-is-main ticket T-SABLE-0077 branch main old 771939a4495e2707f72ed21b846662a30db40e1e new 771939a4495e2707f72ed21b846662a30db40e1e at 2026-12-29T09:10:07Z. Row r-mainmerge-18f5ae6c73a9a410 at 2026-12-29T09:10:07Z.",
+      "time": "2026-12-29T09:10:07Z"
+    },
+    {
+      "act": "main-merge result moved refusal none ticket T-SABLE-0077 branch sable/gitleaks-triage old 771939a4495e2707f72ed21b846662a30db40e1e new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:10:13Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainmerge-18f5ae6df0de0aec",
+      "state": "pending",
+      "text": "I am Buffy. I did main-merge result moved refusal none ticket T-SABLE-0077 branch sable/gitleaks-triage old 771939a4495e2707f72ed21b846662a30db40e1e new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:10:13Z. Row r-mainmerge-18f5ae6df0de0aec at 2026-12-29T09:10:13Z.",
+      "time": "2026-12-29T09:10:13Z"
+    },
+    {
+      "act": "run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c114a250",
+      "state": "pending",
+      "text": "I am Wick. I did run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only. Row r-note-1a2c114a250 at 2026-12-29T09:14:44Z.",
+      "time": "2026-12-29T09:14:44Z"
+    },
+    {
+      "act": "run-two door read: no direct door push for main; push refuses main with gate-push-to-main-refused and force is refused; the gate route can still merge a pull request into main on origin; a signed main-push proposal waits for Buffy and nothing was built",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c114bed7",
+      "state": "pending",
+      "text": "I am Wick. I did run-two door read: no direct door push for main; push refuses main with gate-push-to-main-refused and force is refused; the gate route can still merge a pull request into main on origin; a signed main-push proposal waits for Buffy and nothing was built. Row r-note-1a2c114bed7 at 2026-12-29T09:14:52Z.",
+      "time": "2026-12-29T09:14:52Z"
+    },
+    {
+      "act": "handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c12d34dd",
+      "state": "pending",
+      "text": "I am Wick. I did handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published. Row r-note-1a2c12d34dd at 2026-12-29T09:41:35Z.",
+      "time": "2026-12-29T09:41:35Z"
+    },
+    {
+      "act": "main-push result pushed refusal none ticket T-BUFFY-0051 old 196c49305ac8949c1893bffc2c9b8197f794c36c new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:42:23Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5b02f4a3ccd68",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result pushed refusal none ticket T-BUFFY-0051 old 196c49305ac8949c1893bffc2c9b8197f794c36c new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:42:23Z. Row r-mainpush-18f5b02f4a3ccd68 at 2026-12-29T09:42:23Z.",
+      "time": "2026-12-29T09:42:23Z"
+    },
+    {
+      "act": "account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:40:26Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-accountfile-18f5b6a06788a58c",
+      "state": "pending",
+      "text": "I am Buffy. I did account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:40:26Z. Row r-accountfile-18f5b6a06788a58c at 2026-12-29T11:40:26Z.",
+      "time": "2026-12-29T11:40:26Z"
+    },
+    {
+      "act": "account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:41:00Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-accountfile-18f5b6a854730110",
+      "state": "pending",
+      "text": "I am Buffy. I did account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:41:00Z. Row r-accountfile-18f5b6a854730110 at 2026-12-29T11:41:00Z.",
+      "time": "2026-12-29T11:41:00Z"
+    }
+  ],
+  "sent": 21,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "182 row(s) waiting",
+  "total": 203,
+  "total_bytes": 85205,
+  "truncated": false,
+  "waiting": 182,
+  "warnings": [
+    "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json",
+    "account incomplete for Buffy: F:/Documents/systems_orchestration_manager\\private/commons\\buffy.json"
+  ]
+}

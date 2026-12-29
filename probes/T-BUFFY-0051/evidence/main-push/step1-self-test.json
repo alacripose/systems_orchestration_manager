@@ -1,0 +1,5 @@
+{
+  "status": 0,
+  "stdout": "{\"detail\":\"body old must be one 40-hex commit sha\",\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"refusal\":\"main-push-old-invalid\",\"returned_bytes\":38,\"route\":\"main-push\",\"total_bytes\":38,\"truncated\":false}\n",
+  "stderr": "buffy-main-push: address http://127.0.0.1:8767\nbuffy-main-push: key fingerprint SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY\nbuffy-main-push: self-test status=200 refusal=main-push-old-invalid\n"
+}

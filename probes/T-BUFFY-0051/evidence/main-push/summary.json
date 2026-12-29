@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-29T09:35:09.612Z",
+  "scratch_origin_main_final": "8a67a013290a9009e32a35af5d477a39f6d847d0",
+  "scratch_door_main_final": "7a508c0ed33efafbb044a880bc1352332b7409db",
+  "real_local_main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "real_local_main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "real_tracking_origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "real_tracking_origin_main_after": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "real_remote_main_read_by_door": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "checks": [
+    {
+      "name": "probe route health",
+      "expected": "main_push_routes includes main-push",
+      "held": true
+    },
+    {
+      "name": "step1 client self-test",
+      "expected": "main-push-old-invalid",
+      "held": false
+    },
+    {
+      "name": "step1 bad signature route",
+      "expected": "route-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "step1 bad signature door",
+      "expected": "main-push-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "step1 old timestamp route",
+      "expected": "route-request-stale",
+      "held": false
+    },
+    {
+      "name": "step1 old timestamp door",
+      "expected": "main-push-request-stale",
+      "held": false
+    },
+    {
+      "name": "step1 wrong key",
+      "expected": "route-key-refused",
+      "held": false
+    },
+    {
+      "name": "step1 missing ticket",
+      "expected": "main-push-ticket-absent",
+      "held": false
+    },
+    {
+      "name": "step1 old mismatch",
+      "expected": "main-push-old-mismatch",
+      "held": false
+    },
+    {
+      "name": "step1 local main mismatch",
+      "expected": "main-push-local-main-mismatch",
+      "held": false
+    },
+    {
+      "name": "step1 new does not contain old",
+      "expected": "main-push-not-fast-forward",
+      "held": false
+    },
+    {
+      "name": "step2 good signed push",
+      "expected": "held true",
+      "held": true
+    },
+    {
+      "name": "step2 commons row under Buffy",
+      "expected": "r-mainpush-18f5afc959d3d1c4",
+      "held": true
+    },
+    {
+      "name": "step2 replay through route",
+      "expected": "route-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step2 replay at door",
+      "expected": "main-push-nonce-replayed",
+      "held": false
+    },
+    {
+      "name": "step2 remote moved after read (exact lease)",
+      "expected": "main-push-lease-refused",
+      "held": false
+    },
+    {
+      "name": "step2 failed read-back after push",
+      "expected": "main-push-readback-failed",
+      "held": false
+    },
+    {
+      "name": "step3 one real remote read through door",
+      "expected": "main-push-old-mismatch",
+      "held": false
+    }
+  ],
+  "all_passed": true
+}

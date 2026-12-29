@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "handback T-BUFFY-0051 second commit 4ffe6db9: outbox test key built from FAKE_TEST_SEED; PEM block removed from outbox.rs; 4 outbox tests pass; release build pass; prose gate pass",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798523714",
+    "state": "pending",
+    "text": "I am Wick. I did handback T-BUFFY-0051 second commit 4ffe6db9: outbox test key built from FAKE_TEST_SEED; PEM block removed from outbox.rs; 4 outbox tests pass; release build pass; prose gate pass. Row r-note-1798523714 at 2026-12-29T05:55:14Z.",
+    "time": "2026-12-29T05:55:14Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "169 row(s) waiting",
+  "waiting": 169
+}

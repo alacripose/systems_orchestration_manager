@@ -1,0 +1,148 @@
+{
+  "at": "2026-12-29T09:39:16.013Z",
+  "actions": [
+    {
+      "at": "2026-12-29T09:39:20.298Z",
+      "action": "candidate marker emitted and checked",
+      "parent": "be29ae6bda24009060c562f887a49f0daac66c24",
+      "door_digest": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6"
+    },
+    {
+      "at": "2026-12-29T09:39:20.551Z",
+      "action": "created new backup .old-771939a4 with replaced live door and marker",
+      "sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+      "marker_parent": "771939a4495e2707f72ed21b846662a30db40e1e"
+    },
+    {
+      "at": "2026-12-29T09:39:21.492Z",
+      "action": "copied candidate and final marker to live paths",
+      "live_sha256": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae"
+    }
+  ],
+  "checks": {
+    "candidate": {
+      "marker_parent": "be29ae6bda24009060c562f887a49f0daac66c24",
+      "door_digest": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6",
+      "source_digest": "blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24",
+      "marker_check": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6",
+        "emitted_at": "2026-12-29T09:39:20Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "be29ae6bda24009060c562f887a49f0daac66c24",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24",
+        "total_bytes": 69,
+        "truncated": false
+      },
+      "version_status": 0
+    }
+  },
+  "branch_head": "be29ae6bda24009060c562f887a49f0daac66c24",
+  "main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "before": {
+    "live_exe_sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+    "live_marker_parent": "771939a4495e2707f72ed21b846662a30db40e1e",
+    "live_marker_door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+    "older_backups": {
+      "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old": {
+        "exe": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+        "marker": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+        "marker_exists": true
+      },
+      "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-865b362c": {
+        "exe": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+        "marker": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+        "marker_exists": true
+      },
+      "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-517340b9": {
+        "exe": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+        "marker": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+        "marker_exists": true
+      },
+      "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-22b094c2": {
+        "exe": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+        "marker": null,
+        "marker_exists": false
+      }
+    }
+  },
+  "after": {
+    "at": "2026-12-29T09:39:24.392Z",
+    "live_exe_sha256": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae",
+    "live_marker_parent": "be29ae6bda24009060c562f887a49f0daac66c24",
+    "live_marker_door_digest": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6",
+    "live_marker_source_digest": "blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24",
+    "live_drift_check": {
+      "detail": "the parent commit, the door bytes and the source all match the marker",
+      "door_digest": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6",
+      "emitted_at": "2026-12-29T09:39:20Z",
+      "held": true,
+      "hint": "answer returned whole; no next page.",
+      "parent_commit": "be29ae6bda24009060c562f887a49f0daac66c24",
+      "refusal": null,
+      "returned_bytes": 69,
+      "schema": "popit.door-drift/1",
+      "signers": 2,
+      "source_digest": "blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24",
+      "total_bytes": 69,
+      "truncated": false
+    },
+    "live_hash": "blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6",
+    "live_version_status": 0,
+    "live_version_raw": "{\n  \"door_digest\": \"blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6\",\n  \"held\": true,\n  \"name\": \"devkit-example\",\n  \"parent_commit\": \"be29ae6bda24009060c562f887a49f0daac66c24\",\n  \"refusal\": null,\n  \"route\": \"version\",\n  \"source_digest\": \"blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24\",\n  \"version\": \"0.1.0\"\n}",
+    "live_signed_bad_signature": {
+      "detail": "the Ed25519 signature does not verify over method, path, query and body",
+      "held": false,
+      "hint": "answer returned whole; no next page.",
+      "refusal": "main-push-signature-invalid",
+      "returned_bytes": 71,
+      "route": "main-push",
+      "total_bytes": 71,
+      "truncated": false
+    },
+    "live_signed_safe_self_test": {
+      "detail": "the Ed25519 signature does not verify over method, path, query and body",
+      "held": false,
+      "hint": "answer returned whole; no next page.",
+      "refusal": "main-push-signature-invalid",
+      "returned_bytes": 71,
+      "route": "main-push",
+      "total_bytes": 71,
+      "truncated": false
+    },
+    "backups": {
+      "old_771939a4_exe_sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+      "old_771939a4_marker_parent": "771939a4495e2707f72ed21b846662a30db40e1e",
+      "older_backups_unchanged": {
+        "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old": {
+          "exe": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+          "marker": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+          "marker_exists": true
+        },
+        "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-865b362c": {
+          "exe": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+          "marker": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+          "marker_exists": true
+        },
+        "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-517340b9": {
+          "exe": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+          "marker": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+          "marker_exists": true
+        },
+        "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old-22b094c2": {
+          "exe": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+          "marker": null,
+          "marker_exists": false
+        }
+      }
+    },
+    "main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+    "origin_main_after": "196c49305ac8949c1893bffc2c9b8197f794c36c"
+  }
+}

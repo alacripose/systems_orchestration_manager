@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "held": true,
+  "waiting": 2,
+  "warnings": [
+    "account missing for unknown: F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/complete-account-status\\private/commons\\unknown.json"
+  ],
+  "note": "scratch root under probes; synthetic account; live office untouched"
+}

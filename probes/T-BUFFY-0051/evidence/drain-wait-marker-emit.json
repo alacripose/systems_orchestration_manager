@@ -1,0 +1,25 @@
+{
+  "bytes": 816,
+  "digest": "blake3:bbd889e8ead9c067ebcf95b10ad1979fdc74523430d12fec4c710d5d5b59bca2",
+  "door_digest": "blake3:3ac8488380723c98a651863c5b0689b5ff1fcff54360dbdc5bafb3ca41149a32",
+  "held": true,
+  "parent_commit": "11af7598a111e757ce73c44ea282629035c8bf7e",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\evidence\\drain-wait-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:c5c15e762d9192adfab55ea9cfc0595e8c10042f7885ad8462b1de0bb979428d"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:3ac8488380723c98a651863c5b0689b5ff1fcff54360dbdc5bafb3ca41149a32",
+  "emitted_at": "2026-12-29T13:28:50Z",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "parent_commit": "11af7598a111e757ce73c44ea282629035c8bf7e",
+  "refusal": null,
+  "returned_bytes": 69,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:c5c15e762d9192adfab55ea9cfc0595e8c10042f7885ad8462b1de0bb979428d",
+  "total_bytes": 69,
+  "truncated": false
+}

@@ -1,0 +1,37 @@
+{
+  "branch": "scratch-ok",
+  "checkout_state": "MERGE_HEAD",
+  "commons": {
+    "actor": "Buffy",
+    "flush": {
+      "action": "flush",
+      "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+      "held": false,
+      "refusal": "outbox-address-absent",
+      "route": "outbox",
+      "sent": 0,
+      "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox-main-base.jsonl",
+      "summary": "3 row(s) waiting",
+      "waiting": 3
+    },
+    "held": true,
+    "row_id": "r-mainmerge-18f5a339f8fc1f50",
+    "row_time": "2026-12-29T05:44:55Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox-main-base.jsonl"
+  },
+  "detail": "main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/merge-test-repo-main-base-worktree with MERGE_HEAD in progress; move it away before promoting",
+  "dirty": true,
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "identity": "buffy",
+  "new_main": "5226ff5885504b78f6dca8dc9408c7e1bacb21c0",
+  "old_main": "5226ff5885504b78f6dca8dc9408c7e1bacb21c0",
+  "operation": "MERGE_HEAD",
+  "refusal": "main-merge-main-checked-out",
+  "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/merge-test-repo-main-base",
+  "returned_bytes": 207,
+  "ticket": "T-BUFFY-0051",
+  "total_bytes": 207,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/merge-test-repo-main-base-worktree"
+}

@@ -1,0 +1,19 @@
+{
+  "branch": "scratch-diverged",
+  "commons": {
+    "held": true,
+    "row_id": "r-mainmerge-18f5a198ec0d868c",
+    "row_time": "2026-12-29T05:15:04Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox.jsonl"
+  },
+  "detail": "main cannot fast-forward to scratch-diverged: main has moved in a way that needs a real merge, and this route promotes fast-forward only",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "new_main": "43808c0af16958577d9b4a21c75c305978474a02",
+  "old_main": "43808c0af16958577d9b4a21c75c305978474a02",
+  "refusal": "main-merge-not-fast-forward",
+  "returned_bytes": 136,
+  "ticket": "T-BUFFY-0051",
+  "total_bytes": 136,
+  "truncated": false
+}

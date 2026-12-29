@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "pragma busy_timeout=15000; select state, count(*) from turns group by state order by count(*) desc; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select id, state, created_at, updated_at from turns where state != 'running' order by updated_at desc limit 10;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db pragma busy_timeout=15000; select state, count(*) from turns group by state order by count(*) desc; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select id, state, created_at, updated_at from turns where state != 'running' order by updated_at desc limit 10;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 428,
+  "refusal": null,
+  "returned_bytes": 798,
+  "stderr": "",
+  "stdout": "15000\nfailed|1252\ndone|790\nrunning|305\nnow|2026-12-29T10:37:32Z\nt-e3c726e54174d5ecb805f9f5|done|2026-12-29T05:44:00Z|2026-12-29T10:34:24Z\nt-7cf5bd617c8098a84084b328|done|2026-12-29T05:45:17Z|2026-12-29T10:29:38Z\nt-ab5a68b0f50ce86dbaf63c85|done|2026-12-29T05:40:09Z|2026-12-29T10:28:53Z\nt-1cadda27cc91dc474f1183e3|done|2026-12-29T05:46:33Z|2026-12-29T10:27:43Z\nt-1eac9d4b9f5e723479|done|2026-12-29T05:46:02Z|2026-12-29T10:26:48Z\nt-9acacddf1ee391122511d323|done|2026-12-29T05:36:38Z|2026-12-29T10:26:07Z\nt-c435b71c449b0733eb222a20|done|2026-12-29T05:42:47Z|2026-12-29T10:25:27Z\nt-a341127f25292d2ea3f3bfac|done|2026-12-29T05:44:44Z|2026-12-29T10:23:55Z\nt-d3459c4b35a2829e88290399|done|2026-12-29T05:43:17Z|2026-12-29T10:19:03Z\nt-e78d2b6da14e3b416b1df713|done|2026-12-29T05:23:38Z|2026-12-29T10:18:44Z\n",
+  "stdout_digest": "blake3:12d64485d1c3becf8b1ef9b09804d0c702e541abca98c665bddaa70b89b9be18",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 798,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4b71fc41937cefff12e59e775a88a16230e59955fb9a1d38a2cb490340252bdd signed by 2 distinct keys"
+}
