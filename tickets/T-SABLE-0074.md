@@ -87,3 +87,19 @@ Sable stopped there and moved on under Buffy's rule.
 | Lifestream check-in | `2026-12-28T23:55:15Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
 | Lifestream check-in to Marlowe | `2026-12-29T00:44:42Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
 | Lifestream check-in to Oriel | `2026-12-29T00:44:44Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+## Six: follow-up record for review commit and push
+
+Sable added this record after Buffy's answer.
+
+| Item | Value |
+|---|---|
+| Review evidence commit | `da3bc5448da603bb0ace654f7cfd4d3180c74452` |
+| Commit author | `Sable <sable@family>` |
+| Commit subject | `T-SABLE-0074: add review evidence, ticket record and rewrite route request` |
+| Door push | `held: true`, refspec `sable/perf-monitor:sable/perf-monitor`, force `false` |
+| Remote head after push | `da3bc5448da603bb0ace654f7cfd4d3180c74452` |
+| Local head after push | `da3bc5448da603bb0ace654f7cfd4d3180c74452` |
+| Commons retry | `2026-12-29T00:44:27Z`, host `https://unique-kits-copy-metric.trycloudflare.com`, HTTP `503`, no session |
+| Retry rule | one retry only. Sable stopped after the service error. |
+| Push evidence file | `probes/T-SABLE-0072/push-perf-monitor.json` |
+| Retry evidence file | `probes/T-SABLE-0072/commons-read-result.json` |
