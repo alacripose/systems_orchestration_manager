@@ -58,6 +58,31 @@ struct Request {
     body: Vec<u8>,
 }
 
+struct OutboxHold(PathBuf);
+
+impl Drop for OutboxHold {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
+    }
+}
+
+/// Hold the commons outbox lock while a main-merge door run queues its row.
+/// The door still queues its own row; the same-run flush sees the lock and returns outbox-busy,
+/// so the route answers inside the client timeout and the scheduled drain sends the row later.
+fn hold_outbox_lock(office: &str) -> Option<OutboxHold> {
+    let path = Path::new(office).join("logs/records/commons-outbox.jsonl.lock");
+    if let Some(parent) = path.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+        Ok(mut file) => {
+            let _ = write!(file, "{}", std::process::id());
+            Some(OutboxHold(path))
+        }
+        Err(_) => None,
+    }
+}
+
 fn b64_encode(data: &[u8]) -> String {
     let mut out = String::with_capacity((data.len() + 2) / 3 * 4);
     for chunk in data.chunks(3) {
@@ -784,6 +809,7 @@ fn handle_signed_route(request: &Request, config: &Config, stream: &mut TcpStrea
         "signature": headers.get("x-buffy-signature").cloned().unwrap_or_default()
     });
     let document_text = serde_json::to_string(&document).unwrap_or_default();
+    let _outbox_hold = if route == "main-merge" { hold_outbox_lock(&config.office) } else { None };
     let child = Command::new(&config.door)
         .arg(route)
         .arg("--signed-request")
