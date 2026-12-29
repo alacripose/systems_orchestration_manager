@@ -2496,6 +2496,7 @@ fn main() {
             let mut queue = false;
             let mut flush = false;
             let mut status = false;
+            let mut park = false;
             let mut one = false;
             let mut skip_load_gate = false;
             let mut actor = String::new();
@@ -2511,6 +2512,7 @@ fn main() {
                     "--queue" => queue = true,
                     "--flush" => flush = true,
                     "--status" => status = true,
+                    "--park" => park = true,
                     "--one" => one = true,
                     "--skip-load-gate" => skip_load_gate = true,
                     "--actor" => actor = rest.next().cloned().unwrap_or_default(),
@@ -2524,9 +2526,9 @@ fn main() {
                 }
             }
             let root = door_root();
-            let answer = if [queue, flush, status].iter().filter(|on| **on).count() != 1 {
+            let answer = if [queue, flush, status, park].iter().filter(|on| **on).count() != 1 {
                 serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
-                    "detail": "name one of --queue, --flush or --status" })
+                    "detail": "name one of --queue, --flush, --status or --park" })
             } else if ticket.trim().is_empty() {
                 serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
             } else if !ticket_file_present(&root, &ticket) {
@@ -2535,6 +2537,13 @@ fn main() {
                 outbox::enqueue(&root, &actor, &act, &row_id, &state)
             } else if flush {
                 outbox::flush(&root, timeout_s, &state, &account, one, skip_load_gate)
+            } else if park {
+                let park_actor = if actor.trim().is_empty() {
+                    outbox::resolve_actor(&root, &ticket, "outbox park")
+                } else {
+                    actor.clone()
+                };
+                outbox::park(&root, &state, &account, &ticket, &park_actor, &row_id)
             } else {
                 outbox::status(&root, &state, &account)
             };

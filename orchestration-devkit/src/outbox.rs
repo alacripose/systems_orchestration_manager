@@ -34,6 +34,17 @@ fn sent_path(root: &Path, override_path: &str) -> PathBuf {
     PathBuf::from(sent)
 }
 
+fn parked_path(root: &Path, override_path: &str) -> PathBuf {
+    let queue = state_path(root, override_path);
+    let text = queue.to_string_lossy().to_string();
+    let parked = if let Some(stem) = text.strip_suffix(".jsonl") {
+        format!("{stem}.unattributed.jsonl")
+    } else {
+        format!("{text}.unattributed.jsonl")
+    };
+    PathBuf::from(parked)
+}
+
 fn lock_path(root: &Path, override_path: &str) -> PathBuf {
     PathBuf::from(format!("{}.lock", state_path(root, override_path).to_string_lossy()))
 }
@@ -923,6 +934,214 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
         "waiting": waiting_now, "summary": format!("{waiting_now} row(s) waiting"),
         "refusal": refusal, "load_gate": load_gate, "url": url, "state": path.display().to_string(),
         "sent_file": sent_file.display().to_string() })
+}
+
+fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+    let year = if month <= 2 { year - 1 } else { year };
+    let era = if year >= 0 { year } else { year - 399 } / 400;
+    let yoe = year - era * 400;
+    let mp = month + if month > 2 { -3 } else { 9 };
+    let doy = (153 * mp + 2) / 5 + day - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146097 + doe - 719468
+}
+
+fn parse_iso_seconds(text: &str) -> Option<i64> {
+    let t = text.trim();
+    if t.len() < 19 {
+        return None;
+    }
+    let year: i64 = t.get(0..4)?.parse().ok()?;
+    let month: i64 = t.get(5..7)?.parse().ok()?;
+    let day: i64 = t.get(8..10)?.parse().ok()?;
+    let hour: i64 = t.get(11..13)?.parse().ok()?;
+    let minute: i64 = t.get(14..16)?.parse().ok()?;
+    let second: i64 = t.get(17..19)?.parse().ok()?;
+    Some(days_from_civil(year, month, day) * 86400 + hour * 3600 + minute * 60 + second)
+}
+
+fn row_actor(row: &Value) -> &str {
+    row.get("actor").and_then(Value::as_str).unwrap_or("")
+}
+
+fn park_attribution(rows: &[Value], row: &Value) -> (String, String) {
+    let act = row.get("act").and_then(Value::as_str).unwrap_or("");
+    let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("");
+    let row_time = row.get("time").and_then(Value::as_str).unwrap_or("");
+    let row_secs = parse_iso_seconds(row_time);
+    let latest_commit = |matching: &dyn Fn(&Value) -> bool| -> Option<Value> {
+        rows.iter()
+            .filter(|other| {
+                let other_id = other.get("row_id").and_then(Value::as_str).unwrap_or("");
+                if other_id == row_id {
+                    return false;
+                }
+                let other_state = other.get("state").and_then(Value::as_str).unwrap_or("");
+                if !other_state.is_empty() && other_state != "pending" {
+                    return false;
+                }
+                let other_act = other.get("act").and_then(Value::as_str).unwrap_or("");
+                if !other_act.starts_with("commit ") {
+                    return false;
+                }
+                let other_secs = parse_iso_seconds(other.get("time").and_then(Value::as_str).unwrap_or(""));
+                match (row_secs, other_secs) {
+                    (Some(now), Some(then)) if then < now => matching(other),
+                    _ => false,
+                }
+            })
+            .max_by_key(|other| parse_iso_seconds(other.get("time").and_then(Value::as_str).unwrap_or("")).unwrap_or(0))
+            .cloned()
+    };
+    if let Some(rest) = act.strip_prefix("push branch ") {
+        let branch = rest.split_whitespace().next().unwrap_or("");
+        if branch.starts_with("sable/") {
+            if let Some(commit) = latest_commit(&|other| {
+                other.get("act").and_then(Value::as_str).unwrap_or("").contains(branch)
+            }) {
+                let cid = commit.get("row_id").and_then(Value::as_str).unwrap_or("");
+                let ctime = commit.get("time").and_then(Value::as_str).unwrap_or("");
+                let cactor = row_actor(&commit);
+                let evidence = if cactor.eq_ignore_ascii_case("Sable") {
+                    format!("branch {branch}; follows Sable commit row {cid} at {ctime}")
+                } else {
+                    format!("branch {branch}; follows commit row {cid} actor {cactor} at {ctime}; actor open between Sable and Lives")
+                };
+                return ("sable".to_string(), evidence);
+            }
+            return ("sable".to_string(), format!("branch {branch}; no matching commit row"));
+        }
+    }
+    if let Some(commit) = latest_commit(&|_| true) {
+        let cid = commit.get("row_id").and_then(Value::as_str).unwrap_or("");
+        let ctime = commit.get("time").and_then(Value::as_str).unwrap_or("");
+        let cactor = row_actor(&commit);
+        let close = match (row_secs, parse_iso_seconds(ctime)) {
+            (Some(now), Some(then)) => now - then <= 60,
+            _ => false,
+        };
+        if close && !cactor.eq_ignore_ascii_case("unknown") {
+            let attribution = if cactor.eq_ignore_ascii_case("wick") {
+                "wick"
+            } else if cactor.eq_ignore_ascii_case("sable") {
+                "sable"
+            } else {
+                "none"
+            };
+            return (attribution.to_string(), format!("follows {cactor} commit row {cid} at {ctime}"));
+        }
+    }
+    if act.starts_with("history-rewrite ") {
+        return ("none".to_string(), format!("{act}; no actor named; no adjacent commit row"));
+    }
+    ("none".to_string(), "no actor named; no adjacent commit row".to_string())
+}
+
+fn park_refusal(code: &str, detail: impl Into<String>, waiting: usize, state: &Path) -> Value {
+    json!({ "held": false, "route": "outbox", "action": "park", "moved": 0, "waiting": waiting,
+        "refusal": code, "detail": detail.into(), "state": state.display().to_string() })
+}
+
+/// Move pending `unknown` rows out of the waiting file into the parked file beside it. Only actor
+/// `unknown` rows without an account file can move. The sent file is never read or written. One
+/// commons row under the actor who ran the park is queued in the waiting file and names the count.
+pub fn park(root: &Path, state_override: &str, account_override: &str, ticket: &str, actor: &str, row_id_filter: &str) -> Value {
+    let path = state_path(root, state_override);
+    let parked_file = parked_path(root, state_override);
+    let lock = lock_path(root, state_override);
+    if let Some(parent) = lock.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let lock_file = match std::fs::OpenOptions::new().write(true).create_new(true).open(&lock) {
+        Ok(file) => file,
+        Err(_) => return json!({ "held": false, "route": "outbox", "action": "park", "moved": 0,
+            "refusal": "outbox-busy", "detail": "another outbox write holds the lock", "lock": lock.display().to_string() }),
+    };
+    drop(lock_file);
+    let _guard = Lock(lock);
+    let rows = match read_rows(&path) {
+        Ok(rows) => rows,
+        Err(detail) => return park_refusal("outbox-state-unreadable", detail, 0, &path),
+    };
+    let waiting_before = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
+    let filter = row_id_filter.trim();
+    if !filter.is_empty() && !valid_row_id(filter) {
+        return park_refusal("outbox-park-row-id-invalid", "a row id holds letters, digits, '-', '_', '.' or ':' only", waiting_before, &path);
+    }
+    let mut selected: Vec<usize> = Vec::new();
+    if filter.is_empty() {
+        for (index, row) in rows.iter().enumerate() {
+            if row.get("state").and_then(Value::as_str) == Some("pending") && row_actor(row) == "unknown" {
+                selected.push(index);
+            }
+        }
+    } else {
+        match rows.iter().position(|row| row.get("row_id").and_then(Value::as_str) == Some(filter)) {
+            Some(index) => selected.push(index),
+            None => return park_refusal("outbox-park-row-not-found", format!("no waiting row has id {filter}"), waiting_before, &path),
+        }
+    }
+    if selected.is_empty() {
+        return json!({ "held": false, "route": "outbox", "action": "park", "moved": 0, "waiting": waiting_before,
+            "refusal": "outbox-park-nothing", "detail": "no pending rows under actor unknown; nothing moved",
+            "state": path.display().to_string(), "parked_file": parked_file.display().to_string() });
+    }
+    for &index in &selected {
+        let row = &rows[index];
+        let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("");
+        let actor_name = row_actor(row);
+        if actor_name != "unknown" {
+            return park_refusal("outbox-park-actor-refused", format!("row {row_id} has actor {actor_name}; only unknown rows can be parked"), waiting_before, &path);
+        }
+        let account = account_path(root, actor_name, account_override);
+        if account.exists() {
+            return park_refusal("outbox-park-account-present", format!("row {row_id} has an account file at {}", account.display()), waiting_before, &path);
+        }
+    }
+    let now = crate::utc_now_iso();
+    let mut parked_rows = match read_rows(&parked_file) {
+        Ok(rows) => rows,
+        Err(detail) => return park_refusal("outbox-park-state-unreadable", detail, waiting_before, &path),
+    };
+    let mut moved_ids: Vec<String> = Vec::new();
+    for &index in &selected {
+        let mut row = rows[index].clone();
+        let (attribution, evidence) = park_attribution(&rows, &row);
+        row["parked_at"] = json!(now);
+        row["parked_by"] = json!("Buffy");
+        row["attribution"] = json!(attribution);
+        row["evidence"] = json!(evidence);
+        moved_ids.push(row.get("row_id").and_then(Value::as_str).unwrap_or("").to_string());
+        parked_rows.push(row);
+    }
+    let mut keep: Vec<Value> = rows.iter().enumerate()
+        .filter(|(index, _)| !selected.contains(index))
+        .map(|(_, row)| row.clone())
+        .collect();
+    let notice_id = new_row_id("outboxpark");
+    let notice_time = crate::utc_now_iso();
+    let notice_act = format!("outbox park moved {} unattributed rows to {} ticket {}", selected.len(), parked_file.display(), ticket);
+    let notice = json!({
+        "row_id": notice_id,
+        "actor": actor,
+        "act": notice_act,
+        "time": notice_time,
+        "text": row_body(actor, &notice_act, &notice_id, &notice_time),
+        "state": "pending",
+        "attempts": 0,
+        "last_refusal": Value::Null,
+    });
+    keep.push(notice.clone());
+    if let Err(detail) = write_rows(&parked_file, &parked_rows) {
+        return park_refusal("outbox-park-state-unwritable", detail, waiting_before, &path);
+    }
+    if let Err(detail) = write_rows(&path, &keep) {
+        return park_refusal("outbox-park-state-unwritable", detail, waiting_before, &path);
+    }
+    let waiting = keep.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
+    json!({ "held": true, "route": "outbox", "action": "park", "moved": moved_ids.len(),
+        "moved_row_ids": moved_ids, "parked_file": parked_file.display().to_string(),
+        "commons": notice, "waiting": waiting, "state": path.display().to_string(), "refusal": Value::Null })
 }
 
 struct ChildGuard(std::process::Child);
