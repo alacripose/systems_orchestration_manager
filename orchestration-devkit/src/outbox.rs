@@ -867,6 +867,10 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
         }
         let actor = row.get("actor").and_then(Value::as_str).unwrap_or("").to_string();
         let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("").to_string();
+        if batch_limit.is_some() && is_drain_notice(&row) {
+            keep.push(row);
+            continue;
+        }
         if let Some(only) = only_row {
             if row_id != only {
                 keep.push(row);
@@ -960,6 +964,8 @@ const DRAIN_MAX_BATCHES: u64 = 3;
 const DRAIN_MIN_BATCHES: u64 = 1;
 const DRAIN_DEFAULT_DEADLINE_SECS: u64 = 90 * 60;
 const DRAIN_DEFAULT_WAIT_SECS: u64 = 30;
+const DRAIN_QUIET_SECS: u64 = 6 * 60 * 60;
+const DRAIN_NOTICE_PREFIX: &str = "outbox drain-when-quiet ";
 
 fn drain_env_secs(name: &str, default: u64) -> u64 {
     std::env::var(name)
@@ -969,9 +975,49 @@ fn drain_env_secs(name: &str, default: u64) -> u64 {
         .unwrap_or(default)
 }
 
-fn pending_count(root: &Path, state_override: &str) -> Result<usize, String> {
+fn is_drain_notice(row: &Value) -> bool {
+    row.get("act")
+        .and_then(Value::as_str)
+        .map(|act| act.starts_with(DRAIN_NOTICE_PREFIX))
+        .unwrap_or(false)
+}
+
+fn drain_quiet_path(root: &Path, state_override: &str) -> PathBuf {
+    let queue = state_path(root, state_override);
+    let text = queue.to_string_lossy().to_string();
+    let quiet = if let Some(stem) = text.strip_suffix(".jsonl") {
+        format!("{stem}.drain-quiet.json")
+    } else {
+        format!("{text}.drain-quiet.json")
+    };
+    PathBuf::from(quiet)
+}
+
+fn read_quiet_last(path: &Path) -> Option<i64> {
+    let text = std::fs::read_to_string(path).ok()?;
+    let value: Value = serde_json::from_str(&text).ok()?;
+    parse_iso_seconds(value.get("last_notice_at").and_then(Value::as_str)?)
+}
+
+fn write_quiet_state(path: &Path, row_id: &str, when: &str, reason: &str) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
+    }
+    let value = json!({
+        "schema": "outbox.drain-quiet/1",
+        "last_notice_at": when,
+        "last_notice_row_id": if row_id.is_empty() { Value::Null } else { json!(row_id) },
+        "last_notice_reason": reason,
+    });
+    std::fs::write(path, serde_json::to_string_pretty(&value).map_err(|error| error.to_string())? + "\n")
+        .map_err(|error| error.to_string())
+}
+
+fn pending_counts(root: &Path, state_override: &str) -> Result<(usize, usize), String> {
     let rows = read_rows(&state_path(root, state_override))?;
-    Ok(rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count())
+    let pending: Vec<&Value> = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).collect();
+    let work = pending.iter().filter(|row| !is_drain_notice(row)).count();
+    Ok((work, pending.len()))
 }
 
 /// Check the normal load gate, flush at most 20 rows, wait, and check again. A refused gate is not
@@ -1018,8 +1064,8 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
             }
             break;
         }
-        let pending = match pending_count(root, state_override) {
-            Ok(count) => count,
+        let (work_pending, all_pending) = match pending_counts(root, state_override) {
+            Ok(counts) => counts,
             Err(detail) => {
                 stop_reason = "outbox-drain-state-unreadable";
                 stop_refusal = json!("outbox-state-unreadable");
@@ -1027,9 +1073,13 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
                 break;
             }
         };
-        if pending == 0 {
+        if work_pending == 0 {
             stop_reason = "outbox-drain-empty";
-            stop_detail = "no pending rows remain".to_string();
+            stop_detail = if all_pending > 0 {
+                "no pending work rows remain; drain notices stay queued".to_string()
+            } else {
+                "no pending rows remain".to_string()
+            };
             break;
         }
         let result = flush_at(root, timeout_from_flag, state_override, account_override, None, false, None, false, Some(DRAIN_BATCH_LIMIT), true);
@@ -1080,39 +1130,100 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
         let pause = wait_secs.min(remaining);
         std::thread::sleep(std::time::Duration::from_secs(pause));
     }
-    let ids_text = if sent_ids.is_empty() { "none".to_string() } else { sent_ids.join(",") };
-    let notice_id = new_row_id("outboxdrain");
-    let notice_time = crate::utc_now_iso();
-    let notice_act = format!(
-        "outbox drain-when-quiet stopped: {} batch(es), {} row(s) sent, row ids {}, reason {} ({}); ticket {}",
-        batches, sent_total, ids_text, stop_reason, stop_detail, ticket
-    );
-    let notice_body = row_body(actor, &notice_act, &notice_id, &notice_time);
-    let notice_row = json!({
-        "row_id": notice_id,
-        "actor": actor,
-        "act": notice_act,
-        "time": notice_time,
-        "text": notice_body,
-        "state": "pending",
-        "attempts": 0,
-        "last_refusal": Value::Null,
-    });
     let path = state_path(root, state_override);
-    if let Err(detail) = append_row(&path, &notice_row) {
-        return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
-            "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
-            "refusal": "outbox-drain-notice-refused", "detail": detail,
-            "state": path.display().to_string() });
+    let quiet_path = drain_quiet_path(root, state_override);
+    let ids_text = if sent_ids.is_empty() { "none".to_string() } else { sent_ids.join(",") };
+    let notice_time = crate::utc_now_iso();
+    let now_secs = parse_iso_seconds(&notice_time).unwrap_or(0);
+    let rows_before_notice = read_rows(&path).unwrap_or_default();
+    let pending_before_notice = rows_before_notice.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
+    let mut quiet_last = read_quiet_last(&quiet_path);
+    let mut notice_row = Value::Null;
+    let mut notice_written = false;
+    let mut notice_kind = "none";
+    let mut quiet_write: Option<(String, String)> = None;
+    if sent_total > 0 {
+        let notice_id = new_row_id("outboxdrain");
+        let notice_act = format!(
+            "outbox drain-when-quiet stopped: {} batch(es), {} row(s) sent, row ids {}, reason {} ({}); ticket {}",
+            batches, sent_total, ids_text, stop_reason, stop_detail, ticket
+        );
+        let notice_body = row_body(actor, &notice_act, &notice_id, &notice_time);
+        notice_row = json!({
+            "row_id": notice_id,
+            "actor": actor,
+            "act": notice_act,
+            "time": notice_time,
+            "text": notice_body,
+            "state": "pending",
+            "attempts": 0,
+            "last_refusal": Value::Null,
+        });
+        if let Err(detail) = append_row(&path, &notice_row) {
+            return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
+                "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
+                "refusal": "outbox-drain-notice-refused", "detail": detail,
+                "state": path.display().to_string() });
+        }
+        notice_written = true;
+        notice_kind = "sent";
+        quiet_last = Some(now_secs);
+        quiet_write = Some((notice_row.get("row_id").and_then(Value::as_str).unwrap_or("").to_string(), "sent".to_string()));
+    } else if quiet_last.is_none() {
+        // First quiet run: start the six-hour clock without writing a row.
+        quiet_last = Some(now_secs);
+        quiet_write = Some((String::new(), "baseline".to_string()));
+    } else if pending_before_notice > 20
+        && now_secs.saturating_sub(quiet_last.unwrap_or(now_secs)) as u64 >= DRAIN_QUIET_SECS
+    {
+        let notice_id = new_row_id("outboxdrain");
+        let notice_act = format!(
+            "outbox drain-when-quiet quiet: {} batch(es), {} row(s) sent, row ids none, waiting {}, reason {} ({}); ticket {}",
+            batches, sent_total, pending_before_notice, stop_reason, stop_detail, ticket
+        );
+        let notice_body = row_body(actor, &notice_act, &notice_id, &notice_time);
+        notice_row = json!({
+            "row_id": notice_id,
+            "actor": actor,
+            "act": notice_act,
+            "time": notice_time,
+            "text": notice_body,
+            "state": "pending",
+            "attempts": 0,
+            "last_refusal": Value::Null,
+        });
+        if let Err(detail) = append_row(&path, &notice_row) {
+            return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
+                "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
+                "refusal": "outbox-drain-notice-refused", "detail": detail,
+                "state": path.display().to_string() });
+        }
+        notice_written = true;
+        notice_kind = "quiet";
+        quiet_last = Some(now_secs);
+        quiet_write = Some((notice_row.get("row_id").and_then(Value::as_str).unwrap_or("").to_string(), "quiet".to_string()));
+    }
+    if let Some((row_id, reason)) = quiet_write {
+        if let Err(detail) = write_quiet_state(&quiet_path, &row_id, &notice_time, &reason) {
+            return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
+                "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
+                "refusal": "outbox-drain-quiet-state-refused", "detail": detail,
+                "quiet_state": quiet_path.display().to_string(), "state": path.display().to_string() });
+        }
     }
     let rows_after = read_rows(&path).unwrap_or_default();
     let waiting = rows_after.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
+    let quiet_seconds_remaining = quiet_last.map(|last| {
+        let due = last.saturating_add(DRAIN_QUIET_SECS as i64);
+        due.saturating_sub(now_secs).max(0) as u64
+    });
     json!({ "held": true, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
         "max_batches": max_batches, "sent": sent_total, "row_ids": sent_ids, "waiting": waiting,
-        "waiting_before_notice": waiting.saturating_sub(1), "stop_reason": stop_reason,
+        "waiting_before_notice": pending_before_notice, "stop_reason": stop_reason,
         "stop_refusal": stop_refusal, "detail": stop_detail, "gate_checks": gate_checks,
         "gate_refusals": gate_refusals, "last_gate_detail": last_gate_detail, "load_gate": last_load_gate,
-        "notice": notice_row,
+        "notice": notice_row, "notice_written": notice_written, "notice_kind": notice_kind,
+        "quiet_state": quiet_path.display().to_string(), "quiet_seconds_remaining": quiet_seconds_remaining,
         "state": path.display().to_string(),
         "sent_file": sent_path(root, state_override).display().to_string(), "refusal": Value::Null })
 }
