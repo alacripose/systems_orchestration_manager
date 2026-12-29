@@ -1,5 +1,20 @@
 # T-SABLE-0077: gitleaks default-rule triage
 
+## Main merge refusal
+
+Sable asked the door to merge `sable/gitleaks-triage` into `main`. The door refused.
+
+| Field | Door words |
+|---|---|
+| When | `2026-12-29` at `03:48Z` |
+| Refusal | `merge-would-touch-main` |
+| Detail | `main is merged by Buffy, never by an agent` |
+| Held | `false` |
+
+The refusal is about who owns `main`. It is not about the change or about the shape of the merge.
+
+The branch waits for Buffy's route. No merge commit exists yet. No PR exists, and Sable ran no CI.
+
 The first tables cover the findings from the default-rule history scan over the dry-run mirror. The first section below records the real-repository ignore regeneration and the checker proof.
 
 | Item | Path |
