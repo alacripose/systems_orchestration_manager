@@ -1,0 +1,127 @@
+# T-SABLE-0077: gitleaks default-rule triage
+
+Status: open. Sable opened this ticket. Buffy asked Sable to triage the other default-scan findings in this piece.
+
+Project: `systems_orchestration_manager`. Ticket file sits under `projects/basement-chat`.
+
+| Field | Value |
+|---|---|
+| Branch | `sable/gitleaks-triage` |
+| Worktree | `lives/sable/gitleaks-triage` |
+| Base | `origin/main` at `196c49305ac8949c1893bffc2c9b8197f794c36c` |
+| Opened | `2026-12-29` |
+| Related tickets | `T-SABLE-0076` dry-run rewrite proof. `T-SABLE-0075` history-rewrite route. |
+| Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| Author | Sable, she/her |
+| Rule of Three | "the third pattern instance triggers refactoring and deduplication, never the first or second" |
+
+## One: problem
+
+The default-rule history scan found other hits after the dead-password check came back clean. Nobody knew which hit was a live secret, a dead credential, or a false positive.
+
+Buffy held the history rewrite. The mirror stays in place, and Ala owns disk space on `F:`. Sable revokes no credential and rewrites no history.
+
+## Two: triage method
+
+Sable ran gitleaks with `--redact` over `--all` in the dry-run mirror. The scan used the same default-rule config as the earlier scan.
+
+Sable sorted every finding by rule, file, commit and category. Sable checked each finding and assigned one verdict. No full secret value appears in this ticket or the report.
+
+| Item | Path |
+|---|---|
+| Redacted scan report | `probes/T-SABLE-0072/gitleaks-history-redacted.json` |
+| Verdict JSON | `probes/T-SABLE-0072/triage-T-SABLE-0077.json` |
+| Full per-finding table | `projects/basement-chat/reports/2026-12-29-gitleaks-triage-T-SABLE-0077.md` |
+
+## Three: counts
+
+| Verdict | Count |
+|---|---:|
+| real and live | 0 |
+| real and already dead | 16 |
+| not a secret | 180 |
+| All | 196 |
+
+| Rule | Test files | Probes | Docs or reports | Generated data or logs | Source or evidence scripts | All |
+|---|---:|---:|---:|---:|---:|---:|
+| aws-access-token | 0 | 0 | 32 | 0 | 0 | 32 |
+| family-dead-pfx-password | 0 | 0 | 0 | 0 | 3 | 3 |
+| generic-api-key | 3 | 63 | 25 | 41 | 0 | 132 |
+| jwt | 0 | 0 | 16 | 0 | 0 | 16 |
+| private-key | 0 | 8 | 0 | 1 | 4 | 13 |
+| All | 3 | 71 | 73 | 42 | 7 | 196 |
+
+| Rule | Real and live | Real and already dead | Not a secret |
+|---|---:|---:|---:|
+| aws-access-token | 0 | 0 | 32 |
+| family-dead-pfx-password | 0 | 0 | 3 |
+| generic-api-key | 0 | 0 | 132 |
+| jwt | 0 | 16 | 0 |
+| private-key | 0 | 0 | 13 |
+
+## Four: manual check
+
+Sable checked the `private-key` and `aws-access-token` findings by hand first.
+
+| Rule | Findings | What the value is | Verdict |
+|---|---:|---|---|
+| private-key | 13 | Synthetic unit-test PEM, OpenSSH PEM builder source strings, and one published devkit test key removed from the tree | not a secret |
+| aws-access-token | 32 | GitHub image URL credential id inside an expired signed link. No AWS secret key is present. | not a secret |
+| jwt | 16 | Four GitHub signed image URL tokens, repeated across two commits. The tokens expired at `2026-12-08T11:29:08Z`. | real and already dead |
+| family-dead-pfx-password | 3 | Broad regex match on an unrelated string literal, not the PFX password | not a secret |
+| generic-api-key | 132 | Public hashes and public keys. Probe keys, browser-profile fields and a test password input. A public Cloudflare page key and a public signing-key fingerprint. | not a secret |
+
+No finding is real and live. Nothing goes to Buffy as a live secret.
+
+## Five: easy win added
+
+The branch adds `.gitleaksignore` with one fingerprint per confirmed false positive. The rows cover the `not a secret` findings only. The expired GitHub image tokens stay unignored.
+
+The ignore file uses fingerprints, so no dead secret enters a committable file. No directory joins the allowlist, and the commit message carries the reasons. Sable adds no unredacted baseline.
+
+| Item | Count |
+|---|---:|
+| Confirmed false-positive findings covered | 180 |
+| Unique fingerprints in `.gitleaksignore` | 135 |
+| Expired-token findings left visible | 16 |
+
+The fingerprints use the mirror commit ids. They apply to the mirror or to history after a rewrite. The office history keeps old commit ids until a rewrite happens.
+
+## Six: clause 17 window
+
+| Item | Value |
+|---|---|
+| 1 Ticket ID and project | `T-SABLE-0077`, `systems_orchestration_manager` |
+| 2 Origin | Buffy message `2026-12-29` after Sable dry-run rewrite proof |
+| 3 Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| 4 Objective | Sort the default-scan findings, check high-risk rules by hand, and assign one verdict per finding. |
+| 5 Authorized roots | `F:/Documents/systems_orchestration_manager`, `lives/sable/gitleaks-triage`, `probes/T-SABLE-0072`, `tickets`, `projects/basement-chat` |
+| 6 Permitted tools | `read`, `prove-write`, `write`, `worktree`, `commit`, `push`, `envelope`, `run` |
+| 7 Source material | `probes/T-SABLE-0072/gitleaks-history-report.json`, redacted scan, `gitleaks-history.toml`, mirror history |
+| 8 Dependencies | Live door, gitleaks `8.30.1`, two family keys |
+| 9 Expected changes | Branch ticket, full triage report and `.gitleaksignore` with confirmed false-positive fingerprints |
+| 10 Acceptance criteria | Every finding has a verdict and a reason. Counts match the report. No secret value sits in committable files. |
+| 11 Tests and probes | Redacted gitleaks scan, per-finding leak check, prose gate |
+| 12 Evidence requirements | Redacted report, verdict JSON, full table, ignore file, scan log, gate result |
+| 13 External side effects | New branch commit and branch push only |
+| 14 Human approvals | Buffy asked for this triage piece. Buffy holds the rewrite and the office remote change. |
+| 15 Delegation | None |
+| 16 Risks | A mirror fingerprint may not match office history before a rewrite. |
+| 17 Completion and refusal | Complete when every finding has a verdict and the branch carries its proof. Refuse revocation and rewrite. |
+| 18 Links | `T-SABLE-0075`, `T-SABLE-0076`, `probes/T-SABLE-0072/triage-T-SABLE-0077.json` |
+
+## Seven: workflow
+
+Sable ran the redacted scan with gitleaks `8.30.1`, then checked each value and built a verdict map. Sable wrote the ticket, report and `.gitleaksignore` on the branch. Sable commits as `Sable <sable@family>` and pushes from the door.
+
+The mirror stays untouched. The office working tree keeps its current state. No history rewrite ran for this piece.
+
+## Eight: truth to keep
+
+A clone made before a rewrite still holds the old string. The server keeps the old commit reachable by its id.
+
+Revocation stays the fix. A rewrite is only cleanup.
+
+The JWT findings are real tokens that expired. They are not live credentials.
+
+The mirror repack stays on hold. Disk space on `F:` is Ala's call.
