@@ -141,7 +141,6 @@ function main() {
   }
   const first = runDoor(door, ['debian-write', '--path', options.debianPath, '--ticket', options.ticket, '--encoding', 'base64'], {
     env,
-    encoding: 'base64',
     input: nextBytes.toString('base64'),
   });
   let firstAnswer;
@@ -159,7 +158,6 @@ function main() {
     fs.writeFileSync(proofPath, signer.stdout, 'utf8');
     const second = runDoor(door, ['debian-write', '--path', options.debianPath, '--ticket', options.ticket, '--encoding', 'base64', '--proof', proofPath], {
       env,
-      encoding: 'base64',
       input: nextBytes.toString('base64'),
     });
     let secondAnswer;
