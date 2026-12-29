@@ -1060,20 +1060,31 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
         batches, sent_total, ids_text, stop_reason, stop_detail, ticket
     );
     let notice_body = row_body(actor, &notice_act, &notice_id, &notice_time);
-    let queued = enqueue(root, actor, &notice_act, &notice_id, state_override);
-    if queued["held"].as_bool() != Some(true) {
+    let notice_row = json!({
+        "row_id": notice_id,
+        "actor": actor,
+        "act": notice_act,
+        "time": notice_time,
+        "text": notice_body,
+        "state": "pending",
+        "attempts": 0,
+        "last_refusal": Value::Null,
+    });
+    let path = state_path(root, state_override);
+    if let Err(detail) = append_row(&path, &notice_row) {
         return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
             "sent": sent_total, "row_ids": sent_ids, "stop_reason": stop_reason, "stop_refusal": stop_refusal,
-            "refusal": "outbox-drain-notice-refused", "detail": queued.to_string(),
-            "state": state_path(root, state_override).display().to_string() });
+            "refusal": "outbox-drain-notice-refused", "detail": detail,
+            "state": path.display().to_string() });
     }
-    let waiting = queued["waiting"].as_u64().unwrap_or(0);
+    let rows_after = read_rows(&path).unwrap_or_default();
+    let waiting = rows_after.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
     json!({ "held": true, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
         "sent": sent_total, "row_ids": sent_ids, "waiting": waiting,
         "waiting_before_notice": waiting.saturating_sub(1), "stop_reason": stop_reason,
         "stop_refusal": stop_refusal, "detail": stop_detail, "load_gate": last_load_gate,
-        "notice": { "row_id": notice_id, "actor": actor, "act": notice_act, "time": notice_time, "text": notice_body },
-        "state": state_path(root, state_override).display().to_string(),
+        "notice": notice_row,
+        "state": path.display().to_string(),
         "sent_file": sent_path(root, state_override).display().to_string(), "refusal": Value::Null })
 }
 
