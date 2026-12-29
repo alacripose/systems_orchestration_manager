@@ -86,7 +86,7 @@
     "steps": [
       {
         "step": "load client certificate (runbook line)",
-        "typed": "certutil -user -f -p \"family-second-civilian-20261228\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot",
+        "typed": "certutil -user -f -p \"<pfx password>\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot",
         "exit": 0,
         "ms": 273,
         "json_held": null,
