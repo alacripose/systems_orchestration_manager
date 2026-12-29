@@ -7,7 +7,9 @@
 //! branch that cannot fast-forward stops the route with `main-merge-not-fast-forward`.
 //!
 //! Before the ref moves, the route refuses if a ticket file is missing, if any worktree holds
-//! `main`, or if that worktree is dirty or sits in an operation. Every run queues one commons row
+//! `main`, or if the repository is mid-merge: a `MERGE_HEAD`, an unmerged index or a rebase in
+//! progress. A worktree that holds unrelated uncommitted or untracked files is allowed because
+//! this route only moves a ref and never writes a working tree. Every run queues one commons row
 //! under the acting identity with the refusal code, ticket, branch, old and new `main` heads and
 //! the time, then flushes that row in the same run.
 
@@ -247,18 +249,57 @@ fn record_nonce(root: &Path, nonce: &str, now: u64) -> Result<(), String> {
     }
 }
 
-fn other_dirty_worktree(repo: &Path) -> Result<Option<(PathBuf, bool, Option<String>)>, String> {
+fn git_path(worktree: &Path, name: &str) -> Option<PathBuf> {
+    let (ok, _, out, _) = git(worktree, &["rev-parse", "--git-path", name]);
+    if !ok || out.trim().is_empty() {
+        return None;
+    }
+    let candidate = PathBuf::from(out.trim());
+    Some(if candidate.is_absolute() { candidate } else { worktree.join(candidate) })
+}
+
+/// Return the named mid-merge refusal for the repository, if any worktree carries one.
+/// Dirty files alone are not a reason: this route moves a ref and never writes a working tree.
+fn mid_merge_state(repo: &Path) -> Result<Option<(&'static str, &'static str, String)>, String> {
     let (ok, _, out, err) = git(repo, &["worktree", "list", "--porcelain"]);
     if !ok {
         return Err(err);
     }
-    for line in out.lines() {
-        if let Some(rest) = line.strip_prefix("worktree ") {
-            let path = PathBuf::from(rest.trim());
-            let (dirty, operation) = checkout_state(&path);
-            if dirty || operation.is_some() {
-                return Ok(Some((path, dirty, operation)));
-            }
+    let mut worktrees: Vec<PathBuf> = out
+        .lines()
+        .filter_map(|line| line.strip_prefix("worktree ").map(|rest| PathBuf::from(rest.trim())))
+        .collect();
+    if worktrees.is_empty() {
+        worktrees.push(repo.to_path_buf());
+    }
+    for worktree in worktrees {
+        if !worktree.exists() {
+            continue;
+        }
+        let rebase = ["rebase-merge", "rebase-apply"]
+            .iter()
+            .any(|name| git_path(&worktree, name).map(|path| path.exists()).unwrap_or(false));
+        if rebase {
+            return Ok(Some((
+                "main-merge-rebase-in-progress",
+                "rebase in progress",
+                clean_path(&worktree),
+            )));
+        }
+        if git_path(&worktree, "MERGE_HEAD").map(|path| path.exists()).unwrap_or(false) {
+            return Ok(Some((
+                "main-merge-merge-head-present",
+                "MERGE_HEAD",
+                clean_path(&worktree),
+            )));
+        }
+        let (ls_ok, _, ls_out, _) = git(&worktree, &["ls-files", "--unmerged"]);
+        if ls_ok && !ls_out.trim().is_empty() {
+            return Ok(Some((
+                "main-merge-unmerged-index",
+                "an unmerged index",
+                clean_path(&worktree),
+            )));
         }
     }
     Ok(None)
@@ -785,7 +826,7 @@ pub fn run(req: Request) -> Value {
         Ok(None) => {}
     }
 
-    match other_dirty_worktree(&repo) {
+    match mid_merge_state(&repo) {
         Err(error) => {
             return refusal_answer(
                 &root,
@@ -799,15 +840,9 @@ pub fn run(req: Request) -> Value {
                 json!({ "identity": "buffy", "repo": clean_path(&repo) }),
             );
         }
-        Ok(Some((worktree, dirty, operation))) => {
-            let state = match &operation {
-                Some(operation) => operation.clone(),
-                None if dirty => "dirty".to_string(),
-                None => "clean".to_string(),
-            };
+        Ok(Some((code, state, worktree))) => {
             let detail = format!(
-                "the worktree at {} is not clean ({state}); clean it before promoting",
-                clean_path(&worktree)
+                "the repository is mid-merge: {state} is present in worktree {worktree}; finish or abort it before promoting"
             );
             return refusal_answer(
                 &root,
@@ -816,15 +851,13 @@ pub fn run(req: Request) -> Value {
                 &ticket,
                 &old_main,
                 &old_main,
-                "main-merge-tree-dirty",
+                code,
                 detail,
                 json!({
                     "identity": "buffy",
                     "repo": clean_path(&repo),
-                    "worktree": clean_path(&worktree),
-                    "dirty": dirty,
-                    "operation": operation,
-                    "checkout_state": state,
+                    "worktree": worktree,
+                    "mid_merge_state": state,
                 }),
             );
         }

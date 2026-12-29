@@ -48,7 +48,7 @@ The key must live at `route/keys/buffy_route_ed25519` in her folder. The office 
 
 The route never invokes a real merge and never pushes. It reads the old `main` head once. It passes that same value to the ancestry check and the update guard.
 
-It refuses before any move when a worktree holds `main`. It checks dirty state and merge, rebase, cherry-pick or revert state. A refusal changes nothing.
+Before any move, the route refuses when a worktree holds `main`. It names mid-merge refusals under Narrowed guard below. A refusal changes nothing.
 
 It updates `refs/heads/main` with three-argument `git update-ref`. An old-head mismatch hard-fails with no retry. It reads the ref back and checks the new head.
 
@@ -101,7 +101,7 @@ Buffy keeps her private key in her own cloud folder. The door can now hear her o
 
 The door checks that signature against the office public key at `route/keys/buffy_route_ed25519.pub`. The door accepts a time within five minutes. The nonce is one use and persists under `route/state/main-merge-nonces`.
 
-Signature, time and nonce checks run before the existing merge checks. The existing checks keep their names, including `main-merge-tree-dirty` for a dirty worktree.
+Signature, time and nonce checks run before the merge guards. The narrowed guard below drops the earlier `main-merge-tree-dirty` refusal. Unrelated dirty files no longer refuse.
 
 The tunnel route adds `POST /door/main-merge`. It runs the same pinned key, signature, time and replay checks. It then sends the exact signed request text to the live door with `main-merge --signed-request -`.
 
@@ -147,3 +147,39 @@ The checked-out `main` probe used a temporary no-checkout worktree on the real r
 Step three used a shared bare scratch clone of the real repo. The throwaway branch added one file in one commit. The client self-test showed `main-merge-branch-is-main`.
 
 Then the signed merge held and scratch `main` moved to the branch tip. Real `main` stayed unchanged.
+
+## Narrowed whole-tree guard
+
+Buffy's first real signed run reached the door and refused with `main-merge-tree-dirty`. The office worktree is not clean, and that refusal was wider than the route's purpose.
+
+`main-merge` only moves `refs/heads/main` with three-argument `git update-ref`. It never reads, writes or checks out a working tree. It never invokes a real merge.
+
+Moving a ref that no worktree holds cannot hurt a dirty tree. The narrowed route therefore drops the whole-tree dirty refusal.
+
+The act keeps these named refusals:
+
+- `main-merge-main-checked-out` when any worktree holds `main`.
+- `main-merge-merge-head-present` when any worktree holds `MERGE_HEAD`.
+- `main-merge-unmerged-index` when any worktree index has unmerged entries.
+- `main-merge-rebase-in-progress` when any worktree has `rebase-merge` or `rebase-apply`.
+- `main-merge-branch-absent`, `main-merge-ticket-absent`, `main-merge-not-fast-forward`, `main-merge-buffy-key-refused` and `merge-would-touch-main` stay unchanged.
+
+I did not drop the dirty refusal to let a change pass. It mirrored a guard copied from a route that wrote a worktree. This route only moves a ref.
+
+Proof runner and evidence sit under this ticket's `guard-narrowing` probe folder. The probe used its own key and marker. The candidate door digest was `blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f` and source digest `blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b`.
+
+| Throwaway case | Answer |
+|---|---|
+| Good signed merge with uncommitted and untracked files | held `true`, main moved, dirty files stayed |
+| Checked-out `main` | `main-merge-main-checked-out` |
+| `MERGE_HEAD` present | `main-merge-merge-head-present` |
+| Unmerged index without `MERGE_HEAD` | `main-merge-unmerged-index` |
+| Rebase in progress | `main-merge-rebase-in-progress` |
+| Non-fast-forward branch | `main-merge-not-fast-forward` |
+| Bad signature | `main-merge-signature-invalid` |
+| Missing ticket | `main-merge-ticket-absent` |
+| Unknown branch | `main-merge-branch-absent` |
+
+Real repo step: one refusal read only. A temporary no-checkout worktree held `main`, and the signed request returned `main-merge-main-checked-out`. I removed the worktree in the same step.
+
+Real `main` stayed at `0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f` and `origin/main` stayed at `196c49305ac8949c1893bffc2c9b8197f794c36c`. No real merge ran.
