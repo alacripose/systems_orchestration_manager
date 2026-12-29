@@ -1,0 +1,13 @@
+{
+  "action": "flush",
+  "failed": 1,
+  "held": false,
+  "refusal": "outbox-send-failed",
+  "route": "outbox",
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "201 row(s) waiting",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "waiting": 201
+}

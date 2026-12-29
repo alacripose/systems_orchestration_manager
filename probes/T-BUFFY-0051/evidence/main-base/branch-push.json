@@ -1,0 +1,19 @@
+{
+  "branch": "wick/buffy-main-merge",
+  "force": false,
+  "head": "3647cc64216170dd717ccc5e1072291069395d92",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "reason": "",
+  "refspec": "wick/buffy-main-merge:wick/buffy-main-merge",
+  "refusal": null,
+  "remote": "origin",
+  "returned_bytes": 0,
+  "stderr": "remote: \nremote: Create a pull request for 'wick/buffy-main-merge' on GitHub by visiting:        \nremote:      https://github.com/alacripose/systems_orchestration_manager/pull/new/wick/buffy-main-merge        \nremote: \nTo https://github.com/alacripose/systems_orchestration_manager.git\n * [new branch]        wick/buffy-main-merge -> wick/buffy-main-merge\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 0,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge"
+}

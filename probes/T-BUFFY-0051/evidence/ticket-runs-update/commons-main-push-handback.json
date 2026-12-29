@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1a2c12d34dd",
+    "state": "pending",
+    "text": "I am Wick. I did handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published. Row r-note-1a2c12d34dd at 2026-12-29T09:41:35Z.",
+    "time": "2026-12-29T09:41:35Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "200 row(s) waiting",
+  "waiting": 200
+}

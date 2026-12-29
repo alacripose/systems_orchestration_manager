@@ -1,0 +1,9 @@
+{
+  "me_http": "200",
+  "me_body": {
+    "username": "Wick",
+    "role": "member"
+  },
+  "session_len": 81,
+  "account_write_exit": 0
+}

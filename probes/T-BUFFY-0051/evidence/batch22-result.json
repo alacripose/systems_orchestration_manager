@@ -1,0 +1,187 @@
+{
+  "started_at": "2026-12-29T10:39:23.295Z",
+  "ticket": "T-BUFFY-0051",
+  "batch": "next-20-oldest-eligible",
+  "timeout_seconds": 10,
+  "gate_rules": {
+    "io_limit": 40,
+    "io_gap_seconds": 30,
+    "health_limit_seconds": 2,
+    "finished_window_minutes": 15,
+    "max_attempts": 3,
+    "wait_between_attempts_minutes": 10
+  },
+  "gate_attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-12-29T10:39:23.296Z",
+      "finished_at": "2026-12-29T10:40:11.218Z",
+      "io_reading_1": {
+        "at": "2026-12-29T10:39:26.919Z",
+        "some_avg10": 71.18,
+        "full_avg10": 69.56,
+        "raw": "some avg10=71.18 avg60=71.46 avg300=62.54 total=23569233185\nfull avg10=69.56 avg60=69.60 avg300=61.04 total=22825121569",
+        "exit": 0
+      },
+      "io_reading_2": {
+        "at": "2026-12-29T10:40:02.743Z",
+        "some_avg10": 73.22,
+        "full_avg10": 71.66,
+        "raw": "some avg10=73.22 avg60=71.57 avg300=63.59 total=23595157312\nfull avg10=71.66 avg60=69.93 avg300=62.11 total=22850561013",
+        "exit": 0
+      },
+      "io_gap_ms": 30003,
+      "health": {
+        "at": "2026-12-29T10:40:06.778Z",
+        "exit": 28,
+        "http_code": "000",
+        "time_seconds": 3.002519,
+        "pass": false,
+        "raw": "000 3.002519",
+        "stderr": "curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received"
+      },
+      "turns": {
+        "at": "2026-12-29T10:40:11.218Z",
+        "measured_at_utc": "2026-12-29T10:40:11Z",
+        "done_last_15m": 7,
+        "failed_last_15m": 0,
+        "finished_last_15m": 7,
+        "running_turns": 306
+      },
+      "checks": {
+        "io_pass": false,
+        "health_pass": false,
+        "finished_pass": true
+      },
+      "gate_passed": false,
+      "failure_reasons": [
+        "io-some-avg10-above-40",
+        "health-not-200-under-2s"
+      ]
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-12-29T10:50:11.233Z",
+      "finished_at": "2026-12-29T10:50:58.494Z",
+      "io_reading_1": {
+        "at": "2026-12-29T10:50:19.738Z",
+        "some_avg10": 71.59,
+        "full_avg10": 69.05,
+        "raw": "some avg10=71.59 avg60=75.13 avg300=75.76 total=24076907543\nfull avg10=69.05 avg60=72.58 avg300=73.42 total=23317533164",
+        "exit": 0
+      },
+      "io_reading_2": {
+        "at": "2026-12-29T10:50:53.522Z",
+        "some_avg10": 74.87,
+        "full_avg10": 73.43,
+        "raw": "some avg10=74.87 avg60=74.73 avg300=75.58 total=24102034782\nfull avg10=73.43 avg60=72.63 avg300=73.33 total=23342122462",
+        "exit": 0
+      },
+      "io_gap_ms": 30016,
+      "health": {
+        "at": "2026-12-29T10:50:58.119Z",
+        "exit": 28,
+        "http_code": "000",
+        "time_seconds": 3.00228,
+        "pass": false,
+        "raw": "000 3.002280",
+        "stderr": "curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received"
+      },
+      "turns": {
+        "at": "2026-12-29T10:50:58.494Z",
+        "measured_at_utc": "2026-12-29T10:50:58Z",
+        "done_last_15m": 2,
+        "failed_last_15m": 0,
+        "finished_last_15m": 2,
+        "running_turns": 311
+      },
+      "checks": {
+        "io_pass": false,
+        "health_pass": false,
+        "finished_pass": true
+      },
+      "gate_passed": false,
+      "failure_reasons": [
+        "io-some-avg10-above-40",
+        "health-not-200-under-2s"
+      ]
+    },
+    {
+      "attempt": 3,
+      "started_at": "2026-12-29T11:00:58.508Z",
+      "finished_at": "2026-12-29T11:01:35.365Z",
+      "io_reading_1": {
+        "at": "2026-12-29T11:01:01.717Z",
+        "some_avg10": 66,
+        "full_avg10": 64.32,
+        "raw": "some avg10=66.00 avg60=67.49 avg300=69.61 total=24532991445\nfull avg10=64.32 avg60=65.82 avg300=68.01 total=23764032146",
+        "exit": 0
+      },
+      "io_reading_2": {
+        "at": "2026-12-29T11:01:33.125Z",
+        "some_avg10": 62.21,
+        "full_avg10": 61.14,
+        "raw": "some avg10=62.21 avg60=66.05 avg300=69.07 total=24553224042\nfull avg10=61.14 avg60=64.57 avg300=67.51 total=23783866975",
+        "exit": 0
+      },
+      "io_gap_ms": 30000,
+      "health": {
+        "at": "2026-12-29T11:01:34.508Z",
+        "exit": 0,
+        "http_code": "200",
+        "time_seconds": 0.127056,
+        "pass": true,
+        "raw": "200 0.127056",
+        "stderr": ""
+      },
+      "turns": {
+        "at": "2026-12-29T11:01:35.365Z",
+        "measured_at_utc": "2026-12-29T11:01:35Z",
+        "done_last_15m": 0,
+        "failed_last_15m": 0,
+        "finished_last_15m": 0,
+        "running_turns": 317
+      },
+      "checks": {
+        "io_pass": false,
+        "health_pass": true,
+        "finished_pass": false
+      },
+      "gate_passed": false,
+      "failure_reasons": [
+        "io-some-avg10-above-40",
+        "no-turn-finished-in-last-15-minutes"
+      ]
+    }
+  ],
+  "batch_started": false,
+  "steps": [],
+  "stopped": false,
+  "stop_reason": null,
+  "waiting_before_next_attempt": {
+    "after_attempt": 2,
+    "wait_ms": 600000,
+    "started_at": "2026-12-29T10:50:58.495Z",
+    "ended_at": "2026-12-29T11:00:58.507Z"
+  },
+  "resumed_at": "2026-12-29T10:45:14.058Z",
+  "gate_passed": false,
+  "gate_passed_attempt": null,
+  "decision": "stop-before-batch-after-three-attempts",
+  "outbox_after_stop": {
+    "waiting": 180,
+    "sent": 21,
+    "counts": {
+      "Wick": 140,
+      "unknown": 16,
+      "Lives": 9,
+      "Sable": 5,
+      "Buffy": 10
+    },
+    "warnings": [
+      "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json",
+      "account missing for Buffy: F:/Documents/systems_orchestration_manager\\private/commons\\buffy.json"
+    ]
+  },
+  "finished_at": "2026-12-29T11:01:35.431Z"
+}

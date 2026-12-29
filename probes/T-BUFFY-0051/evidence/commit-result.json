@@ -1,0 +1,29 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Wick",
+  "author_email": "wick@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge|blake3:98bf02ca62ea607662aa4d71272b42f5e97a77329463c33639ac283544775cba|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[wick/buffy-main-merge 4ffe6db] T-BUFFY-0051: build fake outbox test key from seed\n 1 file changed, 13 insertions(+), 4 deletions(-)",
+    "stdout_digest": "blake3:e552215c3fa3f5e1b21e8d2bf215e13416cc5b16db4ba6cebf75469a6e45c76d"
+  },
+  "head": "4ffe6db940814f5c4ea679fc463adde103f4342d",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:98bf02ca62ea607662aa4d71272b42f5e97a77329463c33639ac283544775cba",
+  "refusal": null,
+  "returned_bytes": 271,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge",
+  "signers": 2,
+  "staged": 1,
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 271,
+  "truncated": false,
+  "verified": "e8b71f6e4995a19407589ec0c3f0d419b4081e1d3880f3fd0df4ac408838d5e0 signed by 2 distinct keys"
+}

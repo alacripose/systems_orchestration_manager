@@ -1,0 +1,18 @@
+{
+  "branch": "scratch-ok",
+  "commons": {
+    "held": true,
+    "row_id": "r-mainmerge-18f5a198cc3dd7bc",
+    "row_time": "2026-12-29T05:15:03Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox.jsonl"
+  },
+  "detail": null,
+  "held": true,
+  "identity": "buffy",
+  "new_main": "43808c0af16958577d9b4a21c75c305978474a02",
+  "old_main": "41fa8ce6121ac4651826f8c8794ebae2b3712d02",
+  "refusal": null,
+  "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/merge-test-repo",
+  "route": "main-merge",
+  "ticket": "T-BUFFY-0051"
+}

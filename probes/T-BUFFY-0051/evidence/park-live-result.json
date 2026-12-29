@@ -1,0 +1,38 @@
+{
+  "action": "park",
+  "commons": {
+    "act": "outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-outboxpark-18f5baee6fcc63a8",
+    "state": "pending",
+    "text": "I am Wick. I did outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxpark-18f5baee6fcc63a8 at 2026-12-29T12:59:19Z.",
+    "time": "2026-12-29T12:59:19Z"
+  },
+  "held": true,
+  "moved": 16,
+  "moved_row_ids": [
+    "r-debianwrite-18f5916442fd9170",
+    "r-debianwrite-18f59164fe918b80",
+    "r-debianwrite-18f591654c0caa84",
+    "r-debianwrite-18f59165f540cb08",
+    "r-push-18f5933750abc498",
+    "r-historyrewri-18f594fd903b1038",
+    "r-push-18f5952ec39e9edc",
+    "r-push-18f5954caed39ac0",
+    "r-push-18f59564b3ec55ac",
+    "r-push-18f595781958f7ac",
+    "r-push-18f59734dca77dd8",
+    "r-push-18f59a944509db70",
+    "r-push-18f59c171b637ae0",
+    "r-push-18f59d1027381264",
+    "r-push-18f59e374c455864",
+    "r-push-18f5a41308a6bc60"
+  ],
+  "parked_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.unattributed.jsonl",
+  "refusal": null,
+  "route": "outbox",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "waiting": 168
+}

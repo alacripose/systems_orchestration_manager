@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "select id, username, role from accounts where lower(username) in ('wick','buffy','sable','lives') order by id;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db select id, username, role from accounts where lower(username) in ('wick','buffy','sable','lives') order by id;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 685,
+  "refusal": null,
+  "returned_bytes": 88,
+  "stderr": "",
+  "stdout": "30|sable|private officer\n31|buffy|orchestrating civilian\n32|Wick|member\n35|Lives|member\n",
+  "stdout_digest": "blake3:7f84a0d2150a08ced7d992917689d5c5ae1c0636bfdb9a17d2870b5d4074ac27",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 88,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "5e3fad0883d1154af4ca097a63334436ecb00488abaa8e6f06075d91a02fb70e signed by 2 distinct keys"
+}

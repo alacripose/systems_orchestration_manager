@@ -1,0 +1,8 @@
+{
+  "held": true,
+  "refusal": null,
+  "exit": 0,
+  "stdout": "15000\nnow|2026-12-29T10:34:57Z\nrunning|303\ntouched5|27\nsample|t-24869a32981fd5becd306955|running|2026-12-29T04:35:50Z|2026-12-29T10:34:56Z\nsample|t-b345b5a1db765978eb3df711|running|2026-12-29T05:48:44Z|2026-12-29T10:34:55Z\nsample|t-6c5fe157e80b20471da8fb46|running|2026-12-29T05:39:02Z|2026-12-29T10:34:54Z\nsample|t-6283600c546094ecace0a15a|running|2026-12-29T05:50:14Z|2026-12-29T10:34:35Z\nsample|t-9d81bc16ba8c1fa601f6888a|running|2026-12-29T10:33:38Z|2026-12-29T10:33:38Z\n",
+  "stderr": "",
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db pragma busy_timeout=15000; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select 'running', count(*) from turns where state='running'; select 'touched5', count(*) from turns where state='running' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-5 minutes'); select 'sample', id, state, created_at, updated_at from turns where state='running' order by updated_at desc limit 5;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager"
+}
