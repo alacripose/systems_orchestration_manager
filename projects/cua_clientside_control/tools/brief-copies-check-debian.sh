@@ -5,4 +5,5 @@
 set -eu
 commit="${1:?usage: brief-copies-check-debian.sh <pushed-commit> [repo-root]}"
 root="${2:-/mnt/f/Documents/systems_orchestration_manager}"
-exec node "$root/projects/cua_clientside_control/tools/brief-copies-check.mjs" --scope debian --root "$root" --commit "$commit"
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$dir/brief-copies-check.mjs" --scope debian --root "$root" --commit "$commit"
