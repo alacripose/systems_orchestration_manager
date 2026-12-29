@@ -66,6 +66,26 @@ The command refuses `window-geometry-absent` when the room page has not reported
 
 Optional flags: `--probe page_act`, `--action "words"` and `--ttl 90`.
 
+## Guard the staged change
+
+Stage the files you mean to commit, then run the guard before the commit.
+
+```bash
+node tools/skydive-fast/cursor.mjs guard
+```
+
+The guard reads `git diff --cached -U0` and checks each added line plus each staged file name. It refuses `secret-in-staged-change` and names the file and line. The guard looks for a password shape, a key block, an access key or a blocked extension.
+
+The pattern list lives in `tools/skydive-fast/secret-patterns.json`. Refine that list when a false alarm shows up.
+
+Never put a secret value in a proof file. A proof file names the password file, never the password.
+
+The guard test has two checks. One catches the leaked certutil shape and one passes a clean proof file.
+
+```bash
+node tools/skydive-fast/secret_guard.test.mjs
+```
+
 ## Check status and list sessions
 
 ```bash
@@ -132,7 +152,7 @@ When the page shows two named cursors, one bubble and a fresh door receipt, the 
 
 ## For a brief
 
-Paste these six lines into a brief. Replace `YourName` with the civilian name and `TICKET` with the door ticket.
+Paste these seven lines into a brief. Replace `YourName` with the civilian name and `TICKET` with the door ticket.
 
 ```bash
 export DEVKIT_ROOT=F:/Documents/systems_orchestration_manager
@@ -140,5 +160,6 @@ export OPENLOCK_FAMILY_ROSTER="$PWD/../../orchestration-devkit/roster.json"
 export SKYDIVE_TICKET="TICKET"
 node tools/skydive-fast/cursor.mjs start --name YourName
 node tools/skydive-fast/cursor.mjs turn --name YourName --turn your-turn-1 --ticket "$SKYDIVE_TICKET"
+node tools/skydive-fast/cursor.mjs guard
 node tools/skydive-fast/cursor.mjs stop --name YourName
 ```

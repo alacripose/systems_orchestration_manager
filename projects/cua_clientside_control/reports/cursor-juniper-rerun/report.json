@@ -1,0 +1,1576 @@
+{
+  "schema": "openlock.wick-juniper-rerun/1",
+  "agent": "Wick",
+  "second_civilian": "Juniper",
+  "other_cursor": "Wick",
+  "ran_at": "2026-12-29T00:33:01.982Z",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "runbook": {
+    "file": "docs/CURSOR-RUNBOOK.md",
+    "sha256": "a499a86a5c8a0c956c68e7da05996b2522e97e6958d9fb024727e0c9ad7ab924",
+    "heading_for_brief": "For a brief"
+  },
+  "runbook_lines": {
+    "importCert": {
+      "line": 124,
+      "template": "certutil -user -f -p \"$FAMILY_PFX_PASS\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot"
+    },
+    "openWindow": {
+      "line": 130,
+      "template": "node tools/skydive-fast/open_window.mjs --url PAGE_URL"
+    },
+    "removeCert": {
+      "line": 140,
+      "template": "certutil -user -delstore My FINGERPRINT"
+    },
+    "start": {
+      "line": 20,
+      "template": "node tools/skydive-fast/cursor.mjs start --name Wick"
+    },
+    "bubble": {
+      "line": 40,
+      "template": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\""
+    },
+    "turn": {
+      "line": 48,
+      "template": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn door-turn-3 --ticket \"<door ticket>\""
+    },
+    "guard": {
+      "line": 74,
+      "template": "node tools/skydive-fast/cursor.mjs guard"
+    },
+    "stop": {
+      "line": 101,
+      "template": "node tools/skydive-fast/cursor.mjs stop --name Wick"
+    }
+  },
+  "starts": {
+    "other": {
+      "member": "Wick",
+      "role": "civilian",
+      "test_reader": false,
+      "port": 8960,
+      "page_port": 8961,
+      "page_url": "https://127.0.0.1:8961/",
+      "color": "#c0c86a"
+    },
+    "second": {
+      "member": "Juniper",
+      "role": "civilian",
+      "test_reader": false,
+      "port": 8962,
+      "page_port": 8963,
+      "page_url": "https://127.0.0.1:8963/",
+      "color": "#f5a3a3"
+    }
+  },
+  "window_from_runbook": {
+    "pid": 4596,
+    "profile": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\edge-window-profile\\run-1798504243062-6868",
+    "url": "https://127.0.0.1:8963/",
+    "opened_from_runbook_line": "node tools/skydive-fast/open_window.mjs --url https://127.0.0.1:8963/",
+    "picker": "manual desktop UI step; not automated by this script"
+  },
+  "picker": {
+    "manual": true,
+    "how": "A person-style desktop click selected family-desk-client and pressed OK in the native Edge certificate dialog. No script sent keys to the dialog.",
+    "clicked_row": "family-desk-client",
+    "clicked_button": "OK"
+  },
+  "stages": {
+    "stage_a": "probes/T-BUFFY-0045/cert13/stage-a.json",
+    "stage_b": "probes/T-BUFFY-0045/cert13/stage-b.json"
+  },
+  "steps": [
+    {
+      "step": "guard staged changes (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs guard",
+      "exit": 0,
+      "ms": 362,
+      "held": true,
+      "returned": {
+        "held": true,
+        "route": "secret-guard",
+        "action": "staged",
+        "scanned_files": 0,
+        "added_lines": 0,
+        "findings": [],
+        "refusal": null,
+        "summary": "0 secret findings in 0 staged file(s)"
+      }
+    },
+    {
+      "step": "bubble by Juniper (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs bubble --name Juniper --text \"Juniper is at the desk.\"",
+      "exit": 0,
+      "ms": 378,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs bubble --name Juniper --text \"Juniper is at the desk.\"",
+        "tool": "bubble_show",
+        "agent": "Juniper",
+        "bubble": {
+          "id": "juniper-1798504382997-1",
+          "agent": "Juniper",
+          "host": "windows",
+          "text": "Juniper is at the desk.",
+          "color": "#f5a3a3",
+          "at": "2026-12-29T00:33:02.997Z",
+          "ttl_seconds": 20,
+          "expires_at": "2026-12-29T00:33:22.997Z",
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          },
+          "read_by": []
+        },
+        "driver_bubble": false,
+        "surface": {
+          "stored": true,
+          "rendered": true,
+          "page": "logs/stream/skydive.html",
+          "page_url": "https://127.0.0.1:8963/",
+          "read_by": "bubble_read",
+          "seam": "driverShowBubble"
+        },
+        "driver": {
+          "supported": false,
+          "driver": "cua-driver 0.28.2",
+          "absent_call": "set_agent_cursor_bubble",
+          "seam": "driverShowBubble",
+          "detail": "the driver has no bubble call; the surface stores, renders and serves the bubble above the cursor"
+        },
+        "detail": "cua-driver 0.28.2 has no bubble call; the surface carries the bubble above the cursor and other civilians read it with bubble_read"
+      }
+    },
+    {
+      "step": "turn by Juniper with the real door (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs turn --name Juniper --turn juniper-turn-2 --ticket \"$SKYDIVE_TICKET\"",
+      "exit": 0,
+      "ms": 7383,
+      "held": true,
+      "returned": {
+        "schema": "openlock.skydive-door-turn/1",
+        "agent": "Juniper",
+        "turn": "juniper-turn-2",
+        "ran_at": "2026-12-29T00:33:12.472Z",
+        "command": "node tools/skydive-fast/cursor.mjs turn --name Juniper --turn juniper-turn-2 --ticket \"T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"",
+        "door": {
+          "route": "cua",
+          "act": "page",
+          "probe": "page_act",
+          "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+          "receipt": "projects/cua_clientside_control/reports/page-act.json",
+          "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+          "receipt_copy": "door/juniper-turn-2.receipt.json",
+          "receipt_sha256": "b05962bcae99dd4b4383a1013067faf8cd013712a973df6df74c8fa835c62416",
+          "held": true,
+          "page_acted": true,
+          "frames_received": 12,
+          "moves_sent": 12,
+          "elapsed_ms": 6550,
+          "verdict": {
+            "all_held": true,
+            "clip_constant": true,
+            "clip_full_screen": true,
+            "endpoint_class": "undisturbed",
+            "foreground_unchanged": true,
+            "frames_streamed": true,
+            "fresh_context": true,
+            "halo_equals_page_pointer": true,
+            "halo_painted": true,
+            "never_asked_for_pointer_lock": true,
+            "no_window": true,
+            "real_pointer_equal": true
+          },
+          "selected_halo": {
+            "move_index": 6,
+            "page_x": 504,
+            "page_y": 45,
+            "selected": true
+          },
+          "last_halo": {
+            "move_index": 11,
+            "page_x": 923,
+            "page_y": 45
+          },
+          "halo_count": 12,
+          "viewport": [
+            1280,
+            720
+          ],
+          "exit": 0
+        },
+        "follow": {
+          "held": true,
+          "tool": "act_follow",
+          "schema": "openlock.skydive-act-follow/1",
+          "agent": "Juniper",
+          "host": "windows",
+          "turn": "juniper-turn-2",
+          "at": "2026-12-29T00:33:12.354Z",
+          "act": {
+            "route": "cua",
+            "act": "page",
+            "probe": "page_act",
+            "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+            "held": true,
+            "frames_received": 12,
+            "moves_sent": 12,
+            "elapsed_ms": 6550,
+            "verdict": {
+              "all_held": true,
+              "clip_constant": true,
+              "clip_full_screen": true,
+              "endpoint_class": "undisturbed",
+              "foreground_unchanged": true,
+              "frames_streamed": true,
+              "fresh_context": true,
+              "halo_equals_page_pointer": true,
+              "halo_painted": true,
+              "never_asked_for_pointer_lock": true,
+              "no_window": true,
+              "real_pointer_equal": true
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "viewport_width": 1280,
+            "viewport_height": 720,
+            "halo_count": 12,
+            "selected_halo": {
+              "move_index": 6,
+              "page_x": 504,
+              "page_y": 45,
+              "selected": true
+            },
+            "last_halo": {
+              "move_index": 11,
+              "page_x": 923,
+              "page_y": 45
+            }
+          },
+          "target": {
+            "page": {
+              "x": 504,
+              "y": 45
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "fraction": {
+              "x": 0.39,
+              "y": 0.06
+            },
+            "screen": {
+              "x": 766,
+              "y": 281
+            },
+            "window_geometry": {
+              "content_x": 152,
+              "content_y": 142,
+              "stage_left": 180.5,
+              "stage_top": 100.375,
+              "stage_width": 1102,
+              "stage_height": 620.75,
+              "reported_at": 1798504392330
+            }
+          },
+          "cursor": {
+            "before": {
+              "x": 1130,
+              "y": 590
+            },
+            "after": {
+              "x": 766,
+              "y": 281
+            },
+            "smoothed": {
+              "x": 766,
+              "y": 281
+            },
+            "settled": true,
+            "sample_ms": 149677,
+            "left_pct": 39.9,
+            "top_pct": 26.02
+          },
+          "bubble": {
+            "id": "juniper-1798504392430-2",
+            "text": "Read the page and pressed at 766, 281.",
+            "expires_at": "2026-12-29T00:35:12.430Z"
+          },
+          "read": {
+            "schema": "openlock.skydive-screen-read/1",
+            "agent": "Juniper",
+            "host": "windows",
+            "turn": "juniper-turn-2",
+            "at": "2026-12-29T00:33:12.354Z",
+            "reads_in_turn": 1,
+            "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-2.png",
+            "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+            "bytes": 726036,
+            "width": 1920,
+            "height": 1080,
+            "act": {
+              "route": "cua",
+              "act": "page",
+              "probe": "page_act",
+              "receipt": "projects/cua_clientside_control/reports/page-act.json",
+              "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c"
+            }
+          },
+          "driver_move_ms": 22.71
+        },
+        "held": true
+      }
+    },
+    {
+      "step": "stop second civilian Juniper (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Juniper",
+      "exit": 0,
+      "ms": 608,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Juniper",
+        "member": "Juniper",
+        "pid": 6588,
+        "pid_alive": false,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\juniper",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\juniper\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\juniper\\surface.pid",
+        "started_at": "2026-12-29T00:30:41.960Z",
+        "color": "#f5a3a3",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Juniper",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      }
+    },
+    {
+      "step": "stop other cursor Wick (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+      "exit": 0,
+      "ms": 613,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+        "member": "Wick",
+        "pid": 20028,
+        "pid_alive": false,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-29T00:30:41.123Z",
+        "color": "#c0c86a",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Wick",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      }
+    },
+    {
+      "step": "remove client certificate (runbook line)",
+      "typed": "certutil -user -delstore My 7b329b47dbfb7034f2a806d9595be44f084e2264",
+      "exit": 0,
+      "ms": 277,
+      "held": false,
+      "returned": "My \"Personal\"\r\nDeleting Certificate 0: CN=family-desk-client:7b329b47dbfb7034f2a806d9595be44f084e2264\r\nCertUtil: -delstore command completed successfully.\r\n"
+    }
+  ],
+  "bubble": {
+    "step": {
+      "held": true,
+      "command": "node tools/skydive-fast/cursor.mjs bubble --name Juniper --text \"Juniper is at the desk.\"",
+      "tool": "bubble_show",
+      "agent": "Juniper",
+      "bubble": {
+        "id": "juniper-1798504382997-1",
+        "agent": "Juniper",
+        "host": "windows",
+        "text": "Juniper is at the desk.",
+        "color": "#f5a3a3",
+        "at": "2026-12-29T00:33:02.997Z",
+        "ttl_seconds": 20,
+        "expires_at": "2026-12-29T00:33:22.997Z",
+        "cursor": {
+          "x": 1130,
+          "y": 590
+        },
+        "read_by": []
+      },
+      "driver_bubble": false,
+      "surface": {
+        "stored": true,
+        "rendered": true,
+        "page": "logs/stream/skydive.html",
+        "page_url": "https://127.0.0.1:8963/",
+        "read_by": "bubble_read",
+        "seam": "driverShowBubble"
+      },
+      "driver": {
+        "supported": false,
+        "driver": "cua-driver 0.28.2",
+        "absent_call": "set_agent_cursor_bubble",
+        "seam": "driverShowBubble",
+        "detail": "the driver has no bubble call; the surface stores, renders and serves the bubble above the cursor"
+      },
+      "detail": "cua-driver 0.28.2 has no bubble call; the surface carries the bubble above the cursor and other civilians read it with bubble_read"
+    },
+    "other_reads": {
+      "held": true,
+      "tool": "bubble_read",
+      "reader": "Wick",
+      "at": "2026-12-29T00:33:03.803Z",
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "juniper-1798504382997-1",
+          "agent": "Juniper",
+          "color": "#f5a3a3",
+          "text": "Juniper is at the desk.",
+          "at": "2026-12-29T00:33:02.997Z",
+          "expires_at": "2026-12-29T00:33:22.997Z",
+          "ttl_seconds": 20,
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          }
+        }
+      ],
+      "recorded": true,
+      "driver_bubble": false,
+      "detail": "bubbles live on the surface; cua-driver 0.28.2 has no bubble call"
+    },
+    "owner_reads_own": {
+      "held": true,
+      "tool": "bubble_read",
+      "reader": "Juniper",
+      "at": "2026-12-29T00:33:03.889Z",
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "juniper-1798504382997-1",
+          "agent": "Juniper",
+          "host": "windows",
+          "text": "Juniper is at the desk.",
+          "color": "#f5a3a3",
+          "at": "2026-12-29T00:33:02.997Z",
+          "ttl_seconds": 20,
+          "expires_at": "2026-12-29T00:33:22.997Z",
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          },
+          "read_by": [
+            {
+              "agent": "Juniper",
+              "at": "2026-12-29T00:33:03.889Z"
+            },
+            {
+              "agent": "Wick",
+              "at": "2026-12-29T00:33:03.803Z"
+            }
+          ],
+          "read_count": 2
+        }
+      ],
+      "recorded": true,
+      "driver_bubble": false,
+      "detail": "bubbles live on the surface; cua-driver 0.28.2 has no bubble call",
+      "recorded_bubbles": [
+        {
+          "id": "juniper-1798504382997-1",
+          "agent": "Juniper",
+          "reader": "Juniper"
+        }
+      ]
+    },
+    "read_by_other_held": true,
+    "owner_sees_reader": true
+  },
+  "bubble_capture": {
+    "try": 1,
+    "exit": 0,
+    "result": {
+      "output": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-juniper-rerun\\juniper-bubble-window.png",
+      "found": true,
+      "pid": 4596,
+      "title": "Skydive shared surface - Personal - Microsoft? Edge",
+      "rect": [
+        140,
+        50,
+        1500,
+        950
+      ]
+    },
+    "sha256": "3bda60853126295e96eac7bd2194f01dacce811f8d77ce4ca728cf8cedaeadb5",
+    "bytes": 63259
+  },
+  "page_state_bubble": {
+    "schema": "openlock.skydive-page/1",
+    "at": "2026-12-29T00:33:05.105Z",
+    "host": "windows",
+    "screen": {
+      "width": 1920,
+      "height": 1080
+    },
+    "smoothing": {
+      "method": "sample-weighted-average-with-decay",
+      "decay": 0.6,
+      "history_stored": false
+    },
+    "motion": {
+      "poll_ms": 50,
+      "draw": "raf-loop-transform-translate3d",
+      "smoothing_k": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80,
+      "history_stored": false
+    },
+    "draw": {
+      "mode": "raf-loop-transform-translate3d",
+      "smoothing": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80
+    },
+    "page_url": "https://127.0.0.1:8961/",
+    "connected_count": 2,
+    "releasing_count": 0,
+    "cursors": [
+      {
+        "agent": "Wick",
+        "host": "windows",
+        "color": "#c0c86a",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 840,
+          "y": 430
+        },
+        "smoothed": {
+          "x": 1162.5,
+          "y": 366.25
+        },
+        "sample_ms": 979,
+        "left_pct": 60.547,
+        "top_pct": 33.912,
+        "connected_at": "2026-12-29T00:30:41.632Z",
+        "bubble": null,
+        "released": false
+      },
+      {
+        "agent": "Juniper",
+        "host": "windows",
+        "color": "#f5a3a3",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 1130,
+          "y": 590
+        },
+        "smoothed": {
+          "x": 1343.75,
+          "y": 466.25
+        },
+        "sample_ms": 289,
+        "left_pct": 69.987,
+        "top_pct": 43.171,
+        "connected_at": "2026-12-29T00:30:42.462Z",
+        "bubble": {
+          "id": "juniper-1798504382997-1",
+          "agent": "Juniper",
+          "color": "#f5a3a3",
+          "text": "Juniper is at the desk.",
+          "at": "2026-12-29T00:33:02.997Z",
+          "expires_at": "2026-12-29T00:33:22.997Z",
+          "ttl_seconds": 20,
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          }
+        },
+        "released": false,
+        "room_member": "Juniper"
+      }
+    ],
+    "bubbles": [
+      {
+        "id": "juniper-1798504382997-1",
+        "agent": "Juniper",
+        "color": "#f5a3a3",
+        "text": "Juniper is at the desk.",
+        "at": "2026-12-29T00:33:02.997Z",
+        "expires_at": "2026-12-29T00:33:22.997Z",
+        "ttl_seconds": 20,
+        "cursor": {
+          "x": 1130,
+          "y": 590
+        }
+      }
+    ],
+    "latest_capture": null,
+    "window_geometry": null,
+    "room": {
+      "directory": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+      "members": [
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 20028,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "juniper",
+          "member": "Juniper",
+          "pid": 6588,
+          "cursors": 1,
+          "local": false
+        }
+      ],
+      "merged": true,
+      "local_proof_room": true,
+      "signed_snapshots": true
+    }
+  },
+  "turn_capture": {
+    "try": 1,
+    "exit": 0,
+    "result": {
+      "output": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-juniper-rerun\\juniper-turn-window.png",
+      "found": true,
+      "pid": 4596,
+      "title": "Skydive shared surface - Personal - Microsoft? Edge",
+      "rect": [
+        140,
+        50,
+        1500,
+        950
+      ]
+    },
+    "sha256": "848c4f917afb20aee5d3ec27a5b190ed655835cd3aefa9665d232b97e07d346b",
+    "bytes": 71867
+  },
+  "page_state_turn": {
+    "schema": "openlock.skydive-page/1",
+    "at": "2026-12-29T00:33:15.382Z",
+    "host": "windows",
+    "screen": {
+      "width": 1920,
+      "height": 1080
+    },
+    "smoothing": {
+      "method": "sample-weighted-average-with-decay",
+      "decay": 0.6,
+      "history_stored": false
+    },
+    "motion": {
+      "poll_ms": 50,
+      "draw": "raf-loop-transform-translate3d",
+      "smoothing_k": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80,
+      "history_stored": false
+    },
+    "draw": {
+      "mode": "raf-loop-transform-translate3d",
+      "smoothing": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80
+    },
+    "page_url": "https://127.0.0.1:8961/",
+    "connected_count": 2,
+    "releasing_count": 0,
+    "cursors": [
+      {
+        "agent": "Wick",
+        "host": "windows",
+        "color": "#c0c86a",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 840,
+          "y": 430
+        },
+        "smoothed": {
+          "x": 1162.5,
+          "y": 366.25
+        },
+        "sample_ms": 979,
+        "left_pct": 60.547,
+        "top_pct": 33.912,
+        "connected_at": "2026-12-29T00:30:41.632Z",
+        "bubble": null,
+        "released": false
+      },
+      {
+        "agent": "Juniper",
+        "host": "windows",
+        "color": "#f5a3a3",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 766,
+          "y": 281
+        },
+        "smoothed": {
+          "x": 766,
+          "y": 281
+        },
+        "sample_ms": 149677,
+        "left_pct": 39.896,
+        "top_pct": 26.019,
+        "connected_at": "2026-12-29T00:30:42.462Z",
+        "bubble": {
+          "id": "juniper-1798504392430-2",
+          "agent": "Juniper",
+          "color": "#f5a3a3",
+          "text": "Read the page and pressed at 766, 281.",
+          "at": "2026-12-29T00:33:12.430Z",
+          "expires_at": "2026-12-29T00:35:12.430Z",
+          "ttl_seconds": 120,
+          "cursor": {
+            "x": 766,
+            "y": 281
+          }
+        },
+        "released": false,
+        "room_member": "Juniper"
+      }
+    ],
+    "bubbles": [
+      {
+        "id": "juniper-1798504392430-2",
+        "agent": "Juniper",
+        "color": "#f5a3a3",
+        "text": "Read the page and pressed at 766, 281.",
+        "at": "2026-12-29T00:33:12.430Z",
+        "expires_at": "2026-12-29T00:35:12.430Z",
+        "ttl_seconds": 120,
+        "cursor": {
+          "x": 766,
+          "y": 281
+        }
+      }
+    ],
+    "latest_capture": null,
+    "window_geometry": null,
+    "room": {
+      "directory": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+      "members": [
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 20028,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "juniper",
+          "member": "Juniper",
+          "pid": 6588,
+          "cursors": 1,
+          "local": false
+        }
+      ],
+      "merged": true,
+      "local_proof_room": true,
+      "signed_snapshots": true
+    }
+  },
+  "page_state_turn_second_port": {
+    "schema": "openlock.skydive-page/1",
+    "at": "2026-12-29T00:33:15.392Z",
+    "host": "windows",
+    "screen": {
+      "width": 1920,
+      "height": 1080
+    },
+    "smoothing": {
+      "method": "sample-weighted-average-with-decay",
+      "decay": 0.6,
+      "history_stored": false
+    },
+    "motion": {
+      "poll_ms": 50,
+      "draw": "raf-loop-transform-translate3d",
+      "smoothing_k": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80,
+      "history_stored": false
+    },
+    "draw": {
+      "mode": "raf-loop-transform-translate3d",
+      "smoothing": "frame-rate-independent k = 1 - exp(-dt/80 ms)",
+      "tau_ms": 80
+    },
+    "page_url": "https://127.0.0.1:8963/",
+    "connected_count": 2,
+    "releasing_count": 0,
+    "cursors": [
+      {
+        "agent": "Juniper",
+        "host": "windows",
+        "color": "#f5a3a3",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 766,
+          "y": 281
+        },
+        "smoothed": {
+          "x": 766,
+          "y": 281
+        },
+        "sample_ms": 149677,
+        "left_pct": 39.896,
+        "top_pct": 26.019,
+        "connected_at": "2026-12-29T00:30:42.462Z",
+        "bubble": {
+          "id": "juniper-1798504392430-2",
+          "agent": "Juniper",
+          "color": "#f5a3a3",
+          "text": "Read the page and pressed at 766, 281.",
+          "at": "2026-12-29T00:33:12.430Z",
+          "expires_at": "2026-12-29T00:35:12.430Z",
+          "ttl_seconds": 120,
+          "cursor": {
+            "x": 766,
+            "y": 281
+          }
+        },
+        "released": false
+      },
+      {
+        "agent": "Wick",
+        "host": "windows",
+        "color": "#c0c86a",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "raw": {
+          "x": 840,
+          "y": 430
+        },
+        "smoothed": {
+          "x": 1162.5,
+          "y": 366.25
+        },
+        "sample_ms": 979,
+        "left_pct": 60.547,
+        "top_pct": 33.912,
+        "connected_at": "2026-12-29T00:30:41.632Z",
+        "bubble": null,
+        "released": false,
+        "room_member": "Wick"
+      }
+    ],
+    "bubbles": [
+      {
+        "id": "juniper-1798504392430-2",
+        "agent": "Juniper",
+        "color": "#f5a3a3",
+        "text": "Read the page and pressed at 766, 281.",
+        "at": "2026-12-29T00:33:12.430Z",
+        "expires_at": "2026-12-29T00:35:12.430Z",
+        "ttl_seconds": 120,
+        "cursor": {
+          "x": 766,
+          "y": 281
+        }
+      }
+    ],
+    "latest_capture": null,
+    "window_geometry": {
+      "content_x": 152,
+      "content_y": 142,
+      "stage_left": 180.5,
+      "stage_top": 100.375,
+      "stage_width": 1102,
+      "stage_height": 620.75,
+      "inner_width": 1476,
+      "inner_height": 858,
+      "at": 1798504395378
+    },
+    "room": {
+      "directory": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+      "members": [
+        {
+          "instance": "juniper",
+          "member": "Juniper",
+          "pid": 6588,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 20028,
+          "cursors": 1,
+          "local": false
+        }
+      ],
+      "merged": true,
+      "local_proof_room": true,
+      "signed_snapshots": true
+    }
+  },
+  "turn_record": {
+    "schema": "openlock.skydive-door-turn/1",
+    "agent": "Juniper",
+    "turn": "juniper-turn-2",
+    "ran_at": "2026-12-29T00:33:12.472Z",
+    "command": "node tools/skydive-fast/cursor.mjs turn --name Juniper --turn juniper-turn-2 --ticket \"T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"",
+    "door": {
+      "route": "cua",
+      "act": "page",
+      "probe": "page_act",
+      "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+      "receipt_copy": "door/juniper-turn-2.receipt.json",
+      "receipt_sha256": "b05962bcae99dd4b4383a1013067faf8cd013712a973df6df74c8fa835c62416",
+      "held": true,
+      "page_acted": true,
+      "frames_received": 12,
+      "moves_sent": 12,
+      "elapsed_ms": 6550,
+      "verdict": {
+        "all_held": true,
+        "clip_constant": true,
+        "clip_full_screen": true,
+        "endpoint_class": "undisturbed",
+        "foreground_unchanged": true,
+        "frames_streamed": true,
+        "fresh_context": true,
+        "halo_equals_page_pointer": true,
+        "halo_painted": true,
+        "never_asked_for_pointer_lock": true,
+        "no_window": true,
+        "real_pointer_equal": true
+      },
+      "selected_halo": {
+        "move_index": 6,
+        "page_x": 504,
+        "page_y": 45,
+        "selected": true
+      },
+      "last_halo": {
+        "move_index": 11,
+        "page_x": 923,
+        "page_y": 45
+      },
+      "halo_count": 12,
+      "viewport": [
+        1280,
+        720
+      ],
+      "exit": 0
+    },
+    "follow": {
+      "held": true,
+      "tool": "act_follow",
+      "schema": "openlock.skydive-act-follow/1",
+      "agent": "Juniper",
+      "host": "windows",
+      "turn": "juniper-turn-2",
+      "at": "2026-12-29T00:33:12.354Z",
+      "act": {
+        "route": "cua",
+        "act": "page",
+        "probe": "page_act",
+        "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+        "receipt": "projects/cua_clientside_control/reports/page-act.json",
+        "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+        "held": true,
+        "frames_received": 12,
+        "moves_sent": 12,
+        "elapsed_ms": 6550,
+        "verdict": {
+          "all_held": true,
+          "clip_constant": true,
+          "clip_full_screen": true,
+          "endpoint_class": "undisturbed",
+          "foreground_unchanged": true,
+          "frames_streamed": true,
+          "fresh_context": true,
+          "halo_equals_page_pointer": true,
+          "halo_painted": true,
+          "never_asked_for_pointer_lock": true,
+          "no_window": true,
+          "real_pointer_equal": true
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "viewport_width": 1280,
+        "viewport_height": 720,
+        "halo_count": 12,
+        "selected_halo": {
+          "move_index": 6,
+          "page_x": 504,
+          "page_y": 45,
+          "selected": true
+        },
+        "last_halo": {
+          "move_index": 11,
+          "page_x": 923,
+          "page_y": 45
+        }
+      },
+      "target": {
+        "page": {
+          "x": 504,
+          "y": 45
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "fraction": {
+          "x": 0.39,
+          "y": 0.06
+        },
+        "screen": {
+          "x": 766,
+          "y": 281
+        },
+        "window_geometry": {
+          "content_x": 152,
+          "content_y": 142,
+          "stage_left": 180.5,
+          "stage_top": 100.375,
+          "stage_width": 1102,
+          "stage_height": 620.75,
+          "reported_at": 1798504392330
+        }
+      },
+      "cursor": {
+        "before": {
+          "x": 1130,
+          "y": 590
+        },
+        "after": {
+          "x": 766,
+          "y": 281
+        },
+        "smoothed": {
+          "x": 766,
+          "y": 281
+        },
+        "settled": true,
+        "sample_ms": 149677,
+        "left_pct": 39.9,
+        "top_pct": 26.02
+      },
+      "bubble": {
+        "id": "juniper-1798504392430-2",
+        "text": "Read the page and pressed at 766, 281.",
+        "expires_at": "2026-12-29T00:35:12.430Z"
+      },
+      "read": {
+        "schema": "openlock.skydive-screen-read/1",
+        "agent": "Juniper",
+        "host": "windows",
+        "turn": "juniper-turn-2",
+        "at": "2026-12-29T00:33:12.354Z",
+        "reads_in_turn": 1,
+        "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-2.png",
+        "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+        "bytes": 726036,
+        "width": 1920,
+        "height": 1080,
+        "act": {
+          "route": "cua",
+          "act": "page",
+          "probe": "page_act",
+          "receipt": "projects/cua_clientside_control/reports/page-act.json",
+          "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c"
+        }
+      },
+      "driver_move_ms": 22.71
+    },
+    "held": true
+  },
+  "follow_record": {
+    "schema": "openlock.skydive-act-follow/1",
+    "agent": "Juniper",
+    "host": "windows",
+    "turn": "juniper-turn-2",
+    "at": "2026-12-29T00:33:12.354Z",
+    "act": {
+      "route": "cua",
+      "act": "page",
+      "probe": "page_act",
+      "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+      "held": true,
+      "frames_received": 12,
+      "moves_sent": 12,
+      "elapsed_ms": 6550,
+      "verdict": {
+        "all_held": true,
+        "clip_constant": true,
+        "clip_full_screen": true,
+        "endpoint_class": "undisturbed",
+        "foreground_unchanged": true,
+        "frames_streamed": true,
+        "fresh_context": true,
+        "halo_equals_page_pointer": true,
+        "halo_painted": true,
+        "never_asked_for_pointer_lock": true,
+        "no_window": true,
+        "real_pointer_equal": true
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "viewport_width": 1280,
+      "viewport_height": 720,
+      "halo_count": 12,
+      "selected_halo": {
+        "move_index": 6,
+        "page_x": 504,
+        "page_y": 45,
+        "selected": true
+      },
+      "last_halo": {
+        "move_index": 11,
+        "page_x": 923,
+        "page_y": 45
+      }
+    },
+    "target": {
+      "page": {
+        "x": 504,
+        "y": 45
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fraction": {
+        "x": 0.39,
+        "y": 0.06
+      },
+      "screen": {
+        "x": 766,
+        "y": 281
+      },
+      "window_geometry": {
+        "content_x": 152,
+        "content_y": 142,
+        "stage_left": 180.5,
+        "stage_top": 100.375,
+        "stage_width": 1102,
+        "stage_height": 620.75,
+        "reported_at": 1798504392330
+      }
+    },
+    "cursor": {
+      "before": {
+        "x": 1130,
+        "y": 590
+      },
+      "after": {
+        "x": 766,
+        "y": 281
+      },
+      "smoothed": {
+        "x": 766,
+        "y": 281
+      },
+      "settled": true,
+      "sample_ms": 149677,
+      "left_pct": 39.9,
+      "top_pct": 26.02
+    },
+    "bubble": {
+      "id": "juniper-1798504392430-2",
+      "text": "Read the page and pressed at 766, 281.",
+      "expires_at": "2026-12-29T00:35:12.430Z"
+    },
+    "read": {
+      "schema": "openlock.skydive-screen-read/1",
+      "agent": "Juniper",
+      "host": "windows",
+      "turn": "juniper-turn-2",
+      "at": "2026-12-29T00:33:12.354Z",
+      "reads_in_turn": 1,
+      "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-2.png",
+      "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+      "bytes": 726036,
+      "width": 1920,
+      "height": 1080,
+      "act": {
+        "route": "cua",
+        "act": "page",
+        "probe": "page_act",
+        "receipt": "projects/cua_clientside_control/reports/page-act.json",
+        "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c"
+      }
+    },
+    "driver_move_ms": 22.71
+  },
+  "turn_read": {
+    "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-2.png",
+    "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+    "bytes": 726036
+  },
+  "agreement": {
+    "page_point_from_receipt": {
+      "x": 504,
+      "y": 45
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "window_geometry": {
+      "content_x": 152,
+      "content_y": 142,
+      "stage_left": 180.5,
+      "stage_top": 100.375,
+      "stage_width": 1102,
+      "stage_height": 620.75,
+      "reported_at": 1798504392330
+    },
+    "mapped_formula": {
+      "x": 766,
+      "y": 281
+    },
+    "screen_point": {
+      "x": 766,
+      "y": 281
+    },
+    "cursor_after": {
+      "x": 766,
+      "y": 281
+    },
+    "cursor_smoothed": {
+      "x": 766,
+      "y": 281
+    },
+    "bubble_text": "Read the page and pressed at 766, 281.",
+    "bubble_point": {
+      "x": 766,
+      "y": 281
+    },
+    "page_cursor_raw": {
+      "x": 766,
+      "y": 281
+    },
+    "page_cursor_smoothed": {
+      "x": 766,
+      "y": 281
+    },
+    "page_cursor_left_pct": 39.896,
+    "page_cursor_top_pct": 26.019,
+    "page_bubble_text": "Read the page and pressed at 766, 281.",
+    "page_bubble_cursor": {
+      "x": 766,
+      "y": 281
+    },
+    "bubble_equals_page_cursor": true,
+    "checks": {
+      "door_held": true,
+      "follow_held": true,
+      "turn_held": true,
+      "selected_halo_present": true,
+      "mapped_formula_matches_screen": true,
+      "cursor_after_equals_mapped": true,
+      "cursor_smoothed_equals_mapped": true,
+      "cursor_settled": true,
+      "bubble_number_equals_mapped": true,
+      "page_cursor_raw_equals_mapped": true,
+      "page_cursor_smoothed_equals_mapped": true,
+      "page_bubble_text_equals_follow_bubble": true,
+      "page_bubble_cursor_equals_mapped": true,
+      "second_port_cursor_smoothed_equals_mapped": true,
+      "bubble_read_by_other": true,
+      "roles_civilian": true,
+      "room_has_both_cursors": true,
+      "room_local_proof_room": true,
+      "room_signed_snapshots": true,
+      "room_shared_members_merged": true
+    },
+    "all_held": true,
+    "room": {
+      "directory": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+      "members": [
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 20028,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "juniper",
+          "member": "Juniper",
+          "pid": 6588,
+          "cursors": 1,
+          "local": false
+        }
+      ],
+      "merged": true,
+      "local_proof_room": true,
+      "signed_snapshots": true
+    }
+  },
+  "turn_summary": {
+    "agent": "Juniper",
+    "turn": "juniper-turn-2",
+    "held": true,
+    "door_held": true,
+    "receipt": "projects/cua_clientside_control/reports/page-act.json",
+    "receipt_digest": "blake3:fd4ca14499e1f808a40ba69dfeadf6a64b772395367fc978390ed591e399c19c",
+    "elapsed_ms": 6550,
+    "selected_halo": {
+      "move_index": 6,
+      "page_x": 504,
+      "page_y": 45,
+      "selected": true
+    },
+    "bubble": {
+      "id": "juniper-1798504392430-2",
+      "text": "Read the page and pressed at 766, 281.",
+      "expires_at": "2026-12-29T00:35:12.430Z"
+    },
+    "cursor": {
+      "before": {
+        "x": 1130,
+        "y": 590
+      },
+      "after": {
+        "x": 766,
+        "y": 281
+      },
+      "smoothed": {
+        "x": 766,
+        "y": 281
+      },
+      "settled": true,
+      "sample_ms": 149677,
+      "left_pct": 39.9,
+      "top_pct": 26.02
+    },
+    "target": {
+      "page": {
+        "x": 504,
+        "y": 45
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fraction": {
+        "x": 0.39,
+        "y": 0.06
+      },
+      "screen": {
+        "x": 766,
+        "y": 281
+      },
+      "window_geometry": {
+        "content_x": 152,
+        "content_y": 142,
+        "stage_left": 180.5,
+        "stage_top": 100.375,
+        "stage_width": 1102,
+        "stage_height": 620.75,
+        "reported_at": 1798504392330
+      }
+    }
+  },
+  "store_after": {
+    "root_count": 2,
+    "my_count": 2,
+    "family_client_in_my": false
+  },
+  "cleanup": {
+    "edge_profile_closed": true,
+    "sessions_stopped": true,
+    "certificate_removed": true,
+    "turn_lock_absent": true,
+    "pfx_file_kept": true
+  },
+  "copies": [
+    {
+      "file": "reports/cursor-juniper-rerun/juniper-turn-2.turn.json",
+      "sha256": "73296aa72cdb8ceca74130a21626ea5987bd1394e6dfa2d82c88e36702e75c0a",
+      "bytes": 5040
+    },
+    {
+      "file": "reports/cursor-juniper-rerun/juniper-turn-2.follow.json",
+      "sha256": "5b5459d129b8983a1baddcf4a899ebbe678855457dcbbf12b0d0d4118a64f1e4",
+      "bytes": 3006
+    },
+    {
+      "file": "reports/cursor-juniper-rerun/juniper-turn-2.receipt.json",
+      "sha256": "b05962bcae99dd4b4383a1013067faf8cd013712a973df6df74c8fa835c62416",
+      "bytes": 14547
+    },
+    {
+      "file": "reports/cursor-juniper-rerun/juniper-turn-2.read.png",
+      "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+      "bytes": 726036
+    }
+  ],
+  "screenshots": {
+    "bubble": {
+      "try": 1,
+      "exit": 0,
+      "result": {
+        "output": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-juniper-rerun\\juniper-bubble-window.png",
+        "found": true,
+        "pid": 4596,
+        "title": "Skydive shared surface - Personal - Microsoft? Edge",
+        "rect": [
+          140,
+          50,
+          1500,
+          950
+        ]
+      },
+      "sha256": "3bda60853126295e96eac7bd2194f01dacce811f8d77ce4ca728cf8cedaeadb5",
+      "bytes": 63259
+    },
+    "turn": {
+      "try": 1,
+      "exit": 0,
+      "result": {
+        "output": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\reports\\cursor-juniper-rerun\\juniper-turn-window.png",
+        "found": true,
+        "pid": 4596,
+        "title": "Skydive shared surface - Personal - Microsoft? Edge",
+        "rect": [
+          140,
+          50,
+          1500,
+          950
+        ]
+      },
+      "sha256": "848c4f917afb20aee5d3ec27a5b190ed655835cd3aefa9665d232b97e07d346b",
+      "bytes": 71867
+    },
+    "desktop_read": {
+      "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-2.png",
+      "sha256": "6f4aac68f1c083c657a094e8c3b0085396491c8570086bf531b8684817f994ab",
+      "bytes": 726036
+    }
+  },
+  "runtime_log_check": {
+    "note": "The juniper surface log shows room snapshot replace EPERM retries on the shared room folder during this run; the page state still showed both cursors, both signatures and the signed room flag."
+  },
+  "summary": {
+    "all_agreement_checks_held": true,
+    "failed_checks": [],
+    "second_role": "civilian",
+    "second_test_reader": false,
+    "second_color": "#f5a3a3",
+    "other_color": "#c0c86a",
+    "bubble_read_by_other": true,
+    "owner_sees_reader": true,
+    "turn_held": true,
+    "door_held": true,
+    "screenshots_present": true,
+    "certificate_removed": true
+  },
+  "done_at": "2026-12-29T00:33:18.557Z",
+  "room": {
+    "directory": "F:\\Documents\\systems_orchestration_manager\\logs\\skydive-fast-room",
+    "members": [
+      {
+        "instance": "wick",
+        "member": "Wick",
+        "pid": 20028,
+        "cursors": 1,
+        "local": true
+      },
+      {
+        "instance": "juniper",
+        "member": "Juniper",
+        "pid": 6588,
+        "cursors": 1,
+        "local": false
+      }
+    ],
+    "merged": true,
+    "local_proof_room": true,
+    "signed_snapshots": true
+  },
+  "evaluated_at": "2026-12-29T00:34:32.431Z",
+  "work_package": {
+    "title": "T-BUFFY-0045 follow-up: breach follow-up line, staged-diff secret guard, Juniper rerun",
+    "breach_row": {
+      "file": "logs/authority/2026-12-28-wick-breach-secret-in-commit.jsonl",
+      "lines": 2,
+      "bytes": 4207,
+      "digest": "blake3:1e89aff19110c78a7f3114061476da456633e3556498b93f7ccadc0840f6e030",
+      "followup_file": "logs/authority/2026-12-29-wick-breach-secret-in-commit-followup.jsonl",
+      "statement": "Commit cd23462 on both branches still holds the dead password. No door route rewrites history today. The string is revoked."
+    },
+    "secret_guard": {
+      "files": [
+        "tools/skydive-fast/secret-patterns.json",
+        "tools/skydive-fast/secret_guard.mjs",
+        "tools/skydive-fast/secret_guard.test.mjs"
+      ],
+      "command": "node tools/skydive-fast/secret_guard.test.mjs",
+      "test_held": true,
+      "checks": [
+        "catches the exact certutil -p shape that leaked",
+        "passes a clean proof file that names the password file"
+      ],
+      "cursor_command": "node tools/skydive-fast/cursor.mjs guard",
+      "cursor_entry": "tools/skydive-fast/cursor.mjs guard",
+      "runbook_section": "docs/CURSOR-RUNBOOK.md Guard the staged change",
+      "runbook_brief_lines": 7
+    },
+    "runbook_prose_gate": {
+      "state": "pass",
+      "findings": 0,
+      "file": "docs/CURSOR-RUNBOOK.md"
+    },
+    "commons": {
+      "address_from_brief": "https://achievements-pins-project-common.trycloudflare.com",
+      "address_from_brief_state": "DNS NXDOMAIN at check time",
+      "address_from_tunnel_log": "https://unique-kits-copy-metric.trycloudflare.com",
+      "address_from_tunnel_log_root_status": 200,
+      "post_state": "pending at report write time"
+    }
+  }
+}
