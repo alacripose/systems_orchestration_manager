@@ -75,3 +75,9 @@ runlogs/publish/*/world/state/*.key
 
 # The compiler door writes build scratch here (see AGENTS.md 2026-12-08).
 probes/build/
+
+# T-BUFFY-0051 proof text is committed; local scratch state, binaries, build output and keys stay out.
+probes/T-BUFFY-0051/**
+probes/T-BUFFY-0051/**/*.exe
+probes/T-BUFFY-0051/**/target/
+probes/T-BUFFY-0051/**/build/
