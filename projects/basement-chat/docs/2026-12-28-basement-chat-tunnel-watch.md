@@ -106,8 +106,12 @@ The timer is `enabled` and `active`.
 | Timer runs | `2026-12-29T00:20:24Z` to `00:22:24Z` | starts at `00:20:24Z`, `00:21:24Z`, `00:22:24Z` |
 | Timer next | `2026-12-29T00:21:51Z` | next `17:22:24 MST`, last `17:21:24 MST` |
 | Watcher state | `2026-12-29T00:24:31Z` | `ok: true`, `http_status: 200`, `ready_connections: 1`, `pid: 42702`, `event: null` |
+| Watcher state | `2026-12-29T00:30:26Z` | `ok: true`, `http_status: 200`, `ready_connections: 1`, `pid: 42702`, `event: null` |
 | Watch history file | `2026-12-29T00:25Z` | `/srv/basement-chat/data/tunnel-watch.jsonl`, `2` rows, digest `blake3:9b38f319c19d89a66102c6715c81bce7840e0f2744f29217e24f4cf49fdf0532` |
-| Bad host test | `2026-12-29T00:14:06Z` | local test rows `changed` with `ok: false`, then `failed` with `ok: false` |
+| Failure probe start | `2026-12-29T00:30:26Z` | production script with alternate data path wrote `changed` with `ok: false` |
+| Failure probe repeat | `2026-12-29T00:30:45Z` | same path wrote `failed` with `ok: false` |
+| Failure probe history | `2026-12-29T00:30:45Z` | `/srv/basement-chat/data/tunnel-watch-probe/tunnel-watch.jsonl`, `2` rows, digest `blake3:2aff3f4e6493b616b003d7a0267ad0a12fd455cd5507a6ff43f8ac2e6f71e311` |
+| Failure probe cleanup | `2026-12-29T00:30:48Z` | `rm -rf /srv/basement-chat/data/tunnel-watch-probe` |
 
 The watcher reads the hostname from `http://127.0.0.1:20241/quicktunnel`.
 It checks HTTPS `GET /` on that address and `http://127.0.0.1:20241/ready`.
