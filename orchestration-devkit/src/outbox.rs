@@ -395,8 +395,107 @@ fn request_for(row_id: &str, text: &str) -> String {
     json!({ "text": text, "turn": turn_for(row_id) }).to_string()
 }
 
+fn nonce_hex() -> String {
+    let mut nonce_bytes = [0u8; 16];
+    rand::thread_rng().fill_bytes(&mut nonce_bytes);
+    nonce_bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()
+}
+
+fn unix_now() -> String {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+        .to_string()
+}
+
+/// The signed POST for one row. The row id stays the request id in the body, so a repeat after a
+/// timeout is the same turn and the server drops it. Returns `(landed, timed_out, detail)`.
+fn post_row_once(url: &str, body: &str, key: &SigningKey, fingerprint: &str, session: &str, timeout_from_flag: u64) -> (bool, bool, String) {
+    let canonical = format!("POST\n/api/chat\n\n{body}");
+    let signature = base64_encode(&key.sign(canonical.as_bytes()).to_bytes());
+    let timeout = timeout_from_flag.clamp(1, 60);
+    let output = std::process::Command::new("curl")
+        .args(["-sSk", "--connect-timeout", "2", "--max-time", &timeout.to_string(), "-X", "POST"])
+        .arg("-H").arg("Content-Type: application/json")
+        .arg("-H").arg(format!("X-Basement-Signature: {signature}"))
+        .arg("-H").arg(format!("X-Basement-Time: {}", unix_now()))
+        .arg("-H").arg(format!("X-Basement-Nonce: {}", nonce_hex()))
+        .arg("-H").arg(format!("X-Basement-Key: {fingerprint}"))
+        .arg("-H").arg(format!("Cookie: {session}"))
+        .arg("--data-binary").arg(body)
+        .arg(url)
+        .arg("-w").arg("\n%{http_code}")
+        .output();
+    match output {
+        Ok(done) => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            let stderr = String::from_utf8_lossy(&done.stderr).to_string();
+            let code = stdout.lines().last().map(|line| line.trim().to_string()).unwrap_or_default();
+            if done.status.success() && code.starts_with('2') {
+                (true, false, String::new())
+            } else if done.status.success() && !code.trim().is_empty() {
+                (false, false, format!("http-{code}"))
+            } else {
+                let timed_out = done.status.code() == Some(28) || stderr.to_lowercase().contains("timed out");
+                let why = if stderr.trim().is_empty() { format!("curl-exit-{:?}", done.status.code()) } else { stderr.trim().chars().take(160).collect() };
+                (false, timed_out, why)
+            }
+        }
+        Err(error) => (false, false, format!("curl-not-runnable: {error}")),
+    }
+}
+
+fn turn_check_url(url: &str, turn_id: &str) -> String {
+    let base = url.trim_end_matches('/');
+    match base.strip_suffix("/api/chat") {
+        Some(prefix) => format!("{prefix}/api/turn/{turn_id}"),
+        None => format!("{base}/api/turn/{turn_id}"),
+    }
+}
+
+/// Check whether the row already landed under its request id after a POST timeout. A 200 means the
+/// turn exists; a 404 means it does not. Any other answer is unknown and does not authorize a retry.
+fn turn_landed(url: &str, turn_id: &str, key: &SigningKey, fingerprint: &str, session: &str, timeout_from_flag: u64) -> Result<bool, String> {
+    let check_url = turn_check_url(url, turn_id);
+    let path = format!("/api/turn/{turn_id}");
+    let canonical = format!("GET\n{path}\n\n");
+    let signature = base64_encode(&key.sign(canonical.as_bytes()).to_bytes());
+    let timeout = timeout_from_flag.clamp(1, 60);
+    let output = std::process::Command::new("curl")
+        .args(["-sSk", "--connect-timeout", "2", "--max-time", &timeout.to_string(), "-X", "GET"])
+        .arg("-H").arg(format!("X-Basement-Signature: {signature}"))
+        .arg("-H").arg(format!("X-Basement-Time: {}", unix_now()))
+        .arg("-H").arg(format!("X-Basement-Nonce: {}", nonce_hex()))
+        .arg("-H").arg(format!("X-Basement-Key: {fingerprint}"))
+        .arg("-H").arg(format!("Cookie: {session}"))
+        .arg("-H").arg("Accept: application/json")
+        .arg(&check_url)
+        .arg("-w").arg("\n%{http_code}")
+        .output();
+    match output {
+        Ok(done) => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            let stderr = String::from_utf8_lossy(&done.stderr).to_string();
+            let code = stdout.lines().last().map(|line| line.trim().to_string()).unwrap_or_default();
+            if done.status.success() && code == "200" {
+                Ok(true)
+            } else if done.status.success() && code == "404" {
+                Ok(false)
+            } else if done.status.success() && !code.is_empty() {
+                Err(format!("http-{code}"))
+            } else {
+                let why = if stderr.trim().is_empty() { format!("curl-exit-{:?}", done.status.code()) } else { stderr.trim().chars().take(160).collect() };
+                Err(why)
+            }
+        }
+        Err(error) => Err(format!("curl-not-runnable: {error}")),
+    }
+}
+
 /// The signed request for one row: the acting civilian's own account signs the canonical request and
 /// carries its own cookie. An account whose username is not this actor is refused, never borrowed.
+/// A timeout on the POST checks the request id first and retries only when the turn is absent.
 fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_flag: u64) -> Result<(bool, String), String> {
     let username = account.get("username").and_then(Value::as_str).unwrap_or("").trim();
     if username.is_empty() {
@@ -416,44 +515,25 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
     let key = SigningKey::from_bytes(&secret);
     let text = row.get("text").and_then(Value::as_str).unwrap_or("").to_string();
     let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("");
+    let turn_id = turn_for(row_id);
     // The server keys a repeated request by its turn id, so the row id is the turn id.
     let body = request_for(row_id, &text);
-    let canonical = format!("POST\n/api/chat\n\n{body}");
-    let signature = base64_encode(&key.sign(canonical.as_bytes()).to_bytes());
-    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0).to_string();
-    let mut nonce_bytes = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut nonce_bytes);
-    let nonce = nonce_bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
-    let timeout = timeout_from_flag.clamp(1, 60);
-    let output = std::process::Command::new("curl")
-        .args(["-sSk", "--connect-timeout", "2", "--max-time", &timeout.to_string(), "-X", "POST"])
-        .arg("-H").arg("Content-Type: application/json")
-        .arg("-H").arg(format!("X-Basement-Signature: {signature}"))
-        .arg("-H").arg(format!("X-Basement-Time: {now}"))
-        .arg("-H").arg(format!("X-Basement-Nonce: {nonce}"))
-        .arg("-H").arg(format!("X-Basement-Key: {fingerprint}"))
-        .arg("-H").arg(format!("Cookie: {session}"))
-        .arg("--data-binary").arg(&body)
-        .arg(url)
-        .arg("-w").arg("\n%{http_code}")
-        .output();
-    match output {
-        Ok(done) => {
-            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
-            let stderr = String::from_utf8_lossy(&done.stderr).to_string();
-            let code = stdout.lines().last().map(|line| line.trim().to_string()).unwrap_or_default();
-            let landed = done.status.success() && code.starts_with('2');
-            if landed {
-                Ok((true, String::new()))
-            } else if done.status.success() && !code.trim().is_empty() {
-                Ok((false, format!("http-{code}")))
-            } else {
-                let why = if stderr.trim().is_empty() { format!("curl-exit-{:?}", done.status.code()) } else { stderr.trim().chars().take(160).collect() };
-                Ok((false, why))
-            }
+    for attempt in 0..=1 {
+        let (landed, timed_out, detail) = post_row_once(url, &body, &key, fingerprint, session, timeout_from_flag);
+        if landed {
+            return Ok((true, String::new()));
         }
-        Err(error) => Ok((false, format!("curl-not-runnable: {error}"))),
+        if !timed_out {
+            return Ok((false, detail));
+        }
+        match turn_landed(url, &turn_id, &key, fingerprint, session, timeout_from_flag) {
+            Ok(true) => return Ok((true, String::new())),
+            Ok(false) if attempt == 0 => continue,
+            Ok(false) => return Ok((false, format!("{detail}; retried once; turn still absent"))),
+            Err(why) => return Ok((false, format!("outbox-landed-check-failed: {why}"))),
+        }
     }
+    Ok((false, "outbox-send-failed".to_string()))
 }
 
 /// Try to send each pending row once. A row that lands moves from the queue to the sent file and is
