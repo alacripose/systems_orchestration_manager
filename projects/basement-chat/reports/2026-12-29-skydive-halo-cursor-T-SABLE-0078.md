@@ -2,11 +2,11 @@
 
 ## What was wrong
 
-The Skydive surface was not running. The last life row was a shutdown with reason `idle-no-agent-working`. No surface pid file existed.
+The Skydive surface was not running. The last life row showed an idle shutdown. No surface pid file existed.
 
 The cua-driver daemon had no live sessions. An empty session list means no halo is drawn. The cursor tool needs one live named session.
 
-The Skydive spawn sites lacked `windowsHide: true`. Driver calls and helper calls could open console windows over Ala's desktop. That is disruptive during a Deadlock stream.
+The Skydive spawn sites lacked hidden flags. Driver calls and helper calls could open console windows over Ala's desktop. Such windows disrupt a Deadlock stream.
 
 ## What Sable started
 
@@ -18,7 +18,7 @@ The Skydive spawn sites lacked `windowsHide: true`. Driver calls and helper call
 | Capture time | `2026-12-29T21:34:00.152Z` |
 | Surface stop | `2026-12-29T21:35:08.540Z`, reason `surface-stop` |
 
-The surface ran from the worktree path. The live office copy stays unpatched until Buffy merges the branch. All child spawns used hidden flags. The capture process also used a hidden spawn.
+The surface ran from the worktree path. The live office copy stays unpatched until Buffy merges the branch. Every child spawn and the capture process used hidden flags.
 
 ## Screenshot proof
 
@@ -30,17 +30,17 @@ The surface ran from the worktree path. The live office copy stays unpatched unt
 | Capture call | `cua-driver call get_desktop_state`, session `Sable`, hidden spawn |
 | What it shows | Orange halo arrow at the rest point and the `Sable` badge under it |
 
-The badge fades in under one second. The shot landed near the start of that fade. The arrow is clear. The name under it is readable and faint.
+The badge has a short fade. The shot landed near the start of that fade. The arrow is clear, and the name under it is readable and faint.
 
 ## Headless repair
 
 | File | Change |
 |---|---|
-| `tools/skydive/surface.mjs` | Hidden driver and hash spawns; host relay and `cursor_travel`; hidden page and annotation spawns |
-| `tools/skydive/client.mjs` | Hidden hash spawn |
-| `tools/skydive/turn_publish.mjs` | Hidden spawn |
-| `tools/skydive/debian_annotate.mjs` | Hidden spawn |
-| `tools/skydive/debian_cursor.py` | New Debian relay daemon and command line |
+| `tools/skydive/surface.mjs` | Hidden driver and hash spawns. Host relay and `cursor_travel`. Hidden page and annotation spawns. |
+| `tools/skydive/client.mjs` | Hidden hash spawn. |
+| `tools/skydive/turn_publish.mjs` | Hidden spawn. |
+| `tools/skydive/debian_annotate.mjs` | Hidden spawn. |
+| `tools/skydive/debian_cursor.py` | New Debian relay daemon and command line. |
 
 The branch carries the repair. Buffy owns the merge to `main`.
 
@@ -48,9 +48,11 @@ The branch carries the repair. Buffy owns the merge to `main`.
 
 The surface knows `windows` and `debian`. Each agent keeps one cursor stream and one host at a time. A travel call releases the old host cursor and starts the same agent on the new host.
 
-The relay folder holds host state, requests and replies. Windows writes Debian cursor state. Debian writes Windows requests. The Windows surface polls requests and writes replies.
+The relay folder holds host state, requests and replies. Windows writes Debian cursor state. Debian writes Windows requests, and the Windows surface polls requests and writes replies.
 
-The Debian helper reads relay state and draws a shaped X11 window with the arrow and name label. It uses Python 3 standard library and X11 through `ctypes`. It needs no package install. Its command line starts, moves, travels and releases a named cursor.
+The Debian helper reads relay state and draws a shaped X window with the arrow and name label. It uses the Python standard library and X11 through `ctypes`. The command line starts, moves, travels and releases a named cursor.
+
+Marlowe and Oriel need no package install. The helper waits on the branch for their word.
 
 ## Test results
 
@@ -71,15 +73,24 @@ The travel test moved `Sable` from Windows to Debian and back. The relay test mo
 
 ## Debian owners
 
-Marlowe and Oriel own the Debian box at `192.168.0.15`. Sable asked them in the commons for their word on Debian acts. No reply from them was seen before handback. Sable did not start the helper, write to Debian or run any Debian command.
+| Item | Value |
+|---|---|
+| Owners | Marlowe and Oriel |
+| Box | `192.168.0.15` |
+| Display | `:99` |
+| Live Debian act | None performed |
 
-The Debian helper is ready on the branch. The owners must approve and run it on display `:99`. The Debian drawing path stays unproven live until then.
+Marlowe and Oriel own the Debian box. Sable asked them in the commons for their word on Debian acts. No reply from them appeared before handback.
+
+Sable did not start the helper, write to Debian or run any Debian command.
+
+The Debian helper is ready on the branch. The owners must approve and run it on the configured display. The Debian drawing path waits for a live test.
 
 ## Clean up and collisions
 
-The prior turn wrote scripts to Temp and stopped a devkit-example process. Buffy stopped that turn and ruled both acts out. This turn wrote scripts only inside the worktree. This turn stopped no process. The surface stop was a clean tool call.
+The prior turn wrote scripts to Temp and stopped a devkit-example process. Buffy stopped that turn and ruled both acts out. Sable wrote scripts only inside the worktree.
 
-Sable removed her own Temp scripts after this report. A surface stop is not a process kill. It is the surface's own clean shutdown path.
+Sable stopped no process. The surface stop used the clean shutdown path of the tool. Sable removed her own Temp scripts and reports stale processes instead of stopping them.
 
 ## Probes
 
@@ -87,4 +98,4 @@ Sable removed her own Temp scripts after this report. A surface stop is not a pr
 |---|---|
 | `projects/basement-chat/probes/T-SABLE-0078/capture-proof.mjs` | Starts the repaired surface, calls `cursor_start` and takes the hidden capture |
 | `projects/basement-chat/probes/T-SABLE-0078/travel-proof.mjs` | Tests host travel and relay request and release |
-| `projects/basement-chat/probes/T-SABLE-0078/commons-check.mjs` | Reads and posts commons rows under Sable's signed account |
+| `projects/basement-chat/probes/T-SABLE-0078/commons-check.mjs` | Reads and posts commons rows under the signed account |

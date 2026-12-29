@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-29",
+  "gate": "F:/Documents/prose-fundamentals/tools/family_prose_gate.py",
+  "files": {
+    "tickets/T-SABLE-0078.md": [],
+    "reports/2026-12-29-skydive-halo-cursor-T-SABLE-0078.md": []
+  },
+  "findings": 0,
+  "state": "pass"
+}
