@@ -271,3 +271,9 @@ ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-harness61.js:g
 ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-up61-log.json:generic-api-key:86
 # Ticket FBDH-002: Dummy password input in a local role-collab test script for a closed second signup. Path projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh, line 93, rule generic-api-key, commit ff78b673bf1f410a99fa031bca6ed85b438b6aee.
 ff78b673bf1f410a99fa031bca6ed85b438b6aee:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json, line 4, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json, line 4, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json, line 36, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json:generic-api-key:36

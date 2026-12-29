@@ -85,9 +85,9 @@ The family already rotated and removed that password. The real git scan and work
 |---|---:|
 | Real git findings | 262 |
 | Real git distinct fingerprints | 191 |
-| Real working-tree findings | 28 |
-| Real working-tree distinct fingerprints | 12 |
-| Unique fingerprints in `.gitleaksignore` | 200 |
+| Real working-tree findings | 31 |
+| Real working-tree distinct fingerprints | 15 |
+| Unique fingerprints in `.gitleaksignore` | 203 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |
 | Checker state | pass |
@@ -112,6 +112,10 @@ Refs moved during the first after-run scan. Local `main` moved from `0b6e5d49` t
 The ignore file first added one row for that fingerprint. Then refs moved and the commit left all refs, so that row went stale. A comment in the ignore file retires it and keeps it out of active rows.
 
 The commit stays reachable by id. Main now reaches more distinct old hits in the same triaged families. Each gets one ignore row and one comment naming its ticket, path, line, rule, commit and reason.
+
+Buffy then asked Sable to merge local `main` into the branch through the door. The merge commit is `b0a01497`, with parents `62761be1` and `771939a4`. No rebase ran and history was not rewritten.
+
+The merge added three working-tree hits and no new git hits. Each is a public signing-key fingerprint in a door stderr log. Each gets one working-tree row with its reason.
 
 The checker skips `#` comment lines, as gitleaks does.
 
