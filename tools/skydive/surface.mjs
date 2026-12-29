@@ -65,7 +65,14 @@ const KEY_B = process.env.SKYDIVE_KEY_B || 'F:/Documents/civilians/keys/release-
 const HOST = process.env.SKYDIVE_HOST || '127.0.0.1';
 const PORT = Number(process.env.SKYDIVE_PORT || 8942);
 const PAGE_PORT = Number(process.env.SKYDIVE_PAGE_PORT || 8943);
-const SURFACE_HOST = 'windows';
+const SURFACE_HOST = String(process.env.SKYDIVE_SURFACE_HOST || 'windows').toLowerCase();
+const KNOWN_HOSTS = ['windows', 'debian'];
+const DEBIAN_SCREEN = { width: 1920, height: 1080 };
+const RELAY_DIR = process.env.SKYDIVE_RELAY_DIR
+    || path.join(OFFICE, 'runlogs', 'skydive-relay');
+const RELAY_HOSTS_DIR = path.join(RELAY_DIR, 'hosts');
+const RELAY_REQUESTS_DIR = path.join(RELAY_DIR, 'requests');
+const RELAY_REPLIES_DIR = path.join(RELAY_DIR, 'replies');
 const SMOOTH_DECAY = (() => {
     const d = Number(process.env.SKYDIVE_SMOOTH_DECAY ?? 0.6);
     return Number.isFinite(d) && d >= 0 && d < 1 ? d : 0.6;
@@ -102,7 +109,7 @@ function sha256File(file) {
     return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 function blake3(bytes) {
-    const r = spawnSync(DOOR, ['hash', '-'], { input: bytes, encoding: 'utf8', timeout: 20000 });
+    const r = spawnSync(DOOR, ['hash', '-'], { input: bytes, encoding: 'utf8', timeout: 20000, windowsHide: true });
     const out = (r.stdout || '').trim();
     if (r.status !== 0 || !/^blake3:[0-9a-f]{64}$/.test(out)) {
         throw new Error('blake3-unavailable: ' + ((r.stderr || '').trim() || 'door hash failed'));
@@ -206,6 +213,7 @@ function driverCall(tool, arg, opts = {}) {
         input: JSON.stringify(arg || {}),
         encoding: 'utf8',
         timeout: opts.timeout || 30000,
+        windowsHide: true,
     });
     let json = null;
     try { json = JSON.parse((r.stdout || '').trim()); } catch {}
@@ -633,10 +641,52 @@ function driverShowBubble() {
 function refuse(refusal, detail) {
     return { held: false, refusal, detail };
 }
+function normalizeHost(host) {
+    if (host === undefined || host === null || host === '') return SURFACE_HOST;
+    const h = String(host).toLowerCase();
+    return KNOWN_HOSTS.includes(h) ? h : null;
+}
 function hostRefusal(host) {
-    if (host === undefined || host === null || host === '' || String(host).toLowerCase() === SURFACE_HOST) return null;
+    if (host === undefined || host === null || host === '') return null;
+    if (KNOWN_HOSTS.includes(String(host).toLowerCase())) return null;
     return refuse('host-not-this-surface',
-        `this surface carries the ${SURFACE_HOST} host only; host ${host} is the clean seam for the Debian-side surface (Marlowe and Oriel), not a route this surface assumes`);
+        `host '${host}' is not a known Skydive host; the known hosts are ${KNOWN_HOSTS.join(', ')}`);
+}
+function screenForHost(host) {
+    return host === 'debian' ? DEBIAN_SCREEN : { width: SCREEN.width, height: SCREEN.height };
+}
+function relayCursorFile(host, agent) {
+    return path.join(RELAY_HOSTS_DIR, host, `${agent}.json`);
+}
+function writeRelayCursorState(host, agent, state) {
+    const file = relayCursorFile(host, agent);
+    const now = isoNow();
+    writeAtomic(file, JSON.stringify({
+        schema: 'openlock.skydive-relay-cursor/1',
+        host,
+        agent,
+        x: state.x,
+        y: state.y,
+        screen: state.screen || screenForHost(host),
+        bubble: state.bubble || null,
+        connected_at: state.connected_at || now,
+        updated_at: now,
+        seq: Date.now(),
+        released: false,
+    }, null, 2) + '\n');
+    return file;
+}
+function releaseRelayCursorState(host, agent, reason) {
+    if (host !== 'debian') return null;
+    const file = relayCursorFile(host, agent);
+    const now = isoNow();
+    try {
+        writeAtomic(file, JSON.stringify({
+            schema: 'openlock.skydive-relay-cursor/1',
+            host, agent, released: true, reason, updated_at: now, seq: Date.now(),
+        }, null, 2) + '\n');
+    } catch {}
+    return file;
 }
 function civilianRefusal(agent) {
     if (!CIVILIAN_SET.has(String(agent).toLowerCase())) {
@@ -649,46 +699,99 @@ function intArg(v) {
     return Number.isFinite(n) ? Math.trunc(n) : null;
 }
 
-function toolCursorStart(a) {
-    const agent = String(a.agent || '').trim();
-    if (!agent) return refuse('agent-absent', 'name the agent starting its own cursor session');
-    const badName = civilianRefusal(agent); if (badName) return badName;
-    const badHost = hostRefusal(a.host); if (badHost) return badHost;
-    if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
-    const x = a.x === undefined ? REST_X : intArg(a.x);
-    const y = a.y === undefined ? REST_Y : intArg(a.y);
-    if (x === null || y === null) return refuse('cursor-point-invalid', 'x and y must be numbers');
-    refreshScreen();
-    const steps = [
-        ['start_session', { session: agent }],
-        ['set_agent_cursor_theme', { session: agent, theme_id: 'cua.default', reduced_motion: 'off' }],
-        ['set_agent_cursor_motion', { session: agent, idle_hide_ms: 60000, glide_duration_ms: GLIDE_MS }],
-        ['set_agent_cursor_enabled', { session: agent, enabled: true }],
-        ['move_cursor', { session: agent, x, y }],
-    ];
-    for (const [tool, arg] of steps) {
-        const r = driverCall(tool, arg);
-        if (!r.ok) return refuse('driver-call-failed', `${tool}: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
+function releaseHostCursor(agent, c, reason) {
+    if (!c) return;
+    if (c.driver && SURFACE_HOST === 'windows') {
+        driverCall('set_agent_cursor_enabled', { session: agent, enabled: false });
+        driverCall('end_session', { session: agent });
+    }
+    if (c.host === 'debian') releaseRelayCursorState('debian', agent, reason);
+}
+
+function startCursorSession(agent, targetHost, x, y) {
+    if (targetHost === 'windows') {
+        if (SURFACE_HOST !== 'windows') {
+            return refuse('host-not-this-surface',
+                `the windows cursor is driven by the Windows surface; this surface is ${SURFACE_HOST}`);
+        }
+        if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
+        refreshScreen();
+        const steps = [
+            ['start_session', { session: agent }],
+            ['set_agent_cursor_theme', { session: agent, theme_id: 'cua.default', reduced_motion: 'off' }],
+            ['set_agent_cursor_motion', { session: agent, idle_hide_ms: 60000, glide_duration_ms: GLIDE_MS }],
+            ['set_agent_cursor_enabled', { session: agent, enabled: true }],
+            ['move_cursor', { session: agent, x, y }],
+        ];
+        for (const [tool, arg] of steps) {
+            const r = driverCall(tool, arg);
+            if (!r.ok) return refuse('driver-call-failed', `${tool}: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
+        }
     }
     releasedCursors.delete(agent);
-    connected.set(agent, {
+    const c = {
         agent,
-        host: SURFACE_HOST,
+        host: targetHost,
         x,
         y,
         smoothed: { x, y },
         smooth: { sumX: x, sumY: y, weight: 1 },
         connected_at: isoNow(),
         last_move_at: Date.now(),
-    });
+        driver: targetHost === 'windows' && SURFACE_HOST === 'windows',
+    };
+    connected.set(agent, c);
+    if (targetHost === 'debian') {
+        writeRelayCursorState('debian', agent, { x, y, screen: screenForHost('debian'), connected_at: c.connected_at, bubble: null });
+    }
     appendCursorPoint(agent, x, y, 'surface-resting');
-    appendEvent(agent, 'connected', { cursor: { x, y }, source: 'surface-resting' });
+    appendEvent(agent, 'connected', { host: targetHost, cursor: { x, y }, source: 'surface-resting' });
     renderSurfacePage();
+    return { held: true, cursor: c };
+}
+
+function moveCursorSession(agent, c, targetHost, x, y) {
+    if (targetHost !== c.host) {
+        const old = c;
+        const started = startCursorSession(agent, targetHost, x, y);
+        if (!started.held) return started;
+        releaseHostCursor(agent, old, `travel-to-${targetHost}`);
+        appendEvent(agent, 'released', { host: old.host, reason: `travel-to-${targetHost}`, cursor: { x: old.x, y: old.y } });
+        appendEvent(agent, 'travel', { host: targetHost, from_host: old.host, cursor: { x, y } });
+        renderSurfacePage();
+        return { held: true, cursor: connected.get(agent), travel: true };
+    }
+    if (targetHost === 'windows') {
+        if (SURFACE_HOST !== 'windows') return refuse('host-not-this-surface', `the windows cursor is driven by the Windows surface; this surface is ${SURFACE_HOST}`);
+        const r = driverCall('move_cursor', { session: agent, x, y });
+        if (!r.ok) return refuse('driver-call-failed', `move_cursor: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
+    } else {
+        writeRelayCursorState('debian', agent, { x, y, screen: screenForHost('debian'), connected_at: c.connected_at, bubble: null });
+    }
+    c.x = x; c.y = y; c.last_move_at = Date.now();
+    c.smoothed = addSmoothSample(c.smooth, x, y);
+    appendCursorPoint(agent, x, y, 'surface');
+    appendEvent(agent, 'cursor', { host: c.host, cursor: { x, y }, source: 'surface' });
+    renderSurfacePage();
+    return { held: true, cursor: c, travel: false };
+}
+
+function toolCursorStart(a) {
+    const agent = String(a.agent || '').trim();
+    if (!agent) return refuse('agent-absent', 'name the agent starting its own cursor session');
+    const badName = civilianRefusal(agent); if (badName) return badName;
+    const badHost = hostRefusal(a.host); if (badHost) return badHost;
+    const targetHost = normalizeHost(a.host);
+    const x = a.x === undefined ? REST_X : intArg(a.x);
+    const y = a.y === undefined ? REST_Y : intArg(a.y);
+    if (x === null || y === null) return refuse('cursor-point-invalid', 'x and y must be numbers');
+    const started = startCursorSession(agent, targetHost, x, y);
+    if (!started.held) return started;
     return {
         held: true,
         tool: 'cursor_start',
         agent,
-        host: SURFACE_HOST,
+        host: targetHost,
         session: agent,
         cursor: { x, y },
         smoothed: { x, y },
@@ -696,7 +799,8 @@ function toolCursorStart(a) {
         page_url: PAGE_URL,
         stream: `logs/stream/agents/${agent}.jsonl`,
         life: { quiet_release_seconds: QUIET_STOP_SECONDS, idle_stop_seconds: IDLE_STOP_SECONDS, stops_when_no_agent_connected: true },
-        driver: {
+        relay: targetHost === 'debian' ? { dir: RELAY_DIR, file: relayCursorFile('debian', agent), drawn_by: 'debian_cursor.py' } : null,
+        driver: targetHost === 'windows' ? {
             path: DRIVER,
             version: '0.28.2',
             theme: 'cua.default',
@@ -704,7 +808,7 @@ function toolCursorStart(a) {
             glide_duration_ms: GLIDE_MS,
             idle_hide_ms: 60000,
             quiet_release_seconds: QUIET_STOP_SECONDS,
-        },
+        } : null,
     };
 }
 
@@ -717,20 +821,47 @@ function toolCursorMove(a) {
     const x = intArg(a.x);
     const y = intArg(a.y);
     if (x === null || y === null) return refuse('cursor-point-required', 'x and y must be numbers');
-    const r = driverCall('move_cursor', { session: agent, x, y });
-    if (!r.ok) return refuse('driver-call-failed', `move_cursor: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
-    c.x = x; c.y = y; c.last_move_at = Date.now();
-    c.smoothed = addSmoothSample(c.smooth, x, y);
-    appendCursorPoint(agent, x, y, 'surface');
-    appendEvent(agent, 'cursor', { cursor: { x, y }, source: 'surface' });
-    renderSurfacePage();
+    const targetHost = normalizeHost(a.host) ?? c.host;
+    const moved = moveCursorSession(agent, c, targetHost, x, y);
+    if (!moved.held) return moved;
+    const cur = moved.cursor;
     return {
         held: true,
         tool: 'cursor_move',
         agent,
-        host: c.host,
-        cursor: { x, y },
-        smoothed: { x: round2(c.smoothed.x), y: round2(c.smoothed.y) },
+        host: cur.host,
+        cursor: { x: cur.x, y: cur.y },
+        smoothed: { x: round2(cur.smoothed.x), y: round2(cur.smoothed.y) },
+        smoothing: smoothingInfo(),
+        travel: moved.travel,
+        at: isoNow(),
+    };
+}
+
+function toolCursorTravel(a) {
+    const agent = String(a.agent || '').trim();
+    if (!agent) return refuse('agent-absent', 'name the agent moving its cursor to another host');
+    const badName = civilianRefusal(agent); if (badName) return badName;
+    const rawHost = a.to_host ?? a.host;
+    if (rawHost === undefined || rawHost === null || rawHost === '') return refuse('host-absent', 'name the host to travel to: windows or debian');
+    const badHost = hostRefusal(rawHost); if (badHost) return badHost;
+    const targetHost = normalizeHost(rawHost);
+    const c = connected.get(agent);
+    if (!c) return refuse('session-absent', `no cursor session for '${agent}'; call cursor_start first`);
+    const x = a.x === undefined ? c.x : intArg(a.x);
+    const y = a.y === undefined ? c.y : intArg(a.y);
+    if (x === null || y === null) return refuse('cursor-point-invalid', 'x and y must be numbers');
+    const moved = moveCursorSession(agent, c, targetHost, x, y);
+    if (!moved.held) return moved;
+    const cur = moved.cursor;
+    return {
+        held: true,
+        tool: 'cursor_travel',
+        agent,
+        from_host: c.host,
+        host: cur.host,
+        cursor: { x: cur.x, y: cur.y },
+        smoothed: { x: round2(cur.smoothed.x), y: round2(cur.smoothed.y) },
         smoothing: smoothingInfo(),
         at: isoNow(),
     };
@@ -761,7 +892,11 @@ function toolBubbleShow(a) {
         read_by: [],
     };
     bubbles.push(bubble);
+    if (c.host === 'debian') {
+        writeRelayCursorState('debian', agent, { x: c.x, y: c.y, screen: screenForHost('debian'), connected_at: c.connected_at, bubble: { id: bubble.id, text, expires_at: expiresAt } });
+    }
     appendEvent(agent, 'bubble', {
+        host: c.host,
         bubble: { id: bubble.id, text, ttl_seconds: ttl, expires_at: expiresAt, cursor: bubble.cursor },
         driver_bubble: false,
     });
@@ -1069,7 +1204,7 @@ function toolTurnPublish(a) {
     const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
         '-InputPath', capPath, '-OutputPath', annPath, '-Agent', agent,
         '-X', String(px), '-Y', String(py), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
-        '-TextB64', bubbleText ? Buffer.from(bubbleText, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
+        '-TextB64', bubbleText ? Buffer.from(bubbleText, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000, windowsHide: true });
     if (ann.error || ann.status !== 0 || !fs.existsSync(annPath)) {
         return refuse('capture-annotate-failed', `could not draw the note on ${turn}: ${String(ann.error || ann.stderr || ann.stdout || 'no output').slice(0, 240)}`);
     }
@@ -1146,6 +1281,51 @@ function toolTurnPublish(a) {
     };
 }
 
+const relayRequestSeen = new Map();
+function processRelayRequests() {
+    if (!fs.existsSync(RELAY_REQUESTS_DIR)) return;
+    let names = [];
+    try { names = fs.readdirSync(RELAY_REQUESTS_DIR).filter((n) => n.endsWith('.json')); } catch { return; }
+    for (const name of names) {
+        let req;
+        try { req = JSON.parse(fs.readFileSync(path.join(RELAY_REQUESTS_DIR, name), 'utf8')); } catch { continue; }
+        const id = String(req.id || req.at || '');
+        if (!id || relayRequestSeen.get(name) === id) continue;
+        relayRequestSeen.set(name, id);
+        const agent = String(req.agent || name.replace(/\.json$/, '')).trim();
+        let result;
+        const badName = civilianRefusal(agent);
+        if (badName) {
+            result = badName;
+        } else if (req.action === 'release' || req.action === 'cursor_release') {
+            const c = connected.get(agent);
+            if (!c) result = refuse('session-absent', `no cursor session for '${agent}'`);
+            else {
+                releaseHostCursor(agent, c, 'relay-release');
+                connected.delete(agent);
+                releaseSnapshot(agent, c, 'relay-release');
+                appendEvent(agent, 'released', { host: c.host, reason: 'relay-release', cursor: { x: c.x, y: c.y } });
+                renderSurfacePage();
+                result = { held: true, tool: 'relay_release', agent, host: c.host };
+            }
+        } else {
+            const c = connected.get(agent);
+            const targetHost = normalizeHost(req.host) || (c ? c.host : 'windows');
+            const x = intArg(req.x);
+            const y = intArg(req.y);
+            if (x === null || y === null) result = refuse('cursor-point-invalid', 'x and y must be numbers');
+            else if (!c) result = startCursorSession(agent, targetHost, x, y);
+            else result = moveCursorSession(agent, c, targetHost, x, y);
+        }
+        try {
+            fs.mkdirSync(RELAY_REPLIES_DIR, { recursive: true });
+            writeAtomic(path.join(RELAY_REPLIES_DIR, name), JSON.stringify({
+                ...result, reply_to: id, at: isoNow(),
+            }, (k, v) => (k === 'cursor' && v && typeof v === 'object' ? { agent: v.agent, host: v.host, x: v.x, y: v.y } : v), 2) + '\n');
+        } catch {}
+    }
+}
+
 function toolTurnRead(a) {
     const turn = a.turn === undefined || a.turn === null || a.turn === '' ? 'latest' : String(a.turn);
     let record;
@@ -1204,7 +1384,7 @@ const TOOL_DEFS = [
                 agent: { type: 'string', description: 'civilian name from the family roster' },
                 x: { type: 'number', description: 'resting x in screen pixels, default 1700' },
                 y: { type: 'number', description: 'resting y in screen pixels, default 260' },
-                host: { type: 'string', description: 'host name, default windows; other hosts are a named seam' },
+                host: { type: 'string', description: 'host to draw on: windows or debian, default this surface' },
             },
             required: ['agent'],
         },
@@ -1218,9 +1398,23 @@ const TOOL_DEFS = [
                 agent: { type: 'string' },
                 x: { type: 'number' },
                 y: { type: 'number' },
-                host: { type: 'string' },
+                host: { type: 'string', description: 'host holding the cursor, default its current host; another host travels' },
             },
             required: ['agent', 'x', 'y'],
+        },
+    },
+    {
+        name: 'cursor_travel',
+        description: 'Send the calling agent\x27s one cursor stream to another host, windows or debian. The old host releases the same agent cursor and the target host draws it at x and y.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                agent: { type: 'string' },
+                to_host: { type: 'string', description: 'windows or debian' },
+                x: { type: 'number', description: 'x on the target host, default current x' },
+                y: { type: 'number', description: 'y on the target host, default current y' },
+            },
+            required: ['agent', 'to_host'],
         },
     },
     {
@@ -1308,6 +1502,7 @@ function callTool(name, arg) {
     switch (name) {
         case 'cursor_start': return toolCursorStart(a);
         case 'cursor_move': return toolCursorMove(a);
+        case 'cursor_travel': return toolCursorTravel(a);
         case 'bubble_show': return toolBubbleShow(a);
         case 'bubble_read': return toolBubbleRead(a);
         case 'surface_stop': return toolSurfaceStop(a);
@@ -1506,11 +1701,10 @@ function shutdown(reason, extra = {}) {
     clearInterval(timer);
     log(`shutting down: ${reason}`);
     for (const [agent, c] of [...connected.entries()]) {
-        driverCall('set_agent_cursor_enabled', { session: agent, enabled: false });
-        driverCall('end_session', { session: agent });
+        releaseHostCursor(agent, c, reason);
         connected.delete(agent);
         releaseSnapshot(agent, c, reason);
-        appendEvent(agent, 'released', { reason, cursor: { x: c.x, y: c.y } });
+        appendEvent(agent, 'released', { host: c.host, reason, cursor: { x: c.x, y: c.y } });
     }
     try { renderSurfacePage(); } catch {}
     try {
@@ -1556,14 +1750,16 @@ const timer = setInterval(() => {
     let releasedAny = false;
     for (const [agent, c] of [...connected.entries()]) {
         if ((now - c.last_move_at) / 1000 >= QUIET_STOP_SECONDS) {
-            driverCall('set_agent_cursor_enabled', { session: agent, enabled: false });
-            driverCall('end_session', { session: agent });
+            releaseHostCursor(agent, c, `no agent move for ${QUIET_STOP_SECONDS}s`);
             connected.delete(agent);
             releaseSnapshot(agent, c, `no agent move for ${QUIET_STOP_SECONDS}s`);
-            appendEvent(agent, 'released', { reason: `no agent move for ${QUIET_STOP_SECONDS}s`, cursor: { x: c.x, y: c.y } });
+            appendEvent(agent, 'released', { host: c.host, reason: `no agent move for ${QUIET_STOP_SECONDS}s`, cursor: { x: c.x, y: c.y } });
             log(`released ${agent}: no agent move for ${QUIET_STOP_SECONDS}s`);
             releasedAny = true;
         }
+    }
+    if (SURFACE_HOST === 'windows') {
+        try { processRelayRequests(); } catch (e) { log(`relay request failed ${e.message}`); }
     }
     const before = bubbles.length;
     bubbles = bubbles.filter((b) => Date.parse(b.expires_at) > now);

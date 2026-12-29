@@ -32,7 +32,7 @@ const HOST = process.env.SKYDIVE_CLIENT_HOST || '127.0.0.1';
 const PORT = Number(process.env.SKYDIVE_PORT || 8942);
 
 function blake3(bytes) {
-    const r = spawnSync(DOOR, ['hash', '-'], { input: bytes, encoding: 'utf8', timeout: 20000 });
+    const r = spawnSync(DOOR, ['hash', '-'], { input: bytes, encoding: 'utf8', timeout: 20000, windowsHide: true });
     const out = (r.stdout || '').trim();
     if (r.status !== 0 || !/^blake3:[0-9a-f]{64}$/.test(out)) {
         throw new Error('blake3-unavailable: ' + ((r.stderr || '').trim() || 'door hash failed'));

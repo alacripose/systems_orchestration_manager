@@ -50,7 +50,7 @@ export function runDebianAnnotate(opts = {}, deps = {}) {
     let result = null;
     let used = '';
     for (const program of ['python3', DEBIAN_PYTHON_FALLBACK]) {
-        const r = spawn(program, args, { encoding: 'utf8', timeout: 60000 });
+        const r = spawn(program, args, { encoding: 'utf8', timeout: 60000, windowsHide: true });
         attempts.push({
             program,
             status: r.status,

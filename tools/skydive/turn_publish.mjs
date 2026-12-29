@@ -6,5 +6,5 @@ import { spawnSync } from 'node:child_process';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = [path.join(HERE, 'client.mjs'), 'turn-publish', ...process.argv.slice(2)];
-const result = spawnSync(process.execPath, args, { stdio: 'inherit', env: process.env });
+const result = spawnSync(process.execPath, args, { stdio: 'inherit', env: process.env, windowsHide: true });
 process.exit(result.status === null ? 1 : result.status);
