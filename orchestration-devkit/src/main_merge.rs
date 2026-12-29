@@ -11,10 +11,12 @@
 //! under the acting identity with the refusal code, ticket, branch, old and new `main` heads and
 //! the time, then flushes that row in the same run.
 
-use ed25519_dalek::{SigningKey, VerifyingKey};
+use ed25519_dalek::{Signature, SigningKey, Verifier, VerifyingKey};
 use serde_json::{json, Value};
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 pub struct Request {
     pub repo: String,
@@ -22,6 +24,7 @@ pub struct Request {
     pub ticket: String,
     pub identity: String,
     pub key: String,
+    pub preverified: bool,
 }
 
 fn refused(code: &str, detail: impl Into<String>) -> Value {
@@ -201,6 +204,64 @@ fn expected_buffy_key() -> Result<VerifyingKey, String> {
     let mut bytes = [0u8; 32];
     bytes.copy_from_slice(&raw);
     VerifyingKey::from_bytes(&bytes).map_err(|error| format!("public key invalid: {error}"))
+}
+
+fn now_seconds() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn nonce_dir(root: &Path) -> PathBuf {
+    let override_dir = std::env::var("DEVKIT_MAIN_MERGE_NONCE_DIR").unwrap_or_default();
+    if override_dir.trim().is_empty() {
+        root.join("route/state/main-merge-nonces")
+    } else {
+        PathBuf::from(override_dir)
+    }
+}
+
+fn record_nonce(root: &Path, nonce: &str, now: u64) -> Result<(), String> {
+    let dir = nonce_dir(root);
+    std::fs::create_dir_all(&dir).map_err(|error| format!("main-merge-nonce-store-failed: {}: {error}", dir.display()))?;
+    if let Ok(entries) = std::fs::read_dir(&dir) {
+        for entry in entries.flatten() {
+            if let Ok(meta) = entry.metadata() {
+                if let Ok(modified) = meta.modified() {
+                    let age = modified.duration_since(UNIX_EPOCH).map(|d| now.saturating_sub(d.as_secs())).unwrap_or(0);
+                    if age > 900 {
+                        let _ = std::fs::remove_file(entry.path());
+                    }
+                }
+            }
+        }
+    }
+    let path = dir.join(nonce);
+    match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+        Ok(mut file) => {
+            let _ = write!(file, "{now}");
+            Ok(())
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+            Err("main-merge-nonce-replayed: this nonce was already used".to_string())
+        }
+        Err(error) => Err(format!("main-merge-nonce-store-failed: {}: {error}", path.display())),
+    }
+}
+
+fn other_dirty_worktree(repo: &Path) -> Result<Option<(PathBuf, bool, Option<String>)>, String> {
+    let (ok, _, out, err) = git(repo, &["worktree", "list", "--porcelain"]);
+    if !ok {
+        return Err(err);
+    }
+    for line in out.lines() {
+        if let Some(rest) = line.strip_prefix("worktree ") {
+            let path = PathBuf::from(rest.trim());
+            let (dirty, operation) = checkout_state(&path);
+            if dirty || operation.is_some() {
+                return Ok(Some((path, dirty, operation)));
+            }
+        }
+    }
+    Ok(None)
 }
 
 fn actor_name(identity: &str) -> String {
@@ -386,6 +447,77 @@ fn peek_main(root: &Path, repo_arg: &str) -> (String, String) {
     (head.clone(), head)
 }
 
+pub fn run_signed(document: &str) -> Value {
+    let root = PathBuf::from(crate::act::office());
+    let doc: Value = match serde_json::from_str(document) {
+        Ok(value) => value,
+        Err(error) => return refused("main-merge-request-malformed", format!("signed request is not JSON: {error}")),
+    };
+    let method = doc.get("method").and_then(Value::as_str).unwrap_or("");
+    let path = doc.get("path").and_then(Value::as_str).unwrap_or("");
+    let query = doc.get("query").and_then(Value::as_str).unwrap_or("");
+    if method != "POST" {
+        return refused("main-merge-request-method-refused", "a main-merge request must be POST");
+    }
+    if path != "/door/main-merge" {
+        return refused("main-merge-request-path-refused", "a main-merge request must name /door/main-merge");
+    }
+    let body = match doc.get("body").and_then(Value::as_str) {
+        Some(body) => body,
+        None => return refused("main-merge-request-malformed", "signed request has no body text"),
+    };
+    let time_text = match doc.get("time") {
+        Some(Value::String(text)) => text.clone(),
+        Some(Value::Number(number)) => number.to_string(),
+        _ => String::new(),
+    };
+    let sent_time: u64 = match time_text.parse() {
+        Ok(value) => value,
+        Err(_) => return refused("main-merge-time-invalid", "time must be unix seconds"),
+    };
+    let now = now_seconds();
+    if now.abs_diff(sent_time) > 300 {
+        return refused("main-merge-request-stale", format!("request time is outside 300 seconds: now {now}, sent {sent_time}"));
+    }
+    let nonce = doc.get("nonce").and_then(Value::as_str).unwrap_or("");
+    if nonce.len() < 16 || nonce.len() > 128 || !nonce.chars().all(|c| c.is_ascii_hexdigit() || c == '-') {
+        return refused("main-merge-nonce-invalid", "nonce must be 16 to 128 hex or hyphen characters");
+    }
+    let signature_text = doc.get("signature").and_then(Value::as_str).unwrap_or("");
+    let signature_bytes = match crate::decode_base64(signature_text) {
+        Ok(bytes) => bytes,
+        Err(_) => return refused("main-merge-signature-invalid", "signature is not base64"),
+    };
+    let signature = match Signature::from_slice(&signature_bytes) {
+        Ok(signature) => signature,
+        Err(_) => return refused("main-merge-signature-invalid", "signature is not 64 bytes"),
+    };
+    let expected = match expected_buffy_key() {
+        Ok(key) => key,
+        Err(detail) => return refused("main-merge-buffy-key-unreadable", detail),
+    };
+    let canonical = format!("{method}\n{path}\n{query}\n{body}");
+    if expected.verify(canonical.as_bytes(), &signature).is_err() {
+        return refused("main-merge-signature-invalid", "the Ed25519 signature does not verify over method, path, query and body");
+    }
+    if let Err(code) = record_nonce(&root, nonce, now) {
+        let (name, detail) = code.split_once(": ").unwrap_or((code.as_str(), "nonce store failed"));
+        return refused(name, detail);
+    }
+    let parsed: Value = match serde_json::from_str(body) {
+        Ok(value) => value,
+        Err(error) => return refused("main-merge-request-malformed", format!("body is not JSON: {error}")),
+    };
+    let op = parsed.get("op").and_then(Value::as_str).unwrap_or("");
+    if op != "main-merge" {
+        return refused("main-merge-op-refused", "body op must be main-merge");
+    }
+    let branch = parsed.get("branch").and_then(Value::as_str).unwrap_or("").trim().to_string();
+    let ticket = parsed.get("ticket").and_then(Value::as_str).unwrap_or("").trim().to_string();
+    let repo = parsed.get("repo").and_then(Value::as_str).unwrap_or("").to_string();
+    run(Request { repo, branch, ticket, identity: "buffy".to_string(), key: String::new(), preverified: true })
+}
+
 pub fn run(req: Request) -> Value {
     let root = PathBuf::from(crate::act::office());
     let identity = req.identity.trim().to_string();
@@ -396,7 +528,7 @@ pub fn run(req: Request) -> Value {
     if ticket.is_empty() {
         return refused("act-not-ticketed", "a main merge is an act and needs a ticket");
     }
-    if identity.to_ascii_lowercase() != "buffy" {
+    if !req.preverified && identity.to_ascii_lowercase() != "buffy" {
         let (old_main, new_main) = peek_main(&root, &req.repo);
         return refusal_answer(
             &root,
@@ -452,6 +584,7 @@ pub fn run(req: Request) -> Value {
             json!({ "identity": "buffy" }),
         );
     }
+    if !req.preverified {
     let key = match signing_key_from_file(Path::new(&req.key)) {
         Ok(key) => key,
         Err(detail) => {
@@ -499,6 +632,7 @@ pub fn run(req: Request) -> Value {
             "the key does not match Buffy's key; main is merged by Buffy, never by an agent",
             json!({ "identity": "buffy" }),
         );
+    }
     }
     if ticket_file(&root, &ticket).is_none() {
         let (old_main, _) = peek_main(&root, &req.repo);
@@ -637,6 +771,52 @@ pub fn run(req: Request) -> Value {
                 &old_main,
                 &old_main,
                 "main-merge-main-checked-out",
+                detail,
+                json!({
+                    "identity": "buffy",
+                    "repo": clean_path(&repo),
+                    "worktree": clean_path(&worktree),
+                    "dirty": dirty,
+                    "operation": operation,
+                    "checkout_state": state,
+                }),
+            );
+        }
+        Ok(None) => {}
+    }
+
+    match other_dirty_worktree(&repo) {
+        Err(error) => {
+            return refusal_answer(
+                &root,
+                "Buffy",
+                &branch,
+                &ticket,
+                &old_main,
+                &old_main,
+                "main-merge-git-failed",
+                format!("git worktree list failed: {error}"),
+                json!({ "identity": "buffy", "repo": clean_path(&repo) }),
+            );
+        }
+        Ok(Some((worktree, dirty, operation))) => {
+            let state = match &operation {
+                Some(operation) => operation.clone(),
+                None if dirty => "dirty".to_string(),
+                None => "clean".to_string(),
+            };
+            let detail = format!(
+                "the worktree at {} is not clean ({state}); clean it before promoting",
+                clean_path(&worktree)
+            );
+            return refusal_answer(
+                &root,
+                "Buffy",
+                &branch,
+                &ticket,
+                &old_main,
+                &old_main,
+                "main-merge-tree-dirty",
                 detail,
                 json!({
                     "identity": "buffy",

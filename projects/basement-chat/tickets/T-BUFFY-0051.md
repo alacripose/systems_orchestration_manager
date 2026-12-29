@@ -97,3 +97,48 @@ The route reads `--key` from the current folder. Put the private key at `route/k
 This route updates local `main` and stops there. It never pushes, creates a merge commit or replaces the live door. A non-fast-forward branch stops for a real merge decision.
 
 Pushing `origin/main` stays Buffy's hand act until the route runs live clean twice. A later push must be `git push --force-with-lease=refs/heads/main:<exact old sha>` straight after a fetch of the same turn. Never use bare `--force-with-lease` and never use `--force`.
+
+## Eleven: signed main-merge from Buffy's own key
+
+Buffy keeps her private key in her own cloud folder. The door now accepts a signed request over the existing tunnel. The office needs only her public key at `route/keys/buffy_route_ed25519.pub`, fingerprint `SHA256:YQckHn9Hl8aXmtZnHFXA2cLxP9xrUTgZ6bACykmDHQM`.
+
+`devkit-example main-merge --signed-request <path|->` checks one JSON request. The signature covers the exact request text `POST`, path `/door/main-merge`, query and body. The time sits within five minutes.
+
+The nonce is one use and persists under `route/state/main-merge-nonces`. Probe runs can set `DEVKIT_MAIN_MERGE_NONCE_DIR`.
+
+After those checks the existing merge guards run. A dirty worktree refuses with `main-merge-tree-dirty`. The live door binary makes the merge result and queues one commons row.
+
+The route service adds `POST /door/main-merge`. It checks the pinned key, signature, time and replay. It pipes the exact signed request to the deployed door and returns the door answer unchanged.
+
+The route health lists `main_merge_routes: ["main-merge"]`. The client `route/client/buffy-main-merge.mjs` signs locally.
+
+It fetches the current tunnel address from the public `route/address.json` unless `--url` names one. Its `--self-test` must show a named door refusal before it will sign or send a merge request.
+
+The proof runner and output sit under this ticket's `signed-main-merge` probe folder. The three steps ran in order and stopped on failure.
+
+The probe used a separate key and marker. It did not use Buffy's private key.
+
+| Step | Case | Named answer |
+|---|---|---|
+| One | Throwaway good signed merge | held `true`, throwaway `main` moved to branch tip |
+| One | Client self-test before merge | `main-merge-branch-is-main` |
+| One | Replay through route and at door | `route-nonce-replayed`, `main-merge-nonce-replayed` |
+| One | Bad signature through route and at door | `route-signature-invalid`, `main-merge-signature-invalid` |
+| One | Old timestamp through route and at door | `route-request-stale`, `main-merge-request-stale` |
+| One | Stale or missing ticket `T-BUFFY-9999` | `main-merge-ticket-absent` |
+| One | Unknown branch | `main-merge-branch-absent` |
+| One | Checked-out `main` | `main-merge-main-checked-out` |
+| One | Dirty linked worktree | `main-merge-tree-dirty` |
+| One | Non-fast-forward branch | `main-merge-not-fast-forward` |
+| Two | Real repo bad signature and old time | `route-signature-invalid`, `route-request-stale` |
+| Two | Real repo stale ticket and unknown branch | `main-merge-ticket-absent`, `main-merge-branch-absent` |
+| Two | Real repo dirty tree | `main-merge-tree-dirty` |
+| Two | Real repo replay through route and at door | `route-nonce-replayed`, `main-merge-nonce-replayed` |
+| Two | Real repo checked-out `main` guard | `main-merge-main-checked-out` |
+| Three | Scratch clone accepted fast-forward with client | held `true`, scratch `main` moved to throwaway branch tip |
+
+Real repo `main` stayed at `0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f` before and after step two and during step three.
+
+The real dirty worktree stops a real-repo non-fast-forward request at `main-merge-tree-dirty`. The throwaway repo proves `main-merge-not-fast-forward`.
+
+The real checked-out `main` probe used a temporary no-checkout worktree and removed it in the same step. It did not move `main`.
