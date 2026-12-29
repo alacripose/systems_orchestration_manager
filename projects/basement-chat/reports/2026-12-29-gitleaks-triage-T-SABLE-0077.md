@@ -46,7 +46,7 @@ The checker reruns both scans and compares every ignore row with the fresh finge
 
 Buffy ruled that the checker stays on all refs. An unignored old hit takes one ignore row with its reason. A narrower check is not the answer.
 
-The all-refs raw pass found one more `private-key` hit in a commit on `origin/wick/buffy-main-merge`. The value is a fake unit-test PKCS8 key literal, not a secret. Wick later replaced it with a seed-built fake key.
+The first after-run scan found the refs moved during the run. Local `main` moved from `0b6e5d49` to `771939a4`. The Wick branch moved to `771939a4` too.
 
 | Field | Value |
 |---|---|
@@ -59,19 +59,21 @@ The all-refs raw pass found one more `private-key` hit in a commit on `origin/wi
 | Verdict | not a secret |
 | Reason | Fake unit-test PKCS8 key literal. Wick replaced it with a seed-built fake key in `4ffe6db9`. |
 
-The ignore file now carries that fingerprint as one row. Comment lines above the row name the ticket, commit, path, line and reason. The checker skips `#` comment lines, as gitleaks does.
+The raw all-refs pass then saw more git findings than before. Three ignore rows stopped matching any ref.
 
-No second old hit of the same kind exists on another ref.
+The ignore file first added one row for that fingerprint. Then refs moved and the commit left all refs, so that row went stale. A comment in the ignore file retires it and keeps it out of active rows.
+
+The commit stays reachable by id. Main now reaches more distinct old hits in the same triaged families. Each gets one ignore row and one comment naming its ticket, path, line, rule, commit and reason.
 
 During the raw pass, the checker moves `.gitleaksignore` aside. It restores the file before the scan that uses the ignore file. The raw pass therefore sees every ignored finding.
 
 | Real-repository item | Count |
 |---|---:|
-| Git findings from the redacted scan | 185 |
-| Git distinct fingerprints | 122 |
+| Git findings from the redacted scan | 262 |
+| Git distinct fingerprints | 191 |
 | Working-tree findings from the redacted scan | 28 |
 | Working-tree distinct fingerprints | 12 |
-| Union distinct fingerprints in `.gitleaksignore` | 134 |
+| Union distinct fingerprints in `.gitleaksignore` | 200 |
 | Stale ignore rows | 0 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |

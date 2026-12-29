@@ -83,11 +83,11 @@ The family already rotated and removed that password. The real git scan and work
 
 | Item | Count |
 |---|---:|
-| Real git findings | 185 |
-| Real git distinct fingerprints | 122 |
+| Real git findings | 262 |
+| Real git distinct fingerprints | 191 |
 | Real working-tree findings | 28 |
 | Real working-tree distinct fingerprints | 12 |
-| Unique fingerprints in `.gitleaksignore` | 134 |
+| Unique fingerprints in `.gitleaksignore` | 200 |
 | Filtered git findings | 0 |
 | Filtered working-tree findings | 0 |
 | Checker state | pass |
@@ -98,7 +98,7 @@ The ignore file uses fingerprints, so no dead secret enters a committable file. 
 
 The checker stays on all refs by Buffy's ruling. An unignored old hit takes one ignore row with its reason, not a narrower check.
 
-The all-refs raw pass found one more `private-key` hit on `origin/wick/buffy-main-merge`. The value is a fake unit-test PKCS8 key literal, not a secret.
+Refs moved during the first after-run scan. Local `main` moved from `0b6e5d49` to `771939a4`. The Wick branch moved to `771939a4` too.
 
 | Field | Value |
 |---|---|
@@ -109,7 +109,11 @@ The all-refs raw pass found one more `private-key` hit on `origin/wick/buffy-mai
 | Fingerprint | `3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882` |
 | Reason | Fake unit-test PKCS8 key literal. Wick replaced it with a seed-built fake key in `4ffe6db9`. |
 
-The ignore file now holds that fingerprint as one row. Comment lines above the row name the ticket, commit, path, line and reason.
+The ignore file first added one row for that fingerprint. Then refs moved and the commit left all refs, so that row went stale. A comment in the ignore file retires it and keeps it out of active rows.
+
+The commit stays reachable by id. Main now reaches more distinct old hits in the same triaged families. Each gets one ignore row and one comment naming its ticket, path, line, rule, commit and reason.
+
+The checker skips `#` comment lines, as gitleaks does.
 
 ## Six: clause 17 window
 
