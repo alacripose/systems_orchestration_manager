@@ -38,6 +38,8 @@ mod merge_gate;
 mod outbox;
 // T-BUFFY-0051: Buffy's fast-forward route into local main.
 mod main_merge;
+// T-BUFFY-0051: Buffy's exact-lease push of local main to origin/main.
+mod main_push;
 mod tree_remove;
 mod tls;
 mod page;
@@ -416,12 +418,12 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 75] = [
+      const ARM_NAMES: [&str; 76] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
-    "mcp", "main-merge", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
+    "mcp", "main-merge", "main-push", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "version",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
@@ -511,7 +513,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 75] = [
+      const VERBS: [&str; 76] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -522,6 +524,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
     // T-BUFFY-0051: Buffy's fast-forward route into local main.
     "main-merge",
+    // T-BUFFY-0051: Buffy's exact-lease push of local main to origin/main.
+    "main-push",
     // T-BUFFY-0051 live publish: the door reports its package version and build identity.
     "version",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
@@ -969,6 +973,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
     ("main-merge", &["--branch", "--repo", "--ticket", "--identity", "--key", "--signed-request"]),
+    ("main-push", &["--signed-request"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2547,6 +2552,44 @@ fn main() {
                 "source_digest": source_digest,
             });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("main-push") => {
+            // T-BUFFY-0051: Buffy's exact-lease push of local main to origin/main.
+            let mut signed_request = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--signed-request" => signed_request = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("main-push: unknown option {other}");
+                        eprintln!("usage: devkit-example main-push --signed-request <path|->");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            if signed_request.is_empty() {
+                eprintln!("usage: devkit-example main-push --signed-request <path|->");
+                std::process::exit(2);
+            }
+            let document = if signed_request == "-" {
+                let mut text = String::new();
+                if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                    eprintln!("main-push: signed request unreadable: {error}");
+                    std::process::exit(2);
+                }
+                text
+            } else {
+                match std::fs::read_to_string(&signed_request) {
+                    Ok(text) => text,
+                    Err(error) => {
+                        eprintln!("main-push: signed request unreadable: {error}");
+                        std::process::exit(2);
+                    }
+                }
+            };
+            let answer = main_push::run_signed(&document);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("main-merge") => {
             // T-BUFFY-0051: Buffy's fast-forward route into local main.
