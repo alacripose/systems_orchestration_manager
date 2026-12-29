@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-29T08:31:05.589Z",
+  "branch_head_before_commit": "22b094c287eed2ff8448a1f130020ba541422bed",
+  "candidate_door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+  "candidate_source_digest": "blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b",
+  "real_main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "real_main_after": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "origin_main_after": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "checks": [
+    {
+      "name": "good signed merge with uncommitted and untracked files",
+      "expected": "held true",
+      "held": true
+    },
+    {
+      "name": "checked-out main",
+      "expected": "main-merge-main-checked-out",
+      "held": false
+    },
+    {
+      "name": "MERGE_HEAD present",
+      "expected": "main-merge-merge-head-present",
+      "held": false
+    },
+    {
+      "name": "unmerged index",
+      "expected": "main-merge-unmerged-index",
+      "held": false
+    },
+    {
+      "name": "rebase in progress",
+      "expected": "main-merge-rebase-in-progress",
+      "held": false
+    },
+    {
+      "name": "non-fast-forward",
+      "expected": "main-merge-not-fast-forward",
+      "held": false
+    },
+    {
+      "name": "bad signature",
+      "expected": "main-merge-signature-invalid",
+      "held": false
+    },
+    {
+      "name": "stale ticket guard unchanged",
+      "expected": "main-merge-ticket-absent",
+      "held": false
+    },
+    {
+      "name": "unknown branch guard unchanged",
+      "expected": "main-merge-branch-absent",
+      "held": false
+    },
+    {
+      "name": "real repo checked-out main refusal",
+      "expected": "main-merge-main-checked-out",
+      "held": false
+    }
+  ],
+  "all_held": true
+}

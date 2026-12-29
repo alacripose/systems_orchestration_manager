@@ -34,6 +34,10 @@ mod ratchet;
 mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
+// T-BUFFY-0051: the commons outbox row and flush used by Buffy's main-merge route.
+mod outbox;
+// T-BUFFY-0051: Buffy's fast-forward route into local main.
+mod main_merge;
 mod tree_remove;
 mod tls;
 mod page;
@@ -412,15 +416,16 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
+      const ARM_NAMES: [&str; 75] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
-    "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
+    "mcp", "main-merge", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
+    "version",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
-    "write",
+    "write", "outbox",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -506,7 +511,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 75] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -515,6 +520,10 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
+    // T-BUFFY-0051: Buffy's fast-forward route into local main.
+    "main-merge",
+    // T-BUFFY-0051 live publish: the door reports its package version and build identity.
+    "version",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -535,6 +544,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "agents-mark",
     "register-digest",
     "status",
+    // T-BUFFY-0051 live publish: route restored from the 517340b9 live build.
+    "outbox",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -776,7 +787,7 @@ fn read_payload(encoding: &str, raw: Vec<u8>) -> Result<(String, Vec<u8>), Strin
 
 /// Standard base64. Whitespace is ignored, a bad character is refused by name, and a short final block is only
 /// accepted when the padding says so.
-fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
+pub(crate) fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
     let mut out: Vec<u8> = Vec::with_capacity(text.len() / 4 * 3);
     let mut block: [u8; 4] = [0; 4];
     let mut count = 0usize;
@@ -841,6 +852,11 @@ fn door_root() -> std::path::PathBuf {
     }
     let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
+}
+
+fn ticket_file_present(root: &std::path::Path, ticket: &str) -> bool {
+    let path = root.join("tickets").join(format!("{}.md", crate::ratchet::ticket_id(ticket)));
+    std::fs::read_to_string(path).map(|text| !text.is_empty()).unwrap_or(false)
 }
 
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
@@ -952,6 +968,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
+    ("main-merge", &["--branch", "--repo", "--ticket", "--identity", "--key", "--signed-request"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2462,6 +2479,123 @@ fn main() {
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("outbox") => {
+            // T-BUFFY-0051 live publish: restored from the 517340b9 live build.
+            let mut queue = false;
+            let mut flush = false;
+            let mut status = false;
+            let mut one = false;
+            let mut actor = String::new();
+            let mut act = String::new();
+            let mut row_id = String::new();
+            let mut state = String::new();
+            let mut account = String::new();
+            let mut ticket = String::new();
+            let mut timeout_s: u64 = 5;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--queue" => queue = true,
+                    "--flush" => flush = true,
+                    "--status" => status = true,
+                    "--one" => one = true,
+                    "--actor" => actor = rest.next().cloned().unwrap_or_default(),
+                    "--act" => act = rest.next().cloned().unwrap_or_default(),
+                    "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
+                    "--state" => state = rest.next().cloned().unwrap_or_default(),
+                    "--account" => account = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            let answer = if [queue, flush, status].iter().filter(|on| **on).count() != 1 {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
+                    "detail": "name one of --queue, --flush or --status" })
+            } else if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else if queue {
+                outbox::enqueue(&root, &actor, &act, &row_id, &state)
+            } else if flush {
+                outbox::flush(&root, timeout_s, &state, &account, one)
+            } else {
+                outbox::status(&root, &state, &account)
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("version") => {
+            // T-BUFFY-0051 live publish: report the package version and the commit and bytes of this door.
+            let door_digest = std::env::current_exe().ok()
+                .and_then(|path| std::fs::read(path).ok())
+                .map(|bytes| format!("blake3:{}", blake3::hash(&bytes).to_hex()));
+            let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+            let source_digest = drift::source_digest(&manifest.join("src")).ok();
+            let parent_commit = drift::repo_root(manifest)
+                .and_then(|root| drift::head_commit(&root).ok());
+            let answer = serde_json::json!({
+                "held": true,
+                "route": "version",
+                "name": env!("CARGO_PKG_NAME"),
+                "version": env!("CARGO_PKG_VERSION"),
+                "parent_commit": parent_commit,
+                "door_digest": door_digest,
+                "source_digest": source_digest,
+            });
+            println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("main-merge") => {
+            // T-BUFFY-0051: Buffy's fast-forward route into local main.
+            let mut branch = String::new();
+            let mut repo = String::new();
+            let mut ticket = String::new();
+            let mut identity = String::new();
+            let mut key = String::new();
+            let mut signed_request = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--identity" => identity = rest.next().cloned().unwrap_or_default(),
+                    "--key" => key = rest.next().cloned().unwrap_or_default(),
+                    "--signed-request" => signed_request = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("main-merge: unknown option {other}");
+                        eprintln!("usage: devkit-example main-merge --branch <name> --ticket <id> --identity buffy --key <path> [--repo <path>]\n       devkit-example main-merge --signed-request <path|->");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            if !signed_request.is_empty() {
+                let document = if signed_request == "-" {
+                    let mut text = String::new();
+                    if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                        eprintln!("main-merge: signed request unreadable: {error}");
+                        std::process::exit(2);
+                    }
+                    text
+                } else {
+                    match std::fs::read_to_string(&signed_request) {
+                        Ok(text) => text,
+                        Err(error) => {
+                            eprintln!("main-merge: signed request unreadable: {error}");
+                            std::process::exit(2);
+                        }
+                    }
+                };
+                let answer = main_merge::run_signed(&document);
+                println!("{}", crate::answer_shape::pretty(&answer));
+                std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+            }
+            let answer = main_merge::run(main_merge::Request { repo, branch, ticket, identity, key, preverified: false });
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("merge") => {
             // GATE-0040: the branch could not be closed because the door had no merge. A target that is not a

@@ -1,0 +1,37 @@
+{
+  "main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "main_after": "8aca1327705722092e16ea2b1c1294417865ccc8",
+  "branch_tip": "8aca1327705722092e16ea2b1c1294417865ccc8",
+  "real_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "client_answer": {
+    "branch": "scratch-ff",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl",
+        "summary": "13 row(s) waiting",
+        "waiting": 13
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5aa0fd54999fc",
+      "row_time": "2026-12-29T07:50:11Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl"
+    },
+    "detail": null,
+    "held": true,
+    "identity": "buffy",
+    "new_main": "8aca1327705722092e16ea2b1c1294417865ccc8",
+    "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "refusal": null,
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-scratch-clone",
+    "route": "main-merge",
+    "ticket": "T-BUFFY-0051"
+  },
+  "client_stderr": "buffy-main-merge: address http://127.0.0.1:8766\nbuffy-main-merge: key fingerprint SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY\nbuffy-main-merge: self-test status=200 refusal=main-merge-branch-is-main\n"
+}
