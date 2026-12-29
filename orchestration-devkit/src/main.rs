@@ -34,6 +34,10 @@ mod ratchet;
 mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
+// T-BUFFY-0051: the commons outbox row and flush used by Buffy's main-merge route.
+mod outbox;
+// T-BUFFY-0051: Buffy's fast-forward route into local main.
+mod main_merge;
 mod tree_remove;
 mod tls;
 mod page;
@@ -412,12 +416,12 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
+      const ARM_NAMES: [&str; 73] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
-    "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
+    "mcp", "main-merge", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
@@ -506,7 +510,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 73] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -515,6 +519,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
+    // T-BUFFY-0051: Buffy's fast-forward route into local main.
+    "main-merge",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -776,7 +782,7 @@ fn read_payload(encoding: &str, raw: Vec<u8>) -> Result<(String, Vec<u8>), Strin
 
 /// Standard base64. Whitespace is ignored, a bad character is refused by name, and a short final block is only
 /// accepted when the padding says so.
-fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
+pub(crate) fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
     let mut out: Vec<u8> = Vec::with_capacity(text.len() / 4 * 3);
     let mut block: [u8; 4] = [0; 4];
     let mut count = 0usize;
@@ -952,6 +958,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
+    ("main-merge", &["--branch", "--repo", "--ticket", "--identity", "--key"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2462,6 +2469,32 @@ fn main() {
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("main-merge") => {
+            // T-BUFFY-0051: Buffy's fast-forward route into local main.
+            let mut branch = String::new();
+            let mut repo = String::new();
+            let mut ticket = String::new();
+            let mut identity = String::new();
+            let mut key = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--identity" => identity = rest.next().cloned().unwrap_or_default(),
+                    "--key" => key = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("main-merge: unknown option {other}");
+                        eprintln!("usage: devkit-example main-merge --branch <name> --ticket <id> --identity buffy --key <path> [--repo <path>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = main_merge::run(main_merge::Request { repo, branch, ticket, identity, key });
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("merge") => {
             // GATE-0040: the branch could not be closed because the door had no merge. A target that is not a
