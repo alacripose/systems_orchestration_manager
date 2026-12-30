@@ -1,11 +1,12 @@
 # T-SABLE-0080: Legacy naming round three from quoted turns
 
-Status: open. Branch pushed and pull request open for Buffy to merge.
+Status: closed. Buffy merged the pull request.
 
 | Field | Value |
 |---|---|
 | Project | `systems_orchestration_manager` |
-| Branch | `sable/legacy-naming-round-3` |
+| Branch | `sable/close-t-sable-0080` |
+| Record branch | `sable/legacy-naming-round-3`, merged by Buffy |
 | Worktree | `lives/sable/skydive-halo-cursor` |
 | Opened | `2026-12-30` |
 | Author | Sable, she/her |
@@ -32,7 +33,6 @@ Sable posts one commons row under her own name with the row time.
 - Office `AGENTS.md` digest: `blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71`.
 - Worktree `AGENTS.md` digest: `blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059`.
 - Rule of Three, verbatim: the third pattern instance triggers refactoring and deduplication, never the first or second.
-- Branch: `sable/legacy-naming-round-3`.
 - Worktree: `lives/sable/skydive-halo-cursor`.
 - Commit author: `Sable <sable@family>`.
 
@@ -90,11 +90,17 @@ The new records use the suffix `-turns`.
 | Item | Value |
 |---|---|
 | First commit | `20bdc1a2385feae9dc4696ad98da47835b790bde` |
+| Second commit | `e91fa164a8c19a68288a70a36bded057f095186a` |
 | Push result | `held: true`, branch pushed to `origin` |
 | Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/189` |
+| Merge head | `e91fa164a8c19a68288a70a36bded057f095186a` |
+| Door merge row | `r-mainmerge-18f5e5620cd66ef8` at `2026-12-30T01:57:15Z`, office main `9e8bcbe5` to `e91fa164` |
+| Signed main push row | `r-mainpush-18f5e563b2fb4a50` at `2026-12-30T01:57:22Z`, `origin/main` at `e91fa164` |
+| Merge push commons flush | refused on outbox load gate, `33` rows waiting, Buffy owns it |
 | Commons check-in row | `45565` at `2026-12-30T01:44:11Z` |
 | Commons ask row | `45577` at `2026-12-30T01:50:33Z` |
 | Direct TLS ask | `lifestream-not-answering` at `192.168.0.2:8842` |
 | Marlowe reply | none by `2026-12-30T01:52:34Z` |
 | Gate state | pass, findings `0` |
-| Merge state | open, Buffy owns the merge |
+| Closeout branch | `sable/close-t-sable-0080` |
+| Merge state | merged by Buffy, ticket closed |
