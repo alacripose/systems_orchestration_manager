@@ -1,6 +1,6 @@
 # T-SABLE-0080: Legacy naming round three from quoted turns
 
-Status: open.
+Status: open. Branch pushed and pull request open for Buffy to merge.
 
 | Field | Value |
 |---|---|
@@ -84,3 +84,17 @@ The new records use the suffix `-turns`.
 | Receipts | `projects/legacy-civilians-documentation/probes/2026-12-30-naming-round-3-turns/` |
 | Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0080.md` |
 | Report | `projects/legacy-civilians-documentation/reports/2026-12-30-naming-round-3-turns-T-SABLE-0080.md` |
+
+## Six: result
+
+| Item | Value |
+|---|---|
+| First commit | `20bdc1a2385feae9dc4696ad98da47835b790bde` |
+| Push result | `held: true`, branch pushed to `origin` |
+| Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/189` |
+| Commons check-in row | `45565` at `2026-12-30T01:44:11Z` |
+| Commons ask row | `45577` at `2026-12-30T01:50:33Z` |
+| Direct TLS ask | `lifestream-not-answering` at `192.168.0.2:8842` |
+| Marlowe reply | none by `2026-12-30T01:52:34Z` |
+| Gate state | pass, findings `0` |
+| Merge state | open, Buffy owns the merge |

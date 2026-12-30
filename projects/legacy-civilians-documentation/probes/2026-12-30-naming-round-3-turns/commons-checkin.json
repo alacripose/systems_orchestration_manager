@@ -1,0 +1,17 @@
+{
+  "account": "sable",
+  "at": "2026-12-30T01:44:11Z",
+  "detail": "sable posted row 45565 in the Basement Chat commons",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "ledger": "orchestration-devkit/evidence/commons-notices.jsonl",
+  "refusal": null,
+  "returned_bytes": 51,
+  "route": "commons",
+  "row": "45565",
+  "text_digest": "blake3:43cb8fdb604b4272f35aa3c16b5d8bdf46eba88091a919293bf68ac0eae97470",
+  "ticket": "T-SABLE-0080 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 51,
+  "truncated": false,
+  "turn": "t-46d2a04aa4536ae3fd7c6fb3"
+}
