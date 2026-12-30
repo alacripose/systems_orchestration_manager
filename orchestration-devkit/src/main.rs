@@ -7,6 +7,7 @@ mod act;
 mod agents;
 mod answer_shape;
 mod chat;
+mod chat_read;
 mod contour;
 mod cursor;
 mod debian;
@@ -421,7 +422,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 77] = [
+      const ARM_NAMES: [&str; 78] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -430,7 +431,7 @@ pub(crate) fn utc_now_iso() -> String {
     "version",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
-    "write", "outbox",
+    "write", "outbox", "chat-read",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -516,7 +517,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 77] = [
+      const VERBS: [&str; 78] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -555,6 +556,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "status",
     // T-BUFFY-0051 live publish: route restored from the 517340b9 live build.
     "outbox",
+    // T-BUFFY-0054: read one Freebuff thread's turns from the desktop store, read-only.
+    "chat-read",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -2916,6 +2919,39 @@ fn main() {
                 "dropped": dropped, "dropped_count": dropped.len(),
                 "kept": kept, "kept_count": kept.len(), "ticket": ticket });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("chat-read") => {
+            let mut chat = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--chat" | "--id" => chat = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("chat-read: unknown option {other}");
+                        eprintln!("usage: devkit-example chat-read --chat <id> --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let root = door_root();
+            let answer = if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "chat-read",
+                    "refusal": "act-not-ticketed: chat-read is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "chat-read",
+                    "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else {
+                let mut answer = crate::chat_read::read(&chat, &ticket);
+                let commons = crate::chat_read::note_read(&root, &ticket, &chat, &answer);
+                if let Some(object) = answer.as_object_mut() {
+                    object.insert("commons".to_string(), commons);
+                }
+                answer
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("worktree") => {
             let mut add = String::new();
