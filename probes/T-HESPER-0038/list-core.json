@@ -1,0 +1,25 @@
+{
+  "count": 3,
+  "digest": "blake3:bffa152fa94160350e8b7e24c3653265192b27e26f6da6042e9745001f40e6ef",
+  "entries": [
+    {
+      "bytes": 154,
+      "dir": false,
+      "name": "Cargo.lock"
+    },
+    {
+      "bytes": 315,
+      "dir": false,
+      "name": "Cargo.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\core",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

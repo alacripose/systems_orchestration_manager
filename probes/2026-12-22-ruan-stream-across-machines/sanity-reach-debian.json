@@ -1,0 +1,25 @@
+{
+  "detail": "host 192.168.0.15 ping reachable true; port 22 open",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "ping": {
+    "exit": 0,
+    "millis": 21,
+    "reachable": true,
+    "stderr": "",
+    "stdout": "\r\nPinging 192.168.0.15 with 32 bytes of data:\r\nReply from 192.168.0.15: bytes=32 time<1ms TTL=64\r\n\r\nPing statistics for 192.168.0.15:\r\n    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),\r\nApproximate round trip times in milli-seconds:\r\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms\r\n"
+  },
+  "port": 22,
+  "port_check": {
+    "error": "",
+    "millis": 2,
+    "open": true,
+    "state": "open"
+  },
+  "refusal": null,
+  "returned_bytes": 51,
+  "ticket": "T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 51,
+  "truncated": false
+}

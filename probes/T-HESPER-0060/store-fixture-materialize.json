@@ -1,0 +1,209 @@
+{
+  "count": 34,
+  "files": [
+    {
+      "rel": "b1/run/residents/bad/mind.json",
+      "bytes": 9,
+      "digest": "blake3:fe9d8eab5189f72335d8253f7e867bebf54c5d5465b854ad5ba781baf4ea92be",
+      "held": true
+    },
+    {
+      "rel": "b2/run/residents/bad2/mind.json",
+      "bytes": 10,
+      "digest": "blake3:20da616524c9482266088e1d2fa5dd027a189b9423d3623b124f05c2f7162bf9",
+      "held": true
+    },
+    {
+      "rel": "f10/run/world/ensouled/domain.json",
+      "bytes": 16,
+      "digest": "blake3:74c90ae13576413a723583d1e1ba01d1ced13f89e91af737757a5e8e23825f08",
+      "held": true
+    },
+    {
+      "rel": "f10/run/world/ensouled/work.json",
+      "bytes": 168,
+      "digest": "blake3:2ac21fbdd30a4a7401a76e394a2ec818046231a3ee14dea12a8a21dbde5edfe1",
+      "held": true
+    },
+    {
+      "rel": "f11/run/world/ensouled/domain.json",
+      "bytes": 16,
+      "digest": "blake3:74c90ae13576413a723583d1e1ba01d1ced13f89e91af737757a5e8e23825f08",
+      "held": true
+    },
+    {
+      "rel": "f11/run/world/ensouled/work.json",
+      "bytes": 168,
+      "digest": "blake3:145e6f759abf1987c27e85009c17b67056c1ea07e7e3eff232c9ee15c9605e17",
+      "held": true
+    },
+    {
+      "rel": "f12/run/world/ensouled/domain.json",
+      "bytes": 16,
+      "digest": "blake3:74c90ae13576413a723583d1e1ba01d1ced13f89e91af737757a5e8e23825f08",
+      "held": true
+    },
+    {
+      "rel": "f12/run/world/ensouled/work.json",
+      "bytes": 167,
+      "digest": "blake3:68519fc9dec83212c864dab50480c47241d93eff7bc5025006a6b013458ed721",
+      "held": true
+    },
+    {
+      "rel": "f13/run/world/ensouled/domain.json",
+      "bytes": 16,
+      "digest": "blake3:74c90ae13576413a723583d1e1ba01d1ced13f89e91af737757a5e8e23825f08",
+      "held": true
+    },
+    {
+      "rel": "f13/run/world/ensouled/work.json",
+      "bytes": 168,
+      "digest": "blake3:15e94fe45129c57231c7f3859cf26aeefebda31326c11a6cd9f752e075392844",
+      "held": true
+    },
+    {
+      "rel": "f2/run/residents/trim/mind.json",
+      "bytes": 17279,
+      "digest": "blake3:2df4fe5ad3c970f33c448ed84e0b2eaa33fd62ead86d7c2386cc58bbf4923ed0",
+      "held": true
+    },
+    {
+      "rel": "f3/run/world/ensouled/work.json",
+      "bytes": 9,
+      "digest": "blake3:b40df7e096eaae52c041eeb5a94e284bd85615a7562b3a036e389403aabe1cbf",
+      "held": true
+    },
+    {
+      "rel": "f4/run/world/ensouled/domain.json",
+      "bytes": 81,
+      "digest": "blake3:63ee90894645f19d2b6d60bd106c9b1794780b23ef53df8071c997a958bfe874",
+      "held": true
+    },
+    {
+      "rel": "f4/run/world/ensouled/work.json",
+      "bytes": 167,
+      "digest": "blake3:c21401b7433183e0278400ea2d383956000df9299a3925f313f91489e5fbef47",
+      "held": true
+    },
+    {
+      "rel": "f5/run/world/ensouled/domain.json",
+      "bytes": 142,
+      "digest": "blake3:fcaeac66c05fba50b2fecbc5da3e6f9377452ad871e9773bf5813240a4383b78",
+      "held": true
+    },
+    {
+      "rel": "f5/run/world/ensouled/work.json",
+      "bytes": 454,
+      "digest": "blake3:671430eef315d747307f7ad0d1d46b33df5c5c40e051f0976dc1efa24d960bce",
+      "held": true
+    },
+    {
+      "rel": "f7/run/residents/old/mind.json",
+      "bytes": 633,
+      "digest": "blake3:1ced1db98fa116dee5f43697c40964d62eaef902ca4db0e2b2285510ef6ef40e",
+      "held": true
+    },
+    {
+      "rel": "f8/run/residents/exist/journal.jsonl",
+      "bytes": 90,
+      "digest": "blake3:c672649b63495c0532da5cbd33a5ce1cfb46611b454b40a0e80a3fce172bbb2e",
+      "held": true
+    },
+    {
+      "rel": "f8/run/residents/exist/mind.json",
+      "bytes": 364,
+      "digest": "blake3:5ecd6eb79604af4a0e174a56ed5b81182efdff4917808896c19c5bf5e11b40b9",
+      "held": true
+    },
+    {
+      "rel": "f9/run/world/ensouled/domain.json",
+      "bytes": 16,
+      "digest": "blake3:74c90ae13576413a723583d1e1ba01d1ced13f89e91af737757a5e8e23825f08",
+      "held": true
+    },
+    {
+      "rel": "f9/run/world/ensouled/work.json",
+      "bytes": 167,
+      "digest": "blake3:d71b007dbf32f41783e1dc6d96377e6f54d2020ed23467ccb6ee8e11644a6521",
+      "held": true
+    },
+    {
+      "rel": "r1/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r1/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    },
+    {
+      "rel": "r2/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r2/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    },
+    {
+      "rel": "r3/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r3/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    },
+    {
+      "rel": "r4/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r4/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    },
+    {
+      "rel": "r5/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r5/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    },
+    {
+      "rel": "r6/run/residents/ash/mind.json",
+      "bytes": 393,
+      "digest": "blake3:536b4041bff1a63278f821e18cab35191c2140208d2749b954f66b211886b1e3",
+      "held": true
+    },
+    {
+      "rel": "r6/run/world/ensouled/domain.json",
+      "bytes": 52632,
+      "digest": "blake3:bd1cad1753b40540cabed4be4cb8fb80e571b0a6241b4f138cff557556897c59",
+      "held": true
+    },
+    {
+      "rel": "r6/run/world/ensouled/work.json",
+      "bytes": 271230,
+      "digest": "blake3:f25c42099afd0e78e6c222608930a42c6e930ebfabe1e725987ea5bdded00fab",
+      "held": true
+    }
+  ]
+}

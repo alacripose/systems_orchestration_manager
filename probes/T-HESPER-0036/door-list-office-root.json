@@ -1,0 +1,280 @@
+{
+  "count": 54,
+  "digest": "blake3:a9ed1d9a8861838cf248382c7e2dcf0086410d62bd0c91aaccb715b25113720c",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cargo"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cloud-attachments"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 3920,
+      "dir": false,
+      "name": ".gate.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".githooks"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 2567,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 406,
+      "dir": false,
+      "name": ".kache.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".publish"
+    },
+    {
+      "bytes": 1410,
+      "dir": false,
+      "name": ".ref.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".scratch"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".work"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "9337"
+    },
+    {
+      "bytes": 1709,
+      "dir": false,
+      "name": "AGENTS-INDEX.md"
+    },
+    {
+      "bytes": 56377,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "C"
+    },
+    {
+      "bytes": 441,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "TEMP=TMPDIR=F"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "bGVnYWN5LWRldmtpdA=="
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "build"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "devkit"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "evidence"
+    },
+    {
+      "bytes": 664,
+      "dir": false,
+      "name": "exceptions.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "fold,"
+    },
+    {
+      "bytes": 366,
+      "dir": false,
+      "name": "gater-state.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "keys"
+    },
+    {
+      "bytes": 76507,
+      "dir": false,
+      "name": "legacy-devkit.zip"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lives"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "lives_git_raw.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "orchestration-devkit"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "pass3.log"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "pop,"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "probes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "projects"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prompts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "proofs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "registers"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "reports"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "reveal,"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runlogs"
+    },
+    {
+      "bytes": 26,
+      "dir": false,
+      "name": "runlogs-copy.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "secret"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "snap,"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "sweep,"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "upload"
+    },
+    {
+      "bytes": 589,
+      "dir": false,
+      "name": "workspace.last-frame.json"
+    },
+    {
+      "bytes": 90516,
+      "dir": false,
+      "name": "workspace.transcript.jsonl"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager",
+  "refusal": null,
+  "ticket": "T-HESPER-0036 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

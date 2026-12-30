@@ -1,0 +1,16 @@
+{
+  "label": "real-world",
+  "oracle_file": "oracle-real-world.out",
+  "oracle_digest": "blake3:9041c1bfc7c100754352f478f2c7cc4c90e7b6e5cd24a9e7bce6b39adb3648cd",
+  "oracle_bytes": 306,
+  "port_file": "port-real-world.out",
+  "port_digest": "blake3:9041c1bfc7c100754352f478f2c7cc4c90e7b6e5cd24a9e7bce6b39adb3648cd",
+  "port_bytes": 306,
+  "rows": 10,
+  "exact_matches": 10,
+  "mismatches": [],
+  "rows_real_R_total": 10,
+  "rows_real_R_exact": 10,
+  "rows_edge_F_and_refusals_total": 0,
+  "rows_edge_F_and_refusals_exact": 0
+}

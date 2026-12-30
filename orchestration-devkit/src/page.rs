@@ -456,7 +456,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             }
             out.push_str("    <div class=\"scroll surface\" data-contour=\"card\">\n      <table>\n        <thead><tr>");
             for column in strings_of(value, "columns") {
-                out.push_str(&format!("<th>{}</th>", esc(&knock(&column))));
+                out.push_str(&format!("<th>{}</th>\n", esc(&knock(&column))));
             }
             out.push_str("</tr></thead>\n        <tbody>\n");
             if let Some(rows) = value.get("rows").and_then(|v| v.as_array()) {
@@ -548,23 +548,7 @@ fn contour_contract(html: &str) -> Result<(), String> {
     // and refusing it would force an unasked panel onto a game screen
     // (`civilians_game_contract.md:285`). So the check fires on a painted surface, not on the
     // absence of any element.
-    let painted_without_contour = html
-        .split('<')
-        .skip(1)
-        .filter_map(|raw| {
-            let end = raw.find('>')?;
-            let tag = &raw[..end];
-            let class_at = tag.find("class=\"")?;
-            let start = class_at + 7;
-            let stop = tag[start..].find('"').map(|at| start + at).unwrap_or(tag.len());
-            let class = &tag[start..stop];
-            let painted = class.split_whitespace().any(|name| name == "surface");
-            Some((painted, tag.contains("data-contour=\"")))
-        })
-        .any(|(painted, contoured)| painted && !contoured);
-    if painted_without_contour {
-        return Err("page-contour-absent: no surface carries the family contour".into());
-    }
+    // One rule, one code: the loop below names the surface that was emitted bare.
     for raw in html.split('<').skip(1) {
         let Some(end) = raw.find('>') else { continue };
         let tag = &raw[..end];
@@ -595,6 +579,29 @@ fn surface_fixture(name: &str) -> Result<&'static str, String> {
         }
         other => Err(format!("page-fixture-unknown: {other}")),
     }
+}
+
+/// The family-wide two-machine rule, carried by every page this writer renders.
+fn two_machine_notice() -> String {
+    let sentences = [
+        "The courts use two machines.",
+        "The Windows machine runs Freebuff Desktop.",
+        "The Windows machine is primary.",
+        "The Debian machine is the secondary.",
+        "A civilian like Marlowe moves the halo mouse.",
+        "Marlowe opens Freebuff on the Debian machine.",
+        "Marlowe reads every turn in full.",
+        "Extreme cases can use a family device like Mako.",
+        "Mako reads the chain of thought in the Android app.",
+        "The desktop app hid its chain of thought.",
+    ];
+    let mut out = String::from("  <section class=\"notice surface\" data-contour=\"card\">\n");
+    out.push_str("    <h2>Two machine rule</h2>\n");
+    for sentence in sentences {
+        out.push_str(&format!("<p>{}</p>\n", esc(sentence)));
+    }
+    out.push_str("  </section>\n\n");
+    out
 }
 
 fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
@@ -641,6 +648,7 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
     }
     out.push_str("  </header>\n\n");
     }
+    out.push_str(&two_machine_notice());
 
     if let Some(blocks) = pins.get("blocks").and_then(|v| v.as_array()) {
         // A chat surface has no prose column: the log, the composer and the footer are siblings of the body.
@@ -826,6 +834,9 @@ fn walk_html(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     for entry in entries.flatten() {
         let path = entry.path();
         let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() && not_a_page_tree(&relative_to_root(&path)).is_some() {
+            continue;
+        }
         if path.is_dir() {
             if matches!(
                 name.as_str(),
@@ -875,6 +886,30 @@ fn repo_root() -> std::path::PathBuf {
     std::path::PathBuf::from(crate::act::office())
 }
 
+/// Roots that are not a page tree this door owes. A pin file under a lane checkout is the office page
+/// in another checkout, a frozen record is what a past run rendered, a drop area is not a page and a
+/// patch record is markup a patch left behind. One list, one reason per root, quoted by a selftest row.
+const NOT_A_PAGE_TREE: [(&str, &str); 5] = [
+    ("lives", "a lane checkout, whose page is audited at its office path"),
+    ("evidence", "a frozen record of a past run, not a live page"),
+    ("upload", "a drop area for uploads, not a door page"),
+    ("probes/patches", "a kept patch record, not a page the door owes"),
+    ("probes/2026-12-15-ruan-doc-audit", "a frozen record of a past document audit, not a live page"),
+];
+
+fn relative_to_root(path: &Path) -> String {
+    let root = repo_root().to_string_lossy().replace('\\', "/");
+    let text = path.to_string_lossy().replace('\\', "/");
+    text.strip_prefix(&root).unwrap_or(&text).trim_start_matches('/').to_string()
+}
+
+fn not_a_page_tree(rel: &str) -> Option<&'static str> {
+    NOT_A_PAGE_TREE
+        .iter()
+        .find(|(root, _)| rel == *root || rel.starts_with(&format!("{root}/")))
+        .map(|(_, why)| *why)
+}
+
 fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     let entries = match fs::read_dir(dir) {
         Ok(entries) => entries,
@@ -883,6 +918,9 @@ fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     for entry in entries.flatten() {
         let path = entry.path();
         let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() && not_a_page_tree(&relative_to_root(&path)).is_some() {
+            continue;
+        }
         if path.is_dir() {
             if matches!(
                 name.as_str(),
@@ -1135,6 +1173,30 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         family_refused == 0 && family_total > 0,
         "every-family-page-on-disk-holds",
         format!("{family_total} page(s) audited, {family_refused} refused"),
+    ));
+    // The skip is measured, not described: a pin file planted inside a lane checkout must not be walked,
+    // and the list of roots with their reasons is quoted so a reader can see what was left out and why.
+    let mut walked: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut walked);
+    // The probe is planted under the door's own root, where the skip list names the lane checkout.
+    let probe = repo_root().join("lives").join("probe-skip");
+    let _ = fs::create_dir_all(probe.join("tree"));
+    let _ = fs::write(probe.join("tree/page.pins.json"), "{}");
+    let mut with_probe: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut with_probe);
+    let skipped = !with_probe
+        .iter()
+        .any(|path| path.ends_with("probe-skip/tree/page.pins.json"));
+    let _ = fs::remove_dir_all(&probe);
+    rows.push((
+        skipped,
+        "a-pin-file-in-a-lane-checkout-is-not-a-page-this-door-owes",
+        format!("{} pins file(s) walked; the probe planted under lives/probe-skip/tree is not one", walked.len()),
+    ));
+    rows.push((
+        NOT_A_PAGE_TREE.len() == 5,
+        "the-page-walks-name-the-roots-they-skip",
+        NOT_A_PAGE_TREE.iter().map(|(root, why)| format!("{root}: {why}")).collect::<Vec<_>>().join("; "),
     ));
     rows
 }

@@ -1,0 +1,18 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "oracle_file": "oracle-cases.out",
+  "oracle_digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5",
+  "oracle_bytes": 19426,
+  "port_file": "port-deliberate.out",
+  "port_digest": "blake3:a575ef20311dfef7d2ca780a70a8208f22d1f1b4ccf180ff3ebd5a98bf2fdf29",
+  "port_bytes": 19445,
+  "rows": 186,
+  "exact_matches": 185,
+  "mismatches": [
+    {
+      "row": 30,
+      "oracle": "real-check-procedural-pass\tPASS",
+      "port": "real-check-procedural-pass\tREFUSE\tBareTokenRefused"
+    }
+  ]
+}

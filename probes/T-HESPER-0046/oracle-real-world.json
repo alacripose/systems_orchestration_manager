@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/real-world-input.txt",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0046\\real-world-input.txt"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0046\\oracle-wrap.py|blake3:7600071b85ee51e3f26b2c1ef67ff5e998b78af7db74bea486ec9f6aa1d71a9d|T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0046\\\\oracle-wrap.py|blake3:7600071b85ee51e3f26b2c1ef67ff5e998b78af7db74bea486ec9f6aa1d71a9d|T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"1d89a36758637b5a0ee4e2e19e1efb2ec774f863f1cddc10a2ce5815841513cc\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"0bb7303d308108b57a1c4fdfae195112e72475c27a8803be5e76ca0184fa804028a833f13725262ed17dd88712690f15197c9427cc3df937a2a0d633da4b970f\",\n    \"de7ec37beaf08e81ad5a55a58a20f3b5f6f8aff8e93c4c972b0c586457b9aa372789ca3df9de800c9a5835cb6a7d150f8a6cdc43d3407e41b98e701f92f6e40a\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "1d89a36758637b5a0ee4e2e19e1efb2ec774f863f1cddc10a2ce5815841513cc signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0046\\oracle-wrap.py",
+  "script_digest": "blake3:7600071b85ee51e3f26b2c1ef67ff5e998b78af7db74bea486ec9f6aa1d71a9d",
+  "seconds": 0.306,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tverbFor\tL\t68617276657374\n2\tphrase\tL\t686172766573742074726565\n3\tbasis\tL\tlexicon:4\n4\tattests\tL\ttrue\n5\tcount\tL\t4\n6\tunattested\tL\t~\n",
+  "stdout_digest": "blake3:b41bce045d6dc762aa3bc1615be012d9cf0f1e6dac8d40cade2789806ab9a9b5",
+  "ticket": "T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

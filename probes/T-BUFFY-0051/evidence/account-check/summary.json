@@ -1,0 +1,44 @@
+{
+  "held": true,
+  "before_files": [
+    "wick.json"
+  ],
+  "queue_total": 200,
+  "by_actor": {
+    "Wick": 160,
+    "unknown": 16,
+    "Lives": 9,
+    "Sable": 5,
+    "Buffy": 10
+  },
+  "unknown_parked_count": 16,
+  "wick": {
+    "private_file": "private/commons/wick.json",
+    "existing": true
+  },
+  "buffy": {
+    "existing_account_id": 31,
+    "office_file_created": false,
+    "credentials_location": "Buffy's own folder"
+  },
+  "sable": {
+    "existing_account": "sable",
+    "office_file": "private/commons/sable.json",
+    "me_http": 200,
+    "me_body": "{\"username\":\"sable\",\"role\":\"private officer\"}",
+    "write_exit": 0,
+    "account_id_expected": 30
+  },
+  "lives": {
+    "new_account": "Lives",
+    "office_file": "private/commons/lives.json",
+    "me_http": 200,
+    "me_body": "{\"username\":\"Lives\",\"role\":\"member\"}",
+    "write_exit": 0
+  },
+  "after_files": [
+    "lives.json",
+    "sable.json",
+    "wick.json"
+  ]
+}

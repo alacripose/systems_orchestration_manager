@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-vdf.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-vdf.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "row real-LICENSE ok parse bytes 1086 result {536f667477617265:\"4153204953\"}\n",
+  "stdout_digest": "blake3:0e97e7b175dac8e31606e136b0c60082a6fa8697bad282abd2a0a169455571f0",
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,85 @@
+{
+  "count": 15,
+  "digest": "blake3:415e7f59d7e964224fd393987d376013953af78e01623872fec61fdf23b449c5",
+  "entries": [
+    {
+      "bytes": 9548,
+      "dir": false,
+      "name": "ARCHITECTURE.md"
+    },
+    {
+      "bytes": 8333,
+      "dir": false,
+      "name": "CONTRACT.md"
+    },
+    {
+      "bytes": 7175,
+      "dir": false,
+      "name": "DESIGN.md"
+    },
+    {
+      "bytes": 817,
+      "dir": false,
+      "name": "FORKS-6.0.md"
+    },
+    {
+      "bytes": 1593,
+      "dir": false,
+      "name": "LEDGERS.md"
+    },
+    {
+      "bytes": 2952,
+      "dir": false,
+      "name": "MISSION.md"
+    },
+    {
+      "bytes": 2437,
+      "dir": false,
+      "name": "PROSE.md"
+    },
+    {
+      "bytes": 11904,
+      "dir": false,
+      "name": "QUESTIONS-6.0.md"
+    },
+    {
+      "bytes": 11055,
+      "dir": false,
+      "name": "RECONCILIATION.md"
+    },
+    {
+      "bytes": 1516,
+      "dir": false,
+      "name": "REFERENCE-MATRIX.md"
+    },
+    {
+      "bytes": 5876,
+      "dir": false,
+      "name": "REFUSALS.md"
+    },
+    {
+      "bytes": 6224,
+      "dir": false,
+      "name": "ROADMAP.md"
+    },
+    {
+      "bytes": 9018,
+      "dir": false,
+      "name": "SCOPE.md"
+    },
+    {
+      "bytes": 1974,
+      "dir": false,
+      "name": "agents-axis.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "history"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\docs",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

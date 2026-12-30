@@ -1,0 +1,198 @@
+{
+  "schema": "popit.live-door-switch/1",
+  "ticket": "T-BUFFY-0051",
+  "actor": "Wick",
+  "started_at": "2026-12-29T07:04:31Z",
+  "finished_at": "2026-12-29T07:04:34Z",
+  "outcome": "switched",
+  "old_shipped_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "old_backup_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old",
+  "old_marker_backup_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.old",
+  "new_binary_source": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.new",
+  "new_marker_source": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/live-publish/marker-new.json",
+  "checks_before": {
+    "old_door_drift_check": {
+      "status": 0,
+      "output": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:e4cc3b8ea1213c656229c94f29b29f8c32ae6f67518ba561a8e1c2995391f8bd",
+        "emitted_at": "2026-12-29T01:46:06Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "517340b9ea0456f28838fd502e07162708425cf4",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:bfd9edc9c93cb055b5217b8cea37d889c2a471f01a88be267f81b8aac92c2dce",
+        "total_bytes": 69,
+        "truncated": false
+      }
+    },
+    "new_candidate_marker_check": {
+      "status": 0,
+      "output": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614",
+        "emitted_at": "2026-12-29T07:03:23Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:dc9a011f04edaf873f876f0e1f88da1f0b265cf39af551227b2c55274f7f5d99",
+        "total_bytes": 69,
+        "truncated": false
+      }
+    },
+    "new_candidate_wrong_identity": {
+      "status": 1,
+      "output": {
+        "branch": "wick/buffy-main-merge",
+        "commons": {
+          "actor": "Wick",
+          "flush": {
+            "action": "flush",
+            "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+            "held": false,
+            "refusal": "outbox-address-absent",
+            "route": "outbox",
+            "sent": 0,
+            "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+            "summary": "177 row(s) waiting",
+            "waiting": 177
+          },
+          "held": true,
+          "row_id": "r-mainmerge-18f5a792750a1a14",
+          "row_time": "2026-12-29T07:04:33Z",
+          "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+        },
+        "detail": "main is merged by Buffy, never by an agent",
+        "held": false,
+        "hint": "answer returned whole; no next page.",
+        "identity": "wick",
+        "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "refusal": "merge-would-touch-main",
+        "returned_bytes": 42,
+        "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "total_bytes": 42,
+        "truncated": false
+      }
+    },
+    "new_candidate_hash": {
+      "status": 0,
+      "digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614"
+    },
+    "new_candidate_version": {
+      "status": 1,
+      "output": "REFUSED unknown-subcommand: `version` is not a subcommand; the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, main-merge, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status\n  the window is `devkit-example window --interactive`, and nothing else opens it",
+      "note": "865b has no version subcommand; signed marker parent+door digest is the version check"
+    }
+  },
+  "swap": [
+    {
+      "step": "rename-live-to-old",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.old"
+    },
+    {
+      "step": "rename-new-to-live",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.new",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    {
+      "step": "rename-live-marker-to-old",
+      "from": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.old"
+    },
+    {
+      "step": "rename-new-marker-to-live",
+      "from": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/live-publish/marker-new.json",
+      "to": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+    }
+  ],
+  "checks_after": {
+    "new_door_drift_check": {
+      "status": 0,
+      "output": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614",
+        "emitted_at": "2026-12-29T07:03:23Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:dc9a011f04edaf873f876f0e1f88da1f0b265cf39af551227b2c55274f7f5d99",
+        "total_bytes": 69,
+        "truncated": false
+      }
+    },
+    "new_door_wrong_identity": {
+      "status": 1,
+      "output": {
+        "branch": "wick/buffy-main-merge",
+        "commons": {
+          "actor": "Wick",
+          "flush": {
+            "action": "flush",
+            "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+            "held": false,
+            "refusal": "outbox-address-absent",
+            "route": "outbox",
+            "sent": 0,
+            "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+            "summary": "178 row(s) waiting",
+            "waiting": 178
+          },
+          "held": true,
+          "row_id": "r-mainmerge-18f5a7928d9a245c",
+          "row_time": "2026-12-29T07:04:34Z",
+          "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+        },
+        "detail": "main is merged by Buffy, never by an agent",
+        "held": false,
+        "hint": "answer returned whole; no next page.",
+        "identity": "wick",
+        "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "refusal": "merge-would-touch-main",
+        "returned_bytes": 42,
+        "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "total_bytes": 42,
+        "truncated": false
+      }
+    },
+    "new_door_hash": {
+      "status": 0,
+      "digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614"
+    },
+    "new_door_version": {
+      "status": 1,
+      "output": "REFUSED unknown-subcommand: `version` is not a subcommand; the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, main-merge, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status\n  the window is `devkit-example window --interactive`, and nothing else opens it",
+      "note": "865b has no version subcommand; signed marker parent+door digest is the version check"
+    }
+  },
+  "rollback": null,
+  "failure": null,
+  "old_version": {
+    "parent_commit": "517340b9ea0456f28838fd502e07162708425cf4",
+    "door_digest": "blake3:e4cc3b8ea1213c656229c94f29b29f8c32ae6f67518ba561a8e1c2995391f8bd",
+    "source_digest": "blake3:bfd9edc9c93cb055b5217b8cea37d889c2a471f01a88be267f81b8aac92c2dce",
+    "emitted_at": "2026-12-29T01:46:06Z"
+  },
+  "new_version": {
+    "parent_commit": "865b362c807ade0394c999eb3fc126739f560613",
+    "door_digest": "blake3:ec202aa575fdda6b80f634bc8d2cfed9aaec7a31a9dee198acc38b91f4ed1614",
+    "source_digest": "blake3:dc9a011f04edaf873f876f0e1f88da1f0b265cf39af551227b2c55274f7f5d99",
+    "emitted_at": "2026-12-29T07:03:23Z"
+  },
+  "new_head": "865b362c807ade0394c999eb3fc126739f560613",
+  "commit": "865b362c807ade0394c999eb3fc126739f560613",
+  "proof_line": "MSYS2_ARG_CONV_EXCL='*' ./orchestration-devkit/target/release/devkit-example.exe main-merge --branch wick/buffy-main-merge --ticket T-BUFFY-0051 --identity wick"
+}

@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-vdf"
+    entry: "hesper_vdf.main"
+}

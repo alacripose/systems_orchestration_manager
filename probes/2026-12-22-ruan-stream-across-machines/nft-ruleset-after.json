@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/sbin/nft",
+    "list",
+    "ruleset"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/sbin/nft list ruleset|T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 297,
+  "refusal": null,
+  "returned_bytes": 699,
+  "stderr": "",
+  "stdout": "table inet filter {\n\tchain input {\n\t\ttype filter hook input priority filter; policy drop;\n\t\tiif \"lo\" accept\n\t\tct state established,related accept\n\t\tudp sport 67 udp dport 68 accept\n\t\ttcp dport 22 accept\n\t\ttcp dport 8443 accept\n\t\tudp dport 5353 accept\n\t\ttcp dport 5353 accept\n\t\ttcp dport 25565 accept\n\t\tiif \"lo\" tcp dport 25575 accept\n\t\ticmp type echo-request accept\n\t\ticmpv6 type { echo-request, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy drop;\n\t}\n\n\tchain output {\n\t\ttype filter hook output priority filter; policy accept;\n\t\tip daddr 192.168.0.2 tcp dport 8842 counter packets 11 bytes 4809 accept\n\t}\n}\n",
+  "stdout_digest": "blake3:1815eeb7f4746c1d8615dacdbe6ec5238d26f5451ece608b2db0e05f33bb0aa8",
+  "ticket": "T-RUAN-0033 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 699,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "b75eac8888aa6219a6b3954856a547a312bfe2ebdd409dbfcce3f1dd4eca1ff8 signed by 2 distinct keys"
+}

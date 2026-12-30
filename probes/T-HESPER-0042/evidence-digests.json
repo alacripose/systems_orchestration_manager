@@ -1,0 +1,198 @@
+{
+  "cases.txt": {
+    "bytes": 142123,
+    "digest": "blake3:23d1eab236360f244aff774999df5dab956071d8805749383808f3f1ff3e5201"
+  },
+  "deliberate-diff-cases.txt": {
+    "bytes": 142091,
+    "digest": "blake3:8541917be4f929450b1400fc8c9d463b086b6618439f1ffb9079609d72bb6fc3"
+  },
+  "real-world-input.txt": {
+    "bytes": 2634,
+    "digest": "blake3:ee9c43867019bef63643ccfed6d0514528c372ba3687f99357cd31db0f43f9fd"
+  },
+  "expected-cases.txt": {
+    "bytes": 19426,
+    "digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5"
+  },
+  "expected-cases-before-fix.txt": {
+    "bytes": 19169,
+    "digest": "blake3:c95c464d3717e5c87e5abb7187ba768f28971e74b41c9089a2b961c49c309cdb"
+  },
+  "expectation-meta.json": {
+    "bytes": 37480,
+    "digest": "blake3:a2edad297069f9faadcc29e6c33950a5209e4d2c0a7d4471972e6193c753c7c5"
+  },
+  "oracle-cases.out": {
+    "bytes": 19426,
+    "digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5"
+  },
+  "oracle-cases-before-fix.out": {
+    "bytes": 19169,
+    "digest": "blake3:c95c464d3717e5c87e5abb7187ba768f28971e74b41c9089a2b961c49c309cdb"
+  },
+  "oracle-deliberate.out": {
+    "bytes": 19445,
+    "digest": "blake3:a575ef20311dfef7d2ca780a70a8208f22d1f1b4ccf180ff3ebd5a98bf2fdf29"
+  },
+  "oracle-real-world.out": {
+    "bytes": 89,
+    "digest": "blake3:51fbbf36cf28525c6e1ab4574f7dfc40912391ea3bbf25d207aeb9e7bc76abbc"
+  },
+  "port-cases.out": {
+    "bytes": 19426,
+    "digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5"
+  },
+  "port-deliberate.out": {
+    "bytes": 19445,
+    "digest": "blake3:a575ef20311dfef7d2ca780a70a8208f22d1f1b4ccf180ff3ebd5a98bf2fdf29"
+  },
+  "port-real-world.out": {
+    "bytes": 89,
+    "digest": "blake3:51fbbf36cf28525c6e1ab4574f7dfc40912391ea3bbf25d207aeb9e7bc76abbc"
+  },
+  "compare-cases.json": {
+    "bytes": 385,
+    "digest": "blake3:b816933260b0f3f180ebc5e5eb22b67eb12cd1f12ffc6b76b270f4a094cc8f76"
+  },
+  "compare-deliberate.json": {
+    "bytes": 400,
+    "digest": "blake3:d8fd86ddca7f419b90a7e930f7fb7dc607b460754d4333526e7542567c97e7cb"
+  },
+  "compare-real-world.json": {
+    "bytes": 390,
+    "digest": "blake3:084d080e474e06b93bb89300b183c2b3ce2686c42117cf5bd3329893ddaad26c"
+  },
+  "compare-deliberate-vs-oracle-cases.json": {
+    "bytes": 564,
+    "digest": "blake3:49adb8b6a10fe8d2f30d41b2fdd34055da0649fcb53cea032a27846202c70fdf"
+  },
+  "deliberate-deliberate-vs-oracle-cases.json": {
+    "bytes": 312,
+    "digest": "blake3:78459d6ba428f5e78eb5976abe3f4dfe182bad019c205e7ffd3cfcbaae4b55d4"
+  },
+  "oracle/axis.mjs": {
+    "bytes": 16357,
+    "digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250"
+  },
+  "oracle/driver.mjs": {
+    "bytes": 5441,
+    "digest": "blake3:d9ebcdf3ff54c1c1f98409c11241908f217759d5d8e0c9e5aafca94afabe31a7"
+  },
+  "oracle-wrap.py": {
+    "bytes": 574,
+    "digest": "blake3:895d995a7433cb734b0d777e821c68a61182fa410a43a412323824ec8e11dbb0"
+  },
+  "reads/js_axis.mjs": {
+    "bytes": 16357,
+    "digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250"
+  },
+  "reads/probe_axis.mjs": {
+    "bytes": 6999,
+    "digest": "blake3:04fdd97aaecdcb354a3414a67943a07a2ae91ad5b068ea70ae26b32c51fd9ffa"
+  },
+  "read-js-axis.mjs.json": {
+    "bytes": 18706,
+    "digest": "blake3:8d51b8f0d4af8b396378ed73ba83645c8e0ad8c2b5156684f4c25abeca2947ed"
+  },
+  "read-probe-axis.mjs.json": {
+    "bytes": 7812,
+    "digest": "blake3:0fef024245d16a06be4f5e0fe8cb32f2b91d56b5c27e5dfe8f83cfa2a8b25905"
+  },
+  "read-axis_AxisVocabulary.java.json": {
+    "bytes": 11256,
+    "digest": "blake3:d22456a84ecaa973fc2c41ba2aebde1892e44dd3f75f19ccd68e8fe8ef9e3dd3"
+  },
+  "read-axis_AxisGate.java.json": {
+    "bytes": 16263,
+    "digest": "blake3:7ea6cd12960c3064ed9450400682a975730dc5559b02a1cfd55933217c2df6ed"
+  },
+  "read-axis_DecisionPackage.java.json": {
+    "bytes": 8587,
+    "digest": "blake3:c03c5d9be0e286ccb12f55d31b73325d2922dd99d959ac2cb7c9c4bfc5bda4ca"
+  },
+  "free-space-before.json": {
+    "bytes": 2223,
+    "digest": "blake3:1ea7f4a7f8f56ff76e00234a7c13d3aca4ac31bb5016a9bede3a1a86137d0cd0"
+  },
+  "free-space-after.json": {
+    "bytes": 2223,
+    "digest": "blake3:3d97e25c609f4c5e3c9119bad947f203567161a34f3f09bf3e8efca25d6bcf16"
+  },
+  "build-load-tree.json": {
+    "bytes": 765,
+    "digest": "blake3:9204132ecb9024ad56848c6f1bc839536591590702c511b27adb690d314f07b6"
+  },
+  "build-compile-tree.json": {
+    "bytes": 1180,
+    "digest": "blake3:5c386071d1a8e96c74e346ebd27549211ecd91bcec99bc5c2c9c74ed055a4d8f"
+  },
+  "rewrite-tree-main.json": {
+    "bytes": 1965,
+    "digest": "blake3:b5e73ceb2ef3deb6fb05c7304e532a7afd1aad5a35ff9e3e31fbeca826c0c278"
+  },
+  "ticket-open-gate.json": {
+    "bytes": 5060,
+    "digest": "blake3:b9ab2fdeb12f52bff228455e471037e4d2eea77604eaea3a6fe150107df6522e"
+  },
+  "ticket-open-digest.txt": {
+    "bytes": 72,
+    "digest": "blake3:7604a2f46523aba8245794f48059a3cd1e99177004ceb52907c19c43886d2ba9"
+  },
+  "scope-list.json": {
+    "bytes": 5686,
+    "digest": "blake3:2cf83a3c082e8ca68283164a7f8bf672c38069e8dd28f0eff9bfdcb1e2d97639"
+  },
+  "scope-rows-target.json": {
+    "bytes": 109,
+    "digest": "blake3:b6142300f4acd0f65cc72ce924b028abd418d05625b1bff2976fdc86a1974740"
+  },
+  "checkin-marlowe.json": {
+    "bytes": 212,
+    "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f"
+  },
+  "checkin-oriel.json": {
+    "bytes": 212,
+    "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f"
+  },
+  "checkin2-marlowe.json": {
+    "bytes": 212,
+    "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f"
+  },
+  "checkin2-oriel.json": {
+    "bytes": 212,
+    "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f"
+  },
+  "sparse-add.json": {
+    "bytes": 6464,
+    "digest": "blake3:6a9dd5c6a2a4217b0ad7891f13c1cb76683fe1f7316a934cff1cf8a0b515f198"
+  },
+  "stop-auth-state.json": {
+    "bytes": 317,
+    "digest": "blake3:2a23292e1fba8648e38231b021f50fa41a96570be30c07f1616f3b95573c4890"
+  },
+  "authority-stop-line.jsonl": {
+    "bytes": 2123,
+    "digest": "blake3:9718cb9e23abb492c87e777041afb8e2de6cdfa013581a0d9bed47fbd7b34803"
+  },
+  "authority-stop-commit.json": {
+    "bytes": 1411,
+    "digest": "blake3:c9bc94b7e260c54467933ed076a0ebde0788a18284acfbc7c1c54677bb26c804"
+  },
+  "authority-stop-push.json": {
+    "bytes": 619,
+    "digest": "blake3:1818363db6ea7b9d59dcee9826fd65034f67c3d8f447c843fbb25089ab97a4b1"
+  },
+  "tree main.blood": {
+    "bytes": 23738,
+    "digest": "blake3:1d1dc0fb3c0641d9af5899c46b6c211b3c24a5a35385a70d82b3f5237fb4e514"
+  },
+  "tree package.blood": {
+    "bytes": 76,
+    "digest": "blake3:804476107a8c92b84262c21d9abad0b601646427ec37a8059d0acf0c434d3f89"
+  },
+  "binary hesper-axis-gate.exe": {
+    "bytes": 260608,
+    "digest": "blake3:cb52899322eed379dc31516c87029bcb0fb289041b826594f752cf2a51cd54dc"
+  }
+}

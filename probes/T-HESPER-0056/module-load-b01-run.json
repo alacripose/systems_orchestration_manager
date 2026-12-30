@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/cases-extra56.json",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0056\\cases-extra56.json"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0056\\oracle-wrap56.py|blake3:7e8107e35fca64682aa9c6366e24acb705412d73e8268d2a6304a6ae487f6631|T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0056\\\\oracle-wrap56.py|blake3:7e8107e35fca64682aa9c6366e24acb705412d73e8268d2a6304a6ae487f6631|T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"913806b59efab9fa9bd3de09e84c76f2a0f5dcd26a3fc71c1b6bec921fec6582\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"0c174b8f4964e9e4440b0d85351d30f795bd28f771309635d1e2b43a85ae41d1533e58518bf661e763b0adc79ff057a057e253408aabab0b723168544c3f4807\",\n    \"851bd487d115ee7e42eb0cb09a033e402b744492b60781f2c8688ebeb025d86bf335373dba24fad2e104edc774cafcd23f351944c388568cfcd121301c34210a\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "913806b59efab9fa9bd3de09e84c76f2a0f5dcd26a3fc71c1b6bec921fec6582 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0056\\oracle-wrap56.py",
+  "script_digest": "blake3:7e8107e35fca64682aa9c6366e24acb705412d73e8268d2a6304a6ae487f6631",
+  "seconds": 0.185,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "b01\tB\tmodule-load\t{\"refused\":true,\"error\":\"Error\",\"detail\":\"corpus file missing: /mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/missing-corpus/src/main/resources/ensouled/prose_lexicon.tsv\"}\n",
+  "stdout_digest": "blake3:0779ed67766d3bff478b85b6bec875bd33d51d30635222c36e91b7e049694462",
+  "ticket": "T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

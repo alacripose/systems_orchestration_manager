@@ -1,0 +1,313 @@
+{
+  "format": "openlock.popit-elements/2e5179fe9a5d337f5c0f68914bfa04b7",
+  "surface": "Popit cell editor",
+  "model": "The Popit is the in-game editing layer for the thing under the cursor. In LittleBigPlanet its menu contains the Popit Cursor, Goodies Bag, Tools Bag, Stickers & Decorations, Player Color and the player's colour pairs; selecting an object and opening its Tweak menu changes that object. This surface applies the same model to a shell window or a live HUD cell: it is not a CREATE/PLAY launcher and it does not own a second desktop. The root stays mounted; opening a section reveals a contextual child beside it and Back closes the child.",
+  "sources": [
+    {
+      "title": "Popit Menu",
+      "url": "https://littlebigplanet.fandom.com/wiki/Popit_Menu",
+      "used_for": "Universal features, Create Mode features, Popit Cursor, Goodies Bag, Tools Bag"
+    },
+    {
+      "title": "Goodies Bag",
+      "url": "https://littlebigplanet.fandom.com/wiki/Goodies_Bag",
+      "used_for": "Materials are the leftmost section; choosing a material applies it to the selection"
+    },
+    {
+      "title": "Materials",
+      "url": "https://littlebigplanet.fandom.com/wiki/Materials",
+      "used_for": "Materials are grouped and sorted; the Tweak menu changes colour and brightness"
+    },
+    {
+      "title": "Popit Cursor",
+      "url": "https://wiki.imagisphere.me/Popit_Cursor",
+      "used_for": "Hover highlights an object in the player's Popit colour; selection and tweaking"
+    },
+    {
+      "title": "Create Mode",
+      "url": "https://littlebigplanet.fandom.com/wiki/Create_Mode",
+      "used_for": "The Tweak menu is the settings menu for a selected material, object or tool"
+    },
+    {
+      "title": "POPIT-RE-AUDIT-v5",
+      "url": "attachment:POPIT-RE-AUDIT-v5.pdf",
+      "used_for": "Persistent root plus contextual child, LBP3 role order, 37 pairs, motion timings, reduced motion"
+    }
+  ],
+  "elements": [
+    {
+      "id": "popit.surface",
+      "kind": "container",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "show",
+      "selector": ".PopitSurface",
+      "acceptance": "The surface is a persistent root plus a contextual child anchored beside the selected cell; it never draws CREATE/PLAY cards or a mode tab."
+    },
+    {
+      "id": "popit.dismiss",
+      "kind": "interaction",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "dismiss",
+      "selector": ".PopitDismiss",
+      "acceptance": "A click outside closes the surface; the dismiss panel is the only full-screen hit-testable child."
+    },
+    {
+      "id": "popit.cursor.halo",
+      "kind": "state",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "paintHalo",
+      "selector": ".PopitCursorHalo",
+      "acceptance": "The selected cell is outlined in the Player Colour; the halo follows the target's measured rectangle and is never hit-testable."
+    },
+    {
+      "id": "popit.root",
+      "kind": "container",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "PopitRoot",
+      "selector": ".PopitRoot",
+      "acceptance": "The root is one persistent instrument with six section rows; it stays mounted while a child opens and only shifts aside."
+    },
+    {
+      "id": "popit.root.row",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "addRootRow",
+      "selector": ".PopitRootRow",
+      "acceptance": "One hit-testable row per section with its code, name and current hint; the open section carries Active."
+    },
+    {
+      "id": "popit.root.dots",
+      "kind": "state",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "addDot",
+      "selector": ".PopitPageDot",
+      "acceptance": "The root foot carries one dot per section and marks the open one On."
+    },
+    {
+      "id": "popit.child",
+      "kind": "container",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "openSection",
+      "selector": ".PopitChild",
+      "acceptance": "The child reveals beside the root for one section; opening another section replaces its body only, never the root."
+    },
+    {
+      "id": "popit.child.head",
+      "kind": "layout",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "closeSection",
+      "selector": ".PopitChildHead",
+      "acceptance": "The child head carries Back and the section title; Back closes the child and leaves the root mounted."
+    },
+    {
+      "id": "popit.child.back",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "closeSection",
+      "selector": ".PopitBack",
+      "acceptance": "Back is a hit-testable control, not a keyboard-only convention; closing keeps the root's section state."
+    },
+    {
+      "id": "popit.child.title",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "renderHeader",
+      "selector": ".PopitChildTitle",
+      "acceptance": "The child title names the open section in uppercase, not a launcher mode."
+    },
+    {
+      "id": "popit.section",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "function section",
+      "selector": ".PopitSectionHead",
+      "acceptance": "Every group carries one uppercase labeller and one dashed rule, so the child reads as a list of groups."
+    },
+    {
+      "id": "popit.page.cursor",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildCursorPage",
+      "selector": ".PopitTargetList",
+      "acceptance": "The Cursor section lists only targets the shell can bind to a live panel or cell; choosing one retargets the editor."
+    },
+    {
+      "id": "popit.page.palette",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildPairPage",
+      "selector": ".PopitPairGrid",
+      "acceptance": "The Palette section lists all 37 player colours grouped by game and marks the chosen one; picking one is reported to the shell for the saved profile."
+    },
+    {
+      "id": "popit.page.goodies",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildGrid",
+      "selector": ".PopitGrid",
+      "acceptance": "The Goodies Bag lists paper, card, glass, tint, ink, accent and bare; picking one emits a material edit for the selected cell."
+    },
+    {
+      "id": "popit.page.stickers",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildGrid",
+      "selector": ".PopitGrid",
+      "acceptance": "Stickers & Decorations lists edge, stitch, tag, corners and none; the treatment is tinted by the Player Colour."
+    },
+    {
+      "id": "popit.page.tools",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildToolsPage",
+      "selector": ".PopitOptionRow",
+      "acceptance": "The Tools Bag exposes the cell's Tweak values: corners, border width and opacity."
+    },
+    {
+      "id": "popit.page.color",
+      "kind": "page",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildGrid",
+      "selector": ".PopitGrid",
+      "acceptance": "Player Color lists the scheme roles plus Default; the chosen role recolours the cursor halo, decoration and tool accent."
+    },
+    {
+      "id": "popit.pair.chip",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "renderHeader",
+      "selector": ".PopitPairChip",
+      "acceptance": "The root header carries the chosen pair's three-colour band and its name, opening the Palette section."
+    },
+    {
+      "id": "popit.pair.tile",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "addPairItem",
+      "selector": ".PopitItemPair",
+      "acceptance": "One hit-testable tile per pair with a three-band swatch, the game name and the chosen state."
+    },
+    {
+      "id": "popit.classic",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "renderHeader",
+      "selector": ".PopitClassicChip",
+      "acceptance": "Classic is the opt-out: it removes the pair class and restores the scheme's own roles without discarding the chosen pair."
+    },
+    {
+      "id": "popit.target",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildCursorPage",
+      "selector": ".PopitTarget",
+      "acceptance": "One target row per live window/cell with its title, kind and detail; the current target carries Selected."
+    },
+    {
+      "id": "popit.header",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "renderHeader",
+      "selector": ".PopitHeaderTitle",
+      "acceptance": "The root header names the surface, not a launcher mode."
+    },
+    {
+      "id": "popit.target-label",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "targetLabel",
+      "selector": ".PopitTargetLabel",
+      "acceptance": "The root names the selected cell and whether it is a cell, a live panel or a window."
+    },
+    {
+      "id": "popit.item",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "addGridItem",
+      "selector": ".PopitItem",
+      "acceptance": "One hit-testable material, decoration or colour item with a palette-derived swatch and Hover/Selected states."
+    },
+    {
+      "id": "popit.option",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "optionGroup",
+      "selector": ".PopitOption",
+      "acceptance": "Each Tweak value is a separate hit-testable button; the current value carries Selected."
+    },
+    {
+      "id": "popit.reset",
+      "kind": "control",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "buildToolsPage",
+      "selector": ".PopitReset",
+      "acceptance": "Restore this cell clears every Popit write and returns the native panel to the values captured before the edit."
+    },
+    {
+      "id": "popit.detail",
+      "kind": "display",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "detailLabel",
+      "selector": ".PopitDetail",
+      "acceptance": "The footer names the selected cell or the edit that just landed."
+    },
+    {
+      "id": "popit.apply",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_shell.js",
+      "symbol": "applyPopitState",
+      "acceptance": "An edit writes the material, decoration, colour, radius, border and opacity on the actual bound panel through recorded inline writes."
+    },
+    {
+      "id": "popit.restore",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_shell.js",
+      "symbol": "resetPopitCell",
+      "acceptance": "The recorded writes are restored in reverse order; a dead panel is not touched."
+    },
+    {
+      "id": "popit.persistence.encode",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "encodeState",
+      "selector": "m[0-6]c[0-6]d0-4...",
+      "acceptance": "A style travels in the cell's own layout row as a fixed alphabet, never as free-form CSS or a second stylesheet."
+    },
+    {
+      "id": "popit.persistence.style",
+      "kind": "behavior",
+      "file": "src/Openlock/Shell/LayoutProfiles.cs",
+      "symbol": "PopitStylePattern",
+      "acceptance": "The host accepts a fifth comma field only when it matches the same alphabet and rejects an unknown material, colour, decoration or value."
+    },
+    {
+      "id": "popit.persistence.profile",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "encodeProfile",
+      "acceptance": "The popit= row grammar is owned by the module: the shell snapshot calls encodeProfile and the load path calls decodeProfile, so the arrangement and the pair slug cannot drift between writer and reader. An unknown pair is dropped rather than painted."
+    },
+    {
+      "id": "popit.persistence.pair",
+      "kind": "behavior",
+      "file": "src/Openlock/Shell/LayoutProfiles.cs",
+      "symbol": "PopitPairPattern",
+      "acceptance": "The chosen pair travels as pair:<slug> in the popit row; the host validates the slug and the client drops an unknown one instead of painting a wrong palette."
+    },
+    {
+      "id": "popit.motion",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "setReducedMotion",
+      "selector": ".ReducedMotion",
+      "acceptance": "Reduced motion is a real suppression path set by the host; the same state and order remain and only the transitions stop."
+    },
+    {
+      "id": "popit.placement",
+      "kind": "behavior",
+      "file": "clientaddon/panorama/scripts/openlock_popit.js",
+      "symbol": "place",
+      "acceptance": "The surface prefers a side that does not cover the target, clamps to the screen and falls back beside or over the target rather than refusing to open."
+    }
+  ]
+}

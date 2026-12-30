@@ -1,0 +1,10 @@
+{
+  "bytes": 1526,
+  "content": "{\n  \"name\": \"brass-meridian\",\n  \"version\": \"0.4.0\",\n  \"private\": false,\n  \"description\": \"Hold the line. Grow the city. A top-down tower defense for touch.\",\n  \"type\": \"module\",\n  \"license\": \"MIT\",\n  \"author\": \"alacripose\",\n  \"homepage\": \"https://github.com/alacripose/brass-meridian\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/alacripose/brass-meridian.git\"\n  },\n  \"scripts\": {\n    \"dev\": \"vite --host 127.0.0.1 --port 5173\",\n    \"build\": \"node tools/run-build.mjs\",\n    \"preview\": \"vite preview --host 127.0.0.1 --port 5174\",\n    \"wasm\": \"node tools/build-wasm.mjs && node tools/build-far-wasm.mjs\",\n    \"wasm:far\": \"node tools/build-far-wasm.mjs\",\n    \"test\": \"node tools/run-tests.mjs\",\n    \"test:rust\": \"node tools/run-rust-tests.mjs\",\n    \"gate\": \"node tools/gate.mjs\",\n    \"scan\": \"node tools/delivery-scan.mjs\",\n    \"status\": \"node tools/status.mjs\",\n    \"probe\": \"node tools/probe.mjs\",\n    \"ledger\": \"node tools/ledger.mjs verify\",\n    \"check\": \"npm run secrets && npm run wasm && npm run test:rust && npm run test && npm run build && npm run probe && npm run scope && npm run status && npm run scan && npm run ledger && npm run gate\",\n    \"secrets\": \"python3 tools/secrets_gate.py --selftest && python3 tools/secrets_gate.py --check\",\n    \"scope\": \"node tools/scope.mjs\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^26.6.6\",\n    \"@types/three\": \"^0.187.0\",\n    \"typescript\": \"^7.0.2\",\n    \"vite\": \"^8.3.8\",\n    \"vitest\": \"^5.1.1\"\n  },\n  \"dependencies\": {\n    \"three\": \"^0.187.0\"\n  }\n}\n",
+  "digest": "blake3:6f257d249cd1a7e9b4ceabf47a85b7b7e96255547e2f32cad7a93c476a29a549",
+  "held": true,
+  "lines": 41,
+  "path": "F:\\Documents\\brass-meridian\\package.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

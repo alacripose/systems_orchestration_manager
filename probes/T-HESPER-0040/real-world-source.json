@@ -1,0 +1,7 @@
+{
+  "source": "shell/alpha-shell/build.json",
+  "file_digest": "blake3:fb7e6c899a7e0237e09e409783fe321f653dd4180da966b8c9b3146866229412",
+  "file_bytes": 1037,
+  "family": "openlock.build",
+  "note": "real Hash(openlock.build, build.json text) call; build.json also carries a real openlock.build format id"
+}

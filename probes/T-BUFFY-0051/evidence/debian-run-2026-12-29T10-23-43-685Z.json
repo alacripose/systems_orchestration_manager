@@ -1,0 +1,11 @@
+{
+  "carried": "blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24",
+  "detail": "the marker carries blake3:b1c0b73fcb3229b2f2f4ba336d6cbb4ab50f08322b8f4cd36b8f4d35d3876d24 and this door is blake3:839c2e38d05d39e1ac893716cb8bc21dfb2ec728aa3f4aebfb6c7120d7d8c05a",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "measured": "blake3:839c2e38d05d39e1ac893716cb8bc21dfb2ec728aa3f4aebfb6c7120d7d8c05a",
+  "refusal": "drift-source-changed",
+  "returned_bytes": 179,
+  "total_bytes": 179,
+  "truncated": false
+}

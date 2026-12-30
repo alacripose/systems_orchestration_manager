@@ -1,0 +1,15 @@
+const fs = require('fs');
+const cp = require('child_process');
+const lane = 'F:/Documents/systems_orchestration_manager/probes/T-HESPER-0065';
+const exe = 'C:/Users/ala/AppData/Local/Programs/antigravity/resources/bin/language_server.exe';
+const prompt = 'T-HESPER-0065 proof session. First list the MCP servers and tools available to you, and name whether kiroku appears. Then call the kiroku MCP tool kiroku_search with query "live-hesper-amber-063", agent_id "hesper", mode "fts", limit 5, and report its exact answer. Do not modify any files or memory. Keep the reply short.';
+const args = ['agentapi', 'new-conversation', '--title=T-HESPER-0065 kiroku host load', prompt];
+const started = new Date().toISOString();
+const ms0 = Date.now();
+const r = cp.spawnSync(exe, args, { encoding: 'utf8', cwd: lane, timeout: 180000, maxBuffer: 32 * 1024 * 1024 });
+const ended = new Date().toISOString();
+const out = { command: exe, args, started_utc: started, ended_utc: ended, elapsed_ms: Date.now() - ms0, exit: r.status, signal: r.signal, error: r.error ? r.error.message : null, stdout: r.stdout || '', stderr: r.stderr || '' };
+fs.writeFileSync(lane + '/antigravity-start65.json', JSON.stringify(out, null, 2));
+fs.writeFileSync(lane + '/antigravity-start65.out.txt', out.stdout);
+fs.writeFileSync(lane + '/antigravity-start65.err.txt', out.stderr);
+console.log(JSON.stringify({ command: exe, args: args.slice(0, 3), started_utc: started, ended_utc: ended, elapsed_ms: out.elapsed_ms, exit: out.exit, signal: out.signal, error: out.error, stdout: out.stdout.slice(0, 4000), stderr: out.stderr.slice(0, 2000) }, null, 2));

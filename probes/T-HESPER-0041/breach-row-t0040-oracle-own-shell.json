@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 3022,
+  "digest": "blake3:447db57a7ef22bb3706ee65acd65c79eda12feefdc8c6f8c5e6f40407bae7afe",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0041\\breach-t0040-oracle-own-shell.jsonl",
+  "refusal": null,
+  "ticket": "T-HESPER-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

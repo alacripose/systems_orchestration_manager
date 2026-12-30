@@ -1,0 +1,17 @@
+{
+  "bytes": 55,
+  "content": "https://date-continuously-wage-climb.trycloudflare.com\n",
+  "digest": "blake3:3333e3d9868c87bd15524fb02db1feb634c41d8a33c8d643ddc68f932d71a4f5",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "lines": 1,
+  "path": "/srv/basement-chat/data/tunnel-url.txt",
+  "refusal": null,
+  "returned_bytes": 55,
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 55,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false
+}

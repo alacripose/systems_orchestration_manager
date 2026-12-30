@@ -1,0 +1,48 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798530605",
+    "x-buffy-nonce": "a1eae1af8d2cb559d276cc79b7acbc56",
+    "x-buffy-signature": "vrOrH0luSaj5jpEAO8q8BQ3g0BcADVvCbXQ1eJ+XwovmUDU2yygbTYKJ3YHLDtb+34/RmT0JCI5wNbLVfS0KDA=="
+  },
+  "status": 200,
+  "text": "{\"branch\":\"scratch-ok\",\"checkout_state\":\"clean\",\"commons\":{\"actor\":\"Buffy\",\"flush\":{\"action\":\"flush\",\"detail\":\"no address in orchestration-devkit/outbox-address.txt; the rows stay queued\",\"held\":false,\"refusal\":\"outbox-address-absent\",\"route\":\"outbox\",\"sent\":0,\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\",\"summary\":\"5 row(s) waiting\",\"waiting\":5},\"held\":true,\"row_id\":\"r-mainmerge-18f5aa0e8f011fc0\",\"row_time\":\"2026-12-29T07:50:05Z\",\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\"},\"detail\":\"main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-main-wt; move it away before promoting so no checkout sits behind a moved ref\",\"dirty\":false,\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"identity\":\"buffy\",\"new_main\":\"3b510a7031841b13e11d2755ed1776b9e3200708\",\"old_main\":\"3b510a7031841b13e11d2755ed1776b9e3200708\",\"operation\":null,\"refusal\":\"main-merge-main-checked-out\",\"repo\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo\",\"returned_bytes\":208,\"ticket\":\"T-BUFFY-0051\",\"total_bytes\":208,\"truncated\":false,\"worktree\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-main-wt\"}",
+  "json": {
+    "branch": "scratch-ok",
+    "checkout_state": "clean",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl",
+        "summary": "5 row(s) waiting",
+        "waiting": 5
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5aa0e8f011fc0",
+      "row_time": "2026-12-29T07:50:05Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl"
+    },
+    "detail": "main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-main-wt; move it away before promoting so no checkout sits behind a moved ref",
+    "dirty": false,
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "3b510a7031841b13e11d2755ed1776b9e3200708",
+    "old_main": "3b510a7031841b13e11d2755ed1776b9e3200708",
+    "operation": null,
+    "refusal": "main-merge-main-checked-out",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo",
+    "returned_bytes": 208,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 208,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-main-wt"
+  }
+}

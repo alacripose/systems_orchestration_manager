@@ -1,0 +1,264 @@
+{
+  "at": "2026-12-29T12:57:26.215Z",
+  "ticket": "T-BUFFY-0051",
+  "candidate_door_sha256": "a1d8ebead28c37c6593ebc8699bc1244bbf3201a3ed3b37705f4562869a6b426",
+  "candidate_marker_sha256": "1cc051a664053a0050c61708be877ecb603079749ad4f26ae8313e54a762a800",
+  "live_before": {
+    "queue_sha256": "85f27bd2d009906f7dc9be2b103919d7b34dec5894dfcf1939aefe3d4c64999c",
+    "sent_sha256": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+    "waiting": 183,
+    "sent": 21,
+    "unknown": 16
+  },
+  "cases": {
+    "park_all": {
+      "held": true,
+      "moved": 16,
+      "moved_row_ids": [
+        "r-debianwrite-18f5916442fd9170",
+        "r-debianwrite-18f59164fe918b80",
+        "r-debianwrite-18f591654c0caa84",
+        "r-debianwrite-18f59165f540cb08",
+        "r-push-18f5933750abc498",
+        "r-historyrewri-18f594fd903b1038",
+        "r-push-18f5952ec39e9edc",
+        "r-push-18f5954caed39ac0",
+        "r-push-18f59564b3ec55ac",
+        "r-push-18f595781958f7ac",
+        "r-push-18f59734dca77dd8",
+        "r-push-18f59a944509db70",
+        "r-push-18f59c171b637ae0",
+        "r-push-18f59d1027381264",
+        "r-push-18f59e374c455864",
+        "r-push-18f5a41308a6bc60"
+      ],
+      "waiting_before": 183,
+      "waiting_after": 168,
+      "waiting_after_without_notice": 167,
+      "unknown_waiting_before": 16,
+      "unknown_waiting_after": 0,
+      "sent_before": 21,
+      "sent_after": 21,
+      "sent_file_sha256_before": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+      "sent_file_sha256_after": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+      "waiting_file_sha256_after": "691efd385ee48e8829b3e6962272860266dd1bd5b3a0c9065b2c30362c4185df",
+      "parked_file": "logs/records/commons-outbox.unattributed.jsonl",
+      "parked_file_sha256": "1b980c242984f399297c9d03ae4e5c289fdc116b1a60d4542b88d98067dc8dff",
+      "parked_rows": [
+        {
+          "row_id": "r-debianwrite-18f5916442fd9170",
+          "time": "2026-12-29T00:18:06Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "wick",
+          "evidence": "follows Wick commit row r-commit-18f591640ed1ec20 at 2026-12-29T00:18:05Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-debianwrite-18f59164fe918b80",
+          "time": "2026-12-29T00:18:09Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "wick",
+          "evidence": "follows Wick commit row r-commit-18f591640ed1ec20 at 2026-12-29T00:18:05Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-debianwrite-18f591654c0caa84",
+          "time": "2026-12-29T00:18:10Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "wick",
+          "evidence": "follows Wick commit row r-commit-18f591640ed1ec20 at 2026-12-29T00:18:05Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-debianwrite-18f59165f540cb08",
+          "time": "2026-12-29T00:18:13Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "wick",
+          "evidence": "follows Wick commit row r-commit-18f591640ed1ec20 at 2026-12-29T00:18:05Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f5933750abc498",
+          "time": "2026-12-29T00:51:31Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/perf-monitor; follows commit row r-commit-18f5933525a69720 actor Lives at 2026-12-29T00:51:22Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-historyrewri-18f594fd903b1038",
+          "time": "2026-12-29T01:24:02Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "none",
+          "evidence": "history-rewrite branch probe-history-rewrite b5c9036b9d0e98657ad6096a6cdd3c18ab733af4; no actor named; no adjacent commit row",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f5952ec39e9edc",
+          "time": "2026-12-29T01:27:34Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/door-history-rewrite; follows commit row r-commit-18f5952cf85866dc actor Lives at 2026-12-29T01:27:26Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f5954caed39ac0",
+          "time": "2026-12-29T01:29:42Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/perf-monitor; follows commit row r-commit-18f5954c355464e0 actor Lives at 2026-12-29T01:29:40Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59564b3ec55ac",
+          "time": "2026-12-29T01:31:25Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/door-history-rewrite; follows commit row r-commit-18f595643f268ddc actor Lives at 2026-12-29T01:31:23Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f595781958f7ac",
+          "time": "2026-12-29T01:32:49Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/door-history-rewrite; follows commit row r-commit-18f59577a93f9d68 actor Lives at 2026-12-29T01:32:47Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59734dca77dd8",
+          "time": "2026-12-29T02:04:39Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/door-history-rewrite; follows commit row r-commit-18f59577a93f9d68 actor Lives at 2026-12-29T01:32:47Z; actor open between Sable and Lives",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59a944509db70",
+          "time": "2026-12-29T03:06:27Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/gitleaks-triage; follows Sable commit row r-commit-18f59a91947824bc at 2026-12-29T03:06:16Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59c171b637ae0",
+          "time": "2026-12-29T03:34:09Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/gitleaks-triage; follows Sable commit row r-commit-18f59c1345c7a38c at 2026-12-29T03:33:52Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59d1027381264",
+          "time": "2026-12-29T03:51:58Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/gitleaks-triage; follows Sable commit row r-commit-18f59d0efd046ad4 at 2026-12-29T03:51:53Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f59e374c455864",
+          "time": "2026-12-29T04:13:06Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/gitleaks-triage; follows Sable commit row r-commit-18f59e3565c898c0 at 2026-12-29T04:12:58Z",
+          "text_matches": true
+        },
+        {
+          "row_id": "r-push-18f5a41308a6bc60",
+          "time": "2026-12-29T06:00:27Z",
+          "parked_at": "2026-12-29T12:57:26Z",
+          "parked_by": "Buffy",
+          "attribution": "sable",
+          "evidence": "branch sable/gitleaks-triage; follows commit row r-commit-18f5a40ab07a3128 actor Lives at 2026-12-29T05:59:52Z; actor open between Sable and Lives",
+          "text_matches": true
+        }
+      ],
+      "attribution_counts": {
+        "sable": 11,
+        "wick": 4,
+        "none": 1
+      },
+      "notice_row": {
+        "act": "outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "actor": "Wick",
+        "attempts": 0,
+        "last_refusal": null,
+        "row_id": "r-outboxpark-18f5bad41c790720",
+        "state": "pending",
+        "text": "I am Wick. I did outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxpark-18f5bad41c790720 at 2026-12-29T12:57:26Z.",
+        "time": "2026-12-29T12:57:26Z"
+      },
+      "warnings_after": [
+        "account missing for Wick: F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\private/commons\\wick.json",
+        "account missing for Lives: F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\private/commons\\lives.json",
+        "account missing for Sable: F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\private/commons\\sable.json",
+        "account missing for Buffy: F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/park-proof/case-park-all\\private/commons\\buffy.json"
+      ]
+    },
+    "second_run": {
+      "held": false,
+      "refusal": "outbox-park-nothing",
+      "moved": 0,
+      "waiting": 168,
+      "waiting_file_sha256_unchanged": true,
+      "parked_file_sha256_unchanged": true,
+      "sent_file_sha256_unchanged": true
+    },
+    "account_present": {
+      "held": false,
+      "refusal": "outbox-park-account-present",
+      "moved": 0,
+      "waiting_unchanged": true,
+      "sent_unchanged": true,
+      "parked_absent": true
+    },
+    "actor_refused": {
+      "held": false,
+      "refusal": "outbox-park-actor-refused",
+      "row_id": "r-mainmerge-18f5ab6e6a6c4a84",
+      "actor": "Buffy",
+      "moved": 0
+    },
+    "row_not_found": {
+      "held": false,
+      "refusal": "outbox-park-row-not-found",
+      "moved": 0
+    }
+  },
+  "refusal_names_added": [
+    "outbox-park-nothing",
+    "outbox-park-actor-refused",
+    "outbox-park-account-present",
+    "outbox-park-row-not-found",
+    "outbox-park-row-id-invalid",
+    "outbox-park-state-unreadable",
+    "outbox-park-state-unwritable"
+  ],
+  "door_sha256_under_test": "a1d8ebead28c37c6593ebc8699bc1244bbf3201a3ed3b37705f4562869a6b426",
+  "live_after": {
+    "queue_sha256": "85f27bd2d009906f7dc9be2b103919d7b34dec5894dfcf1939aefe3d4c64999c",
+    "sent_sha256": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+    "queue_unchanged_by_proof": true,
+    "sent_unchanged_by_proof": true,
+    "parked_file_absent_live": true
+  },
+  "held": true,
+  "parked_file_sha256": "1b980c242984f399297c9d03ae4e5c289fdc116b1a60d4542b88d98067dc8dff"
+}

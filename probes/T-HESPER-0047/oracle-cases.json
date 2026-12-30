@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/cases.txt",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\cases.txt"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\oracle-wrap.py|blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0047\\\\oracle-wrap.py|blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"2e1339d291aea3a14adcd2ec4e6d2cd269ee11b9a19a64c485a119da74181c5e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"ddb7a0c7b04d5523f2b35a2080c37e4d37a5bb2fda9c2a397bcaa2a3a837d046878e9badaa3e6de1b859e151a9743f84562e75b2b2ced07d9daf000c90b85500\",\n    \"c2b9e60f9b696651326960591db362ed31580c253fab707e3ba452f657faf7c8b84c36e9aa8a857fdc48fff0f6e8c5ca11f2846335f953815679bd142f951a09\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "2e1339d291aea3a14adcd2ec4e6d2cd269ee11b9a19a64c485a119da74181c5e signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\oracle-wrap.py",
+  "script_digest": "blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f",
+  "seconds": 5.709,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tnames\tR\tMovements,goals,pathfinder\n2\thas\tR\ttrue\n3\thas\tR\ttrue\n4\thas\tR\ttrue\n5\thas\tR\tfalse\n6\thas\tR\tfalse\n7\tdesc\tR\tfunction:Movements:1\n8\tdesc\tR\tobject:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY\n9\tdesc\tR\tfunction:inject:1\n10\tdesc\tR\tundefined\n11\tdesc\tR\tundefined\n12\tdesc\tR\tundefined\n13\tnames\tA\tMovements,goals,pathfinder\n14\thas\tA\ttrue\n15\thas\tA\ttrue\n16\thas\tA\ttrue\n17\thas\tA\tfalse\n18\tdesc\tA\tfunction:Movements:1\n19\tdesc\tA\tobject:Goal|GoalBlock|GoalFollow|GoalNear\n20\tdesc\tA\tfunction:inject:1\n21\tdesc\tA\tundefined\n22\tnames\tB\tMovements,goals,pathfinder\n23\thas\tB\ttrue\n24\thas\tB\ttrue\n25\thas\tB\ttrue\n26\thas\tB\tfalse\n27\tdesc\tB\tfunction:Movements:2\n28\tdesc\tB\tnull\n29\tdesc\tB\tundefined\n30\tdesc\tB\tundefined\n31\tnames\tC\tMovements,goals,pathfinder\n32\thas\tC\ttrue\n33\thas\tC\ttrue\n34\thas\tC\ttrue\n35\thas\tC\tfalse\n36\tdesc\tC\tstring:\"m\"\n37\tdesc\tC\tboolean:false\n38\tdesc\tC\tnumber:7\n39\tdesc\tC\tundefined\n40\tdesc\tC\tundefined\n41\thas\tC\tfalse\n",
+  "stdout_digest": "blake3:940b3b2d38c5325214881a8ceabcfa393788aaaed1b118948d99439eb6458c17",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,18 @@
+{
+  "label": "after-remote-down",
+  "method": "Windows PowerShell Get-Process kiroku / Get-NetTCPConnection via lane script localprobe61.js (same OS query method as T54 daemon-state.ps1)",
+  "exit": 0,
+  "stderr": "",
+  "result": {
+    "time": "2026-12-26T05:47:58.3494542-07:00",
+    "port47731": [],
+    "kiroku": [],
+    "firewallWindows": [],
+    "firewallKiroku": [],
+    "health": {
+      "error": "Unable to connect to the remote server"
+    },
+    "firewallRuleCount": 886,
+    "listeners": []
+  }
+}

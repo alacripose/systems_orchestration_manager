@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0037\\free-space.py|blake3:8ebf0936e268cecc124c55a5f0b98fba07baeab74eac94407cf2a5c579d2c1cc|T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0037\\\\free-space.py|blake3:8ebf0936e268cecc124c55a5f0b98fba07baeab74eac94407cf2a5c579d2c1cc|T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"f2467cf988d13fb47e975b737f3393d874ee6e796867473687804f387a3bf61f\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"cd4c16bc3c416007c446c63463107794b34ef204cab92c439c3680c62b368b23e90fb0b50b632eacb07a8bc69faacd1b5a41c1f04d3f135fc489e9e3bc81030f\",\n    \"ea36a14735323a0747dd1fc6980e766e334a6fd66730564d1cfef0f970cc3084dc0b9b95eba744a56a2170fffe3a3f3e8005d8e831f7dc5d0efeea5b0bad9f04\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "f2467cf988d13fb47e975b737f3393d874ee6e796867473687804f387a3bf61f signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0037\\free-space.py",
+  "script_digest": "blake3:8ebf0936e268cecc124c55a5f0b98fba07baeab74eac94407cf2a5c579d2c1cc",
+  "seconds": 0.101,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"path\": \"/mnt/f\", \"free_bytes\": 1238794240, \"free_gib\": 1.154, \"total_bytes\": 249304182784, \"total_gib\": 232.183, \"used_bytes\": 248065388544}\n",
+  "stdout_digest": "blake3:41907ba044151e2bc9e5d9d0c6bd72c4ac84ef35ed750fa06c5e14b0b00f653b",
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

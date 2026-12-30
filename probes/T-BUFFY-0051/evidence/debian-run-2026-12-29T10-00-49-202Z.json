@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "PRAGMA busy_timeout=1000; SELECT 'LATEST',id,state,attempts,created_at,updated_at FROM turns ORDER BY created_at DESC LIMIT 5; SELECT 'RUNNING_COUNT',COUNT(*) FROM turns WHERE state='running'; PRAGMA journal_mode;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db PRAGMA busy_timeout=1000; SELECT 'LATEST',id,state,attempts,created_at,updated_at FROM turns ORDER BY created_at DESC LIMIT 5; SELECT 'RUNNING_COUNT',COUNT(*) FROM turns WHERE state='running'; PRAGMA journal_mode;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 32624,
+  "refusal": null,
+  "returned_bytes": 455,
+  "stderr": "",
+  "stdout": "1000\nLATEST|r-write-18f56db70f04c9e0|running|0|2026-12-29T09:57:54Z|2026-12-29T09:57:54Z\nLATEST|t-9af242fd0b6520e1320a55b4|running|0|2026-12-29T09:55:21Z|2026-12-29T09:55:21Z\nLATEST|t-46aa1921e8d603f7397b1135|running|0|2026-12-29T09:52:28Z|2026-12-29T09:52:28Z\nLATEST|t-3c780a293659105b75d04bf6|running|0|2026-12-29T09:51:28Z|2026-12-29T09:51:28Z\nLATEST|t-d38e35c365998d2ccc85feee|running|0|2026-12-29T09:50:54Z|2026-12-29T09:50:54Z\nRUNNING_COUNT|279\nwal\n",
+  "stdout_digest": "blake3:3c45a3e3775d35bfe22547792878ab0df375dd409bd3396c7f082b23afcad83c",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 455,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "fcd4d21f64de69f358781b72d3678b760d9f6f8863baf64242828e4d1a6d89b8 signed by 2 distinct keys"
+}

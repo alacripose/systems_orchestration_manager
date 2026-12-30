@@ -1,0 +1,134 @@
+{
+  "checked_at_utc": "2026-12-26T13:24:08.543Z",
+  "live_settings_unchanged": true,
+  "live_settings": {
+    "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+    "bytes": 378,
+    "content": {
+      "mcpServers": {
+        "kiroku": {
+          "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+          "args": [
+            "mcp"
+          ],
+          "env": {
+            "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+            "KIROKU_AGENT_ID": "hesper",
+            "KIROKU_BRIEF_BUDGET": "8192"
+          }
+        }
+      }
+    }
+  },
+  "data_live": {
+    "total_bytes": 584584,
+    "file_count": 11,
+    "dirs": [
+      "extracted",
+      "markdown",
+      "markdown/episodes",
+      "markdown/episodes/2026-12-26",
+      "markdown/episodes/2026-12-26/hesper",
+      "markdown/episodes/2026-12-26/marlowe"
+    ],
+    "entries": [
+      {
+        "name": ".daemon.lock",
+        "bytes": 0,
+        "dir": false
+      },
+      {
+        "name": ".http_token",
+        "bytes": 65,
+        "dir": false
+      },
+      {
+        "name": ".integrity_heads.json",
+        "bytes": 531,
+        "dir": false
+      },
+      {
+        "name": ".integrity_heads.lock",
+        "bytes": 0,
+        "dir": false
+      },
+      {
+        "name": ".restore.lock",
+        "bytes": 0,
+        "dir": false
+      },
+      {
+        "name": "config.toml",
+        "bytes": 8089,
+        "dir": false
+      },
+      {
+        "name": "extracted",
+        "bytes": 0,
+        "dir": true
+      },
+      {
+        "name": "kiroku.db",
+        "bytes": 327680,
+        "dir": false
+      },
+      {
+        "name": "kiroku.db-shm",
+        "bytes": 32768,
+        "dir": false
+      },
+      {
+        "name": "kiroku.db-wal",
+        "bytes": 214272,
+        "dir": false
+      },
+      {
+        "name": "markdown",
+        "bytes": 0,
+        "dir": true
+      }
+    ],
+    "lock_files": [
+      {
+        "rel": ".daemon.lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "readable": true,
+        "has_content": false
+      },
+      {
+        "rel": ".integrity_heads.lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "readable": true,
+        "has_content": false
+      },
+      {
+        "rel": ".restore.lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "readable": true,
+        "has_content": false
+      }
+    ],
+    "lock_content_files": [],
+    "unreadable_files": [],
+    "probe_checked_at_utc": "2026-12-26T13:24:08.178207+00:00"
+  },
+  "sentinel_absent": true,
+  "free_space_close": {
+    "free_bytes": 1249927168,
+    "free_gib": 1.164,
+    "mount": "/mnt/f",
+    "time_utc": "2026-12-26T13:24:08.521503+00:00",
+    "total_bytes": 249304182784,
+    "used_bytes": 248054255616
+  },
+  "permanent_backup_list": [
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mcp_config.pre"
+    }
+  ]
+}

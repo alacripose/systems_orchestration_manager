@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"config_created\": true,\n  \"config_embedder_updated\": false,\n  \"config_toml\": \"F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/data\\\\config.toml\",\n  \"config_upgraded_to_onnx\": false,\n  \"daemon_stopped_for_reload\": false,\n  \"data_dir\": \"F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/data\",\n  \"db_path\": \"F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/data\\\\kiroku.db\",\n  \"downloaded_model_files\": [],\n  \"embed_backend\": \"none\",\n  \"embed_dims\": null,\n  \"embed_model\": \"BAAI/bge-base-en-v1.5\",\n  \"embed_preset\": \"none\",\n  \"embedded_existing_rows\": 0,\n  \"initialized\": true,\n  \"mode\": \"fts_only (run `kiroku init` without --skip-model for hybrid semantic search)\",\n  \"next_steps\": [\n    \"Run `kiroku doctor` to verify installation & hardware headroom\",\n    \"Run `kiroku install-mcp` to generate or apply MCP configs for your coding harnesses\",\n    \"Optional: run `kiroku backfill-prepare` to let your agents ingest their past session history\"\n  ],\n  \"onnx_ready\": false,\n  \"ort_library\": \"skipped\",\n  \"user_aliases\": [\n    \"user\",\n    \"hesper\"\n  ],\n  \"warning\": null\n}\n",
+  "stdout_digest": "blake3:ed976bc344eae7dd8f926c5fe442f974ea60c2f93672c47a890065bfd5f895ab",
+  "ticket": "T-HESPER-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

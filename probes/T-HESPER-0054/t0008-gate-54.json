@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 43,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0054"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "15794"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Same lane probes/T-HESPER-0053, same kiroku 1.4.12 binary, full-text o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "sentence-budget 26",
+      "text": "Started one shared daemon with code; pid 8072; socket list showed Loca"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "_ { }"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "read-aloud: spacing",
+      "text": "' .'"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0053"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "200"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Two clients at once over HTTP: code and the marlowe twin; both initial"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "sentence-budget 20",
+      "text": "Concurrent kiroku_record calls took 340 ms total and both OK: Hesper p"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "sentence-budget 44",
+      "text": "Readback: Heself search sealed-otter-054 count 1 self; Marlowe search "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "paragraph-budget 4",
+      "text": "Two clients at once over HTTP: code and the marlowe twin; both initial"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "= _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "127"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "47731"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "340"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "497154"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Stop with own route: wrote empty code; daemon consumed it (file gone) "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 10,
+      "rule": "sentence-budget 20",
+      "text": "Stop with own route: wrote empty code; daemon consumed it (file gone) "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section-54.md",
+      "line": 10,
+      "rule": "sentence-budget 25",
+      "text": "After stop Get-Process kiroku empty, port 47731 empty, no kiroku liste"
+    }
+  ]
+}

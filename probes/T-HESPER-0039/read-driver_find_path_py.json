@@ -1,0 +1,10 @@
+{
+  "bytes": 946,
+  "content": "\"\"\"Print every path under the working directory whose relative path ends with a suffix.\n\nThe driver used to build this as an interpreter one-liner assembled from character codes, which is\nexactly the inline-probe shape the screenshot evidence refuses: quoting collides with the call\npayload and the fragment can leak back into a Run block. It runs as a file now.\n\n    python find_path.py <suffix>\n\"\"\"\n\nimport pathlib\nimport sys\n\n\ndef main(argv: list[str]) -> int:\n    if len(argv) != 2:\n        print(\"usage: find_path.py <path-suffix>\", file=sys.stderr)\n        return 2\n    suffix = argv[1].replace(\"\\\\\", \"/\")\n    matches = [path for path in pathlib.Path(\".\").rglob(\"*\")\n               if path.is_file() and path.as_posix().endswith(suffix)]\n    matches.sort(key=lambda path: (len(path.as_posix()), path.as_posix()))\n    for path in matches:\n        print(path.as_posix())\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n",
+  "digest": "blake3:a9822f962e63552899308b8e9a7895aafefae8582a2926fa037811f2aff3183f",
+  "held": true,
+  "lines": 28,
+  "path": "F:\\Documents\\popit-shell\\driver\\find_path.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

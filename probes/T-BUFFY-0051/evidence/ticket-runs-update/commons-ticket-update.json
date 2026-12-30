@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1a2c114a250",
+    "state": "pending",
+    "text": "I am Wick. I did run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only. Row r-note-1a2c114a250 at 2026-12-29T09:14:44Z.",
+    "time": "2026-12-29T09:14:44Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "198 row(s) waiting",
+  "waiting": 198
+}

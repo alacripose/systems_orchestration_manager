@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-perception"
+    entry: "hesper_perception.main"
+}

@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-input-selection"
+    entry: "hesper_input_selection.main"
+}

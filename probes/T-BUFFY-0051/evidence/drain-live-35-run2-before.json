@@ -1,0 +1,189 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 21466,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c114a250",
+      "state": "pending",
+      "text": "I am Wick. I did run-two ticket update: root ticket updated through live door with rows r-mainmerge-18f5acb7446f53f4 and r-mainmerge-18f5ae6df0de0aec, old and new main for each, and that the route has now promoted twice, local only. Row r-note-1a2c114a250 at 2026-12-29T09:14:44Z.",
+      "time": "2026-12-29T09:14:44Z"
+    },
+    {
+      "act": "run-two door read: no direct door push for main; push refuses main with gate-push-to-main-refused and force is refused; the gate route can still merge a pull request into main on origin; a signed main-push proposal waits for Buffy and nothing was built",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c114bed7",
+      "state": "pending",
+      "text": "I am Wick. I did run-two door read: no direct door push for main; push refuses main with gate-push-to-main-refused and force is refused; the gate route can still merge a pull request into main on origin; a signed main-push proposal waits for Buffy and nothing was built. Row r-note-1a2c114bed7 at 2026-12-29T09:14:52Z.",
+      "time": "2026-12-29T09:14:52Z"
+    },
+    {
+      "act": "handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-note-1a2c12d34dd",
+      "state": "pending",
+      "text": "I am Wick. I did handback T-BUFFY-0051 main-push door commit be29ae6b door digest blake3:8048b6ddf565c65f9130d66d627e01e173b8a85b762bcd5f241f3ebbc8d4a6c6 version 0.1.0; route commit 2bc04d10; scratch proofs passed incl lease race and read-back failure; one real remote read refused old-mismatch; real main and origin/main untouched; live health has main-push; public client published. Row r-note-1a2c12d34dd at 2026-12-29T09:41:35Z.",
+      "time": "2026-12-29T09:41:35Z"
+    },
+    {
+      "act": "main-push result pushed refusal none ticket T-BUFFY-0051 old 196c49305ac8949c1893bffc2c9b8197f794c36c new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:42:23Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5b02f4a3ccd68",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result pushed refusal none ticket T-BUFFY-0051 old 196c49305ac8949c1893bffc2c9b8197f794c36c new defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c at 2026-12-29T09:42:23Z. Row r-mainpush-18f5b02f4a3ccd68 at 2026-12-29T09:42:23Z.",
+      "time": "2026-12-29T09:42:23Z"
+    },
+    {
+      "act": "account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:40:26Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-accountfile-18f5b6a06788a58c",
+      "state": "pending",
+      "text": "I am Buffy. I did account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:40:26Z. Row r-accountfile-18f5b6a06788a58c at 2026-12-29T11:40:26Z.",
+      "time": "2026-12-29T11:40:26Z"
+    },
+    {
+      "act": "account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:41:00Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-accountfile-18f5b6a854730110",
+      "state": "pending",
+      "text": "I am Buffy. I did account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 2442ce4e22c022100c3bca7d7f23586d4ab6d474d1ffd7e14061671922a2efbb at 2026-12-29T11:41:00Z. Row r-accountfile-18f5b6a854730110 at 2026-12-29T11:41:00Z.",
+      "time": "2026-12-29T11:41:00Z"
+    },
+    {
+      "act": "account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 666739913442370e14b05256817a6579a4caaa5316f8ed221f355a82c90d0a0b at 2026-12-29T12:20:47Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-accountfile-18f5b8d40765fed0",
+      "state": "pending",
+      "text": "I am Buffy. I did account-file result wrote refusal none ticket T-BUFFY-0051 path private/commons/buffy.json sha256 666739913442370e14b05256817a6579a4caaa5316f8ed221f355a82c90d0a0b at 2026-12-29T12:20:47Z. Row r-accountfile-18f5b8d40765fed0 at 2026-12-29T12:20:47Z.",
+      "time": "2026-12-29T12:20:47Z"
+    },
+    {
+      "act": "outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxpark-18f5baee6fcc63a8",
+      "state": "pending",
+      "text": "I am Wick. I did outbox park moved 16 unattributed rows to F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.unattributed.jsonl ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxpark-18f5baee6fcc63a8 at 2026-12-29T12:59:19Z.",
+      "time": "2026-12-29T12:59:19Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 0 batch(es), 0 row(s) sent, row ids none, reason outbox-drain-gate-refused (load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bc562ef48b44",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 0 batch(es), 0 row(s) sent, row ids none, reason outbox-drain-gate-refused (load gate refused: io some avg10 reading 1 62.01 and reading 2 60.82 (limit 40 on two readings 30 seconds apart); /health 200 in 0.106939s (need 200 under 2 seconds); finished turns last 15m 2 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bc562ef48b44 at 2026-12-29T13:25:04Z.",
+      "time": "2026-12-29T13:25:04Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-ticket-18f571bb0ce24cc0,r-write-18f571bb1847dd3c,r-ticket-18f571be53118d34,r-commit-18f571c25d0a9f34,r-push-18f571c4fca2f5e4,r-commit-18f575ca313e4e94,r-commit-18f575d54292d90c,r-push-18f575d81c3e9fcc,r-commit-18f575e180dad62c,r-push-18f575e1f8bd19fc,r-commit-18f578efb56e2388,r-push-18f578f4211379b8,r-commit-18f579018ae0cc80,r-push-18f579042c123254,r-commit-18f57a19578dd33c,r-commit-18f57a1e52915ac0,r-push-18f57a2142fee14c,r-commit-18f57b37737ba8d4,r-push-18f57b3adf5ff304,r-removetree-18f57c1e2be2b340, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bcdc495cb0ac",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-ticket-18f571bb0ce24cc0,r-write-18f571bb1847dd3c,r-ticket-18f571be53118d34,r-commit-18f571c25d0a9f34,r-push-18f571c4fca2f5e4,r-commit-18f575ca313e4e94,r-commit-18f575d54292d90c,r-push-18f575d81c3e9fcc,r-commit-18f575e180dad62c,r-push-18f575e1f8bd19fc,r-commit-18f578efb56e2388,r-push-18f578f4211379b8,r-commit-18f579018ae0cc80,r-push-18f579042c123254,r-commit-18f57a19578dd33c,r-commit-18f57a1e52915ac0,r-push-18f57a2142fee14c,r-commit-18f57b37737ba8d4,r-push-18f57b3adf5ff304,r-removetree-18f57c1e2be2b340, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bcdc495cb0ac at 2026-12-29T13:34:40Z.",
+      "time": "2026-12-29T13:34:40Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-removetree-18f57c20e83abf7c,r-removetree-18f57c21066b1b40,r-removetree-18f57c215c901f20,r-removetree-18f57c2174fae2d4,r-removetree-18f57c218d00e8b0,r-removetree-18f57c21a421bc54,r-removetree-18f57c21b98afc54,r-removetree-18f57c21f52a8dc4,r-removetree-18f57c220cc29c10,r-removetree-18f57c222f145ad8,r-removetree-18f57c224c8c1ec0,r-removetree-18f57c227bfaa5dc,r-removetree-18f57c233bad8958,r-removetree-18f57c2493c94810,r-removetree-18f57c250033313c,r-commit-18f57c52bb291484,r-push-18f57c57066759fc,r-commit-18f57f5b7ac4828c,r-push-18f57f6081366acc,r-certified-prewarm-20261228, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd054a5d710c",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-removetree-18f57c20e83abf7c,r-removetree-18f57c21066b1b40,r-removetree-18f57c215c901f20,r-removetree-18f57c2174fae2d4,r-removetree-18f57c218d00e8b0,r-removetree-18f57c21a421bc54,r-removetree-18f57c21b98afc54,r-removetree-18f57c21f52a8dc4,r-removetree-18f57c220cc29c10,r-removetree-18f57c222f145ad8,r-removetree-18f57c224c8c1ec0,r-removetree-18f57c227bfaa5dc,r-removetree-18f57c233bad8958,r-removetree-18f57c2493c94810,r-removetree-18f57c250033313c,r-commit-18f57c52bb291484,r-push-18f57c57066759fc,r-commit-18f57f5b7ac4828c,r-push-18f57f6081366acc,r-certified-prewarm-20261228, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd054a5d710c at 2026-12-29T13:37:36Z.",
+      "time": "2026-12-29T13:37:36Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-commit-18f5805db206cea0,r-commit-18f580656cbdc454,r-push-18f5806a3faba058,r-prewarm-cost-20261228,r-commit-18f582b04f522084,r-commit-18f582c07eddc5c8,r-push-18f582c32d2c0d54,r-first-paint-floor-20261228,r-commit-18f5837ed0afeed0,r-push-18f58380fe4d1d70,r-spread-study-20261228,r-commit-18f58489e5ae5fb8,r-push-18f5848c4b27ece0,r-commit-18f5853c68bc17e4,r-push-18f585401c3cc900,r-commit-18f58630e9d727ac,r-push-18f5863383cfb2dc,r-windows-cursor-proof-20261228,r-commit-18f589219026dee8,r-push-18f5894033c76db0, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd15c432607c",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-commit-18f5805db206cea0,r-commit-18f580656cbdc454,r-push-18f5806a3faba058,r-prewarm-cost-20261228,r-commit-18f582b04f522084,r-commit-18f582c07eddc5c8,r-push-18f582c32d2c0d54,r-first-paint-floor-20261228,r-commit-18f5837ed0afeed0,r-push-18f58380fe4d1d70,r-spread-study-20261228,r-commit-18f58489e5ae5fb8,r-push-18f5848c4b27ece0,r-commit-18f5853c68bc17e4,r-push-18f585401c3cc900,r-commit-18f58630e9d727ac,r-push-18f5863383cfb2dc,r-windows-cursor-proof-20261228,r-commit-18f589219026dee8,r-push-18f5894033c76db0, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd15c432607c at 2026-12-29T13:38:47Z.",
+      "time": "2026-12-29T13:38:47Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-wick-fast-cursor-20261228,r-commit-18f58a408a2fc3a4,r-push-18f58a44ea8c9bec,r-wick-room-cursor-20261228,r-commit-18f58bf6ebaa7248,r-push-18f58bfd8b547cac,r-wick-door-follow-20261228,r-commit-18f58dd0c166a264,r-commit-18f58de8e115d9dc,r-push-18f58dee8e1972c4,r-wick-cursor-runbook-20261228,r-commit-18f58dfd84f39058,r-push-18f58dfdf797b42c,r-write-18f58e9344121758,r-commit-18f58e98260f9c94,r-push-18f58e9bbfc88334,r-push-18f58e9c3587b5cc,r-wick-second-civilian-20261228,r-write-18f5909e564ef820,r-write-18f5909e62c3fd30, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd35db22ba78",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-wick-fast-cursor-20261228,r-commit-18f58a408a2fc3a4,r-push-18f58a44ea8c9bec,r-wick-room-cursor-20261228,r-commit-18f58bf6ebaa7248,r-push-18f58bfd8b547cac,r-wick-door-follow-20261228,r-commit-18f58dd0c166a264,r-commit-18f58de8e115d9dc,r-push-18f58dee8e1972c4,r-wick-cursor-runbook-20261228,r-commit-18f58dfd84f39058,r-push-18f58dfdf797b42c,r-write-18f58e9344121758,r-commit-18f58e98260f9c94,r-push-18f58e9bbfc88334,r-push-18f58e9c3587b5cc,r-wick-second-civilian-20261228,r-write-18f5909e564ef820,r-write-18f5909e62c3fd30, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd35db22ba78 at 2026-12-29T13:41:05Z.",
+      "time": "2026-12-29T13:41:05Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-commit-18f590a6050a3198,r-push-18f590a9667261b4,r-push-18f590a9ce83de68,r-wick-review-fixes-20261229,r-commit-18f591640ed1ec20,r-commit-18f591775f87dcac,r-push-18f59177e5e6c114,r-push-18f59178514cd63c,r-write-18f591fe70f74090,r-commit-18f59207cf83fc6c,r-commit-18f592247d4aefd8,r-commit-18f5924ff9160d84,r-commit-18f5933525a69720,r-commit-18f5942bc4d91f9c,r-push-18f5943360e44158,r-push-18f59433d2bb00b4,r-commit-18f5952cf85866dc,r-commit-18f5954c355464e0,r-commit-18f595643f268ddc,r-commit-18f59577a93f9d68, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd74d88b9890",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-commit-18f590a6050a3198,r-push-18f590a9667261b4,r-push-18f590a9ce83de68,r-wick-review-fixes-20261229,r-commit-18f591640ed1ec20,r-commit-18f591775f87dcac,r-push-18f59177e5e6c114,r-push-18f59178514cd63c,r-write-18f591fe70f74090,r-commit-18f59207cf83fc6c,r-commit-18f592247d4aefd8,r-commit-18f5924ff9160d84,r-commit-18f5933525a69720,r-commit-18f5942bc4d91f9c,r-push-18f5943360e44158,r-push-18f59433d2bb00b4,r-commit-18f5952cf85866dc,r-commit-18f5954c355464e0,r-commit-18f595643f268ddc,r-commit-18f59577a93f9d68, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd74d88b9890 at 2026-12-29T13:45:35Z.",
+      "time": "2026-12-29T13:45:35Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-write-18f596cbce092bc8,r-commit-18f59a91947824bc,r-commit-18f59c0bcc8dfa40,r-commit-18f59c1345c7a38c,r-commit-18f59d0efd046ad4,r-write-18f59d4ef8f768d4,r-commit-18f59d60f1349f88,r-commit-18f59d7cf3ad3560,r-debianwrite-18f59d805c2161cc,r-commit-18f59dadce33228c,r-write-18f59dbf62860740,r-write-18f59dcceeaea5bc,r-write-18f59e0154105778,r-write-18f59e3441e203ac,r-write-18f59e3456f1ba30,r-commit-18f59e3565c898c0,r-write-18f59e69dc3bf66c,r-commit-18f59e6ebf632ca4,r-write-18f59e7e5df1399c,r-remove-18f59ffe44aa247c, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd87ac9da788",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-write-18f596cbce092bc8,r-commit-18f59a91947824bc,r-commit-18f59c0bcc8dfa40,r-commit-18f59c1345c7a38c,r-commit-18f59d0efd046ad4,r-write-18f59d4ef8f768d4,r-commit-18f59d60f1349f88,r-commit-18f59d7cf3ad3560,r-debianwrite-18f59d805c2161cc,r-commit-18f59dadce33228c,r-write-18f59dbf62860740,r-write-18f59dcceeaea5bc,r-write-18f59e0154105778,r-write-18f59e3441e203ac,r-write-18f59e3456f1ba30,r-commit-18f59e3565c898c0,r-write-18f59e69dc3bf66c,r-commit-18f59e6ebf632ca4,r-write-18f59e7e5df1399c,r-remove-18f59ffe44aa247c, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd87ac9da788 at 2026-12-29T13:46:56Z.",
+      "time": "2026-12-29T13:46:56Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-write-18f59ffe5e736c38,r-commit-18f5a002490f3fe4,r-write-18f5a1fc7a2a7d18,r-commit-18f5a20a17067440,r-write-18f5a20d7a554870,r-commit-18f5a332cd001674,r-push-18f5a3423ee84748,r-write-18f5a34eee4bbc68,r-note-1798523215,r-note-1798523365,r-commit-18f5a3c21d158a9c,r-push-18f5a3c704cc608c,r-note-1798523714,r-commit-18f5a40ab07a3128,r-write-18f5a5d26d56baa0,r-write-18f5a5d9ef503b24,r-write-18f5a5e01d2404bc,r-note-1798526018,r-mainmerge-18f5a7824d374418,r-mainmerge-18f5a792750a1a14, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bd9be6f294c0",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-write-18f59ffe5e736c38,r-commit-18f5a002490f3fe4,r-write-18f5a1fc7a2a7d18,r-commit-18f5a20a17067440,r-write-18f5a20d7a554870,r-commit-18f5a332cd001674,r-push-18f5a3423ee84748,r-write-18f5a34eee4bbc68,r-note-1798523215,r-note-1798523365,r-commit-18f5a3c21d158a9c,r-push-18f5a3c704cc608c,r-note-1798523714,r-commit-18f5a40ab07a3128,r-write-18f5a5d26d56baa0,r-write-18f5a5d9ef503b24,r-write-18f5a5e01d2404bc,r-note-1798526018,r-mainmerge-18f5a7824d374418,r-mainmerge-18f5a792750a1a14, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bd9be6f294c0 at 2026-12-29T13:48:23Z.",
+      "time": "2026-12-29T13:48:23Z"
+    },
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-mainmerge-18f5a7928d9a245c,r-mainmerge-18f5a798365950b8,r-note-1798527899,r-mainmerge-18f5a84df24c7a10,r-mainmerge-18f5a859eadfe314,r-note-1798528746,r-mainmerge-18f5aaee24ff050c,r-note-1798532049,r-mainmerge-18f5ab6e6a6c4a84,r-mainmerge-18f5ab6ff4a75238,r-mainmerge-18f5ab712a7f8f78,r-note-1798532456,r-mainmerge-18f5ac91b4ee7004,r-note-1798533477,r-mainmerge-18f5acb3b9b1e248,r-mainmerge-18f5acb7446f53f4,r-mainmerge-18f5adf76c571a8c,r-mainmerge-18f5adf901f6ae30,r-mainmerge-18f5ae6c73a9a410,r-mainmerge-18f5ae6df0de0aec, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bec66056e318",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 20 row(s) sent, row ids r-mainmerge-18f5a7928d9a245c,r-mainmerge-18f5a798365950b8,r-note-1798527899,r-mainmerge-18f5a84df24c7a10,r-mainmerge-18f5a859eadfe314,r-note-1798528746,r-mainmerge-18f5aaee24ff050c,r-note-1798532049,r-mainmerge-18f5ab6e6a6c4a84,r-mainmerge-18f5ab6ff4a75238,r-mainmerge-18f5ab712a7f8f78,r-note-1798532456,r-mainmerge-18f5ac91b4ee7004,r-note-1798533477,r-mainmerge-18f5acb3b9b1e248,r-mainmerge-18f5acb7446f53f4,r-mainmerge-18f5adf76c571a8c,r-mainmerge-18f5adf901f6ae30,r-mainmerge-18f5ae6c73a9a410,r-mainmerge-18f5ae6df0de0aec, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bec66056e318 at 2026-12-29T14:09:45Z.",
+      "time": "2026-12-29T14:09:45Z"
+    }
+  ],
+  "sent": 181,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "17 row(s) waiting",
+  "total": 198,
+  "total_bytes": 21466,
+  "truncated": false,
+  "waiting": 17,
+  "warnings": []
+}

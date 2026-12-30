@@ -1,0 +1,10 @@
+{
+  "bytes": 260608,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:cb52899322eed379dc31516c87029bcb0fb289041b826594f752cf2a51cd54dc",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-axis-gate.exe",
+  "refusal": "read-binary-refused"
+}

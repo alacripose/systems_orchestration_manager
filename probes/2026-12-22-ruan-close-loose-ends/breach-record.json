@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\close-loose-ends\\AGENTS.md"
+  },
+  "bytes": 2146,
+  "digest": "blake3:2d085e353af5ebb87ebb40e329a1abb7824e4bb8feedd919e213ed4c7ee3e45d",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\close-loose-ends\\logs\\authority\\2026-12-22-ruan-taskkill-outside-door.jsonl",
+  "refusal": null,
+  "ticket": "T-RUAN-0032 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager"
+}

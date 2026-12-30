@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\AGENTS.md"
+  },
+  "bytes": 16023,
+  "digest": "blake3:9a391d9a24edf7e525352e63f6619c7715e03be61c686f775273092ae169700c",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\blood\\recipes\\main.blood",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\blood\\recipes\\main.blood|blake3:9a391d9a24edf7e525352e63f6619c7715e03be61c686f775273092ae169700c|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\hesper\\\\tree\\\\blood\\\\recipes\\\\main.blood|blake3:9a391d9a24edf7e525352e63f6619c7715e03be61c686f775273092ae169700c|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"cffc34a9129ea6ef86f1d3209a9467c212335e4cb0c8412cb71c9798f2d2c087\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"22064f6aca82889644b30f1a3899795cadf6162171d0890b8131ffd9beed9c98075260695362f2c5eabf5d17a73603bf13477726fe8ca234f5f5e5ef83f05608\",\n    \"bf3b32ee0ec6b337a507e093f3476763d5d0988c3ddeead60cae7cf9d8b088269e0407156c2138e2f167c24a4f1a295c9bb2f2720c999b373abbe4cac0add50a\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "cffc34a9129ea6ef86f1d3209a9467c212335e4cb0c8412cb71c9798f2d2c087 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

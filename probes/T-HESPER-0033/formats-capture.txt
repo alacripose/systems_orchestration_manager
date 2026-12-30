@@ -1,0 +1,42 @@
+row real-goose-java-current ok op upgrade upgraded false id goose.java/3541a98228cfcdb8f1ba8e9b9b6ada4c
+row real-dl-enclave-pkg-current ok op upgrade upgraded false id dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71
+row real-goose-mod-current ok op upgrade upgraded false id goose.mod/0aae19884ea41415867d1385deea60e3
+row real-goose-vanilla-current ok op upgrade upgraded false id goose.vanilla/109e73f54aaaa7e072bbcb452569ebde
+row real-goose-client-current ok op upgrade upgraded false id goose.client/d6f8a8b171f8c253b095d99f92e95b4a
+row real-goose-deadlock-current ok op upgrade upgraded false id goose.deadlock/c53bb2d693f7ba17804a8797f5c24c6c
+row real-goose-deadlock-map-current ok op upgrade upgraded false id goose.deadlock.map/99dd9a52374270218035fb838bfac4bb
+row real-goose-clouds-current ok op upgrade upgraded false id goose.clouds/6a1cceb7a1eb761a41034a8e623ee0b4
+row real-goose-materials-current ok op upgrade upgraded false id goose.materials/cf262a9a665b0d79d32e175ee2d9268c
+row real-legacy-dl-enclave-pkg-1 ok op upgrade upgraded true id dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71
+row real-legacy-goose-mod-1 ok op upgrade upgraded true id goose.mod/0aae19884ea41415867d1385deea60e3
+row real-legacy-dl-enclave-pkg-7 ok op upgrade upgraded true id dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71
+row real-legacy-clouds-2 ok op upgrade upgraded true id goose.clouds/6a1cceb7a1eb761a41034a8e623ee0b4
+row real-legacy-modset-1 ok op upgrade upgraded true id goose.modset/86316012b0aeee5e6c0d7d6b1f75f507
+row current-dl-enclave-pkg ok op current id dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71
+row current-dl-enclave-sig ok op current id dl-enclave.sig/e9c5728c3745931d112839d8cdb0ced6
+row current-goose-mod ok op current id goose.mod/0aae19884ea41415867d1385deea60e3
+row current-goose-vanilla ok op current id goose.vanilla/109e73f54aaaa7e072bbcb452569ebde
+row current-goose-client ok op current id goose.client/d6f8a8b171f8c253b095d99f92e95b4a
+row current-goose-java ok op current id goose.java/3541a98228cfcdb8f1ba8e9b9b6ada4c
+row current-goose-native ok op current id goose.native/a9e76f386aa82fc858d89977af1637f0
+row current-goose-modset ok op current id goose.modset/86316012b0aeee5e6c0d7d6b1f75f507
+row current-goose-deadlock ok op current id goose.deadlock/c53bb2d693f7ba17804a8797f5c24c6c
+row current-goose-deadlock-map ok op current id goose.deadlock.map/99dd9a52374270218035fb838bfac4bb
+row current-goose-source2 ok op current id goose.source2/73287f931bdb30e14072af08866412fb
+row current-goose-clouds ok op current id goose.clouds/6a1cceb7a1eb761a41034a8e623ee0b4
+row current-goose-materials ok op current id goose.materials/cf262a9a665b0d79d32e175ee2d9268c
+row contract-dl-enclave-pkg ok op contract hex 66616d696c7909646c2d656e636c6176652e706b670a6c65676163792d66616d696c7909646c2d656e636c6176652e706b670a6c65676163792d736368656d6109310a72656164657209646c2d656e636c6176652e706b672e7265616465722e76310a
+row contract-goose-mod ok op contract hex 66616d696c7909676f6f73652e6d6f640a6c65676163792d66616d696c7909676f6f73652e6d6f640a6c65676163792d736368656d6109310a72656164657209676f6f73652e6d6f642e7265616465722e76310a
+row contract-goose-vanilla ok op contract hex 66616d696c7909676f6f73652e76616e696c6c610a6c65676163792d66616d696c7909676f6f73652e76616e696c6c610a6c65676163792d736368656d6109320a72656164657209676f6f73652e76616e696c6c612e7265616465722e76310a
+row edge-empty-declared refused op upgrade error format-hash-mismatch: ; this family is goose.mod/0aae19884ea41415867d1385deea60e3
+row edge-no-slash refused op upgrade error format-hash-mismatch: goose.mod; this family is goose.mod/0aae19884ea41415867d1385deea60e3
+row edge-foreign-family refused op upgrade error format-hash-mismatch: goose.mod/0aae19884ea41415867d1385deea60e3; this family is goose.java/3541a98228cfcdb8f1ba8e9b9b6ada4c
+row edge-32-digit-legacy-shaped refused op upgrade error format-hash-mismatch: dl-enclave.pkg/00000000000000000000000000000000; this family is dl-enclave.pkg/7eda1d82c5a03cc74883059912e73f71
+row edge-uppercase-hash refused op upgrade error format-hash-mismatch: goose.mod/0AAE19884EA41415867D1385DEA60E3; this family is goose.mod/0aae19884ea41415867d1385deea60e3
+row edge-short-suffix refused op upgrade error format-hash-mismatch: goose.mod/0aae; this family is goose.mod/0aae19884ea41415867d1385deea60e3
+row edge-is-legacy-32-digit ok op is_legacy bool false
+row edge-is-legacy-31-digit ok op is_legacy bool true
+row edge-same-family-no-slash ok op same_family bool false
+row edge-same-family-foreign ok op same_family bool false
+row edge-derive-empty ok op derive id goose.mod/e3b0c44298fc1c149afbf4c8996fb924
+row edge-large-preimage ok op derive id goose.mod/c93eee2d0db02f10acc7460d9576e122

@@ -1,0 +1,10 @@
+{
+  "bytes": 1172,
+  "content": "// Test participant: one ordinary player session, one chat line, then a short listen.\n//\n// This is not an agent and carries no mind. It exists so the resident's hearing is exercised through\n// the server's real player-chat path rather than an operator broadcast.\nimport mineflayer from \"mineflayer\";\n\nconst args = process.argv.slice(2);\nconst line = args.join(\" \");\nconst bot = mineflayer.createBot({\n\thost: process.env.MC_HOST ?? \"127.0.0.1\",\n\tport: Number(process.env.MC_PORT ?? 25565),\n\tusername: process.env.MC_USER ?? \"Visitor\",\n\tauth: \"offline\",\n\tversion: \"1.20.1\",\n});\n\nbot.once(\"spawn\", () => {\n\tconsole.log(`[say] ${bot.username} joined at ${bot.entity.position}`);\n\tif (!line) {\n\t\tconsole.log(\"[say] no line given\");\n\t\tbot.quit(\"nothing to say\");\n\t\treturn;\n\t}\n\tsetTimeout(() => {\n\t\tbot.chat(line);\n\t\tconsole.log(`[say] <${bot.username}> ${line}`);\n\t\tsetTimeout(() => bot.quit(\"said\"), 12000);\n\t}, 1500);\n});\n\nbot.on(\"chat\", (username, message) => {\n\tconsole.log(`[say] chat <${username}> ${message}`);\n});\nbot.on(\"error\", (error) => console.error(`[say] error ${error.message}`));\nbot.on(\"end\", () => process.exit(0));\nsetTimeout(() => process.exit(0), 30000);\n",
+  "digest": "blake3:34183010126a593145cf49d800ad377b97bc3a479b2e17dd0396259edbf23e0b",
+  "held": true,
+  "lines": 36,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\src\\say.mjs",
+  "refusal": null,
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

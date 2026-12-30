@@ -1,0 +1,439 @@
+{
+  "ticket": "T-HESPER-0060",
+  "generated_utc": "2026-12-26T12:29:14.192Z",
+  "ports": {
+    "axis": {
+      "ticket": {
+        "id": "T-HESPER-0042",
+        "digest": "blake3:4fe98ce8de7168622007d1b975de37284f2cdb953183ac1b88b773acd976c633",
+        "bytes": 25833,
+        "read_time_utc": "2026-12-26T12:19:58.169Z",
+        "accepted_digest_in_record": "blake3:4fe98ce8de7168622007d1b975de37284f2cdb953183ac1b88b773acd976c633",
+        "accepted_bytes": 25833
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/axis.mjs",
+        "accepted_digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250",
+        "current_digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250",
+        "bytes": 16357,
+        "read_time_utc": "2026-12-26T12:19:58.826Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:23d1eab236360f244aff774999df5dab956071d8805749383808f3f1ff3e5201",
+        "current_digest": "blake3:23d1eab236360f244aff774999df5dab956071d8805749383808f3f1ff3e5201",
+        "bytes": 142123,
+        "read_time_utc": "2026-12-26T12:23:05.535Z",
+        "row_count_accepted": 186
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-axis-gate.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:cb52899322eed379dc31516c87029bcb0fb289041b826594f752cf2a51cd54dc",
+        "bytes": 260608,
+        "read_time_utc": "2026-12-26T12:25:17.610Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:18.259Z",
+        "accepted_rows": 186,
+        "compare": {
+          "rows": 186,
+          "exact": 186,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "verbs": {
+      "ticket": {
+        "id": "T-HESPER-0046",
+        "digest": "blake3:aa0274e50663bb22e29c6dd591d73c2e79cb031e3bb5e02bc01fe1f543f98b51",
+        "bytes": 25827,
+        "read_time_utc": "2026-12-26T12:19:58.380Z",
+        "accepted_digest_in_record": "blake3:aa0274e50663bb22e29c6dd591d73c2e79cb031e3bb5e02bc01fe1f543f98b51",
+        "accepted_bytes": 25827
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/verbs.mjs",
+        "accepted_digest": "blake3:0b6bbce358f302194e35921818e429e775328e84e29ed004881445af77e5c5e4",
+        "current_digest": "blake3:0b6bbce358f302194e35921818e429e775328e84e29ed004881445af77e5c5e4",
+        "bytes": 3915,
+        "read_time_utc": "2026-12-26T12:19:59.263Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:5ae65ad8c2de0584fb0156e7be6ef21c808d6ebd73eeeb5b07395eb7de04b9b6",
+        "current_digest": "blake3:5ae65ad8c2de0584fb0156e7be6ef21c808d6ebd73eeeb5b07395eb7de04b9b6",
+        "bytes": 2787,
+        "read_time_utc": "2026-12-26T12:23:05.754Z",
+        "row_count_accepted": 95
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-verbs.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:05f0b0888c1772e2ced3f228fa1b3494edbdc0b6952f8a81fb942e37156fccd6",
+        "bytes": 199680,
+        "read_time_utc": "2026-12-26T12:25:18.195Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:28.697Z",
+        "accepted_rows": 95,
+        "compare": {
+          "rows": 95,
+          "exact": 95,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "pathfinder": {
+      "ticket": {
+        "id": "T-HESPER-0047",
+        "digest": "blake3:730805fcda1561bd288f72de14054573cd65a8f833b13c1633fa847be949996e",
+        "bytes": 25156,
+        "read_time_utc": "2026-12-26T12:19:58.438Z",
+        "accepted_digest_in_record": "blake3:730805fcda1561bd288f72de14054573cd65a8f833b13c1633fa847be949996e",
+        "accepted_bytes": 25156
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/pathfinder.mjs",
+        "accepted_digest": "blake3:0c8257a50b4bfa09da2579a638613c5f6ff10d638295b0728ea213e17febbca2",
+        "current_digest": "blake3:0c8257a50b4bfa09da2579a638613c5f6ff10d638295b0728ea213e17febbca2",
+        "bytes": 267,
+        "read_time_utc": "2026-12-26T12:19:59.044Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:2926a790417cd6b156f9d7f26d2331ecba512786d1337c6f69e43a8b0fa1efa6",
+        "current_digest": "blake3:2926a790417cd6b156f9d7f26d2331ecba512786d1337c6f69e43a8b0fa1efa6",
+        "bytes": 1000,
+        "read_time_utc": "2026-12-26T12:23:05.919Z",
+        "row_count_accepted": 41
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-pathfinder.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:b456588bf010824974e2e55945c9ebecb33d2b0dc5995ea1f35d8ad513730d2c",
+        "bytes": 168960,
+        "read_time_utc": "2026-12-26T12:25:17.875Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:28.854Z",
+        "accepted_rows": 41,
+        "compare": {
+          "rows": 41,
+          "exact": 41,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "recipes": {
+      "ticket": {
+        "id": "T-HESPER-0048",
+        "digest": "blake3:c10b6c3d72715f9c1f0e9ddbf019f772a026f558755a2914cfdbf7950970e15e",
+        "bytes": 32063,
+        "read_time_utc": "2026-12-26T12:19:58.492Z",
+        "accepted_digest_in_record": "blake3:c10b6c3d72715f9c1f0e9ddbf019f772a026f558755a2914cfdbf7950970e15e",
+        "accepted_bytes": 32063
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/recipes.mjs",
+        "accepted_digest": "blake3:13c4d8429dd6d538a342cf84f318db0ef77d0061de7d20e008d64f3a35850653",
+        "current_digest": "blake3:13c4d8429dd6d538a342cf84f318db0ef77d0061de7d20e008d64f3a35850653",
+        "bytes": 3340,
+        "read_time_utc": "2026-12-26T12:19:59.152Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:4760ab0f92ba258786e3d7e4d3f545527a05ca1cb68577f594c9f92825496749",
+        "current_digest": "blake3:4760ab0f92ba258786e3d7e4d3f545527a05ca1cb68577f594c9f92825496749",
+        "bytes": 1831,
+        "read_time_utc": "2026-12-26T12:23:06.068Z",
+        "row_count_accepted": 68
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-recipes.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:60278074328af840c9e1a0468f6d477e55b457a7311af920b04b7c63c7709c13",
+        "bytes": 186368,
+        "read_time_utc": "2026-12-26T12:25:18.012Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:29.018Z",
+        "accepted_rows": 68,
+        "compare": {
+          "rows": 68,
+          "exact": 68,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "corpus": {
+      "ticket": {
+        "id": "T-HESPER-0049",
+        "digest": "blake3:99c171a05e47e349e0c5891b4a40a3750e91dd0397dc26d2dfd20c7485ee7d9b",
+        "bytes": 32864,
+        "read_time_utc": "2026-12-26T12:19:58.545Z",
+        "accepted_digest_in_record": "blake3:99c171a05e47e349e0c5891b4a40a3750e91dd0397dc26d2dfd20c7485ee7d9b",
+        "accepted_bytes": 32864
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/corpus.mjs",
+        "accepted_digest": "blake3:b4e87a1c124ff24bc396522f31593230f6cf51f3f3a26feef7245f46bc330e47",
+        "current_digest": "blake3:b4e87a1c124ff24bc396522f31593230f6cf51f3f3a26feef7245f46bc330e47",
+        "bytes": 4273,
+        "read_time_utc": "2026-12-26T12:19:58.881Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:cb936340eb970a9d5693502c871db95bc4a8ebea114afa1b11d263eb0fe56256",
+        "current_digest": "blake3:cb936340eb970a9d5693502c871db95bc4a8ebea114afa1b11d263eb0fe56256",
+        "bytes": 4556,
+        "read_time_utc": "2026-12-26T12:23:06.282Z",
+        "row_count_accepted": 133
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-corpus.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:3d72d222a915d415895ec63cc3d7b0bf77210c9d264c34a7dca32a7d7ecb6d96",
+        "bytes": 243200,
+        "read_time_utc": "2026-12-26T12:25:17.664Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:37.844Z",
+        "accepted_rows": 133,
+        "compare": {
+          "rows": 133,
+          "exact": 133,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "perception": {
+      "ticket": {
+        "id": "T-HESPER-0050",
+        "digest": "blake3:eb141e7e249a2ee160e9a7a139f32177df9be95950b004a82529c57a239152dd",
+        "bytes": 52506,
+        "read_time_utc": "2026-12-26T12:19:58.602Z",
+        "accepted_digest_in_record": "blake3:eb141e7e249a2ee160e9a7a139f32177df9be95950b004a82529c57a239152dd",
+        "accepted_bytes": 52506
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/perception.mjs",
+        "accepted_digest": "blake3:e5c73ccc8a2958a98ccff55533b30fb7f228ae4e8852d25e9819fe1a382d0d18",
+        "current_digest": "blake3:e5c73ccc8a2958a98ccff55533b30fb7f228ae4e8852d25e9819fe1a382d0d18",
+        "bytes": 4360,
+        "read_time_utc": "2026-12-26T12:19:59.098Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:28d2dbcc8715164afe5ddc284e838fce541365355f24b17d9ad79cba6a102fa8",
+        "current_digest": "blake3:28d2dbcc8715164afe5ddc284e838fce541365355f24b17d9ad79cba6a102fa8",
+        "bytes": 9219,
+        "read_time_utc": "2026-12-26T12:23:06.452Z",
+        "row_count_accepted": 20
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-perception.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:f5796a46ff12d9a855f47411fbecf3050f6df897aee6a2eee401468e9e95f440",
+        "bytes": 257024,
+        "read_time_utc": "2026-12-26T12:25:17.926Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:37.987Z",
+        "accepted_rows": 20,
+        "compare": {
+          "rows": 20,
+          "exact": 20,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "store": {
+      "ticket": {
+        "id": "T-HESPER-0051",
+        "digest": "blake3:9e11b5d660f1d97fa1dd296b28769acf18ffc8c4f110596426e36b678ae5938a",
+        "bytes": 42922,
+        "read_time_utc": "2026-12-26T12:19:58.658Z",
+        "accepted_digest_in_record": "blake3:9e11b5d660f1d97fa1dd296b28769acf18ffc8c4f110596426e36b678ae5938a",
+        "accepted_bytes": 42922
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/store.mjs",
+        "accepted_digest": "blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3d68f2ad2b897db7ee0",
+        "current_digest": "blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3d68f2ad2b897db7ee0",
+        "bytes": 4560,
+        "read_time_utc": "2026-12-26T12:19:59.207Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:07f9cc18afa5da5393d284ce5a534c61fe5b9534ad72890b6681de92c55e6321",
+        "current_digest": "blake3:07f9cc18afa5da5393d284ce5a534c61fe5b9534ad72890b6681de92c55e6321",
+        "bytes": 2966,
+        "read_time_utc": "2026-12-26T12:23:06.566Z",
+        "row_count_accepted": 21
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-store.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:320efb7a8ecd2f555c9245e962f910d68e147f79ae779a511a60f7d7c351d668",
+        "bytes": 411648,
+        "read_time_utc": "2026-12-26T12:25:18.066Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:39.852Z",
+        "accepted_rows": 21,
+        "compare": {
+          "rows": 21,
+          "exact": 19,
+          "tolerance_matched": 2,
+          "diffs": [],
+          "tolerance": "B refusal rows: text after \" is unreadable:\" differs by engine; prefix including file path compared byte for byte"
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    },
+    "observation": {
+      "ticket": {
+        "id": "T-HESPER-0052",
+        "digest": "blake3:e567a0e29fe50b889e1d9cb9dcdbe9b029784a15ff8bfd4ab572c97e81aa9770",
+        "bytes": 17596,
+        "read_time_utc": "2026-12-26T12:19:58.714Z",
+        "accepted_digest_in_record": "blake3:e567a0e29fe50b889e1d9cb9dcdbe9b029784a15ff8bfd4ab572c97e81aa9770",
+        "accepted_bytes": 17596
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/observation.mjs",
+        "accepted_digest": "blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a25ac847244cb5b3168ed44cb",
+        "current_digest": "blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a25ac847244cb5b3168ed44cb",
+        "bytes": 5041,
+        "read_time_utc": "2026-12-26T12:19:58.991Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:7b8d9c3a3ffe44dd2374f85cde31e1f73d888bed895e86104a9e6c658a701e26",
+        "current_digest": "blake3:7b8d9c3a3ffe44dd2374f85cde31e1f73d888bed895e86104a9e6c658a701e26",
+        "bytes": 27678,
+        "read_time_utc": "2026-12-26T12:23:06.792Z",
+        "row_count_accepted": 16
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-observation.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:cec58edc7f8cdf208483e3afa4cb43a38bfda8d4ea7df2fd77a23911148fd980",
+        "bytes": 430592,
+        "read_time_utc": "2026-12-26T12:25:17.768Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:41.681Z",
+        "accepted_rows": 16,
+        "compare": {
+          "rows": 16,
+          "exact": 16,
+          "diffs": []
+        }
+      },
+      "classification": "still matching"
+    },
+    "frame": {
+      "ticket": {
+        "id": "T-HESPER-0055",
+        "digest": "blake3:fde3c07e8e174a48a771cbfd22109213465be67bc2cf6211da1daa608133284e",
+        "bytes": 15021,
+        "read_time_utc": "2026-12-26T12:19:58.768Z",
+        "accepted_digest_in_record": "blake3:fde3c07e8e174a48a771cbfd22109213465be67bc2cf6211da1daa608133284e",
+        "accepted_bytes": 15021
+      },
+      "source": {
+        "path": "ala_civ_bots_prototype/tools/residents/src/frame.mjs",
+        "accepted_digest": "blake3:1bd307cb2dac375e6ab09960e7d69cc59df8de063774981cde43a64a49d84be7",
+        "current_digest": "blake3:1bd307cb2dac375e6ab09960e7d69cc59df8de063774981cde43a64a49d84be7",
+        "bytes": 6250,
+        "read_time_utc": "2026-12-26T12:19:58.936Z",
+        "moved": false
+      },
+      "case_set": {
+        "accepted_digest": "blake3:499e9dfbac3c8564ac2cc57e73c853dabc1532f46f52dc63052d62f2213194e2",
+        "current_digest": "blake3:499e9dfbac3c8564ac2cc57e73c853dabc1532f46f52dc63052d62f2213194e2",
+        "bytes": 12878,
+        "read_time_utc": "2026-12-26T12:23:07.008Z",
+        "row_count_accepted": 70
+      },
+      "binary": {
+        "path": "lives/hesper/build/hesper-frame.exe",
+        "door_read_held": false,
+        "door_read_refusal": "read-binary-refused",
+        "digest": "blake3:cb5ee32f6bb5d83cab0340d99343362e15e0196c2a36af85fbbf0c3b05a22605",
+        "bytes": 312832,
+        "read_time_utc": "2026-12-26T12:25:17.715Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "run_time_utc": "2026-12-26T12:25:52.420Z",
+        "accepted_rows": 70,
+        "compare": {
+          "rows": 70,
+          "exact": 70,
+          "diffs": []
+        },
+        "full_equal": true
+      },
+      "classification": "still matching"
+    }
+  }
+}

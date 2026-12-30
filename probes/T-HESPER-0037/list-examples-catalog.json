@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:51066cbdeb0a9af4054b0b875c27620d98e8e5ec51669348a84a8758fdb0ce4f",
+  "entries": [
+    {
+      "bytes": 226,
+      "dir": false,
+      "name": "catalog.json"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\examples\\catalog",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

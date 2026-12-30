@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-29T11:30:21.486Z",
+  "ticket": "T-BUFFY-0051",
+  "candidate_door_sha256": "6d48f27b60cbf868bfca035ddb07b4f2395f6ec888ecf75e9253334a20437517",
+  "candidate_route_sha256": "0afb91567f87fd0908b5a808071314ebb63eade8ebe0e2b740f0d18f7f7f641a",
+  "candidate_client_sha256": "bf097fc2b8657485dc5ad05897a6faec3938f0de841264c9c9a3c97b289023aa",
+  "probe_key_fingerprint": "SHA256:auN7RZmc9mXTyFsW3ucSw9gRNX28EHXtS8yY8o4hezY",
+  "probe_marker": {
+    "door_digest": "blake3:a922d19705f1e51753e81bc36bbdb675d536180aaa9de809522aa490f71e42e2",
+    "emitted_at": "2026-12-29T11:30:21Z",
+    "parent_commit": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+    "schema": "popit.door-drift/1",
+    "signatures": [
+      "4c5864bd4f792da39d74c5f14f7988646730cc1662daaa1903171dc227aa226ec589a3cdc63e4c772b4d985e8551e708d1af6758a08367ad7a9b6f769d3da002",
+      "bdb4de1edd7ba5eeb4bfaaeff6e971a63129721f29807c9122c9733d0f36689593c9d087744d2089252b209a0075cc47b811f696cb9a0c276547f45ce05f2b08"
+    ],
+    "signed_claim_digest": "fc37c9758800edc144f0ed0b1a3290be70d907e8234199e558c8d13de569d5d0",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:1a69a2563559a004a79629e9529c3de670d7eb9a6e923f58d42379ea0aff1449"
+  },
+  "cases": {
+    "good_write": {
+      "held": true,
+      "path": "private/commons/probe-account.json",
+      "sha256": "5f27643b8573917d390bb1d05d6be977c50dc8112ddbca4214cb14b065a5aad4",
+      "bytes": 40,
+      "untracked": true,
+      "permissions": {
+        "acl": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/good-write\\private/commons/probe-account.json DESKTOP-1PSLSA3\\ala:(F)",
+        "mode": "windows-acl",
+        "owner": "desktop-1pslsa3\\ala",
+        "owner_only": true
+      },
+      "acl": {
+        "owner_only": true,
+        "owner": "ala",
+        "aces": [
+          "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/good-write/private/commons/probe-account.json DESKTOP-1PSLSA3\\ala:(F)"
+        ],
+        "raw": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/good-write/private/commons/probe-account.json DESKTOP-1PSLSA3\\ala:(F)\n\nSuccessfully processed 1 files; Failed processing 0 files"
+      },
+      "rows": 1,
+      "row_actor": "Buffy",
+      "row_id": "r-accountfile-18f5b6140504dda4",
+      "row_state": "pending",
+      "flush_refusal": "outbox-address-absent",
+      "nonce_files": 1
+    },
+    "bad_path": {
+      "results": [
+        {
+          "path": "private/other/probe.json",
+          "refusal": "account-file-path-refused",
+          "held": false,
+          "target_exists": false
+        },
+        {
+          "path": "/private/commons/probe.json",
+          "refusal": "account-file-path-refused",
+          "held": false,
+          "target_exists": false
+        },
+        {
+          "path": "private/commons/../escape.json",
+          "refusal": "account-file-path-refused",
+          "held": false,
+          "target_exists": false
+        }
+      ],
+      "rows": 3
+    },
+    "tracked_path": {
+      "path": "private/commons/tracked.json",
+      "refusal": "account-file-tracked-refused",
+      "held": false,
+      "tracked": true,
+      "bytes_unchanged": true,
+      "rows": 1
+    },
+    "bad_signature": {
+      "path": "private/commons/probe-bad-signature.json",
+      "refusal": "account-file-signature-invalid",
+      "held": false,
+      "file_written": false,
+      "rows": 0
+    },
+    "reused_nonce": {
+      "path": "private/commons/probe-reuse.json",
+      "first_held": true,
+      "second_refusal": "account-file-nonce-used",
+      "second_held": false,
+      "rows": 1,
+      "nonce": "c1fde89f214b109307c7c0496623b6ea"
+    },
+    "route_client": {
+      "base": "http://127.0.0.1:52579",
+      "health_account_file_routes": [
+        "account-file"
+      ],
+      "health_account_file_policy": "signed request over exact text, one-use nonce, 300 second window, one untracked owner-only file under private/commons ending in .json with matching sha256",
+      "client_exit": 0,
+      "client_stderr_lines": [
+        "buffy-account-file: address http://127.0.0.1:52579",
+        "buffy-account-file: key fingerprint SHA256:auN7RZmc9mXTyFsW3ucSw9gRNX28EHXtS8yY8o4hezY",
+        "buffy-account-file: self-test status=200 refusal=account-file-op-refused",
+        "buffy-account-file: sending path private/commons/buffy.json bytes 70 sha256 31614e9e66a44f40b7ae6b3b731afdad71073e9fc044b6027fcc35540bbc9f69"
+      ],
+      "answered_path": "private/commons/buffy.json",
+      "answered_sha256": "31614e9e66a44f40b7ae6b3b731afdad71073e9fc044b6027fcc35540bbc9f69",
+      "answered_bytes": 70,
+      "untracked": true,
+      "permissions": {
+        "acl": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/route-client\\private/commons/buffy.json DESKTOP-1PSLSA3\\ala:(F)",
+        "mode": "windows-acl",
+        "owner": "desktop-1pslsa3\\ala",
+        "owner_only": true
+      },
+      "acl": {
+        "owner_only": true,
+        "owner": "ala",
+        "aces": [
+          "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/route-client/private/commons/buffy.json DESKTOP-1PSLSA3\\ala:(F)"
+        ],
+        "raw": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/account-file-proof/route-client/private/commons/buffy.json DESKTOP-1PSLSA3\\ala:(F)\n\nSuccessfully processed 1 files; Failed processing 0 files"
+      },
+      "rows": 1,
+      "row_actor": "Buffy",
+      "content_not_printed": true,
+      "source_file": "route/buffy-inbox/buffy.json",
+      "target_file": "private/commons/buffy.json"
+    }
+  },
+  "held": true
+}

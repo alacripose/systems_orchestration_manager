@@ -1,0 +1,165 @@
+{
+  "at": "2026-12-29T11:14:02.283Z",
+  "actions": [
+    {
+      "at": "2026-12-29T11:14:02.710Z",
+      "action": "candidate marker emitted and checked",
+      "parent": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+      "door_digest": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a"
+    },
+    {
+      "at": "2026-12-29T11:14:02.939Z",
+      "action": "created new backup .old-cc1e5122 with replaced live door and marker",
+      "sha256": "9f8bff3d692b63c10715ebf53d8f753889881f76f0d0073978777087b641d56b",
+      "marker_parent": "cc1e51228890f1fc0f6ed0e46aca19b5dc6ca7a2"
+    },
+    {
+      "at": "2026-12-29T11:14:03.205Z",
+      "action": "copied candidate and final marker to live paths",
+      "live_sha256": "87aa673dcc130e0b85ce0e82f4bcacbc1e83b6fd2a2e0cd9751162d09901c01a"
+    }
+  ],
+  "checks": {
+    "candidate": {
+      "marker_parent": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+      "door_digest": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a",
+      "source_digest": "blake3:77589f05b76ced9b20a51ff4759d9214ae4b14f9717a16a06b921d0cbf183f9b",
+      "marker_check": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a",
+        "emitted_at": "2026-12-29T11:14:02Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:77589f05b76ced9b20a51ff4759d9214ae4b14f9717a16a06b921d0cbf183f9b",
+        "total_bytes": 69,
+        "truncated": false
+      },
+      "version_status": 0
+    }
+  },
+  "branch_head": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+  "main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "origin_main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "before": {
+    "live_exe_sha256": "9f8bff3d692b63c10715ebf53d8f753889881f76f0d0073978777087b641d56b",
+    "live_marker_parent": "cc1e51228890f1fc0f6ed0e46aca19b5dc6ca7a2",
+    "live_marker_door_digest": "blake3:9917fac78d094933ee2e20689aa311e10ed28ac0ab0ac930af8599047a7db5ee",
+    "live_marker_sha256": "7bd919c9d796d62fa14455adf15fe36a1fbce85aa90a70dc708e1c975149a9d6",
+    "older_backups": {
+      ".old": {
+        "exe": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+        "marker": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+        "marker_exists": true
+      },
+      ".old-865b362c": {
+        "exe": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+        "marker": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+        "marker_exists": true
+      },
+      ".old-517340b9": {
+        "exe": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+        "marker": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+        "marker_exists": true
+      },
+      ".old-22b094c2": {
+        "exe": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+        "marker": null,
+        "marker_exists": false
+      },
+      ".old-771939a4": {
+        "exe": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+        "marker": "24c5804d639d12a528fe7df8e537086defa149699a2699ba412cba7b83e18d88",
+        "marker_exists": true
+      },
+      ".old-be29ae6b": {
+        "exe": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae",
+        "marker": "f5071a496d6b3a68ed284e12d11be37c131b4920553bc297fdf2f5ebe2aef168",
+        "marker_exists": true
+      }
+    },
+    "live_queue": {
+      "sha256": "a4cc2d7f1296037908416e01358d16b6112bc8d8c80be735a806a4f4e4c30f75",
+      "sent_sha256": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+      "count": 180,
+      "sent_count": 21
+    }
+  },
+  "after": {
+    "at": "2026-12-29T11:14:05.695Z",
+    "live_exe_sha256": "87aa673dcc130e0b85ce0e82f4bcacbc1e83b6fd2a2e0cd9751162d09901c01a",
+    "live_marker_parent": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+    "live_marker_door_digest": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a",
+    "live_marker_source_digest": "blake3:77589f05b76ced9b20a51ff4759d9214ae4b14f9717a16a06b921d0cbf183f9b",
+    "live_drift_check": {
+      "detail": "the parent commit, the door bytes and the source all match the marker",
+      "door_digest": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a",
+      "emitted_at": "2026-12-29T11:14:02Z",
+      "held": true,
+      "hint": "answer returned whole; no next page.",
+      "parent_commit": "751afab5405f2401ed6ac8d068a572ea4bf6b775",
+      "refusal": null,
+      "returned_bytes": 69,
+      "schema": "popit.door-drift/1",
+      "signers": 2,
+      "source_digest": "blake3:77589f05b76ced9b20a51ff4759d9214ae4b14f9717a16a06b921d0cbf183f9b",
+      "total_bytes": 69,
+      "truncated": false
+    },
+    "live_hash": "blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a",
+    "live_version_status": 0,
+    "live_version_raw": "{\n  \"door_digest\": \"blake3:a3e7260a3fa8068c09c1d6f593fe96b57ec7bbc7693ebb5a734c440caae1a19a\",\n  \"held\": true,\n  \"name\": \"devkit-example\",\n  \"parent_commit\": \"751afab5405f2401ed6ac8d068a572ea4bf6b775\",\n  \"refusal\": null,\n  \"route\": \"version\",\n  \"source_digest\": \"blake3:77589f05b76ced9b20a51ff4759d9214ae4b14f9717a16a06b921d0cbf183f9b\",\n  \"version\": \"0.1.0\"\n}",
+    "live_outbox_status": {
+      "waiting": 180,
+      "sent": 21,
+      "warnings": [
+        "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json",
+        "account missing for Buffy: F:/Documents/systems_orchestration_manager\\private/commons\\buffy.json"
+      ]
+    },
+    "backups": {
+      "old_cc1e_exe_sha256": "9f8bff3d692b63c10715ebf53d8f753889881f76f0d0073978777087b641d56b",
+      "old_cc1e_marker_sha256": "7bd919c9d796d62fa14455adf15fe36a1fbce85aa90a70dc708e1c975149a9d6",
+      "old_cc1e_marker_parent": "cc1e51228890f1fc0f6ed0e46aca19b5dc6ca7a2",
+      "older_backups_unchanged": {
+        ".old": {
+          "exe": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+          "marker": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+          "marker_exists": true
+        },
+        ".old-865b362c": {
+          "exe": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+          "marker": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+          "marker_exists": true
+        },
+        ".old-517340b9": {
+          "exe": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+          "marker": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+          "marker_exists": true
+        },
+        ".old-22b094c2": {
+          "exe": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+          "marker": null,
+          "marker_exists": false
+        },
+        ".old-771939a4": {
+          "exe": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+          "marker": "24c5804d639d12a528fe7df8e537086defa149699a2699ba412cba7b83e18d88",
+          "marker_exists": true
+        },
+        ".old-be29ae6b": {
+          "exe": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae",
+          "marker": "f5071a496d6b3a68ed284e12d11be37c131b4920553bc297fdf2f5ebe2aef168",
+          "marker_exists": true
+        }
+      }
+    },
+    "live_queue_unchanged": true,
+    "main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+    "origin_main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c"
+  }
+}
