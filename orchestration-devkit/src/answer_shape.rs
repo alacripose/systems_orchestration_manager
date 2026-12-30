@@ -41,6 +41,7 @@ pub const ANSWER_ROUTE_PROBES: &[RouteProbe] = &[
     RouteProbe { verb: "prove-write", args: &["prove-write", "--path", "lives/ruan/build/t31-shape-probe.txt", "--ticket", "@TICKET@", "--key-a", "keys/release-a.key", "--key-b", "keys/release-b.key", "--window", "no-such-shape-window.json"] },
     RouteProbe { verb: "write", args: &["write", "--path", "lives/ruan/build/t31-shape-probe.txt", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "read", args: &["read", "--path", "AGENTS.md", "--ticket", "@TICKET@"] },
+    RouteProbe { verb: "chat-read", args: &["chat-read", "--chat", "00000000-0000-0000-0000-000000000000", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "list", args: &["list", "--path", "orchestration-devkit", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "search", args: &["search", "--path", "orchestration-devkit/src", "--query", "ZZZ_SHAPE_PROBE_NONE", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "script", args: &["script", "--file", "no-such-shape-probe", "--ticket", "@TICKET@"] },

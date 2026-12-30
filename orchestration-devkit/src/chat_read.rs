@@ -13,6 +13,11 @@
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
+/// Turns returned when `--limit` is not given.
+pub const DEFAULT_LIMIT: usize = 20;
+/// Most characters one turn's `text` may carry; the true length stays beside it.
+pub const TURN_TEXT_CAP: usize = 200_000;
+
 fn store_root() -> PathBuf {
     if let Ok(path) = std::env::var("DEVKIT_FREEBUFF_STORE") {
         if !path.trim().is_empty() {
@@ -59,15 +64,15 @@ fn iso_from_ms(ms: i64) -> String {
     format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z")
 }
 
-/// The text of one turn from `parts_json`. Text and reasoning parts are included; a tool part is
-/// marked by its tool name. Unknown part kinds are skipped.
+/// The text of one turn from `parts_json`. Text parts are included and each tool part is marked
+/// by its tool name; reasoning parts are left out. Unknown part kinds are skipped.
 pub fn parts_text(parts_json: &str) -> String {
     let parsed: Value = serde_json::from_str(parts_json).unwrap_or(Value::Null);
     let mut out: Vec<String> = Vec::new();
     if let Value::Array(parts) = parsed {
         for part in parts {
             match part.get("kind").and_then(Value::as_str).unwrap_or("") {
-                "text" | "reasoning" => {
+                "text" => {
                     if let Some(text) = part.get("text").and_then(Value::as_str) {
                         out.push(text.to_string());
                     }
@@ -84,6 +89,17 @@ pub fn parts_text(parts_json: &str) -> String {
     out.join("\n")
 }
 
+/// Cap one turn's text at `cap` characters. Returns the text to send, the true character length of
+/// the whole turn, and whether the cap cut it.
+pub fn clip_text(text: &str, cap: usize) -> (String, usize, bool) {
+    let true_chars = text.chars().count();
+    if true_chars <= cap {
+        (text.to_string(), true_chars, false)
+    } else {
+        (text.chars().take(cap).collect(), true_chars, true)
+    }
+}
+
 /// Queue one commons row for this read and try a same-run flush. The row is queued under the
 /// acting civilian exactly as every other door act does.
 pub fn note_read(root: &Path, ticket: &str, chat: &str, answer: &Value) -> Value {
@@ -95,7 +111,7 @@ pub fn note_read(root: &Path, ticket: &str, chat: &str, answer: &Value) -> Value
     let turns = answer.get("turn_count").and_then(Value::as_u64).unwrap_or(0);
     let time = crate::utc_now_iso();
     let act = format!("chat-read result {result} refusal {refusal} ticket {ticket} chat {chat} turns {turns} at {time}");
-    let row_id = crate::outbox::new_row_id("chatread");
+    let row_id = crate::outbox::new_row_id("chat-read");
     let queued = crate::outbox::enqueue(root, &actor, &act, &row_id, &state_override);
     let row = queued.get("row").cloned().unwrap_or(Value::Null);
     let queued_ok = queued.get("held").and_then(Value::as_bool) == Some(true);
@@ -343,8 +359,9 @@ fn store_files(root: &Path) -> Vec<PathBuf> {
     files
 }
 
-/// Read one chat id from the desktop store. Read-only on every database.
-pub fn read(raw_chat: &str, ticket: &str) -> Value {
+/// Read one chat id from the desktop store. Read-only on every database. Returns `limit` turns
+/// starting at `offset`; each turn's text is capped at `TURN_TEXT_CAP` characters.
+pub fn read(raw_chat: &str, ticket: &str, limit: usize, offset: usize) -> Value {
     let chat = match clean_chat_id(raw_chat) {
         Ok(id) => id,
         Err(refusal) => {
@@ -393,26 +410,36 @@ pub fn read(raw_chat: &str, ticket: &str) -> Value {
                 "execution_target": thread.execution_target,
                 "store": path.display().to_string(),
                 "turn_count": 0,
+                "returned_count": 0,
+                "offset": offset,
+                "limit": limit,
                 "turns": [],
                 "text": "",
                 "detail": "the desktop store holds the thread row and no turn rows; cloud-executed threads keep their turns on the cloud account, not in this local store",
                 "ticket": ticket,
             });
         }
+        let total_turns = rows.len();
         let mut turns: Vec<Value> = Vec::new();
         let mut transcript: Vec<String> = Vec::new();
-        for row in &rows {
-            let text = parts_text(&row.parts);
+        let mut any_truncated = false;
+        for row in rows.iter().skip(offset).take(limit) {
+            let full = parts_text(&row.parts);
+            let (text, true_chars, clipped) = clip_text(&full, TURN_TEXT_CAP);
+            any_truncated |= clipped;
             transcript.push(format!("[{} {}] {}", row.seq, row.role, text));
             turns.push(json!({
                 "seq": row.seq,
                 "role": row.role,
                 "origin": row.origin,
                 "at": iso_from_ms(row.ts),
-                "chars": text.chars().count(),
+                "chars": true_chars,
+                "returned_chars": text.chars().count(),
+                "truncated": clipped,
                 "text": text,
             }));
         }
+        let returned_count = turns.len();
         return json!({
             "held": true,
             "refusal": Value::Null,
@@ -423,7 +450,12 @@ pub fn read(raw_chat: &str, ticket: &str) -> Value {
             "status": thread.status,
             "execution_target": thread.execution_target,
             "store": path.display().to_string(),
-            "turn_count": turns.len(),
+            "turn_count": total_turns,
+            "returned_count": returned_count,
+            "offset": offset,
+            "limit": limit,
+            "turn_text_cap": TURN_TEXT_CAP,
+            "turns_truncated": any_truncated,
             "turns": turns,
             "text": transcript.join("\n"),
             "ticket": ticket,
@@ -456,15 +488,26 @@ mod tests {
     }
 
     #[test]
-    fn parts_text_reads_text_reasoning_and_tool_names() {
+    fn parts_text_reads_text_and_tool_names_without_reasoning() {
         let parts = r#"[
             {"kind":"text","text":"hello"},
             {"kind":"reasoning","text":"thinking"},
             {"kind":"tool","toolName":"read_file","input":{}},
             {"kind":"other","text":"skipped"}
         ]"#;
-        assert_eq!(parts_text(parts), "hello\nthinking\n[tool read_file]");
+        assert_eq!(parts_text(parts), "hello\n[tool read_file]");
         assert_eq!(parts_text("not json"), "");
+    }
+
+    #[test]
+    fn clip_text_caps_and_keeps_the_true_length() {
+        let long = "a".repeat(TURN_TEXT_CAP + 7);
+        let (text, true_chars, clipped) = clip_text(&long, TURN_TEXT_CAP);
+        assert!(clipped);
+        assert_eq!(true_chars, TURN_TEXT_CAP + 7);
+        assert_eq!(text.chars().count(), TURN_TEXT_CAP);
+        let (same, len, cut) = clip_text("short", TURN_TEXT_CAP);
+        assert_eq!((same.as_str(), len, cut), ("short", 5, false));
     }
 
     #[test]
@@ -473,7 +516,7 @@ mod tests {
         if !root.is_dir() {
             return;
         }
-        let answer = read("00000000-0000-0000-0000-000000000000", "T-BUFFY-0054");
+        let answer = read("00000000-0000-0000-0000-000000000000", "T-BUFFY-0054", DEFAULT_LIMIT, 0);
         assert_eq!(answer["held"].as_bool(), Some(false));
         assert!(matches!(answer["refusal"].as_str(), Some("chat-not-found") | Some("chat-store-absent")));
     }
