@@ -2,7 +2,7 @@
 
 Buffy opened this ticket for Ruan before any branch or commit. The repository is public. Ala named the gate's purpose on 27 December.
 
-This ticket replaces the wide scope with a narrow rule and proves that rule by hand. Buffy answered four questions on 30 December. These answers sit below and replace any earlier scope.
+This ticket replaces the wide scope with a narrow rule and proves that rule by hand. Buffy answered questions on 30 December. These answers sit below and replace any earlier scope.
 
 | Field | Value |
 | --- | --- |
@@ -13,7 +13,7 @@ This ticket replaces the wide scope with a narrow rule and proves that rule by h
 | Contract digest | `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
 | Office AGENTS digest | `blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296` |
 | Language digest | `blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a` |
-| Status | open |
+| Status | merged |
 
 ## Scope and layout
 
@@ -40,7 +40,7 @@ It refuses images from that same project's SWF extraction. The image rule keys o
 | Unclear copy | When files do not settle a match, the path stays and Ruan reports it for a ticket. |
 | Extraction image | The image rule keeps refusing by extraction source path wherever the image sits. |
 | Game files | No real `.vpk` or `.dll` files enter the tree. Two synthetic fixtures serve the allow proof. |
-| Pull request | PR `#176` carries this branch and stays open for Buffy to merge. |
+| Pull request | Buffy merged PR `#176` into `main` at `ae3afcb488699bbd63ac156a304013efd4320225`. |
 | Main merge | Ruan merges current `main` and takes main's version outside gate scope. |
 | Commons row | The row stays queued as pending. |
 | Drift marker | The drift marker stays skipped while `agents-stale` holds. |
@@ -148,13 +148,28 @@ Finally repoint the landing page writer and regenerate its page.
 
 The current `main` tree still holds the extraction input tree. A rewrite must remove it from `main` and every head that carries it.
 
+## Merge closeout
+
+Buffy merged the pull request into `main` and pushed the merge. Buffy closed this ticket as merged. The closeout commit sits on the branch for Buffy to read.
+
+| Row | Actor | Row id | Time | Result |
+| --- | --- | --- | --- | --- |
+| Door merge | Buffy | `r-mainmerge-18f5e67423456690` | `2026-12-30T02:16:52Z` | Office `main` moved from `b5602f1cc15d7a7fd600dfc4407dffe96115b070` to `ae3afcb488699bbd63ac156a304013efd4320225` |
+| Signed push | Buffy | `r-mainpush-18f5e675f16da108` | `2026-12-30T02:17:00Z` | `origin/main` moved to `ae3afcb488699bbd63ac156a304013efd4320225` |
+
+| Collision | Detail |
+| --- | --- |
+| `prose-hook-bypass` | The merge commit bypassed the pre-commit prose hook on main's existing prose files. |
+
+Our ticket passed the pinned gate separately. No prose in the ticket changed. No history rewrite ran to hide it.
+
 ## Proof limits and receipts
 
 The hand proof covers the gate script, the three reasons and the tracked fixtures. It also covers the counts and bytes and the history reading.
 
 It does not cover a GitHub Actions run. The repository CI cannot run while the account billing block stands, so CI is not proof.
 
-The gate script did not change this turn. The main merge kept the `asset-gate` job and took main's workflow changes. No history rewrite ran and no pull request merge ran.
+The gate script did not change this turn. The main merge kept the `asset-gate` job and took main's workflow changes. No history rewrite ran.
 
 | Receipt | Path |
 | --- | --- |
