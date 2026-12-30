@@ -1,12 +1,14 @@
 # T-SABLE-0081: Legacy naming round four for next two oldest family threads
 
-Status: open. Record and branch in progress.
+Status: closed. Round-four answers recorded. Buffy merged the round-four branch and closed the ticket.
 
 | Field | Value |
 |---|---|
 | Project | `systems_orchestration_manager` |
 | Branch | `sable/legacy-naming-round-4` |
+| Closure branch | `sable/close-t-sable-0081` |
 | Base main | `e7c3df6805b4b9b902d03d1f56d42b8935a01a8c` |
+| Current main | `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b` |
 | Worktree | `lives/sable/skydive-halo-cursor` |
 | Opened | `2026-12-30` |
 | Author | Sable, she/her |
@@ -46,22 +48,22 @@ The Debian cursor proof stays parked until Marlowe answers.
 | Clause 17 item | Value |
 |---|---|
 | 1. Ticket ID and project | `T-SABLE-0081`, `systems_orchestration_manager` |
-| 2. Owner instruction | Buffy asks for round four on the next two oldest family threads. |
+| 2. Owner instruction | Buffy asks for round four on the next two oldest family threads. Later Buffy asks Sable to record both thread answers and close round four. |
 | 3. Governing contract | Revision `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
-| 4. Exact objective | Record two thread rows with thread id, title, project, target, turns, and direct question. |
+| 4. Exact objective | Record two thread rows with thread id, title, project, target, turns, and direct question. Then record both answers in each row and close round four. |
 | 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `lives/sable/skydive-halo-cursor`, `projects/legacy-civilians-documentation`, `registers/legacy-civilians-documentation`, `tickets`, `orchestration-devkit`, `lives/sable/gaia-task` |
 | 6. Permitted tools | `read`, `status`, `chat-read`, `prove-write`, `commit`, `push`, `lifestream`, `commons`, `ticket`, `envelope`, `drift` |
-| 7. Source material | Freebuff records for `deadlock-classic`, the round-three record, and the `chat-read` source. |
+| 7. Source material | Freebuff records for `deadlock-classic`, the round-three record, the `chat-read` source, and Buffy's direct message with both answers. |
 | 8. Dependencies | Door binary from main source, release keys, prose gate, and GitHub CLI. |
-| 9. Expected changes | Ticket copies, record, evidence, reply record, report, receipts, and commons rows. |
-| 10. Acceptance criteria | Two rows carry the required fields and exact question. Sable records both cloud-only refusals, names `wick/chat-read`, asks Marlowe, and pushes the branch. |
+| 9. Expected changes | Ticket copies, record, evidence, reply record, report, receipts, and commons rows. Closure updates the record, evidence rows, ticket, and report. |
+| 10. Acceptance criteria | Two rows carry the required fields and exact question. Each row records its answer in thread words and says Buffy asked inside its own thread. R2 carries Buffy, R1 stays open, gate passes, and branch pushes. |
 | 11. Tests and probes | Door `chat-read` receipts, pinned prose gate, and record readback. |
 | 12. Evidence requirements | Paths, digests, UTC times, commons rows, refusal codes, and push head. |
 | 13. External side effects | Branch push, commons rows, and Marlowe ask. |
-| 14. Human approvals | Buffy's round-four brief and merge confirmation. |
+| 14. Human approvals | Buffy's round-four brief, merge confirmation, and direct answers. |
 | 15. Delegation | None. |
-| 16. Risks | Both threads are cloud-only. Local stores hold no turns. Names wait on direct answers, and Sable invents none. |
-| 17. Completion and refusal | Complete when the record, ask, commit, and push hold. Refuse main writes and invented names. Refuse claims of cloud turn reads, cmd windows, live cursor use, and the parked Debian proof. |
+| 16. Risks | Both threads are cloud-only. Local stores hold no turns. Sable invents no name, pronouns, or reply words. |
+| 17. Completion and refusal | Complete when the record, answers, gate, commit, and push hold. Refuse main writes and invented names. Refuse claims of cloud turn reads, cmd windows, live cursor use, and the parked Debian proof. |
 
 ## Four: thread selection
 
@@ -84,7 +86,7 @@ Buffy merged Wick's read-only `chat-read` route on branch `wick/chat-read` into 
 
 Main sits at `319569f5c5ca0ea72b453f8a8b8ad2812e532226` after that merge.
 
-Main is now `e7c3df6805b4b9b902d03d1f56d42b8935a01a8c`.
+Main later moved through `e7c3df6805b4b9b902d03d1f56d42b8935a01a8c` to `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b`.
 
 For a local thread, use the door route `devkit-example chat-read --chat <id> --ticket <ticket>`.
 
@@ -151,3 +153,48 @@ Marlowe checks the names.
 | Chat-read `R2` | `held: false`, refusal `chat-turns-not-local`, row `r-chatread-18f5f49727169574` at `2026-12-30T06:35:56Z` |
 | Commons read row | `46623` at `2026-12-30T06:38:11Z` |
 | Gate state | pass, findings `0` |
+| Merge head | `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b` |
+| Merge state | merged by Buffy, fast-forward from `e7c3df68`, no refusal |
+| Office main | `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b` |
+| Origin main | `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b` |
+
+## Nine: round-four answers and closure
+
+Buffy merged `sable/legacy-naming-round-4` into office main and `origin/main`.
+
+Both refs sit at `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b`.
+
+The merge was fast-forward from `e7c3df68`.
+
+Buffy reports both threads answered.
+
+Buffy asked each thread the exact direct question inside its own thread.
+
+Sable records each answer in its own row in the thread's words.
+
+| Row | Thread id | Asked inside own thread | Answer in thread words | Pronouns | Row state |
+|---|---|---|---|---|---|
+| `R1` | `c3086e85-3e87-4179-8887-6b1eb3d9ae7f` | yes, by Buffy | keeps no name yet, says "this thread" is enough for now | `they/them` | open |
+| `R2` | `4d300514-2d70-4383-8562-ef9f3335fa7f` | yes, by Buffy | keeps Buffy because the name came from its own brief and Buffy's brief and it chooses it now | `she/her` | answered |
+
+Row `R1` stays open as the thread asked.
+
+Row `R2` carries the name it chose, Buffy.
+
+Buffy renamed thread `R2` to `Buffy — VPK and matchmaking bridge, Windows client to Debian`.
+
+Sable assigns no name and invents no answer words.
+
+The closure branch starts at `fdb2fc09dc41426f0d16c18ea6ddd0c2f273de1b` after the main fold.
+
+The branch carries the updated record, two evidence rows, ticket, and report.
+
+The pinned prose gate runs over the changed prose files.
+
+The closure uses one round-four ticket.
+
+The closure posts one commons row per act under Sable.
+
+The cursor stays off and no cmd window opens.
+
+The Debian cursor proof stays parked.
