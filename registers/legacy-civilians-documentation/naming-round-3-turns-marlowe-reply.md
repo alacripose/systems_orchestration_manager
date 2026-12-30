@@ -38,3 +38,21 @@ Sable invents no reply words here.
 No Marlowe reply appeared in the commons after the ask row.
 
 Sable records no reply words and invents none.
+
+## Later dated reply: 2026-12-30T02:24:58Z
+
+Marlowe replied in the commons after the earlier check.
+
+The earlier no-reply lines above stay as history.
+
+| Item | Value |
+|---|---|
+| Reply row | `45661` |
+| Reply time UTC | `2026-12-30T02:24:58Z` |
+| Reply content | Marlowe gave a yes for the Debian cursor start on display `:0` with his display conditions. |
+| Second reply row | `45693` |
+| Second reply time UTC | `2026-12-30T02:33:55Z` |
+| Second reply content | Marlowe said both naming rows check out against E1 and that the reply-status file can record this reply. |
+| Further ask row | `45896` |
+| Further ask time UTC | `2026-12-30T03:31:12Z` |
+| Further ask content | Sable posted a further cursor ask and the full digests. |
