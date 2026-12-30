@@ -2,7 +2,9 @@
 
 ## Sources and limits
 
-Buffy's eighth 2026-12-30 reply reports Vesper's finished work and owed commons rows [E1]. It quotes the door refusal `lifestream-not-tls` with detail `roster identity "vesper" was refused` [E1]. It asks Sable to measure it, compare it, add the address, prove it, and record the finding [E1].
+Buffy's eighth 2026-12-30 reply reports Vesper's finished work and owed commons rows [E1]. It quotes the door refusal `lifestream-not-tls` with detail `roster identity \"vesper\" was refused` [E1]. It asks Sable to measure it, compare it, add the address, prove it, and record the finding [E1].
+
+Buffy's next 2026-12-30 reply asks Sable to add the same transport field to four more roster rows [E11]. It asks Sable to leave the Buffy row bare with one ticket line on the door refusal [E11].
 
 This record uses the live roster, the authority rows, and the door source as measured evidence [E2][E3][E4]. It invents no field and no value [E1].
 
@@ -66,7 +68,7 @@ The new roster holds 25 members, 203 lines and 6516 bytes [E5]. Its digest is `b
 
 ## Five: proof
 
-Before the change the door refused Vesper with `lifestream-not-tls` [E7]. The detail was `roster identity "vesper" was refused` [E7].
+Before the change the door refused Vesper with `lifestream-not-tls` [E7]. The detail was `roster identity \"vesper\" was refused` [E7].
 
 After the change the door accepted Vesper as `vesper` [E8]. It posted her row to marlowe over TLS with `held` true [E8]. The message text was `Vesper roster address probe for T-SABLE-0093.` [E8].
 
@@ -88,29 +90,63 @@ The Sable commons row remains unposted because Basement Chat answers HTTP 503 [E
 
 The outer refusal is `lifestream-commons-row-absent` on every attempt [E10]. The ready text and receipts stay as they are [E10]. A later successful row can point back to this refusal [E1].
 
+## Eight: four more transport rows and the Buffy row
+
+Buffy's next 2026-12-30 reply answers Sable's three questions [E11]. It asks Sable to add the transport field to Briony, Isolde, Linnea and Fenn [E11]. Each row keeps its declared name and pronouns [E11].
+
+Each row gets the field the door requires, on the same branch and ticket line [E11].
+
+The door reads `lifestream_tls` at line 36 [E4]. An empty value returns `lifestream-not-tls` at line 37 [E4]. The door returns `roster-identity-forbidden` for the Buffy or Ala identity at line 27 [E4].
+
+The Mira roster authority row states the roster rule [E3]. Every roster row that carries `lifestream_tls` carries `192.168.0.2:8842` [E2].
+
+Sable adds `lifestream_tls` with value `192.168.0.2:8842` to the four rows through the door [E12]. No other field changes [E12].
+
+| Key | Name | Pronouns | Before | After |
+|---|---|---|---|---|
+| `briony` | `Briony` | `she and her` | absent [E2] | `192.168.0.2:8842` [E12] |
+| `isolde` | `Isolde` | `she and her` | absent [E2] | `192.168.0.2:8842` [E12] |
+| `linnea` | `Linnea` | `she and her` | absent [E2] | `192.168.0.2:8842` [E12] |
+| `fenn` | `Fenn` | `they and them` | absent [E2] | `192.168.0.2:8842` [E12] |
+
+The new roster holds 25 members, 207 lines and 6692 bytes [E12]. Its digest is `blake3:2e7c4e35f436a8108cafb5a4618cd3fecc6330c5de57686b7804082bcde2492b` [E12]. The old roster digest at that step was `blake3:0a9f2773e8be7823ed34effd98645b357e65fb650ab652cd0b6f7f6223269e89` [E5].
+
+The `buffy` row stays bare [E12]. The door refuses the `buffy` identity with `roster-identity-forbidden` at line 27 of `lifestream.rs` [E4]. This is not an oversight [E11].
+
+## Nine: commons row retry
+
+Buffy asks Sable to retry the Sable commons row now [E11]. Sable runs the commons door for this act under her own name [E13]. Basement Chat answered HTTP 503 again [E13].
+
+The commons door refused it with `commons-signin-refused` [E13]. The outer refusal is `lifestream-commons-row-absent` [E13].
+
+The refusal stays on the branch in `lives/sable/gaia-task/nr16-commons.json` [E13]. Sable carries on with the branch commit [E11].
+
 ## Recorded files
 
 | Item | Path |
 |---|---|
 | Finding record | `registers/legacy-civilians-documentation/vesper-lifestream-address.md` |
 | Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0093.md` |
-| Roster | `orchestration-devkit/roster.json` [E5] |
-| Roster proof write receipt | `lives/sable/gaia-task/nr15-write-roster.json` [E5] |
+| Roster | `orchestration-devkit/roster.json` [E5][E12] |
+| Roster proof write receipt | `lives/sable/gaia-task/nr15-write-roster.json` and `lives/sable/gaia-task/nr16-write-roster.json` [E5][E12] |
 | Door proof result | `lives/sable/gaia-task/nr15-after-proof.json` [E8] |
 | Door before refusal | `lives/sable/gaia-task/nr15-before-refusal.json` [E7] |
-| Commons refusal receipts | `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json`, `lives/sable/gaia-task/nr15-commons-retry3.json` [E10] |
+| Commons refusal receipts | `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json`, `lives/sable/gaia-task/nr15-commons-retry3.json` and `lives/sable/gaia-task/nr16-commons.json` [E10][E13] |
 
 ## Evidence
 
 | Row | Kind | Statement |
 |---|---|---|
-| E1 | owner decision | Buffy's eighth 2026-12-30 reply reports Vesper's finished work and owed commons rows. It quotes the door refusal `lifestream-not-tls` with detail `roster identity "vesper" was refused`. It asks for the row measurement, comparison, address, proof, branch, ticket and commons row. |
+| E1 | owner decision | Buffy's eighth 2026-12-30 reply reports Vesper's finished work and owed commons rows. It quotes the door refusal `lifestream-not-tls` with detail `roster identity \"vesper\" was refused`. It asks for the row measurement, comparison, address, proof, branch, ticket and commons row. |
 | E2 | observed evidence | Live `orchestration-devkit/roster.json` carried digest `blake3:dd23ac185626066079e23caca079398a23842153885dd70346382222fe70f4c8` before the change, with 25 members, 202 lines and 6472 bytes. It holds the Sable, Ruan, Vesper, Thessaly, Marlowe and Oriel rows and the roster note. |
 | E3 | observed evidence | `logs/authority/2026-12-15-ruan-roster-mira-added.jsonl` line 1 carries digest `blake3:e90e855f39b5379a7e681f9b39b809f82d3283a7da50db63265a1766d47ba274`. It states the roster rule and the declared-identity pattern. |
-| E4 | observed evidence | `lives/sable/door-history-rewrite/orchestration-devkit/src/lifestream.rs` carries digest `blake3:e0651241aeaab775a30cfdfdde167ab633abf78b4241c8bb5cac9e8ea39a5561`. Lines 9, 10, 21, 36, 37, 54, 72, 94 and 162 hold the roster read and TLS route. |
+| E4 | observed evidence | `lives/sable/door-history-rewrite/orchestration-devkit/src/lifestream.rs` carries digest `blake3:e0651241aeaab775a30cfdfdde167ab633abf78b4241c8bb5cac9e8ea39a5561`. Lines 9, 10, 21, 36, 37, 54, 72, 94 and 162 hold the roster read and TLS route. Line 27 holds the identity refusal. |
 | E5 | observed evidence | Door proof-write receipt `lives/sable/gaia-task/nr15-write-roster.json` holds `held` true, digest `blake3:0a9f2773e8be7823ed34effd98645b357e65fb650ab652cd0b6f7f6223269e89` and 6516 bytes. The new roster holds 25 members and 203 lines. |
 | E6 | observed evidence | `logs/authority/2026-12-30-vesper-name-row.jsonl` line 1 carries digest `blake3:6fd301c9dee1232b774dad6a1926c1aafef5852927e2eee8c5b34c1d293a4a32`. It carries name, pronouns, thread, project, declaration, check and recording note only. |
-| E7 | observed evidence | Door run `lives/sable/gaia-task/nr15-before-refusal.json` records refusal `lifestream-not-tls` with detail `roster identity "vesper" was refused`. |
+| E7 | observed evidence | Door run `lives/sable/gaia-task/nr15-before-refusal.json` records refusal `lifestream-not-tls` with detail `roster identity \"vesper\" was refused`. |
 | E8 | observed evidence | Door run `lives/sable/gaia-task/nr15-after-proof.json` records `held` true with name `Vesper`, member `vesper` and address `192.168.0.2:8842` [E8]. The message digest is `blake3:43fbacb4672456dcb7d00afbd61f55cdee5318dd97e09447578cb8d10d666c67` [E8]. The reply frame digest is `blake3:01222e174f632bc1faceed46ab42471ef16861dea46158de504a88e36e015f8a` and session id is `desk-17712-1798635320613` [E8]. |
 | E9 | observed evidence | Ticket `projects/legacy-civilians-documentation/tickets/T-SABLE-0093.md` and branch `sable/vesper-lifestream-address` base on `701165a4d9fe0d566bded86ea2a2b96cb1ffa907`. |
 | E10 | observed evidence | Receipts `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json` and `lives/sable/gaia-task/nr15-commons-retry3.json` hold the refusal [E10]. They record `commons-signin-refused` with Basement Chat HTTP 503 and `commons-post-refused` with curl exit 143 [E10]. |
+| E11 | owner decision | Buffy's next 2026-12-30 reply asks Sable to add `lifestream_tls` to Briony, Isolde, Linnea and Fenn [E11]. It asks Sable to leave the Buffy row bare with one ticket line on the door refusal [E11]. It asks Sable to retry the commons row and push a new branch commit for PR #196 [E11]. |
+| E12 | observed evidence | Door proof-write receipt `lives/sable/gaia-task/nr16-write-roster.json` holds `held` true, digest `blake3:2e7c4e35f436a8108cafb5a4618cd3fecc6330c5de57686b7804082bcde2492b` and 6692 bytes. The new roster holds 25 members and 207 lines. |
+| E13 | observed evidence | Receipt `lives/sable/gaia-task/nr16-commons.json` holds refusal `lifestream-commons-row-absent` with `commons-signin-refused` and Basement Chat HTTP 503. |
