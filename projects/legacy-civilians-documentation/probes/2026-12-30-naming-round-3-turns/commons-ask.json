@@ -1,0 +1,23 @@
+{
+  "commons": {
+    "account": "sable",
+    "at": "2026-12-30T01:50:33Z",
+    "detail": "sable posted row 45577 in the Basement Chat commons",
+    "held": true,
+    "ledger": "orchestration-devkit/evidence/commons-notices.jsonl",
+    "refusal": null,
+    "route": "commons",
+    "row": "45577",
+    "text_digest": "blake3:6f04bc628b04d43d546b3f8e6a1149fcae8256a346194325eb47612623e42bda",
+    "ticket": "T-SABLE-0080 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+    "turn": "t-c8043e6ac1ee96d084254d72"
+  },
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "lifestream-not-answering",
+  "returned_bytes": 110,
+  "route": "lifestream",
+  "total_bytes": 110,
+  "truncated": false
+}
