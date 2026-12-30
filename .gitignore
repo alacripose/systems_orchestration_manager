@@ -67,34 +67,17 @@ reports/*.png
 /keys/
 legacy-devkit.zip
 /logs/investigations/
-/reports/*
-!/reports/fwca-001-a/
-/reports/fwca-001-a/*
-!/reports/fwca-001-a/commit-message.txt
-!/reports/fwca-001-a/coverage.json
-!/reports/fwca-001-a/debian-kit-reproduce.txt
-!/reports/fwca-001-a/family-project-audit-check.txt
-!/reports/fwca-001-a/mcp-stream-transcript.jsonl
-!/reports/fwca-001-a/PROBE-REGISTER.md
-!/reports/fwca-001-a/README.md
-!/reports/fwca-001-a/recovery-commit.txt
-!/reports/fwca-001-a/root-inventory.tsv
-!/reports/fwca-001-a/state-commit.txt
-!/reports/2026-12-28-som-public-scan.md
-!/reports/2026-12-28-som-public-scan-hits.tsv
-!/reports/2026-12-28-som-public-scan-branches.tsv
-!/reports/2026-12-28-som-public-cleanup.md
-!/reports/2026-12-28-som-public-cleanup-blockers.tsv
+/reports/
 runlogs/checkouts/
 
 # The published devkit world carries a test private key; no key belongs in history.
 runlogs/publish/*/world/state/*.key
 
 # The compiler door writes build scratch here (see AGENTS.md 2026-12-08).
-probes/build/*
-!/probes/build/cert.der
-!/probes/build/cert.pem
-!/probes/build/tls/
-/probes/build/tls/*
-!/probes/build/tls/cert.pem
-!/probes/build/tls/cert.pfx
+probes/build/
+
+# T-BUFFY-0051 proof text is committed; local scratch state, binaries, build output and keys stay out.
+probes/T-BUFFY-0051/**
+probes/T-BUFFY-0051/**/*.exe
+probes/T-BUFFY-0051/**/target/
+probes/T-BUFFY-0051/**/build/
