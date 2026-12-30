@@ -1,0 +1,64 @@
+{
+  "fixture_status_lines": [],
+  "head": "582779ab0f50fb3d60a69dab90f9cebc1b799bbe",
+  "held": true,
+  "rows": [
+    {
+      "blob": "100644 8cacf289bdd10b77577b3bf17ea79308c539686f 0\tevidence/fixtures/example.vpk",
+      "exit": 0,
+      "expected_exit": 0,
+      "name": "good-vpk-fixture",
+      "path": "evidence/fixtures/example.vpk",
+      "stderr": "",
+      "stdout": "asset-gate-held: true checked=1 refused=0\n",
+      "tracked": true,
+      "tracked_exit": 0
+    },
+    {
+      "blob": "100644 0686a3ba8d88080b6e44c617c5d77a9fc44cd14b 0\tevidence/fixtures/example.dll",
+      "exit": 0,
+      "expected_exit": 0,
+      "name": "good-dll-fixture",
+      "path": "evidence/fixtures/example.dll",
+      "stderr": "",
+      "stdout": "asset-gate-held: true checked=1 refused=0\n",
+      "tracked": true,
+      "tracked_exit": 0
+    },
+    {
+      "blob": "",
+      "exit": 1,
+      "expected_exit": 1,
+      "name": "refused-swf",
+      "path": "projects/swf-cell-runtime/input/swf1.swf",
+      "stderr": "",
+      "stdout": "asset-gate-refused: swf-file projects/swf-cell-runtime/input/swf1.swf\nasset-gate-refused: swf-extraction-input projects/swf-cell-runtime/input/swf1.swf\nasset-gate-held: false checked=1 refused=1\n",
+      "tracked": false,
+      "tracked_exit": 1
+    },
+    {
+      "blob": "",
+      "exit": 1,
+      "expected_exit": 1,
+      "name": "refused-input",
+      "path": "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml",
+      "stderr": "",
+      "stdout": "asset-gate-refused: swf-extraction-input projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml\nasset-gate-held: false checked=1 refused=1\n",
+      "tracked": false,
+      "tracked_exit": 1
+    },
+    {
+      "blob": "",
+      "exit": 1,
+      "expected_exit": 1,
+      "name": "refused-extraction-image",
+      "path": "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg",
+      "stderr": "",
+      "stdout": "asset-gate-refused: swf-extraction-image projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg\nasset-gate-held: false checked=1 refused=1\n",
+      "tracked": false,
+      "tracked_exit": 1
+    }
+  ],
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-30T01:26:46Z"
+}

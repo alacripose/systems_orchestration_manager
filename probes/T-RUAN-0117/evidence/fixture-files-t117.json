@@ -1,0 +1,21 @@
+{
+  "held": true,
+  "rows": [
+    {
+      "bytes": 40,
+      "digest": "blake3:f3a619cd1ea288d57b10d3ca5161b37fa786e16148897c8c3eb5f8315baccd99",
+      "match": true,
+      "path": "evidence/fixtures/example.vpk",
+      "synthetic": true
+    },
+    {
+      "bytes": 40,
+      "digest": "blake3:c03f08d66da29ed3118c330560541d2a034e7a698be491707c0bda66853e5352",
+      "match": true,
+      "path": "evidence/fixtures/example.dll",
+      "synthetic": true
+    }
+  ],
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-30T01:19:06Z"
+}

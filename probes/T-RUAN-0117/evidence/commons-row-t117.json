@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "T-RUAN-0117 tracked fixture allow proof and ticket update",
+    "actor": "Ruan",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-t117-fixtures-20261230",
+    "state": "pending",
+    "text": "I am Ruan. I did T-RUAN-0117 tracked fixture allow proof and ticket update. Row r-t117-fixtures-20261230 at 2026-12-30T01:29:00Z.",
+    "time": "2026-12-30T01:29:00Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "30 row(s) waiting",
+  "waiting": 30
+}

@@ -1,0 +1,29 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:7b411c2cbc84c4201e2d4455a5934ce6e43d1dd8a75bc07a19a47f8b11ddeb72|T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 582779ab] T-RUAN-0117 add synthetic vpk and dll fixtures\n 2 files changed, 2 insertions(+)\n create mode 100644 evidence/fixtures/example.dll\n create mode 100644 evidence/fixtures/example.vpk",
+    "stdout_digest": "blake3:fe8e2764ababa582df1cb2595d2a094b71827c480d51639851b634279b3351aa"
+  },
+  "head": "582779ab0f50fb3d60a69dab90f9cebc1b799bbe",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:7b411c2cbc84c4201e2d4455a5934ce6e43d1dd8a75bc07a19a47f8b11ddeb72",
+  "refusal": null,
+  "returned_bytes": 278,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 2,
+  "ticket": "T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 278,
+  "truncated": false,
+  "verified": "0d8dcbefb1367fc4ac4f0fa09c99684a4476018fee3aa274c1088e84afbed6a4 signed by 2 distinct keys"
+}
