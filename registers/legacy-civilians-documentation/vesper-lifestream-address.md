@@ -34,6 +34,8 @@ The fields that differ are `lifestream` and `lifestream_tls` [E2]. Ruan lacks `p
 
 The door never reads `lifestream` [E4]. It refuses port 8742 as plain HTTP at line 72 [E4]. The roster note calls the plain 8742 listener not TLS and never used [E2].
 
+The door never reads the plain `lifestream` field [E4]. Sable's and Ruan's rows keep `lifestream` at `127.0.0.1:8742` for their own history [E2]. Vesper's row keeps only `lifestream_tls`, like Thessaly's row [E5].
+
 Thessaly's row carries only `lifestream_tls` [E2]. Marlowe's row and Oriel's row also carry `lifestream_tls` [E2]. So the family pattern needs no plain `lifestream` field [E2].
 
 ## Three: family rule and where the address lives
@@ -74,9 +76,17 @@ The reply frame carries two distinct signer keys [E8]. The door needed no key fr
 
 ## Six: branch, ticket and commons row
 
-This finding goes on branch `sable/vesper-lifestream-address` with ticket `T-SABLE-0093` [E9]. The branch bases on `701165a4d9fe0d566bded86ea2a2b96cb1ffa907` [E9]. Sable posts a commons row under her own name after the branch push [E1].
+This finding goes on branch `sable/vesper-lifestream-address` with ticket `T-SABLE-0093` [E9]. The branch bases on `701165a4d9fe0d566bded86ea2a2b96cb1ffa907` [E9].
+
+Sable tried to post a commons row under her own name after the branch push [E1]. Basement Chat answers HTTP 503, so no commons row posted [E10].
 
 The row now holds a valid family TLS address [E5][E8]. The door accepts Vesper's identity and posts her rows [E8]. `lifestream-not-tls` no longer blocks her rows [E8].
+
+## Seven: commons row refusal
+
+The Sable commons row remains unposted because Basement Chat answers HTTP 503 [E10]. The commons door refused it with `commons-signin-refused` on three attempts [E10]. One retry failed with `commons-post-refused` and curl exit `143` [E10].
+
+The outer refusal is `lifestream-commons-row-absent` on every attempt [E10]. The ready text and receipts stay as they are [E10]. A later successful row can point back to this refusal [E1].
 
 ## Recorded files
 
@@ -88,6 +98,7 @@ The row now holds a valid family TLS address [E5][E8]. The door accepts Vesper's
 | Roster proof write receipt | `lives/sable/gaia-task/nr15-write-roster.json` [E5] |
 | Door proof result | `lives/sable/gaia-task/nr15-after-proof.json` [E8] |
 | Door before refusal | `lives/sable/gaia-task/nr15-before-refusal.json` [E7] |
+| Commons refusal receipts | `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json`, `lives/sable/gaia-task/nr15-commons-retry3.json` [E10] |
 
 ## Evidence
 
@@ -102,3 +113,4 @@ The row now holds a valid family TLS address [E5][E8]. The door accepts Vesper's
 | E7 | observed evidence | Door run `lives/sable/gaia-task/nr15-before-refusal.json` records refusal `lifestream-not-tls` with detail `roster identity "vesper" was refused`. |
 | E8 | observed evidence | Door run `lives/sable/gaia-task/nr15-after-proof.json` records `held` true with name `Vesper`, member `vesper` and address `192.168.0.2:8842` [E8]. The message digest is `blake3:43fbacb4672456dcb7d00afbd61f55cdee5318dd97e09447578cb8d10d666c67` [E8]. The reply frame digest is `blake3:01222e174f632bc1faceed46ab42471ef16861dea46158de504a88e36e015f8a` and session id is `desk-17712-1798635320613` [E8]. |
 | E9 | observed evidence | Ticket `projects/legacy-civilians-documentation/tickets/T-SABLE-0093.md` and branch `sable/vesper-lifestream-address` base on `701165a4d9fe0d566bded86ea2a2b96cb1ffa907`. |
+| E10 | observed evidence | Receipts `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json` and `lives/sable/gaia-task/nr15-commons-retry3.json` hold the refusal [E10]. They record `commons-signin-refused` with Basement Chat HTTP 503 and `commons-post-refused` with curl exit 143 [E10]. |

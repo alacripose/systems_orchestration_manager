@@ -85,6 +85,8 @@ The fields that differ are `lifestream` and `lifestream_tls` [E5]. The door read
 
 The door does not read `lifestream` [E4]. It refuses port 8742 as plain HTTP at line 72 [E4]. The roster note calls the plain 8742 listener not TLS and never used [E5].
 
+The door never reads the plain `lifestream` field [E4]. Sable's and Ruan's rows keep `lifestream` at `127.0.0.1:8742` for their own history [E5]. Vesper's row keeps only `lifestream_tls`, like Thessaly's row [E5].
+
 Thessaly's row at lines 170 to 176 carries only `lifestream_tls` [E5]. Marlowe's row and Oriel's row also carry `lifestream_tls` [E5]. So the family pattern needs no plain `lifestream` field [E5].
 
 ## Six: family rule and the change
@@ -132,7 +134,13 @@ The door needed no key from Vesper [E4]. It used the shared desk client certific
 | New roster digest | `blake3:0a9f2773e8be7823ed34effd98645b357e65fb650ab652cd0b6f7f6223269e89` [E8] |
 | Gate state | pass, findings 0 |
 | Push head | recorded in the commons row and final report |
-| Commons row | recorded in the commons ledger and final report |
+| Commons row | refused with `lifestream-commons-row-absent`, see section ten [E9] |
+
+## Ten: commons row refusal
+
+The Sable commons row remains unposted because Basement Chat answers HTTP 503 [E9]. The commons door refused it with `commons-signin-refused` on three attempts [E9]. One retry failed with `commons-post-refused` and curl exit `143` [E9].
+
+The outer refusal is `lifestream-commons-row-absent` on every attempt [E9]. The ready text and receipts stay as they are [E9]. A later successful row can point back to this refusal [E1].
 
 ## Evidence
 
@@ -146,3 +154,4 @@ The door needed no key from Vesper [E4]. It used the shared desk client certific
 | E6 | observed evidence | `logs/authority/2026-12-30-vesper-name-row.jsonl` line 1 carries digest `blake3:6fd301c9dee1232b774dad6a1926c1aafef5852927e2eee8c5b34c1d293a4a32`. It carries name, pronouns, thread and declaration only. |
 | E7 | observed evidence | Door run `lives/sable/gaia-task/nr15-before-refusal.json` records refusal `lifestream-not-tls` with detail `roster identity "vesper" was refused`. |
 | E8 | observed evidence | Door proof-write receipt `lives/sable/gaia-task/nr15-write-roster.json` holds the new roster digest `blake3:0a9f2773e8be7823ed34effd98645b357e65fb650ab652cd0b6f7f6223269e89` with 6516 bytes. Door proof result `lives/sable/gaia-task/nr15-after-proof.json` holds `held` true and message digest `blake3:43fbacb4672456dcb7d00afbd61f55cdee5318dd97e09447578cb8d10d666c67`. |
+| E9 | observed evidence | Receipts `lives/sable/gaia-task/nr15-commons.json`, `lives/sable/gaia-task/nr15-commons-retry.json`, `lives/sable/gaia-task/nr15-commons-retry2.json` and `lives/sable/gaia-task/nr15-commons-retry3.json` hold the refusal [E9]. They record `commons-signin-refused` with Basement Chat HTTP 503 and `commons-post-refused` with curl exit 143 [E9]. |
