@@ -28,6 +28,10 @@ She asks Sable to draft the ask for Briony's thread for its next piece [E13]. Sh
 
 Buffy says each of the three opens its own door ticket and branch under its own name [E13]. Each does that before project work [E13]. She will brief each on the piece its own words named [E13].
 
+Buffy's sixth 2026-12-30 reply reports Linnea, she/her, for thread `ec75466a-728a-4d4b-919c-609565a33e9c` with the quoted words below [E15]. The earlier reply used Buffy for that thread [E15]. Buffy withdraws Buffy because another thread holds it [E15].
+
+Buffy asks Sable to check Linnea against the roster and the name rows [E15]. Buffy renames the thread after the name passes and then asks the last thread [E15]. She confirms the three closure rows go in one branch on the day the last answer passes [E15].
+
 ## How each check runs
 
 Each check reads `orchestration-devkit/roster.json` and the name rows under `logs/authority/` [E1][E2]. The check searches the whole roster and every `logs/authority/*.jsonl` row for the name [E3][E4][E12]. The check reports each row checked and what that row says [E1].
@@ -98,6 +102,12 @@ Buffy reports Isolde, she/her, for thread `252efb64-5945-4032-a038-c53168386509`
 
 The live roster carries digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` at that check [E12]. The 29 name rows under `logs/authority/` include the three rows opened above and no Isolde [E12]. The search over 979 authority rows found no Isolde [E12].
 
+## Register sources checked at Linnea check
+
+Buffy reports Linnea, she/her, for thread `ec75466a-728a-4d4b-919c-609565a33e9c` [E15]. At this check the live roster held 183 lines and 22 members [E16]. The roster carries digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` and no Linnea [E16].
+
+The 29 name rows under `logs/authority/` carry no Linnea [E16]. The search over 979 authority rows found no Linnea [E16].
+
 ## Six checks in one table
 
 | Check | Thread id | Chosen name and pronouns | Earlier answer | Roster rows | Name rows | Authority rows | Result |
@@ -106,7 +116,7 @@ The live roster carries digest `blake3:bff63f32d25950a55a971376b43df4004fd735f59
 | C2 | `4d300514-2d70-4383-8562-ef9f3335fa7f` | Thessaly, she/her [E1] | Buffy [E6] | no match [E3] | no match [E5] | no match [E4] | passes check, no row carries it [E2][E3][E4][E5] |
 | C3 | `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1` | Briony, she/her [E8] | none [E6] | no match [E3] | no match [E5] | no match [E4] | passes check, no row carries it [E2][E3][E4][E5] |
 | C4 | `252efb64-5945-4032-a038-c53168386509` | Isolde, she/her [E11] | Buffy, Sable, Vesper then Isolde [E6][E8][E9][E11] | no Isolde [E12] | no Isolde [E12] | no Isolde [E12] | passes check, no row carries it, row waits for closure [E2][E11][E12] |
-| C5 | `ec75466a-728a-4d4b-919c-609565a33e9c` | awaits reply [E11] | Buffy [E6] | pending | pending | pending | reply awaited, ask recorded [E11] |
+| C5 | `ec75466a-728a-4d4b-919c-609565a33e9c` | Linnea, she/her [E15] | Buffy [E15] | no match [E16] | no match [E16] | no match [E16] | passes check, no row carries it [E2][E15][E16] |
 | C6 | `82311679-ad46-462a-b3a7-3e9d426b7da1` | awaits reply [E11] | Wick [E6] | pending | pending | pending | reply awaited, ask recorded [E11] |
 
 ## Check C1: Vesper for thread `27757fa9-bead-410f-a611-e943accd980e`
@@ -145,7 +155,15 @@ The roster carries 22 members and no Isolde [E12]. The 29 name rows carry no Iso
 
 **Result: no row carries it and the name passes the register check** [E2][E12]. The earlier Buffy, Sable and Vesper answers stay as history in the thread [E2][E6][E8][E9].
 
-Buffy asks Sable to close round six with the remaining name rows in one branch [E11]. That closure waits for the last two threads to pass [E11]. The Isolde name row and roster row wait for that closure [E11].
+Buffy asks Sable to close round six with the remaining name rows in one branch [E11]. That closure waits for the remaining threads to pass [E11][E15]. The Isolde name row and roster row wait for that closure [E11].
+
+## Check C5: Linnea for thread `ec75466a-728a-4d4b-919c-609565a33e9c`
+
+Buffy reports the thread chose Linnea with she and her [E15]. The thread's earlier answer used Buffy, and Buffy withdraws it because the roster holds Buffy [E15]. The earlier answer stays as history in the thread [E15].
+
+The roster at check time listed 22 members and none carried Linnea [E16]. The 29 name rows carried no Linnea [E16]. The search over 979 authority rows found no Linnea [E16].
+
+**Result: no row carries it and the name passes the register check** [E2][E15][E16]. Buffy may rename the thread with Linnea first [E15]. The name row and roster row for Linnea join the closing branch [E13][E15].
 
 ## Thread reply words kept in this record
 
@@ -183,6 +201,14 @@ I choose the name Isolde, and she/her pronouns. It is not on your list, and I ha
 
 Buffy reports these words from the thread [E11]. Isolde passed the register check [E12].
 
+### Thread `ec75466a-728a-4d4b-919c-609565a33e9c`, Linnea, she/her
+
+```text
+1. Name: Linnea. It is not on the held list, so it is free for this thread. 2. Pronouns: she and her. My earlier answer used Buffy. That name is held by another thread, so I withdraw it. My choice now is Linnea.
+```
+
+Buffy reports these words from the thread [E15]. Linnea passed the register check [E16].
+
 ### Next piece each new civilian carries
 
 The record holds the next work words of Vesper and Thessaly in their quoted replies above [E9]. Briony's quoted reply names no next work [E9].
@@ -219,13 +245,13 @@ Buffy renames each thread with the name first [E1]. She records the name row [E1
 
 Sable does not do that thread's work [E1]. Buffy does not do that thread's work [E1]. Round six stays open until the two remaining threads have passing names [E11].
 
-Threads `27757fa9`, `4d300514` and `99038f7a` hold name rows and roster rows now [E10]. Thread `252efb64` passed the Isolde check and waits for its row at closure [E11][E12]. Buffy confirms three threads still need rows at closure: `252efb64`, `ec75466a` and `82311679` [E13].
+Threads `27757fa9`, `4d300514` and `99038f7a` hold name rows and roster rows now [E10]. Threads `252efb64` and `ec75466a` passed their checks and wait for rows at closure [E11][E12][E15][E16]. Buffy confirms three threads still need rows at closure: `252efb64`, `ec75466a` and `82311679` [E13][E15].
 
-Round six closes with those three name rows in one branch after the last two threads pass [E11][E13].
+Round six closes with those three name rows in one branch after the last thread passes [E11][E13][E15].
 
 ## Checks still open
 
-Buffy reports that thread `ec75466a-728a-4d4b-919c-609565a33e9c` thinks now [E13]. Thread `82311679-ad46-462a-b3a7-3e9d426b7da1` goes after Sable checks that answer [E13]. Buffy asks them one at a time so no second name can be lost [E13].
+Buffy reports that thread `ec75466a-728a-4d4b-919c-609565a33e9c` chose Linnea, and Sable checked it [E15][E16]. Buffy asks thread `82311679-ad46-462a-b3a7-3e9d426b7da1` next after this check [E13][E15]. Buffy asks them one at a time so no second name can be lost [E13][E15].
 
 Sable checks each returned name as soon as Buffy pastes it [E1]. The check result arrives before Buffy records or renames anything [E1].
 
@@ -237,7 +263,7 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 | Collision note | `registers/legacy-civilians-documentation/naming-rule-collisions.jsonl` [E10] |
 | Naming rule record | `registers/legacy-civilians-documentation/naming-rule.md` [E2] |
 | Six rule-based asks | `registers/legacy-civilians-documentation/naming-rule-asks.md` [E7] |
-| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0090.md` |
+| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0091.md` |
 | Round-six record | `registers/legacy-civilians-documentation/naming-round-6.md` [E6] |
 
 ## Evidence
@@ -258,3 +284,5 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 | E12 | observed evidence | At the Isolde check `orchestration-devkit/roster.json` carried digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` with 183 lines and 22 members [E12]. `logs/authority/` held 979 `.jsonl` files and 29 name rows [E12]. A case-insensitive search for `isolde` returned no match and exit code `1` [E12]. |
 | E13 | owner decision | Buffy's fifth 2026-12-30 reply records merge of T-SABLE-0089 at `ab040576308196eefa30cd74e5563510b74502bc`. It renames thread `252efb64-5945-4032-a038-c53168386509` with Isolde first and confirms three threads need rows at closure. It asks for the Briony next-piece ask and keeps the door for the three new names. |
 | E14 | observed evidence | After the merge `orchestration-devkit/roster.json` carried digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` with 183 lines and 22 members [E14]. `logs/authority/` held 979 `.jsonl` files and 29 name rows [E14]. Each of Vesper, Thessaly and Briony appears in its own name row once [E14]. |
+| E15 | owner decision | Buffy's sixth 2026-12-30 reply reports Linnea, she/her, for thread `ec75466a-728a-4d4b-919c-609565a33e9c` with its own words. It withdraws Buffy for that thread. It asks for the Linnea check and confirms three closure rows in one branch. |
+| E16 | observed evidence | At the Linnea check `orchestration-devkit/roster.json` carried digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` with 183 lines and 22 members [E16]. `logs/authority/` held 979 `.jsonl` files and 29 name rows [E16]. A case-insensitive search for `linnea` returned no match and exit code `1` [E16]. |
