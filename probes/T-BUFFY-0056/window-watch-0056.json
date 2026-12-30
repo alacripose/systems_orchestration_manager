@@ -1,0 +1,12 @@
+﻿{
+    "started_at":  "2026-12-30T13:04:03Z",
+    "task_state":  "Ready",
+    "last_run_before":  "12/27/2026 19:29:17",
+    "last_run_after":  "12/30/2026 06:04:03",
+    "last_result_after":  1,
+    "before_visible_count":  14,
+    "new_visible_windows":  [
+
+                            ],
+    "saw_wscript_or_cmd_process":  false
+}
