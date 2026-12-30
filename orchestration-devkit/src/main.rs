@@ -2934,7 +2934,7 @@ fn main() {
                     "--limit" => {
                         let raw = rest.next().cloned().unwrap_or_default();
                         match raw.parse::<usize>() {
-                            Ok(value) if value > 0 => limit = value,
+                            Ok(value) if value > 0 && value <= crate::chat_read::MAX_LIMIT => limit = value,
                             _ => bad = "chat-limit-invalid".to_string(),
                         }
                     }
@@ -2947,10 +2947,17 @@ fn main() {
                     }
                     other => {
                         eprintln!("chat-read: unknown option {other}");
-                        eprintln!("usage: devkit-example chat-read --chat <id> --ticket <id> [--limit 20] [--offset 0]");
+                        eprintln!("usage: devkit-example chat-read --chat <id> --ticket <id> [--limit 20 (max 200)] [--offset 0]");
                         std::process::exit(2);
                     }
                 }
+            }
+            // A bad --limit or --offset is a usage error: exit 2, shaped refusal, and no commons row.
+            if !bad.is_empty() {
+                let answer = serde_json::json!({ "held": false, "route": "chat-read", "refusal": bad, "chat": chat,
+                    "detail": "--limit needs a whole number from 1 to 200 and --offset needs a whole number" });
+                println!("{}", crate::answer_shape::pretty(&answer));
+                std::process::exit(2);
             }
             let root = door_root();
             let answer = if ticket.trim().is_empty() {
@@ -2960,12 +2967,7 @@ fn main() {
                 serde_json::json!({ "held": false, "route": "chat-read",
                     "refusal": "gate-route-ticket-absent", "ticket": ticket })
             } else {
-                let mut answer = if !bad.is_empty() {
-                    serde_json::json!({ "held": false, "route": "chat-read", "refusal": bad, "chat": chat,
-                        "detail": "--limit needs a positive whole number and --offset needs a whole number" })
-                } else {
-                    crate::chat_read::read(&chat, &ticket, limit, offset)
-                };
+                let mut answer = crate::chat_read::read(&chat, &ticket, limit, offset);
                 let commons = crate::chat_read::note_read(&root, &ticket, &chat, &answer);
                 if let Some(object) = answer.as_object_mut() {
                     object.insert("commons".to_string(), commons);
