@@ -112,6 +112,15 @@
       "declaration_digest": "blake3:f8b59c5dda13ca2f8e5ec23d1bc4a0fb4caee6eb91837f05e94aed29815e9252",
       "declaration_sha256": "0e492b3ccf4002a2fb04f32eb00d5924f5b1c0fce194f7f645570f942fefdbde",
       "measured_limit": "the carrier is proven and the accept path is not yet proven"
+    },
+    {
+      "key": "wick",
+      "name": "Wick",
+      "row": "logs/authority/2026-12-27-wick-buffy-resident-notice.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "wick@family"
     }
   ]
 }
