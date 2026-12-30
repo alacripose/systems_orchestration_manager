@@ -10,13 +10,19 @@ Buffy's second 2026-12-30 reply records the merge of T-SABLE-0086 at `841be48c8c
 
 She asks the record to keep each chosen name, the pronouns and the thread's own reply words [E8]. She reports Briony, she/her, for thread `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1` [E8]. She reports Sable for thread `252efb64-5945-4032-a038-c53168386509` and has asked that thread again [E8].
 
+Buffy's third 2026-12-30 reply records the merge of T-SABLE-0087 at `e8b63955cd8da60c20a47c73da456865d6ac7d80` [E9]. She reports that thread `252efb64-5945-4032-a038-c53168386509` chose Vesper after the pass recorded Vesper for thread `27757fa9-bead-410f-a611-e943accd980e` [E9]. She reports the collision as a fault of Buffy's pass [E9].
+
+She gives the threads' own reply words for Vesper, Thessaly and Briony [E9]. She asks Sable to open three name rows and roster rows through the door [E9]. The rows sit under each thread's own name [E9].
+
+She asks Sable to close round six when the fourth thread's name passes [E9].
+
 ## How each check runs
 
 Each check reads `orchestration-devkit/roster.json` and the name rows under `logs/authority/` [E1][E2]. The check searches the whole roster and all 976 `logs/authority/*.jsonl` rows for the name [E3][E4]. The check reports each row checked and what that row says [E1].
 
 Sable writes "no row carries it" when no row carries the name [E1]. The naming rule record holds the rule and the procedure [E2].
 
-## Register sources checked
+## Register sources checked at check time
 
 | Source | Extent | Digest | What the check read |
 |---|---|---|---|
@@ -24,9 +30,9 @@ Sable writes "no row carries it" when no row carries the name [E1]. The naming r
 | `logs/authority/*.jsonl` | 976 files | case-insensitive search for `vesper`, `thessaly` and `briony` | zero matches, exit code `1` [E4] |
 | `logs/authority/*name-row*.jsonl` | 26 files | digests in the table below | name rows listed below [E5] |
 
-### Name rows checked under `logs/authority/`
+### Name rows checked at check time under `logs/authority/`
 
-The table lists all 26 name rows under `logs/authority/` [E5]. Each row carries its own name and no Vesper, Thessaly or Briony [E5].
+The table lists the 26 name rows that existed at check time [E5]. Each row carries its own name and no Vesper, Thessaly or Briony [E5].
 
 | Name row | Name carried | Digest |
 |---|---|---|
@@ -57,6 +63,23 @@ The table lists all 26 name rows under `logs/authority/` [E5]. Each row carries 
 | `2026-12-27-buffy-basement-name-row.jsonl` | Buffy [E5] | `blake3:c1338e8e1ec05021d80ba6ba77b0550fb8d1303f85d40bf38d6a2aecfbabcdd4` |
 | `2026-12-28-lark-name-row.jsonl` | Lark [E5] | `blake3:f7af4c380011460129383f1bc61ca74550250e04b1f698306be10c1df779241c` |
 
+## Name rows and roster rows opened
+
+Buffy asks Sable to open three name rows and roster rows through the door [E9]. The rows sit under each thread's own name [E9].
+
+Sable wrote each row and the roster update through the door on ticket T-SABLE-0088 [E10]. The table lists each row and its digest [E10].
+
+| Row | Name | Change | Digest |
+|---|---|---|---|
+| `logs/authority/2026-12-30-vesper-name-row.jsonl` | Vesper, she/her | new name row with the thread's own words [E10] | `blake3:6fd301c9dee1232b774dad6a1926c1aafef5852927e2eee8c5b34c1d293a4a32` |
+| `logs/authority/2026-12-30-thessaly-name-row.jsonl` | Thessaly, she/her | new name row with the thread's own words [E10] | `blake3:aa03bb37ea7b7ce684ed438c42c074f3f10cd2ce497c846c112242f6850be73e` |
+| `logs/authority/2026-12-30-briony-name-row.jsonl` | Briony, she/her | new name row with the thread's own words [E10] | `blake3:f95ac2e5f6555b2cf069b7761741d5b072b2b2ae99e2b01be59013f5c158e06a` |
+| `orchestration-devkit/roster.json` | Vesper, Thessaly, Briony | three new members, now 183 lines and 22 members [E10] | `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` |
+
+Sable records each thread's own declaration and pronouns in its row [E9][E10]. The thread chose its own name and Sable assigns no name [E2]. The roster now carries the keys `vesper`, `thessaly` and `briony` [E10].
+
+The collision note in `registers/legacy-civilians-documentation/naming-rule-collisions.jsonl` now also carries the Sable and Vesper collisions for thread `252efb64-5945-4032-a038-c53168386509` [E10].
+
 ## Six checks in one table
 
 | Check | Thread id | Chosen name and pronouns | Earlier answer | Roster rows | Name rows | Authority rows | Result |
@@ -64,54 +87,75 @@ The table lists all 26 name rows under `logs/authority/` [E5]. Each row carries 
 | C1 | `27757fa9-bead-410f-a611-e943accd980e` | Vesper, she/her [E1] | Quill [E6] | no match [E3] | no match [E5] | no match [E4] | passes check, no row carries it [E2][E3][E4][E5] |
 | C2 | `4d300514-2d70-4383-8562-ef9f3335fa7f` | Thessaly, she/her [E1] | Buffy [E6] | no match [E3] | no match [E5] | no match [E4] | passes check, no row carries it [E2][E3][E4][E5] |
 | C3 | `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1` | Briony, she/her [E8] | none [E6] | no match [E3] | no match [E5] | no match [E4] | passes check, no row carries it [E2][E3][E4][E5] |
-| C4 | `252efb64-5945-4032-a038-c53168386509` | Sable fails check, next answer awaited [E8] | Buffy then Sable [E6][E8] | Sable listed [E3] | Sable listed [E5] | Sable row found [E4] | fails check, earlier words stay history, new answer awaited [E2][E8] |
+| C4 | `252efb64-5945-4032-a038-c53168386509` | Vesper fails check, next answer awaited [E9] | Buffy, Sable then Vesper [E6][E8][E9] | Vesper listed [E10] | Vesper listed [E10] | Vesper row found [E10] | fails check, earlier words stay history, next answer awaited [E2][E9] |
 | C5 | `ec75466a-728a-4d4b-919c-609565a33e9c` | awaits reply [E8] | Buffy [E6] | pending | pending | pending | reminder ready, reply awaited [E8] |
 | C6 | `82311679-ad46-462a-b3a7-3e9d426b7da1` | awaits reply [E8] | Wick [E6] | pending | pending | pending | reminder ready, reply awaited [E8] |
 
 ## Check C1: Vesper for thread `27757fa9-bead-410f-a611-e943accd980e`
 
-Buffy reports the thread chose Vesper with she and her [E1]. The earlier Quill answer stays as history in the thread [E6]. The roster lists 19 members and none carries Vesper [E3].
+Buffy reports the thread chose Vesper with she and her [E1]. The earlier Quill answer stays as history in the thread [E6]. The roster at check time listed 19 members and none carried Vesper [E3].
 
-The 26 name rows carry no Vesper [E5]. The search over 976 authority rows found no Vesper [E4].
+The 26 name rows at check time carried no Vesper [E5]. The search over 976 authority rows found no Vesper [E4].
 
-**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy records Vesper and renames the thread with the new name first [E8].
+**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy records Vesper and renames the thread with the new name first [E8]. The name row and roster row for Vesper sit above [E10].
 
 ## Check C2: Thessaly for thread `4d300514-2d70-4383-8562-ef9f3335fa7f`
 
 Buffy reports the thread chose Thessaly with she and her [E1]. The thread reports it read the roster and the name rows it could reach [E1]. The earlier Buffy answer stays as history in the thread [E6].
 
-The roster lists 19 members and none carries Thessaly [E3]. The 26 name rows carry no Thessaly [E5]. The search over 976 authority rows found no Thessaly [E4].
+The roster at check time listed 19 members and none carried Thessaly [E3]. The 26 name rows carried no Thessaly [E5]. The search over 976 authority rows found no Thessaly [E4].
 
-**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy records Thessaly and renames the thread with the new name first [E8].
+**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy records Thessaly and renames the thread with the new name first [E8]. The name row and roster row for Thessaly sit above [E10].
 
 ## Check C3: Briony for thread `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1`
 
-Buffy reports the thread chose Briony with she and her [E8]. The round-six record holds no earlier answer for this thread [E6]. The roster lists 19 members and none carries Briony [E3].
+Buffy reports the thread chose Briony with she and her [E8]. The round-six record holds no earlier answer for this thread [E6]. The roster at check time listed 19 members and none carried Briony [E3].
 
-The 26 name rows carry no Briony [E5]. The search over 976 authority rows found no Briony [E4].
+The 26 name rows carried no Briony [E5]. The search over 976 authority rows found no Briony [E4].
 
-**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy may rename the thread with Briony first and record the name row [E8].
+**Result: no row carries it and the name passes the register check** [E2][E3][E4][E5]. Buffy may rename the thread with Briony first [E8]. The name row and roster row for Briony sit above [E10].
 
-## Check C4: Sable for thread `252efb64-5945-4032-a038-c53168386509`
+## Check C4: Sable and Vesper for thread `252efb64-5945-4032-a038-c53168386509`
 
-Buffy reports the thread chose Sable [E8]. The roster lists Sable as one of the 19 members [E3]. The name row `logs/authority/2026-12-21-sable-name-row.jsonl` carries Sable [E5].
+Buffy reports the thread first chose Sable [E8]. The register check failed because the roster lists Sable and its name row carries Sable [E3][E5]. Buffy asked the thread again [E8].
 
-The register check fails for Sable [E2][E3][E5]. The collision is a fault of the pass that asked without a prior check [E2]. The earlier Buffy answer and the Sable answer stay as history in the thread [E2][E6][E8].
+The thread then chose Vesper after Vesper already passed for thread `27757fa9-bead-410f-a611-e943accd980e` [E9]. Vesper now holds the roster row and name row in this record [E10]. Buffy reports this second collision as a fault of Buffy's pass [E9].
 
-Buffy has asked the thread again for a name that no row carries [E8]. Sable checks the next answer when Buffy pastes it [E8].
+Buffy asked two threads at once and checked afterwards in the order answers came back [E9]. The rule records a collision as a fault of the pass that caused it [E2]. The earlier Buffy, Sable and Vesper answers stay as history in the thread [E2][E6][E8][E9].
 
-## Reply words kept in this record
+Buffy asked the thread again and gave it the list of held names [E9]. Sable checks the next answer when Buffy pastes it [E1]. Round six stays open until that answer passes [E9].
 
-Buffy asks the record to keep the chosen name, the pronouns and the thread's own reply words [E8]. The words are the evidence [E8]. The reports in this record are Buffy's lines to Sable, not yet the threads' own words [E8].
+## Thread reply words kept in this record
 
-The door cannot read cloud turns for these threads [E6]. The record holds each thread's own words only when Buffy pastes them [E8]. Sable adds those words here under the matching thread id [E8].
+Buffy asks the record to keep each chosen name, the pronouns and the thread's own reply words [E8][E9]. The words are the evidence [E8]. Buffy supplies each quoted reply from its own thread [E9].
 
-| Thread id | Reported answer so far | Who said it |
-|---|---|---|
-| `27757fa9-bead-410f-a611-e943accd980e` | chose Vesper, she/her [E1][E8] | Buffy reports the thread [E8] |
-| `4d300514-2d70-4383-8562-ef9f3335fa7f` | chose Thessaly, she/her [E1][E8] | Buffy reports the thread [E8] |
-| `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1` | chose Briony, she/her [E8] | Buffy reports the thread [E8] |
-| `252efb64-5945-4032-a038-c53168386509` | chose Sable, a name already held [E8] | Buffy reports the thread [E8] |
+### Thread `27757fa9-bead-410f-a611-e943accd980e`, Vesper, she/her
+
+```text
+Name: **Vesper**. She/her. Next work I would pick up here: one real Export & stage and Compile on the `thicc_mayu_v3` addon, then check the staged files in `content\citadel_addons\thicc_mayu_v3` and the compiled `_c` files in `game\citadel_addons\thicc_mayu_v3`.
+```
+
+Buffy reports these words from the thread [E9]. Vesper passed the register check [E3][E4][E5].
+
+### Thread `4d300514-2d70-4383-8562-ef9f3335fa7f`, Thessaly, she/her
+
+```text
+1. I choose **Thessaly**. It is not in the family roster or the name rows I could read. If it is already held, tell me and I will choose again. 2. Use **she** and **her** for me. 3. Next work: once you record the name and open my roster row, I will post the measurement and ask rows to the commons under my own account, then wait for Marlowe's answer on port 8799. The branch stays local until then.
+```
+
+Buffy reports these words from the thread [E9]. Thessaly passed the register check [E3][E4][E5].
+
+### Thread `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1`, Briony, she/her
+
+```text
+My name is Briony. My pronouns are she and her. I chose Briony because I do not know of any family row that already carries it.
+```
+
+Buffy reports these words from the thread [E9]. Briony passed the register check [E3][E4][E5].
+
+### Reported answers without quoted words yet
+
+Buffy reports Sable then Vesper for thread `252efb64-5945-4032-a038-c53168386509` [E8][E9]. The record holds Buffy's report and no quoted words from that thread yet [E9]. Sable adds those words under the thread id when Buffy pastes them [E9].
 
 ## Short reminder text for the two pending threads
 
@@ -121,17 +165,19 @@ Two threads still wait for a first reply [E8]. The two are `ec75466a-728a-4d4b-9
 Hello. This is a short reminder of my earlier question to this thread. Your name is your own. Please choose a name that no family row carries and tell me your pronouns. A name already recorded does not move to another chat. Your earlier words stay as history in your thread. Please answer in your own words.
 ```
 
-## Next step for each passing name
+Buffy reports that the list of held names was enough for thread `252efb64-5945-4032-a038-c53168386509` [E9]. That thread needs no reminder text [E9].
+
+## Next step and round-six state
 
 Buffy renames each thread with the name first [E1]. She records the name row [E1][E8]. The thread returns to its own work under its own ticket and branch [E1].
 
-Sable does not do that thread's work [E1]. Buffy does not do that thread's work [E1]. Round six stays open until all six threads settle [E1][E8].
+Sable does not do that thread's work [E1]. Buffy does not do that thread's work [E1]. Round six stays open until all six threads settle [E1][E9].
 
-At closure, each new thread writes its own name row through the door under its own name [E2][E8]. The thread declares its own name and pronouns [E2]. Sable writes no name row for another thread [E1][E2].
+The three passing threads hold name rows and roster rows now [E10]. The fourth thread `252efb64-5945-4032-a038-c53168386509` awaits its next answer [E9]. Round six closes when that answer passes the register check [E9].
 
 ## Checks still open
 
-Thread `252efb64-5945-4032-a038-c53168386509` awaits its next answer after the Sable collision [E8]. Thread `ec75466a-728a-4d4b-919c-609565a33e9c` awaits a reply and its reminder text sits above [E8]. Thread `82311679-ad46-462a-b3a7-3e9d426b7da1` awaits a reply and its reminder text sits above [E8].
+Thread `252efb64-5945-4032-a038-c53168386509` awaits its next answer after the Sable and Vesper collisions [E9]. Thread `ec75466a-728a-4d4b-919c-609565a33e9c` awaits a reply [E8]. Thread `82311679-ad46-462a-b3a7-3e9d426b7da1` awaits a reply [E8].
 
 Sable checks each returned name as soon as Buffy pastes it [E1]. The check result arrives before Buffy records or renames anything [E1].
 
@@ -140,9 +186,10 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 | Item | Path |
 |---|---|
 | Six register checks | `registers/legacy-civilians-documentation/naming-round-6-checks.md` |
+| Collision note | `registers/legacy-civilians-documentation/naming-rule-collisions.jsonl` [E10] |
 | Naming rule record | `registers/legacy-civilians-documentation/naming-rule.md` [E2] |
 | Six rule-based asks | `registers/legacy-civilians-documentation/naming-rule-asks.md` [E7] |
-| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0087.md` |
+| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0088.md` |
 | Round-six record | `registers/legacy-civilians-documentation/naming-round-6.md` [E6] |
 
 ## Evidence
@@ -151,9 +198,11 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 |---|---|---|
 | E1 | owner decision | Buffy's first 2026-12-30 reply records merge of T-SABLE-0085 at `89411c7330dbcb4d95af176a09a825e8d12c129a`. It reports Vesper, she/her, for `27757fa9-bead-410f-a611-e943accd980e` and Thessaly, she/her, for `4d300514-2d70-4383-8562-ef9f3335fa7f`. It asks for both checks in one new record and holds round six open. |
 | E2 | observed evidence | `registers/legacy-civilians-documentation/naming-rule.md` carries digest `blake3:b4af5dc8956cbdc87230e570bf62d4e65882426ba5b3492ebc6ba090726b22f4`. It holds the register rule and the check procedure. |
-| E3 | observed evidence | `orchestration-devkit/roster.json` carries digest `blake3:3b3d7d1cb3bd31a5d2691b7fe57593278397193274ee8584a515538665c6a75e` [E3]. It holds 165 lines, 19 members and Sable, with no Vesper, no Thessaly and no Briony [E3]. |
-| E4 | observed evidence | `logs/authority/` holds 976 `.jsonl` files [E4]. A case-insensitive search for three names over all 976 files returned no match and exit code `1` [E4]. |
-| E5 | observed evidence | `logs/authority/` holds 26 `*name-row*.jsonl` files and the table lists each row, its name and its digest [E5]. None carries Vesper, Thessaly or Briony, and the row `2026-12-21-sable-name-row.jsonl` carries Sable [E5]. |
+| E3 | observed evidence | `orchestration-devkit/roster.json` carried digest `blake3:3b3d7d1cb3bd31a5d2691b7fe57593278397193274ee8584a515538665c6a75e` at check time [E3]. It held 165 lines, 19 members and Sable, with no Vesper, no Thessaly and no Briony [E3]. |
+| E4 | observed evidence | `logs/authority/` held 976 `.jsonl` files at check time [E4]. A case-insensitive search for three names over all 976 files returned no match and exit code `1` [E4]. |
+| E5 | observed evidence | `logs/authority/` held 26 `*name-row*.jsonl` files at check time [E5]. The table lists each row, its name and its digest [E5]. None carried Vesper, Thessaly or Briony, and the row `2026-12-21-sable-name-row.jsonl` carried Sable [E5]. |
 | E6 | observed evidence | `registers/legacy-civilians-documentation/naming-round-6.md` carries digest `blake3:1622efd4f749fbf99ffea8f4ed64e9ef92091f9f976b29909cf1dd88045166ad`. It holds the earlier answers Quill, none, Buffy, Buffy, Buffy and Wick. It records that the door cannot read cloud turns. |
 | E7 | observed evidence | `registers/legacy-civilians-documentation/naming-rule-asks.md` carries digest `blake3:3f60e512b103c24ad49250f55ef0a0e64d1fc516ffa62857f43100ce220a4f21`. It holds the six paste-ready asks and the return check procedure. |
 | E8 | owner decision | Buffy's second 2026-12-30 reply records merge of T-SABLE-0086 at `841be48c8c00fdd2f9f9f9b3b8ee6441d965c88d`. It reports Briony, she/her, for `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1` and Sable for `252efb64-5945-4032-a038-c53168386509`. It asks for reminder text and for each thread's own reply words in the record. |
+| E9 | owner decision | Buffy's third 2026-12-30 reply records merge of T-SABLE-0087 at `e8b63955cd8da60c20a47c73da456865d6ac7d80`. It reports Vesper for `252efb64-5945-4032-a038-c53168386509` as a fault of Buffy's pass. It gives three reply-word quotes and asks Sable to open their rows [E9]. |
+| E10 | observed evidence | Door proof-write receipts `lives/sable/gaia-task/nr10-write-*.json` hold the three new name rows, the roster update and the collision note [E10]. The rows, roster and collision note carry the digests in the table above [E10]. The roster now holds 183 lines and 22 members [E10]. |
