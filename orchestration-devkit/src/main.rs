@@ -2923,14 +2923,31 @@ fn main() {
         Some("chat-read") => {
             let mut chat = String::new();
             let mut ticket = String::new();
+            let mut limit: usize = crate::chat_read::DEFAULT_LIMIT;
+            let mut offset: usize = 0;
+            let mut bad = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--chat" | "--id" => chat = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--limit" => {
+                        let raw = rest.next().cloned().unwrap_or_default();
+                        match raw.parse::<usize>() {
+                            Ok(value) if value > 0 => limit = value,
+                            _ => bad = "chat-limit-invalid".to_string(),
+                        }
+                    }
+                    "--offset" => {
+                        let raw = rest.next().cloned().unwrap_or_default();
+                        match raw.parse::<usize>() {
+                            Ok(value) => offset = value,
+                            Err(_) => bad = "chat-offset-invalid".to_string(),
+                        }
+                    }
                     other => {
                         eprintln!("chat-read: unknown option {other}");
-                        eprintln!("usage: devkit-example chat-read --chat <id> --ticket <id>");
+                        eprintln!("usage: devkit-example chat-read --chat <id> --ticket <id> [--limit 20] [--offset 0]");
                         std::process::exit(2);
                     }
                 }
@@ -2943,7 +2960,12 @@ fn main() {
                 serde_json::json!({ "held": false, "route": "chat-read",
                     "refusal": "gate-route-ticket-absent", "ticket": ticket })
             } else {
-                let mut answer = crate::chat_read::read(&chat, &ticket);
+                let mut answer = if !bad.is_empty() {
+                    serde_json::json!({ "held": false, "route": "chat-read", "refusal": bad, "chat": chat,
+                        "detail": "--limit needs a positive whole number and --offset needs a whole number" })
+                } else {
+                    crate::chat_read::read(&chat, &ticket, limit, offset)
+                };
                 let commons = crate::chat_read::note_read(&root, &ticket, &chat, &answer);
                 if let Some(object) = answer.as_object_mut() {
                     object.insert("commons".to_string(), commons);
