@@ -15,6 +15,8 @@ use std::path::{Path, PathBuf};
 
 /// Turns returned when `--limit` is not given.
 pub const DEFAULT_LIMIT: usize = 20;
+/// Most turns one read may return; a larger `--limit` is refused with `chat-limit-invalid`.
+pub const MAX_LIMIT: usize = 200;
 /// Most characters one turn's `text` may carry; the true length stays beside it.
 pub const TURN_TEXT_CAP: usize = 200_000;
 
@@ -362,6 +364,17 @@ fn store_files(root: &Path) -> Vec<PathBuf> {
 /// Read one chat id from the desktop store. Read-only on every database. Returns `limit` turns
 /// starting at `offset`; each turn's text is capped at `TURN_TEXT_CAP` characters.
 pub fn read(raw_chat: &str, ticket: &str, limit: usize, offset: usize) -> Value {
+    if limit > MAX_LIMIT {
+        return json!({
+            "held": false,
+            "refusal": "chat-limit-invalid",
+            "route": "chat-read",
+            "chat": raw_chat,
+            "limit": limit,
+            "max_limit": MAX_LIMIT,
+            "detail": "--limit must be from 1 to 200",
+        });
+    }
     let chat = match clean_chat_id(raw_chat) {
         Ok(id) => id,
         Err(refusal) => {
@@ -519,6 +532,16 @@ mod tests {
         let answer = read("00000000-0000-0000-0000-000000000000", "T-BUFFY-0054", DEFAULT_LIMIT, 0);
         assert_eq!(answer["held"].as_bool(), Some(false));
         assert!(matches!(answer["refusal"].as_str(), Some("chat-not-found") | Some("chat-store-absent")));
+    }
+
+    #[test]
+    fn a_limit_above_the_cap_is_refused_before_any_open() {
+        let answer = read("1fb42ce4-712b-4db5-adc7-54ad44ae2c29", "T-BUFFY-0054", MAX_LIMIT + 1, 0);
+        assert_eq!(answer["held"].as_bool(), Some(false));
+        assert_eq!(answer["refusal"].as_str(), Some("chat-limit-invalid"));
+        assert_eq!(answer["max_limit"].as_u64(), Some(MAX_LIMIT as u64));
+        assert_eq!(MAX_LIMIT, 200);
+        assert_eq!(DEFAULT_LIMIT, 20);
     }
 
     #[test]
