@@ -1,4 +1,4 @@
-# Naming round three from quoted turns: T-SABLE-0080 report
+# Naming round three from quoted turns: T-SABLE-0080 closeout report
 
 ## Result
 
@@ -57,12 +57,26 @@ No Marlowe words appear here.
 | Item | Value |
 |---|---|
 | Branch | `sable/legacy-naming-round-3` |
+| Closeout branch | `sable/close-t-sable-0080` |
 | Ticket | `T-SABLE-0080` |
 | Commit author | `Sable <sable@family>` |
 | First commit | `20bdc1a2385feae9dc4696ad98da47835b790bde` |
+| Second commit | `e91fa164a8c19a68288a70a36bded057f095186a` |
 | Push | `held: true`, fast-forward new branch pushed to `origin` |
 | Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/189` |
-| Merge | not done, Buffy owns the merge |
+| Merge head | `e91fa164a8c19a68288a70a36bded057f095186a` |
+| Door merge row | `r-mainmerge-18f5e5620cd66ef8` at `2026-12-30T01:57:15Z`, office main `9e8bcbe5` to `e91fa164` |
+| Signed main push row | `r-mainpush-18f5e563b2fb4a50` at `2026-12-30T01:57:22Z`, `origin/main` at `e91fa164` |
+| Merge push commons flush | refused on outbox load gate, `33` rows waiting, Buffy owns it |
+| Merge | merged by Buffy, ticket closed |
+
+Buffy merged the record pull request.
+
+The signed main push moved origin main to the merged head.
+
+The commons flush refused on the outbox load gate.
+
+Buffy owns that refusal.
 
 ## Gate and limits
 
