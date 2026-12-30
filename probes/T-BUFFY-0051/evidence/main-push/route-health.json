@@ -1,0 +1,31 @@
+{
+  "created_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-route-created.json",
+  "door": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "fingerprint": "SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY",
+  "held": true,
+  "key_enrolled": true,
+  "key_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\probe.pub",
+  "lane": "F:/Documents/systems_orchestration_manager\\lives/buffy/tree",
+  "lane_ticket": "T-BUFFY-0006",
+  "lane_valid": true,
+  "main_merge_policy": "signed request over exact text, one-use nonce, 300 second window, fast-forward local main only",
+  "main_merge_routes": [
+    "main-merge"
+  ],
+  "main_push_policy": "signed request over exact text, one-use nonce, 300 second window, exact old-sha lease to origin main only, fast-forward only",
+  "main_push_routes": [
+    "main-push"
+  ],
+  "pid": 21988,
+  "read_routes": [
+    "read",
+    "list",
+    "search"
+  ],
+  "schema": "buffy-route.health/1",
+  "service": "buffy-route",
+  "write_policy": "one file under lives/buffy/tree with the lane owner ticket T-BUFFY-0006",
+  "write_routes": [
+    "write"
+  ]
+}

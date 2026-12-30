@@ -1,0 +1,130 @@
+{
+  "count": 24,
+  "digest": "blake3:0bb10c7da7705f6c777258b04fd42ff97e5288c7f494fb7d38a185aa1d0a3c97",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 1978,
+      "dir": false,
+      "name": "AGENTS-LOG.md"
+    },
+    {
+      "bytes": 77250,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 19550,
+      "dir": false,
+      "name": "DECISIONS.md"
+    },
+    {
+      "bytes": 13250,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 5880,
+      "dir": false,
+      "name": "STATUS.md"
+    },
+    {
+      "bytes": 51424,
+      "dir": false,
+      "name": "TODOS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "assets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "deploy"
+    },
+    {
+      "bytes": 169325,
+      "dir": false,
+      "name": "dmxconvert_2026_1106_055052_0_accessviolation.mdmp"
+    },
+    {
+      "bytes": 165283,
+      "dir": false,
+      "name": "dmxconvert_2026_1106_055053_0_accessviolation.mdmp"
+    },
+    {
+      "bytes": 166772,
+      "dir": false,
+      "name": "dmxconvert_2026_1106_055208_0_accessviolation.mdmp"
+    },
+    {
+      "bytes": 168509,
+      "dir": false,
+      "name": "dmxconvert_2026_1106_055402_0_accessviolation.mdmp"
+    },
+    {
+      "bytes": 169315,
+      "dir": false,
+      "name": "dmxconvert_2026_1106_055403_0_accessviolation.mdmp"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 24344,
+      "dir": false,
+      "name": "exceptions.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ledger"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "nul"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "proto"
+    },
+    {
+      "bytes": 1359207,
+      "dir": false,
+      "name": "scan-04.png"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\openlock_modern",
+  "refusal": null,
+  "ticket": "T-HESPER-0032 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@openlock_modern"
+}

@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "T-BUFFY-0051 outbox route probe: queued from candidate",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-outbox-route-probe-1",
+    "state": "pending",
+    "text": "I am Wick. I did T-BUFFY-0051 outbox route probe: queued from candidate. Row r-outbox-route-probe-1 at 2026-12-29T07:16:58Z.",
+    "time": "2026-12-29T07:16:58Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/evidence/version-outbox/outbox-route-state.jsonl",
+  "summary": "1 row(s) waiting",
+  "waiting": 1
+}

@@ -1,0 +1,50 @@
+{
+  "slice": "T-HESPER-0030",
+  "profile": "family small",
+  "compiler": "Blood 0.0.22 with Clang 21.1.8",
+  "compiler_line": "BLOOD_CC=F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe blood.exe --db F:/Documents/systems_orchestration_manager/lives/hesper/build/rcon-db build hesper_rcon.main -o F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-rcon.exe --release",
+  "source_workspace": "lives/hesper/tree/blood/rcon",
+  "entry": "hesper_rcon.main",
+  "source_files": {
+    "package.blood": "blake3:f509e850537e54303e4e91f0baf1c53d50407810086abb1bea96af9e031abebc",
+    "main.blood": "blake3:8f0c18b23f4d74517d900d17526d516b94fdb455dbdb7216c991b5901d0d2318"
+  },
+  "binary": {
+    "path": "lives/hesper/build/hesper-rcon.exe",
+    "digest": "blake3:e1588440d9ece4b47dab0fe02a84759f91e712c04dbb926d63308f40dec0d543"
+  },
+  "build_receipt": "probes/T-HESPER-0030/rcon-build3.json",
+  "build_receipt_digest": "blake3:78c0430f82ebe7e84d1b3922a0eeae996068eac09c03e157c2b9cf89ffc41a54",
+  "run_receipt": "probes/T-HESPER-0030/rcon-run.json",
+  "run_receipt_digest": "blake3:bb3b67bfffb01e5c1547a04027382c1a921545b16afc96df5ad29015f05d2a53",
+  "run_capture": "probes/T-HESPER-0030/rcon-run-capture.txt",
+  "run_capture_digest": "blake3:34d5f93275584481639890657d687f1d6c97fd084a0596d472d484a594764713",
+  "oracle_tool": "probes/T-HESPER-0030/orig_rcon_oracle.py",
+  "oracle_tool_digest": "blake3:f6acfb2bf2d2bbc6a506defb9f69ba0898b847cf1e4af1114c5605b850d0852b",
+  "oracle_run": "probes/T-HESPER-0030/oracle-run.json",
+  "oracle_run_digest": "blake3:ad6fb4cccc1e0a60bc757cf22500a9df8c17cb75b6fcc8f00dfb629ed1fa0df7",
+  "oracle_capture": "probes/T-HESPER-0030/oracle-capture.txt",
+  "oracle_capture_digest": "blake3:34d5f93275584481639890657d687f1d6c97fd084a0596d472d484a594764713",
+  "oracle_proof": "probes/T-HESPER-0030/oracle-proof.json",
+  "oracle_proof_digest": "blake3:e9d5b92bee74e605d6adbd00b07f374a3d39efefec5f97ce74fc07f0869fd111",
+  "compare": "probes/T-HESPER-0030/edge-compare.txt",
+  "target_source": "scripts/rcon.py blake3:9b35cfa8cd7168b3b781726fe5319f5e563e9464a36f62cf335c6eddb05d174c",
+  "real_world": {
+    "label": "real-world-save-storm",
+    "call": "scripts/save_storm.py send_packet(sock, 11, 2, \"ensouled save\")",
+    "input": "probes/T-HESPER-0030/real-world-input.txt blake3:493f533be30767a3c9256aa1d70767f7cd982acf972bf3cee173443a88df0f03",
+    "output": "probes/T-HESPER-0030/real-world-output.hex blake3:0238b1e9e442631bef9dd79caa6a73208c0e956ad880353858e639c962acf28e",
+    "output_bytes": 27,
+    "output_hex": "170000000b00000002000000656e736f756c656420736176650000"
+  },
+  "build_state_markers": [
+    {
+      "path": "lives/hesper/build/rcon-db/k2-cache/checkout-root.main",
+      "digest": "blake3:3e98e723b7bd3b4e7f131c5cf118c31779f4e66a44f7aa6bf321c18f41f5ba19"
+    },
+    {
+      "path": "lives/hesper/build/rcon-db/k2-cache/checkout-store.main",
+      "digest": "blake3:ad60e204a8e753dffe8aa68bc46ac44b09f5a741b2ffdeab107cb71fc1930b4a"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "label": "running-2",
+  "method": "Windows PowerShell Get-Process kiroku / Get-NetTCPConnection via lane script localprobe61.js (same OS query method as T54 daemon-state.ps1)",
+  "exit": 0,
+  "stderr": "",
+  "result": {
+    "time": "2026-12-26T05:44:01.5777054-07:00",
+    "port47731": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 47731,
+        "State": "Established",
+        "OwningProcess": 10672
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 47731,
+        "State": "Listen",
+        "OwningProcess": 10672
+      }
+    ],
+    "kiroku": [
+      {
+        "Id": 10672,
+        "ProcessName": "kiroku",
+        "Path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0061\\build\\kiroku.exe",
+        "StartTime": "2026-12-26T05:43:33.6555258-07:00",
+        "WorkingSet64": 10764288,
+        "PeakWorkingSet64": 10764288,
+        "PrivateMemorySize64": 2117632,
+        "Handles": 130,
+        "Threads": 9
+      }
+    ],
+    "firewallWindows": [],
+    "firewallKiroku": [],
+    "health": {
+      "status": 200,
+      "body": "{\"ok\":true,\"service\":\"kiroku\",\"transport\":\"streamable-http\",\"version\":\"1.4.12\"}"
+    },
+    "firewallRuleCount": 886,
+    "listeners": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 47731,
+        "State": "Listen",
+        "OwningProcess": 10672
+      }
+    ]
+  }
+}

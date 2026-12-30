@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 55,
+  "files_walked": 1,
+  "prose_strings": 8,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Opened through door prove-write first: tickets/T-HESPER-0056.md openin"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0056"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "4876"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "30123"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Release facts re-read: GitHub releases/latest still v1.4.12 published "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 45",
+      "text": "T53/T54 read back through door: 16-file data 532,691 bytes; stop 943 m"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "532,691"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "943"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "340"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Harness configs read through door under ala-gemini suffix: C:/Users/al"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "word: harness",
+      "text": "Harness configs read through door under ala-gemini suffix: C:/Users/al"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 22",
+      "text": "Harness configs read through door under ala-gemini suffix: C:/Users/al"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 24",
+      "text": "Exact kiroku setup.rs target key mcpServers.kiroku with command/args ["
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "paragraph-budget 4",
+      "text": "Harness configs read through door under ala-gemini suffix: C:/Users/al"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "123"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "8192"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Empty-file trap: 0-byte mcp_config.json makes install-mcp --apply fail"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0056/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 26",
+      "text": "Empty-file trap: 0-byte mcp_config.json makes install-mcp --apply fail"
+    }
+  ]
+}

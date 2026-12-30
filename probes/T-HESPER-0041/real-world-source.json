@@ -1,0 +1,18 @@
+{
+  "pass": {
+    "label": "real-world-pass-maze-example",
+    "source": "exampleMap() output from src/map.ts",
+    "file": "inputs/real-pass-map.json",
+    "digest": "blake3:24bdeb9696cbf2b554fbe9bb67faa526cae448c56d5f64d7d3c426f45a80094f",
+    "bytes": 350,
+    "expected": "passes with map-ok"
+  },
+  "refuse": {
+    "label": "real-world-refuse-maze-01",
+    "source": "data/maps/maze-01.json",
+    "file": "inputs/data_maps_maze-01.json",
+    "digest": "blake3:0da8a9b294a2d3b323cf42681d2fc6d7792fefe5a194fe3debfeb5425435e2db",
+    "bytes": 414,
+    "expected": "refuses with map-schema Unknown survey schema."
+  }
+}

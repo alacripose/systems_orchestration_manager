@@ -1,0 +1,180 @@
+{
+  "count": 34,
+  "digest": "blake3:611bf2c6485b8c8467c78b09467cce01c7c6ca36c096381fcee1b3264af44a92",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".githooks"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 477,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".reference"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".scratch"
+    },
+    {
+      "bytes": 791,
+      "dir": false,
+      "name": "AGENTS-INDEX.md"
+    },
+    {
+      "bytes": 10627,
+      "dir": false,
+      "name": "AGENTS-LOG.md"
+    },
+    {
+      "bytes": 39064,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 1067,
+      "dir": false,
+      "name": "LICENSE"
+    },
+    {
+      "bytes": 28687,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 29252062,
+      "dir": false,
+      "name": "ala-system.zip"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "clientaddon"
+    },
+    {
+      "bytes": 2210,
+      "dir": false,
+      "name": "deploy.ps1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "dist"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "examples"
+    },
+    {
+      "bytes": 9499,
+      "dir": false,
+      "name": "exceptions.txt"
+    },
+    {
+      "bytes": 128,
+      "dir": false,
+      "name": "install-client.ps1"
+    },
+    {
+      "bytes": 553,
+      "dir": false,
+      "name": "install.cmd"
+    },
+    {
+      "bytes": 83419,
+      "dir": false,
+      "name": "install.ps1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "landing"
+    },
+    {
+      "bytes": 22879,
+      "dir": false,
+      "name": "launch.ps1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 1606,
+      "dir": false,
+      "name": "openlock.manifest.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "patches"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "release"
+    },
+    {
+      "bytes": 406,
+      "dir": false,
+      "name": "run-openlock.bat"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "shell"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "workspace"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\openlock",
+  "refusal": null,
+  "ticket": "T-HESPER-0040 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@openlock"
+}

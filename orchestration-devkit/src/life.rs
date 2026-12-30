@@ -26,12 +26,13 @@ pub use size_life::*;
 /// T-WREN-0008: the three build inputs travel with the source. Without them a life cannot build the door,
 /// and the third civilian to meet that found it at compile time. The set now carries them, and `open`
 /// refuses a life whose sparse set cannot build rather than handing the fault to the civilian.
-pub const LIFE_PATHS: [&str; 10] = [
+pub const LIFE_PATHS: [&str; 11] = [
     "/AGENTS.md",
     "/orchestration-devkit/src/",
     "/orchestration-devkit/Cargo.toml",
     "/orchestration-devkit/Cargo.lock",
     "/orchestration-devkit/build-family.cmd",
+    "/orchestration-devkit/no-kache.toml",
     "/orchestration-devkit/xattr-patch/",
     "/orchestration-devkit/scope/",
     "/tickets/",

@@ -1,0 +1,9 @@
+# The user cargo config sets `rustc-wrapper = "kache"`. Cargo passes that wrapper to build scripts, and
+# cc-rs then calls the C compiler through it. It exits 2 in a fresh target folder, which stopped a lane
+# build at `ring`. build-family.cmd detects the name in the user config and passes this file, so the
+# door's own build route bypasses the wrapper instead of leaving the fault for a civilian to find.
+[build]
+rustc-wrapper = ""
+
+[env]
+CC_KNOWN_WRAPPER_CUSTOM = ""

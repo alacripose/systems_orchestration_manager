@@ -1,0 +1,18 @@
+{
+  "expectation_file": "expected-cases.txt",
+  "source": "oracle-cases.out, produced once by the original src/map.ts + sim.ts copies through WSL Debian node v22.23.4 using oracle/driver.mjs and oracle/loader.mjs; promoted once, never rewritten by the test",
+  "oracle_map_digest": "blake3:dc019de426af0b25a67e980b7a32b02cbc6b93c15afefca8d33afa916a345583",
+  "oracle_sim_digest": "blake3:54609ce69eb6ee1117c5fccd60bd3303dc71245e3932a267dca1bee359826b79",
+  "oracle_driver_digest": "blake3:57e63285c31bde75af78be76ccce2fc4159b407cf8bd1bc59fdd8cc58c979c67",
+  "oracle_loader_digest": "blake3:29fb1da86814d0f61abd09f5806ef8f794242a8e10222232791b12436706150c",
+  "oracle_wrapper_digest": "blake3:6bab29aeb30722225321f950864c91b73f5846ac52f51bed4dad6cccd7df219c",
+  "oracle_node": "WSL Debian /usr/local/bin/node v22.23.4 --experimental-strip-types --experimental-loader ./oracle/loader.mjs ./oracle/driver.mjs",
+  "oracle_output_digest": "blake3:851f87289931a7ba4c3ee5d936b32a0f56f5f74c3a74e0f70ef0b4091df64c3e",
+  "oracle_output_bytes": 20494,
+  "expectation_digest": "blake3:851f87289931a7ba4c3ee5d936b32a0f56f5f74c3a74e0f70ef0b4091df64c3e",
+  "cases_digest": "blake3:4e13124cb0ba1faa3b83498605fa235e25c7fde049dab97d80556a7af9f921f8",
+  "cases_bytes": 93722,
+  "rows": 110,
+  "expectation_changes": [],
+  "note": "No expectation row changed after promotion. The deliberate-diff run changes one input byte in row 11 (first byte 0x7b to 0x5b) and records the expected mismatch; it does not change expectation rows."
+}

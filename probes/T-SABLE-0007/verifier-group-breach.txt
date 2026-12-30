@@ -1,0 +1,2 @@
+group=breach pass=row_integrity rows=100 first_mismatch=none
+group=breach pass=chain rows=100 head=blake3:6054f0085434f2194c8a763b82297130399d92e2bcb89ffe8c211df0923bd155 first_break=none head_check=match

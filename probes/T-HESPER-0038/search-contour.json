@@ -1,0 +1,901 @@
+{
+  "complete": true,
+  "count": 174,
+  "coverage": [
+    "skipped-by-extension:47",
+    "unreadable:3"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:ad14cb7dd0d1c90ebfc5f59425b039caa363c4111e18d1492a12745494258aa7",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 8,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"path\": \"public/contour.js\","
+    },
+    {
+      "line": 9,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"origin\": \"ui/contour.js\","
+    },
+    {
+      "line": 14,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"path\": \"public/contour.json\","
+    },
+    {
+      "line": 15,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"origin\": \"docs/contour.json\","
+    },
+    {
+      "line": 20,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"path\": \"public/contour-theme.css\","
+    },
+    {
+      "line": 21,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\contour.json",
+      "text": "\"origin\": \"ui/contour-theme.css\","
+    },
+    {
+      "line": 106,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\devkit-session.json",
+      "text": "\"path\": \"public/contour-theme.css\","
+    },
+    {
+      "line": 112,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\devkit-session.json",
+      "text": "\"path\": \"public/contour.js\","
+    },
+    {
+      "line": 118,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\devkit-session.json",
+      "text": "\"path\": \"public/contour.json\","
+    },
+    {
+      "line": 160,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\devkit-session.json",
+      "text": "\"path\": \"artifacts/receipts/contour.json\","
+    },
+    {
+      "line": 13,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\phase-08-failures.json",
+      "text": "\"id\": \"local-contour-copy\","
+    },
+    {
+      "line": 14,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\phase-08-failures.json",
+      "text": "\"claim\": \"The HUD carried a hand-written contour block beside the published shell.\","
+    },
+    {
+      "line": 15,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\phase-08-failures.json",
+      "text": "\"measured\": \"popit-shell publishes ui/contour-theme.css at the roster pin; the game had a private subset.\","
+    },
+    {
+      "line": 16,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\phase-08-failures.json",
+      "text": "\"after\": \"public/contour-theme.css is the pinned file, byte for byte.\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\publish.json",
+      "text": "\"contour\": \"data-contour-frame=popit, 19 contour cards\","
+    },
+    {
+      "line": 351,
+      "path": "F:\\Documents\\brass-meridian\\contract\\OPENLOCK-CONFLUENT-DREAMS-INTERLINE-REV06.md",
+      "text": "# Target composition: one contour, root and context"
+    },
+    {
+      "line": 2,
+      "path": "F:\\Documents\\brass-meridian\\index.html",
+      "text": "<html lang=\"en\" data-contour-frame=\"popit\" data-material=\"card\">"
+    },
+    {
+      "line": 9,
+      "path": "F:\\Documents\\brass-meridian\\index.html",
+      "text": "<link rel=\"stylesheet\" href=\"./contour-theme.css\" />"
+    },
+    {
+      "line": 4,
+      "path": "F:\\Documents\\brass-meridian\\ledger\\improvements\\phase-08.jsonl",
+      "text": "{\"seq\":4,\"at\":\"2026-12-09T07:20:00.000Z\",\"ticket\":\"T-0016\",\"claim\":\"The HUD paints from the published popit-shell theme, not a local copy.\",\"ev\":\"artifacts/receipts/contour.json\",\"ok\":true,\"fixes\":\"ar"
+    },
+    {
+      "line": 3,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "* The contour frame, the clipped material layer and the motion vocabulary were the desk's"
+    },
+    {
+      "line": 5,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "* same contour the desk paints, from the same four attributes the settings package"
+    },
+    {
+      "line": 6,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "* publishes: data-contour-frame, data-material, data-motion-profile and"
+    },
+    {
+      "line": 33,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "/* The contour SVG is a child of every clipped surface. Without this it is a flex child"
+    },
+    {
+      "line": 35,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": ".contour-frame {"
+    },
+    {
+      "line": 42,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "/* The landing page strokes the contour; a control with only a clip reads as a rectangle."
+    },
+    {
+      "line": 44,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": ".contour-frame path { fill: none; stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 48%, transparent); stroke-width: 1; }"
+    },
+    {
+      "line": 48,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-contour-frame=\"popit\"] .contour-frame path { stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 62%, transparent); stroke-width: 1.5; }"
+    },
+    {
+      "line": 49,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-contour-frame=\"ios\"] .contour-frame path { stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 38%, transparent); stroke-width: 0.9; }"
+    },
+    {
+      "line": 50,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-contour-frame=\"material\"] .contour-frame path { stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 28%, transparent); stroke-width: 0.75; }"
+    },
+    {
+      "line": 51,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-contour-frame=\"touchwiz\"] .contour-frame path { stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 72%, transparent); stroke-width: 1.8; }"
+    },
+    {
+      "line": 53,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "/* The contour is the surface bridge, not just the silhouette. Every surface that"
+    },
+    {
+      "line": 57,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "[data-contour] { isolation: isolate; }"
+    },
+    {
+      "line": 58,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": ".contour-material {"
+    },
+    {
+      "line": 64,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "background: var(--contour-material, none);"
+    },
+    {
+      "line": 65,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "background-blend-mode: var(--contour-blend, normal);"
+    },
+    {
+      "line": 66,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "mix-blend-mode: var(--contour-mix, soft-light);"
+    },
+    {
+      "line": 67,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "opacity: var(--contour-opacity, 0.7);"
+    },
+    {
+      "line": 68,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "box-shadow: inset 0 1px 0 var(--contour-rim, transparent), inset 0 -1px 0 rgba(0, 0, 0, 0.18);"
+    },
+    {
+      "line": 71,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": ".contour-material::after {"
+    },
+    {
+      "line": 75,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "background: linear-gradient(105deg, transparent 38%, var(--contour-sheen, rgba(255, 255, 255, 0.16)) 49%, transparent 60%);"
+    },
+    {
+      "line": 79,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": ".contour-frame { z-index: 2; }"
+    },
+    {
+      "line": 84,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"paper\"] .contour-material {"
+    },
+    {
+      "line": 85,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 88,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 89,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.52;"
+    },
+    {
+      "line": 90,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-line, #b08d57) 38%, transparent);"
+    },
+    {
+      "line": 92,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"card\"] .contour-material {"
+    },
+    {
+      "line": 93,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 96,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 97,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.56;"
+    },
+    {
+      "line": 98,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-primary, #b08d57) 32%, transparent);"
+    },
+    {
+      "line": 100,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"glass\"] .contour-material {"
+    },
+    {
+      "line": 101,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 104,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 105,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.42;"
+    },
+    {
+      "line": 106,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-tertiary, #d9c9a6) 24%, transparent);"
+    },
+    {
+      "line": 108,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"tint\"] .contour-material {"
+    },
+    {
+      "line": 109,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 112,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 113,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.40;"
+    },
+    {
+      "line": 114,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-primary, #b08d57) 44%, transparent);"
+    },
+    {
+      "line": 116,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"ink\"] .contour-material {"
+    },
+    {
+      "line": 117,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 120,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 121,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.32;"
+    },
+    {
+      "line": 122,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-ink, #e6dbc2) 34%, transparent);"
+    },
+    {
+      "line": 124,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"accent\"] .contour-material {"
+    },
+    {
+      "line": 125,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: linear-gradient(180deg,"
+    },
+    {
+      "line": 128,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-blend: normal;"
+    },
+    {
+      "line": 129,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0.42;"
+    },
+    {
+      "line": 130,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: color-mix(in srgb, var(--popit-tertiary, #d9c9a6) 46%, transparent);"
+    },
+    {
+      "line": 132,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "html[data-material=\"bare\"] .contour-material {"
+    },
+    {
+      "line": 133,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-material: none;"
+    },
+    {
+      "line": 134,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-opacity: 0;"
+    },
+    {
+      "line": 135,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "--contour-rim: transparent;"
+    },
+    {
+      "line": 137,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour-theme.css",
+      "text": "@keyframes contour-sheen {"
+    },
+    {
+      "line": 1,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// The contour is the framing authority and the scale authority. Its measured box is"
+    },
+    {
+      "line": 34,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// under /<repo>/, and an absolute path there asked the domain root for contour.json (404), so the"
+    },
+    {
+      "line": 35,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// published page drew rectangles with no contour at all. The page may pass its own cache-busted"
+    },
+    {
+      "line": 37,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "const shapeUrl = url ? new URL(url, import.meta.url) : new URL(\"contour.json\", import.meta.url);"
+    },
+    {
+      "line": 44,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "export function contour() {"
+    },
+    {
+      "line": 48,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// scaleOf is the one uniform scale a surface of this size takes: the contour never"
+    },
+    {
+      "line": 54,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// nineSlice is the only shape this shell may draw: the measured contour cut into nine"
+    },
+    {
+      "line": 74,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "export function contourPath(width, height, pad = FRAME_PAD, cornerPx = CORNER_PX) {"
+    },
+    {
+      "line": 116,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// contourWindowPath is the window's frame: the same page 9 profile as a button, cut with"
+    },
+    {
+      "line": 119,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "export function contourWindowPath(width, height, pad = FRAME_PAD) {"
+    },
+    {
+      "line": 120,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "return contourPath(width, height, pad);"
+    },
+    {
+      "line": 123,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// contourInk is the inset a drawn string takes inside a surface's own contour. The corner"
+    },
+    {
+      "line": 125,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "export function contourInk(width, height) {"
+    },
+    {
+      "line": 133,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// contourFits reports whether every coordinate the path draws stays inside its own box. A"
+    },
+    {
+      "line": 136,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "export function contourFits(path, width, height, pad) {"
+    },
+    {
+      "line": 149,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// clipToContour gives one element the contour at its own size and the ink that size"
+    },
+    {
+      "line": 155,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "if (element.dataset.contourBound === \"true\") return;"
+    },
+    {
+      "line": 166,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// own contour at its own size and does not depend on an SVG definition elsewhere."
+    },
+    {
+      "line": 170,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "const isWindow = element.dataset.contour === \"window\";"
+    },
+    {
+      "line": 171,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "const d = isWindow ? contourWindowPath(w, h) : contourPath(w, h, FRAME_PAD);"
+    },
+    {
+      "line": 174,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "const clip = isWindow ? contourWindowPath(w, h, CLIP_PAD) : contourPath(w, h, CLIP_PAD);"
+    },
+    {
+      "line": 175,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "if (!contourFits(clip, w, h, CLIP_PAD)) {"
+    },
+    {
+      "line": 176,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "refuse(element, \"contour-crown-outside-frame\");"
+    },
+    {
+      "line": 182,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// are painted inside the contour rather than in a second rounded box beside it."
+    },
+    {
+      "line": 183,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "let material = element.querySelector(\":scope > .contour-material\");"
+    },
+    {
+      "line": 186,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "material.className = \"contour-material\";"
+    },
+    {
+      "line": 190,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// The frame is the contour itself, stroked, and it is a child of the surface. The"
+    },
+    {
+      "line": 192,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "let frame = element.querySelector(\":scope > .contour-frame\");"
+    },
+    {
+      "line": 195,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "frame.setAttribute(\"class\", \"contour-frame\");"
+    },
+    {
+      "line": 213,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "const ink = contourInk(w, h);"
+    },
+    {
+      "line": 216,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "element.dataset.contourBound = \"true\";"
+    },
+    {
+      "line": 219,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "if (element.dataset.contourBound === \"true\") {"
+    },
+    {
+      "line": 226,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "root.querySelectorAll(\"[data-contour]\").forEach((element) => clipToContour(element));"
+    },
+    {
+      "line": 229,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// A painted surface that is not a nine-slice of the contour is refused by name. The"
+    },
+    {
+      "line": 231,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// never stand in for the contour again."
+    },
+    {
+      "line": 256,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "if (element.hasAttribute(\"data-contour\")) return;"
+    },
+    {
+      "line": 257,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// The material and the frame are the contour's own layers, created inside a surface by"
+    },
+    {
+      "line": 259,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "if (element.classList.contains(\"contour-material\")"
+    },
+    {
+      "line": 260,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "|| element.classList.contains(\"contour-frame\")) return;"
+    },
+    {
+      "line": 267,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "// windowScale sets the unit a window's layout is drawn at, from its own contour."
+    },
+    {
+      "line": 271,
+      "path": "F:\\Documents\\brass-meridian\\public\\contour.js",
+      "text": "root.style.setProperty(\"--ink-x\", `${contourInk(width, height).x.toFixed(1)}px`);"
+    },
+    {
+      "line": 361,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "// The family contour runtime is the published module, loaded from its own file."
+    },
+    {
+      "line": 362,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "// It clips every painted surface that carries data-contour."
+    },
+    {
+      "line": 373,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "const source = await (await fetch(`${base}contour.js`)).text();"
+    },
+    {
+      "line": 376,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "await mod.loadContour(new URL(`${base}contour.json`, window.location.href).href);"
+    },
+    {
+      "line": 380,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "console.warn(\"contour runtime unavailable\", error);"
+    },
+    {
+      "line": 1728,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "/* ---------- family contour ---------- */"
+    },
+    {
+      "line": 1730,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "clipped layer, so the contour shapes the surface and the content stays whole."
+    },
+    {
+      "line": 1731,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "The clip comes from public/contour.js, the module popit-shell publishes. */"
+    },
+    {
+      "line": 1732,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour] {"
+    },
+    {
+      "line": 1741,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour]::before {"
+    },
+    {
+      "line": 1749,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "var(--contour-paint, rgba(14, 27, 30, 0.94));"
+    },
+    {
+      "line": 1752,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "/* The frame, the material layer and the motion come from public/contour-theme.css,"
+    },
+    {
+      "line": 1766,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour][aria-pressed=\"true\"]::before {"
+    },
+    {
+      "line": 1772,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour]:disabled::before {"
+    },
+    {
+      "line": 1776,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "/* A brass control keeps its brass paint inside the contour. */"
+    },
+    {
+      "line": 1777,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour].primary::before,"
+    },
+    {
+      "line": 1778,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour].call::before {"
+    },
+    {
+      "line": 1782,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "[data-contour].call:disabled::before {"
+    },
+    {
+      "line": 1786,
+      "path": "F:\\Documents\\brass-meridian\\src\\styles.css",
+      "text": "/* The HUD regions keep their own placement. The contour only shapes the paint. */"
+    },
+    {
+      "line": 93,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<header class=\"topbar\" data-contour=\"card\">"
+    },
+    {
+      "line": 102,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<span class=\"stat brass\" data-contour=\"card\"><i aria-hidden=\"true\"></i><b data-k=\"brass\">0</b></span>"
+    },
+    {
+      "line": 103,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<span class=\"stat ingot\" data-contour=\"card\"><i aria-hidden=\"true\"></i><b data-k=\"ingots\">0</b></span>"
+    },
+    {
+      "line": 111,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"icon\" data-contour=\"card\" data-act=\"sound\" aria-label=\"${COPY.sound}\" data-k=\"sound\"></button>"
+    },
+    {
+      "line": 112,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"icon\" data-contour=\"card\" data-act=\"pause\" aria-label=\"${COPY.paused}\" data-k=\"pause\">Ⅱ</button>"
+    },
+    {
+      "line": 113,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"speed\" data-contour=\"card\" data-act=\"speed\" data-k=\"speed\">1×</button>"
+    },
+    {
+      "line": 114,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"speed\" data-contour=\"card\" data-act=\"city\" data-k=\"city\">City</button>"
+    },
+    {
+      "line": 118,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<div class=\"wavebar\" data-contour=\"card\">"
+    },
+    {
+      "line": 125,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"call\" data-contour=\"card\" data-act=\"call\" data-k=\"call\">"
+    },
+    {
+      "line": 132,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<div class=\"placement\" data-contour=\"card\" hidden>"
+    },
+    {
+      "line": 134,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"tiny\" data-contour=\"card\" data-act=\"cancelBuild\">${COPY.cancel}</button>"
+    },
+    {
+      "line": 137,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<section class=\"sheet\" data-contour=\"card\" hidden aria-label=\"${COPY.build}\">"
+    },
+    {
+      "line": 144,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"icon close\" data-contour=\"card\" data-act=\"close\" aria-label=\"${COPY.close}\">×</button>"
+    },
+    {
+      "line": 149,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<div class=\"toast\" data-contour=\"card\" role=\"status\" aria-live=\"polite\"></div>"
+    },
+    {
+      "line": 156,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "? `<button type=\"button\" class=\"primary\" data-contour=\"card\" data-act=\"continue\">${COPY.continue}</button>"
+    },
+    {
+      "line": 157,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"newrun\">${COPY.newRun}</button>`"
+    },
+    {
+      "line": 158,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": ": `<button type=\"button\" class=\"primary\" data-contour=\"card\" data-act=\"begin\">${COPY.begin}</button>`;"
+    },
+    {
+      "line": 160,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<div class=\"curtain-card start\" data-contour=\"card\">"
+    },
+    {
+      "line": 172,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<div class=\"curtain-card\" data-contour=\"card\">"
+    },
+    {
+      "line": 178,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"primary\" data-contour=\"card\" data-act=\"rebuild\">${COPY.rebuild}</button>"
+    },
+    {
+      "line": 179,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"dismiss\">${COPY.keepWatching}</button>"
+    },
+    {
+      "line": 486,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"primary\" data-contour=\"card\" data-act=\"upgrade\" ${maxed ? 'data-maxed=\"1\"' : `data-need-brass=\"${Math.round(upBrass)}\" data-need-ingots=\"${Math.round(upIngots)}\"`} ${disab"
+    },
+    {
+      "line": 487,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"sell\">${COPY.sell} +${money(sell)}</button>"
+    },
+    {
+      "line": 495,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "(r, i) => `      <article class=\"city-row\" data-contour=\"card\">"
+    },
+    {
+      "line": 500,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"primary\" data-contour=\"card\" data-act=\"prodBuild\" data-kind=\"${i}\" data-need-brass=\"${40 + i * 10}\">Build</button>"
+    },
+    {
+      "line": 501,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"prodRepair\" data-kind=\"${i}\">Repair</button>"
+    },
+    {
+      "line": 502,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"prodCrew\" data-kind=\"${i}\" data-delta=\"-1\">Crew −</button>"
+    },
+    {
+      "line": 503,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost\" data-contour=\"card\" data-act=\"prodCrew\" data-kind=\"${i}\" data-delta=\"1\">Crew +</button>"
+    },
+    {
+      "line": 512,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "return `<section class=\"subblock\" data-contour=\"card\"><div class=\"subhead\"><span class=\"micro\">City</span><span class=\"tag\">${rows().length} buildings</span></div>${this.prodList()}</section>`;"
+    },
+    {
+      "line": 525,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "return `<section class=\"subblock\" data-contour=\"card\">"
+    },
+    {
+      "line": 536,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "return `<article class=\"city-row\" data-contour=\"card\">"
+    },
+    {
+      "line": 541,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"primary compact\" data-contour=\"card\" data-act=\"startExpedition\" data-kind=\"${id}\" ${disabled ? \"disabled\" : \"\"}>${COPY.contractStart}</button>"
+    },
+    {
+      "line": 544,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "return `<section class=\"subblock\" data-contour=\"card\">"
+    },
+    {
+      "line": 555,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "return `<section class=\"subblock\" data-contour=\"card\">"
+    },
+    {
+      "line": 560,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"primary compact\" data-contour=\"card\" data-act=\"surveyLoad\">${COPY.surveyLoad}</button>"
+    },
+    {
+      "line": 561,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost compact\" data-contour=\"card\" data-act=\"surveyExample\">${COPY.surveyExample}</button>"
+    },
+    {
+      "line": 562,
+      "path": "F:\\Documents\\brass-meridian\\src\\ui.ts",
+      "text": "<button type=\"button\" class=\"ghost compact\" data-contour=\"card\" data-act=\"surveyRestore\" ${custom ? \"\" : \"disabled\"}>${COPY.surveyRestore}</button>"
+    },
+    {
+      "line": 25,
+      "path": "F:\\Documents\\brass-meridian\\tickets\\T-0019-publish-live-browser.md",
+      "text": "- [x] The family contour is on the page."
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "contour",
+  "refusal": null,
+  "returned": 174,
+  "root": "F:\\Documents\\brass-meridian",
+  "seconds": 5.001,
+  "skipped_by_extension": 47,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 3,
+  "stopped_by": "none",
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian",
+  "truncated": false,
+  "visited_entries": 171
+}

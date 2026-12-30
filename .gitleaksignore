@@ -1,0 +1,279 @@
+036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+092da9f6938218d2d58771575f3e56b8e53cdf62:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
+0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-all.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-claim.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-comment-173.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-comment-174.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-complete.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-store-after-duplicate.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-store-all.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-store-done.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-store-pending.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-verify.json:generic-api-key:1
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/throwaway-store-all.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/throwaway-store-final.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/throwaway-store-run.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/throwaway-store.json:generic-api-key:5
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/github/issue-comments.json:generic-api-key:13
+0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/github/issue-comments.json:generic-api-key:24
+14a9d462f6a8deb7aacfca3f707e78fd4159d4ee:probes/T-BUFFY-0037/public-health-after-recovery.json:generic-api-key:16
+1daa121ade672e21f76207ee237233beac3e998f:evidence/authority/T-RUAN-0115/act-read-t115.json:private-key:3
+224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+318d1363c45779f19aa414ca5d24d6e889c19263:runlogs/publish/devkit-example/world/state/dev.key:private-key:1
+337466ba10110ba2220b65e41a1fb15b06cde223:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
+396a9ee63bb15254bed095f9b28e89b012456109:orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/manifest.json:generic-api-key:34
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Default/Preferences:generic-api-key:1
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Default/Secure Preferences:generic-api-key:1
+44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Local State:generic-api-key:1
+4977481279c283d35beb71c8721bcf2a2cfa7fd6:probes/T-SABLE-0052/act-rs-read.json:private-key:3
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:2439
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:2589
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:3049
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:3051
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:2439
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:2589
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:3049
+5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:3051
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
+6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
+715051a74ca9b486826563b5ca29460045208b51:probes/T-RUAN-0116/evidence/act-read-t116.json:private-key:3
+71930ec8b3d6ca3e641bd1fe8a8a6552e560d99d:probes/T-HESPER-0054/daemon-two-clients-log.json:generic-api-key:74
+71930ec8b3d6ca3e641bd1fe8a8a6552e560d99d:probes/T-HESPER-0054/daemon-two-clients.js:generic-api-key:50
+71930ec8b3d6ca3e641bd1fe8a8a6552e560d99d:probes/T-HESPER-0054/daemon-two-clients.out:generic-api-key:5
+79dcb402ce02bac41fce11030e84c14da2932292:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+79dcb402ce02bac41fce11030e84c14da2932292:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+79dcb402ce02bac41fce11030e84c14da2932292:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+7f2c4e689f6a861db37927f18eaa43a6253109ef:orchestration-devkit/src/outbox.rs:private-key:547
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/runlogs/browser-profile-accounts/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/manifest.json:generic-api-key:34
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/runlogs/browser-profile-accounts/Default/Preferences:generic-api-key:1
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/runlogs/browser-profile-accounts/Default/Secure Preferences:generic-api-key:1
+83424ab1c3f9dbe6136c508045e681f05f19fb86:projects/basement-chat/runlogs/browser-profile-accounts/Local State:generic-api-key:1
+8d347eb98309fc5ba586039b9b259d1260b8a5a1:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+8d347eb98309fc5ba586039b9b259d1260b8a5a1:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+8d347eb98309fc5ba586039b9b259d1260b8a5a1:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+a320908607e5ab74b3905805fdab069a2afa0bbc:projects/swf-cell-runtime/target/debug/incremental.kache-auto/v1/15658f4fb462150b349b3b16c562945574a41f5517f8f6a13f99c2701a427723/state.json:generic-api-key:1
+a9ea86e34694beefe7d85c12beb3283b0686174a:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+a9ea86e34694beefe7d85c12beb3283b0686174a:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+a9ea86e34694beefe7d85c12beb3283b0686174a:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+c6362d425bbb31c12ac356356e74153526c04209:probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl:generic-api-key:5
+cb87342e1b4dd2fc95da6909dd019d10796d83fb:probes/T-HESPER-0063/mcp-live63-first.json:generic-api-key:112
+cb87342e1b4dd2fc95da6909dd019d10796d83fb:probes/T-HESPER-0063/mcp-live63-first.json:generic-api-key:88
+cb87342e1b4dd2fc95da6909dd019d10796d83fb:probes/T-HESPER-0063/mcp-live63.js:generic-api-key:56
+cb87342e1b4dd2fc95da6909dd019d10796d83fb:probes/T-HESPER-0063/mcp-live63.js:generic-api-key:57
+cd234626314adfde406fa831705f32deeb8ade7b:projects/cua_clientside_control/reports/cursor-second-civilian/report.json:family-dead-pfx-password:89
+cd234626314adfde406fa831705f32deeb8ade7b:projects/cua_clientside_control/reports/cursor-second-civilian/runbook-proof.json:family-dead-pfx-password:53
+cec511c24a7fa4abf3fb904552817aba0829244c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+cec511c24a7fa4abf3fb904552817aba0829244c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+cec511c24a7fa4abf3fb904552817aba0829244c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+d386bd0468ce64f4c22adf37389c400b962091ee:projects/swf-cell-runtime/target/debug/incremental.kache-auto/v1/15658f4fb462150b349b3b16c562945574a41f5517f8f6a13f99c2701a427723/state.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-all.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-claim.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-comment-173.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-comment-174.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-complete.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-store-after-duplicate.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-store-all.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-store-done.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-store-pending.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/receipt-verify.json:generic-api-key:1
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/throwaway-store-all.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/throwaway-store-final.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/throwaway-store-run.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/T-RUAN-0074/throwaway-store.json:generic-api-key:5
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/github/issue-comments.json:generic-api-key:13
+d4222304236d50534327577011a1d6dd9e1cfc55:probes/github/issue-comments.json:generic-api-key:24
+d78486a5df7c3603c9f3aec5e5b46a2938a9e19f:orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
+e15661bee07b5036a519bb4f675558e894e2e021:orchestration-devkit/src/outbox.rs:private-key:821
+e232845587ffa675ef146269bc6a4f9c4623ca64:probes/T-HESPER-0053/devkit-act.json:private-key:3
+e232845587ffa675ef146269bc6a4f9c4623ca64:probes/T-HESPER-0053/mcp-trial-log.json:generic-api-key:54
+e232845587ffa675ef146269bc6a4f9c4623ca64:probes/T-HESPER-0053/mcp-trial.js:generic-api-key:41
+e232845587ffa675ef146269bc6a4f9c4623ca64:probes/T-HESPER-0053/read-devkit-act.json:private-key:3
+e232845587ffa675ef146269bc6a4f9c4623ca64:probes/T-HESPER-0053/ref-devkit-act.rs:private-key:1383
+e272f4fb4ee4d81c622bad0d181db5203991eea9:projects/cua_clientside_control/reports/cursor-review-fixes/report.json:generic-api-key:70
+e3ba5888fc8f8f48803a6632056030f258bffc59:probes/T-HESPER-0061/mcp-harness61.js:generic-api-key:51
+e3ba5888fc8f8f48803a6632056030f258bffc59:probes/T-HESPER-0061/mcp-up61-log.json:generic-api-key:86
+e5821aabcf3f0080e3f898b2e842d26d46d38467:probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl:generic-api-key:5
+f66b00614fee6e1af419a7bcd7054e4de536a316:probes/T-BUFFY-0039/commons/proof-debian-commons.json:generic-api-key:2
+orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
+projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
+projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
+projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
+projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:163
+# Retired 2026-12-29: 3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882
+# (T-BUFFY-0051 fake unit-test PKCS8 key literal) is no longer on any ref after the Wick branch moved to 771939a4.
+# Removed as a stale row. The commit remains reachable by id. Old rows ab0b689c and d964e78e also left all refs.
+
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-all.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-all.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-claim.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-claim.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-comment-173.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-comment-173.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-comment-174.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-comment-174.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-complete.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-complete.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-after-duplicate.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-store-after-duplicate.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-all.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-store-all.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-done.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-store-done.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-pending.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-store-pending.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-verify.json, line 1, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/receipt-verify.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-all.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/throwaway-store-all.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-final.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/throwaway-store-final.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-run.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/throwaway-store-run.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store.json, line 5, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/T-RUAN-0074/throwaway-store.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/github/issue-comments.json, line 13, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/github/issue-comments.json:generic-api-key:13
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/github/issue-comments.json, line 24, rule generic-api-key, commit 0070f7e84021a0ba075b8327d51793756ee3c82f.
+0070f7e84021a0ba075b8327d51793756ee3c82f:probes/github/issue-comments.json:generic-api-key:24
+# Ticket T-HESPER-0054: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0054/daemon-two-clients-log.json, line 74, rule generic-api-key, commit 1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb.
+1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb:probes/T-HESPER-0054/daemon-two-clients-log.json:generic-api-key:74
+# Ticket T-HESPER-0054: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0054/daemon-two-clients.js, line 50, rule generic-api-key, commit 1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb.
+1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb:probes/T-HESPER-0054/daemon-two-clients.js:generic-api-key:50
+# Ticket T-HESPER-0054: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0054/daemon-two-clients.out, line 5, rule generic-api-key, commit 1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb.
+1b1c7aa1d6da2ebfa482903697ab33a337cdb1bb:probes/T-HESPER-0054/daemon-two-clients.out:generic-api-key:5
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json, line 4, rule generic-api-key, commit 22b094c287eed2ff8448a1f130020ba541422bed.
+22b094c287eed2ff8448a1f130020ba541422bed:projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json, line 4, rule generic-api-key, commit 22b094c287eed2ff8448a1f130020ba541422bed.
+22b094c287eed2ff8448a1f130020ba541422bed:projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json, line 36, rule generic-api-key, commit 22b094c287eed2ff8448a1f130020ba541422bed.
+22b094c287eed2ff8448a1f130020ba541422bed:projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json:generic-api-key:36
+# Ticket T-HESPER-0063: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0063/mcp-live63-first.json, line 112, rule generic-api-key, commit 259225539ade72c252680c551e4cef16f3978e1d.
+259225539ade72c252680c551e4cef16f3978e1d:probes/T-HESPER-0063/mcp-live63-first.json:generic-api-key:112
+# Ticket T-HESPER-0063: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0063/mcp-live63-first.json, line 88, rule generic-api-key, commit 259225539ade72c252680c551e4cef16f3978e1d.
+259225539ade72c252680c551e4cef16f3978e1d:probes/T-HESPER-0063/mcp-live63-first.json:generic-api-key:88
+# Ticket T-HESPER-0063: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0063/mcp-live63.js, line 56, rule generic-api-key, commit 259225539ade72c252680c551e4cef16f3978e1d.
+259225539ade72c252680c551e4cef16f3978e1d:probes/T-HESPER-0063/mcp-live63.js:generic-api-key:56
+# Ticket T-HESPER-0063: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0063/mcp-live63.js, line 57, rule generic-api-key, commit 259225539ade72c252680c551e4cef16f3978e1d.
+259225539ade72c252680c551e4cef16f3978e1d:probes/T-HESPER-0063/mcp-live63.js:generic-api-key:57
+# Ticket T-HESPER-0053: Source code lines that build an OpenSSH PEM string. No key material. Path probes/T-HESPER-0053/devkit-act.json, line 3, rule private-key, commit 31082a1cacfdbee6d7e534d8a00d3b247de72f10.
+31082a1cacfdbee6d7e534d8a00d3b247de72f10:probes/T-HESPER-0053/devkit-act.json:private-key:3
+# Ticket T-HESPER-0053: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0053/mcp-trial-log.json, line 54, rule generic-api-key, commit 31082a1cacfdbee6d7e534d8a00d3b247de72f10.
+31082a1cacfdbee6d7e534d8a00d3b247de72f10:probes/T-HESPER-0053/mcp-trial-log.json:generic-api-key:54
+# Ticket T-HESPER-0053: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0053/mcp-trial.js, line 41, rule generic-api-key, commit 31082a1cacfdbee6d7e534d8a00d3b247de72f10.
+31082a1cacfdbee6d7e534d8a00d3b247de72f10:probes/T-HESPER-0053/mcp-trial.js:generic-api-key:41
+# Ticket T-HESPER-0053: Source code lines that build an OpenSSH PEM string. No key material. Path probes/T-HESPER-0053/read-devkit-act.json, line 3, rule private-key, commit 31082a1cacfdbee6d7e534d8a00d3b247de72f10.
+31082a1cacfdbee6d7e534d8a00d3b247de72f10:probes/T-HESPER-0053/read-devkit-act.json:private-key:3
+# Ticket T-HESPER-0053: Source code lines that build an OpenSSH PEM string. No key material. Path probes/T-HESPER-0053/ref-devkit-act.rs, line 1383, rule private-key, commit 31082a1cacfdbee6d7e534d8a00d3b247de72f10.
+31082a1cacfdbee6d7e534d8a00d3b247de72f10:probes/T-HESPER-0053/ref-devkit-act.rs:private-key:1383
+# Ticket T-RUAN-0115: Source code lines that build an OpenSSH PEM string. No key material. Path evidence/authority/T-RUAN-0115/act-read-t115.json, line 3, rule private-key, commit 39af63dcd6f8e6a8c3f7994493c425a7c3ce633f.
+39af63dcd6f8e6a8c3f7994493c425a7c3ce633f:evidence/authority/T-RUAN-0115/act-read-t115.json:private-key:3
+# Ticket T-RUAN-0033: Public hash or fingerprint. Not a credential. Path probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl, line 5, rule generic-api-key, commit 3be1e18ad765182cef72a3d6b6e356a6e70dbd9e.
+3be1e18ad765182cef72a3d6b6e356a6e70dbd9e:probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl:generic-api-key:5
+# Ticket T-RUAN-0033: Public hash or fingerprint. Not a credential. Path probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl, line 5, rule generic-api-key, commit 45192f8e28a509cc7fd785a36f77c9702ee627c8.
+45192f8e28a509cc7fd785a36f77c9702ee627c8:probes/2026-12-22-ruan-stream-across-machines/evidence.jsonl:generic-api-key:5
+# Ticket T-EMBER-0002: Public blake3 digest of a bridge key file. Not a credential. Path logs/authority/2026-12-12-ember-bridge-key-and-signed-call.jsonl, line 1, rule generic-api-key, commit 4a8299ebba88643e5e55f2272bf5a97e1854f8b3.
+4a8299ebba88643e5e55f2272bf5a97e1854f8b3:logs/authority/2026-12-12-ember-bridge-key-and-signed-call.jsonl:generic-api-key:1
+# Ticket swf cell runtime window probe (no ticket code): Build cache hash field. Not a credential. Path projects/swf-cell-runtime/target/debug/incremental.kache-auto/v1/15658f4fb462150b349b3b16c562945574a41f5517f8f6a13f99c2701a427723/state.json, line 1, rule generic-api-key, commit 500a3ee08e2e027888a5396b01c83ed7f0baa64b.
+500a3ee08e2e027888a5396b01c83ed7f0baa64b:projects/swf-cell-runtime/target/debug/incremental.kache-auto/v1/15658f4fb462150b349b3b16c562945574a41f5517f8f6a13f99c2701a427723/state.json:generic-api-key:1
+# Ticket T-BUFFY-0037: Public Cloudflare error-page survey key from captured HTML. Path probes/T-BUFFY-0037/public-health-after-recovery.json, line 16, rule generic-api-key, commit 58364d2c6b5a610de95bc70a4613b0996b7439e8.
+58364d2c6b5a610de95bc70a4613b0996b7439e8:probes/T-BUFFY-0037/public-health-after-recovery.json:generic-api-key:16
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-all.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-all.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-claim.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-claim.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-comment-173.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-comment-173.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-comment-174.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-comment-174.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-complete.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-complete.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-after-duplicate.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-store-after-duplicate.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-all.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-store-all.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-done.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-store-done.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-store-pending.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-store-pending.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/receipt-verify.json, line 1, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/receipt-verify.json:generic-api-key:1
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-all.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/throwaway-store-all.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-final.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/throwaway-store-final.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store-run.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/throwaway-store-run.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/T-RUAN-0074/throwaway-store.json, line 5, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/T-RUAN-0074/throwaway-store.json:generic-api-key:5
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/github/issue-comments.json, line 13, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/github/issue-comments.json:generic-api-key:13
+# Ticket T-RUAN-0074: Selftest issue-comment claim token in throwaway store copies. No service accepts it. Path probes/github/issue-comments.json, line 24, rule generic-api-key, commit 5d2a842aff8613691d8f8b26b45cdf4d6d7931ae.
+5d2a842aff8613691d8f8b26b45cdf4d6d7931ae:probes/github/issue-comments.json:generic-api-key:24
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 42, rule generic-api-key, commit 9479bce48e1015d785c618219348229a1e6d2f87.
+9479bce48e1015d785c618219348229a1e6d2f87:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 43, rule generic-api-key, commit 9479bce48e1015d785c618219348229a1e6d2f87.
+9479bce48e1015d785c618219348229a1e6d2f87:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 44, rule generic-api-key, commit 9479bce48e1015d785c618219348229a1e6d2f87.
+9479bce48e1015d785c618219348229a1e6d2f87:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+# Ticket GATE-0002: Source code lines that build an OpenSSH PEM string. No key material. Path orchestration-devkit/src/act.rs, line 1371, rule private-key, commit ac0acc7d653b004bc6be3bc2704629b4cdfc84e9.
+ac0acc7d653b004bc6be3bc2704629b4cdfc84e9:orchestration-devkit/src/act.rs:private-key:1371
+# Ticket T-RUAN-0116: Source code lines that build an OpenSSH PEM string. No key material. Path probes/T-RUAN-0116/evidence/act-read-t116.json, line 3, rule private-key, commit c7e0a6df786b197ab219823da154158a4edf5ed5.
+c7e0a6df786b197ab219823da154158a4edf5ed5:probes/T-RUAN-0116/evidence/act-read-t116.json:private-key:3
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 42, rule generic-api-key, commit cf875bf54894cc71066caa46bd1db59c5c53f1a6.
+cf875bf54894cc71066caa46bd1db59c5c53f1a6:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 43, rule generic-api-key, commit cf875bf54894cc71066caa46bd1db59c5c53f1a6.
+cf875bf54894cc71066caa46bd1db59c5c53f1a6:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
+# Ticket T-BUFFY-0013: Public hash or fingerprint. Not a credential. Path projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md, line 44, rule generic-api-key, commit cf875bf54894cc71066caa46bd1db59c5c53f1a6.
+cf875bf54894cc71066caa46bd1db59c5c53f1a6:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
+# Ticket T-SABLE-0052: Source code lines that build an OpenSSH PEM string. No key material. Path probes/T-SABLE-0052/act-rs-read.json, line 3, rule private-key, commit e385beedce16aa5c91e352664c9bd3d0e507a84b.
+e385beedce16aa5c91e352664c9bd3d0e507a84b:probes/T-SABLE-0052/act-rs-read.json:private-key:3
+# Ticket basement-chat account identity commit (no ticket code): Browser extension or profile public key. Not a secret. Path projects/basement-chat/runlogs/browser-profile-accounts/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/manifest.json, line 34, rule generic-api-key, commit e6de3b85d64c13349dbf17c731431c3a579739e3.
+e6de3b85d64c13349dbf17c731431c3a579739e3:projects/basement-chat/runlogs/browser-profile-accounts/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/manifest.json:generic-api-key:34
+# Ticket basement-chat account identity commit (no ticket code): Hashed or encrypted browser-profile field from a local test profile. Not a usable credential. Path projects/basement-chat/runlogs/browser-profile-accounts/Default/Preferences, line 1, rule generic-api-key, commit e6de3b85d64c13349dbf17c731431c3a579739e3.
+e6de3b85d64c13349dbf17c731431c3a579739e3:projects/basement-chat/runlogs/browser-profile-accounts/Default/Preferences:generic-api-key:1
+# Ticket basement-chat account identity commit (no ticket code): Browser extension or profile public key. Not a secret. Path projects/basement-chat/runlogs/browser-profile-accounts/Default/Secure Preferences, line 1, rule generic-api-key, commit e6de3b85d64c13349dbf17c731431c3a579739e3.
+e6de3b85d64c13349dbf17c731431c3a579739e3:projects/basement-chat/runlogs/browser-profile-accounts/Default/Secure Preferences:generic-api-key:1
+# Ticket basement-chat account identity commit (no ticket code): Browser-profile encrypted key blob from a local test profile. No plaintext credential. Path projects/basement-chat/runlogs/browser-profile-accounts/Local State, line 1, rule generic-api-key, commit e6de3b85d64c13349dbf17c731431c3a579739e3.
+e6de3b85d64c13349dbf17c731431c3a579739e3:projects/basement-chat/runlogs/browser-profile-accounts/Local State:generic-api-key:1
+# Ticket T-HESPER-0061: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0061/mcp-harness61.js, line 51, rule generic-api-key, commit ed35b621cfaac8e4731316e1b7a0312e77f80d42.
+ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-harness61.js:generic-api-key:51
+# Ticket T-HESPER-0061: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0061/mcp-up61-log.json, line 86, rule generic-api-key, commit ed35b621cfaac8e4731316e1b7a0312e77f80d42.
+ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-up61-log.json:generic-api-key:86
+# Ticket FBDH-002: Dummy password input in a local role-collab test script for a closed second signup. Path projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh, line 93, rule generic-api-key, commit ff78b673bf1f410a99fa031bca6ed85b438b6aee.
+ff78b673bf1f410a99fa031bca6ed85b438b6aee:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json, line 4, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json, line 4, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json:generic-api-key:4
+# Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json, line 36, rule generic-api-key.
+projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-scratch-after.json:generic-api-key:36

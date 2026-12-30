@@ -1,0 +1,11 @@
+{
+  "route": "door write empty .daemon.stop sentinel inside data-test after auto-spawned daemon test",
+  "started_utc": "2026-12-26T12:47:39.963Z",
+  "sentinel_write_utc": "2026-12-26T12:47:40.080Z",
+  "stopped_observed_utc": "2026-12-26T12:47:40.956Z",
+  "start_to_stopped_ms": 993,
+  "polls": 1,
+  "last_state": "0,0",
+  "sentinel_write_held": true,
+  "stop_file_exists_after": false
+}

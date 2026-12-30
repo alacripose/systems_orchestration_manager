@@ -1,0 +1,45 @@
+row real-catalog refused parse code malformed-input message 6578706563746564206b657920617420746f6b656e203135
+row real-manifest refused parse code malformed-input message 756e657870656374656420746f6b656e20666f722066696c6573
+row real-requirements ok parse bytes 46 result {}
+row real-exceptions ok parse bytes 886 result {}
+row real-README ok parse bytes 8437 result {}
+row real-LICENSE ok parse bytes 1086 result {536f667477617265:"4153204953"}
+row real-vdf-src refused parse code malformed-input message 6d697373696e672076616c756520666f7220290a202020202020202072657475726e20726573756c740a0a202020206966206e6f7420746f6b656e733a0a202020202020202072657475726e207b7d0a20202020696620746f6b656e735b305d5b305d203d3d20
+row real-test-vdf-src refused parse code malformed-input message 6578706563746564206b657920617420746f6b656e203334
+row real-payload-schema refused parse code malformed-input message 756e657870656374656420746f6b656e20666f72206d61784c656e677468
+row real-catalog-schema refused parse code malformed-input message 756e657870656374656420746f6b656e20666f7220636f6e7374
+row edge-empty ok parse bytes 0 result {}
+row edge-whitespace ok parse bytes 9 result {}
+row edge-nested-library ok parse bytes 76 result {6c696272617279666f6c64657273:{30:{70617468:"433a5c537465616d"},31:{70617468:"443a5c4c696272617279"}}}
+row edge-old-style ok parse bytes 43 result {4c696272617279466f6c64657273:{31:"443a5c537465616d4c696272617279"}}
+row edge-escaped-quote ok parse bytes 18 result {6b6579:"7361792022686922"}
+row edge-escapes ok parse bytes 19 result {6b:"615c620a6309647165"}
+row edge-comment-tokens ok parse bytes 30 result {66616b65:"78",7265616c:"76616c7565"}
+row edge-unterminated ok parse bytes 13 result {}
+row edge-backslash-newline refused parse code malformed-input message 6d697373696e672076616c756520666f722020
+row edge-unclosed refused parse code malformed-input message 756e636c6f736564206f626a656374
+row edge-expected-key refused parse code malformed-input message 6578706563746564206b657920617420746f6b656e2032
+row edge-missing-value refused parse code malformed-input message 6d697373696e672076616c756520666f722063
+row edge-unexpected-token refused parse code malformed-input message 756e657870656374656420746f6b656e20666f722061
+row edge-duplicate-key ok parse bytes 23 result {61:"33",62:"32"}
+row edge-duplicate-object ok parse bytes 31 result {61:{78:"79"},62:"32"}
+row edge-unicode ok parse bytes 44 result {d0bad0bbd18ed187:"d0b7d0bdd0b0d187d0b5d0bdd0b8d0b5",656d6f6a69:"f09f9880"}
+row edge-top-close ok parse bytes 1 result {}
+row edge-top-open-empty ok parse bytes 3 result {}
+row edge-trailing-tokens ok parse bytes 21 result {61:"62"}
+row edge-escaped-quote-key ok parse bytes 10 result {612262:"76"}
+row edge-unescape-empty ok unescape bytes 0 result 
+row edge-unescape-plain ok unescape bytes 3 result 616263
+row edge-unescape-basic ok unescape bytes 11 result 5c2022200a2009
+row edge-unescape-unknown ok unescape bytes 4 result 717a
+row edge-unescape-trailing ok unescape bytes 4 result 6162635c
+row edge-unescape-double ok unescape bytes 4 result 5c5c
+row edge-unescape-utf8 ok unescape bytes 3 result c3a9
+row edge-unescape-backslash-newline ok unescape bytes 2 result 0a
+row invalid-utf8-parse refused op parse code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row invalid-utf8-unescape refused op unescape code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row malformed-missing-op refused op  code malformed-input detail missing field arg 1
+row malformed-unknown-op refused op frobnicate code malformed-input detail unknown op frobnicate
+row malformed-missing-arg refused op parse code malformed-input detail missing field arg 2
+row malformed-bad-hex refused op parse code malformed-input detail bad hex digit
+row malformed-odd-hex refused op parse code malformed-input detail odd hex length

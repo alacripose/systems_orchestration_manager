@@ -1,0 +1,16 @@
+real-root|2|fixtures/real-root|OUT/real-root.vpk
+real-tickets|2|fixtures/real-tickets|OUT/real-tickets.vpk
+real-docs-ingest|2|fixtures/real-docs-ingest|OUT/real-docs-ingest.vpk
+real-proto|2|fixtures/real-proto|OUT/real-proto.vpk
+real-todos|2|fixtures/real-todos|OUT/real-todos.vpk
+real-agents|2|fixtures/real-agents|OUT/real-agents.vpk
+real-ticket-0001|2|fixtures/real-ticket-0001|OUT/real-ticket-0001.vpk
+real-ticket-0004|2|fixtures/real-ticket-0004|OUT/real-ticket-0004.vpk
+edge-nested|2|fixtures/edge-nested|OUT/edge-nested.vpk
+edge-multidir|2|fixtures/edge-multidir|OUT/edge-multidir.vpk
+edge-binary-256|2|fixtures/edge-binary-256|OUT/edge-binary-256.vpk
+edge-empty-dir|2|fixtures/edge-empty-dir|OUT/edge-empty-dir.vpk
+edge-not-a-dir|2|fixtures/real-proto/addon.json|OUT/edge-not-a-dir.vpk
+edge-usage-none|0
+edge-usage-one|1|fixtures/real-proto
+edge-usage-three|3|fixtures/real-proto|OUT/edge-usage-three.vpk|extra

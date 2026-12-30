@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-29T08:36:01.191Z",
+  "actions": [
+    {
+      "at": "2026-12-29T08:36:03.184Z",
+      "action": "candidate marker emitted and checked",
+      "parent": "771939a4495e2707f72ed21b846662a30db40e1e",
+      "door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f"
+    },
+    {
+      "at": "2026-12-29T08:36:03.396Z",
+      "action": "created new backup .old-22b094c2 with replaced live door and marker",
+      "sha256": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+      "marker_parent": "22b094c287eed2ff8448a1f130020ba541422bed"
+    },
+    {
+      "at": "2026-12-29T08:36:03.612Z",
+      "action": "copied candidate and final marker to live paths",
+      "live_sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6"
+    },
+    {
+      "at": "2026-12-29T08:37:01.356Z",
+      "action": "moved new marker backup beside ignored backup binary to keep office status at 5167",
+      "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-marker.json.old-22b094c2"
+    }
+  ],
+  "checks": {
+    "candidate": {
+      "marker_parent": "771939a4495e2707f72ed21b846662a30db40e1e",
+      "door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+      "source_digest": "blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b",
+      "marker_check": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+        "emitted_at": "2026-12-29T08:36:02Z",
+        "held": true,
+        "hint": "answer returned whole; no next page.",
+        "parent_commit": "771939a4495e2707f72ed21b846662a30db40e1e",
+        "refusal": null,
+        "returned_bytes": 69,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b",
+        "total_bytes": 69,
+        "truncated": false
+      },
+      "version_status": 0
+    }
+  },
+  "branch_head": "771939a4495e2707f72ed21b846662a30db40e1e",
+  "main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "before": {
+    "live_exe_sha256": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+    "live_marker_parent": "22b094c287eed2ff8448a1f130020ba541422bed",
+    "live_marker_door_digest": "blake3:7dfcb9ec878e2c2d77bc904bf05a0dd358cb5bfe90c8832b33fe4e4eb5f29989",
+    "old_exe_sha256": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+    "old_865_exe_sha256": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+    "old_517_exe_sha256": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+    "old_marker_sha256": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+    "old_865_marker_sha256": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+    "old_517_marker_sha256": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077"
+  },
+  "after": {
+    "at": "2026-12-29T08:36:08.264Z",
+    "live_exe_sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+    "live_marker_parent": "771939a4495e2707f72ed21b846662a30db40e1e",
+    "live_marker_door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+    "live_marker_source_digest": "blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b",
+    "live_drift_check": {
+      "detail": "the parent commit, the door bytes and the source all match the marker",
+      "door_digest": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+      "emitted_at": "2026-12-29T08:36:02Z",
+      "held": true,
+      "hint": "answer returned whole; no next page.",
+      "parent_commit": "771939a4495e2707f72ed21b846662a30db40e1e",
+      "refusal": null,
+      "returned_bytes": 69,
+      "schema": "popit.door-drift/1",
+      "signers": 2,
+      "source_digest": "blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b",
+      "total_bytes": 69,
+      "truncated": false
+    },
+    "live_hash": "blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f",
+    "live_version_status": 0,
+    "live_version_raw": "{\n  \"door_digest\": \"blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f\",\n  \"held\": true,\n  \"name\": \"devkit-example\",\n  \"parent_commit\": \"771939a4495e2707f72ed21b846662a30db40e1e\",\n  \"refusal\": null,\n  \"route\": \"version\",\n  \"source_digest\": \"blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b\",\n  \"version\": \"0.1.0\"\n}",
+    "wrong_identity": {
+      "branch": "wick/buffy-main-merge",
+      "commons": {
+        "actor": "Wick",
+        "flush": {
+          "action": "flush",
+          "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+          "held": false,
+          "refusal": "outbox-address-absent",
+          "route": "outbox",
+          "sent": 0,
+          "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+          "summary": "190 row(s) waiting",
+          "waiting": 190
+        },
+        "held": true,
+        "row_id": "r-mainmerge-18f5ac91b4ee7004",
+        "row_time": "2026-12-29T08:36:08Z",
+        "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+      },
+      "detail": "main is merged by Buffy, never by an agent",
+      "held": false,
+      "hint": "answer returned whole; no next page.",
+      "identity": "wick",
+      "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "refusal": "merge-would-touch-main",
+      "returned_bytes": 42,
+      "ticket": "T-BUFFY-0051",
+      "total_bytes": 42,
+      "truncated": false
+    },
+    "live_signed_bad_signature": {
+      "detail": "the Ed25519 signature does not verify over method, path, query and body",
+      "held": false,
+      "hint": "answer returned whole; no next page.",
+      "refusal": "main-merge-signature-invalid",
+      "returned_bytes": 71,
+      "total_bytes": 71,
+      "truncated": false
+    },
+    "backups": {
+      "old_22b_exe_sha256": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+      "old_22b_marker_parent": "22b094c287eed2ff8448a1f130020ba541422bed",
+      "old_exe_sha256": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+      "old_865_exe_sha256": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+      "old_517_exe_sha256": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+      "old_22b_marker_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-marker.json.old-22b094c2",
+      "old_22b_marker_sha256": "3463603779b3fc3d29f90e5ab6a2026a0303417d28c2489f15903faa98cf61a1"
+    },
+    "main_after": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "origin_main_after": "196c49305ac8949c1893bffc2c9b8197f794c36c"
+  }
+}

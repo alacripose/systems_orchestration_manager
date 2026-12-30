@@ -1,0 +1,24 @@
+[
+  {
+    "to": "marlowe",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "message_digest": "blake3:fc647b2338f71f5cb0bfb5b3c2c8d6a165cbd1ad41abc49ecb0a0ea37eae5271",
+    "envelope_digest": "0fcc1e02ad4b50bfefbcb94cf6458de5fb45d5681b682dbc7f2ece34278e0f1b",
+    "tag": "checkin65-marlowe",
+    "stdout": "{\n  \"address\": \"192.168.0.2:8842\",\n  \"claim\": \"lifestream|Hesper|logs/authority/2026-12-24-hesper-name-row.jsonl|blake3:fc647b2338f71f5cb0bfb5b3c2c8d6a165cbd1ad41abc49ecb0a0ea37eae5271|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"detail\": \"Hesper posted on lifestream over TLS\",\n  \"envelope_digest\": \"0fcc1e02ad4b50bfefbcb94cf6458de5fb45d5681b682dbc7f2ece34278e0f1b\",\n  \"frame_verified\": \"684954d18f93518e84d065a814ee390ac46f196fb8caa5c04ac337ab9ade922b signed by 2 distinct keys\",\n  \"held\": true,\n  \"member\": \"hesper\",\n  \"message_digest\": \"blake3:fc647b2338f71f5cb0bfb5b3c2c8d6a165cbd1ad41abc49ecb0a0ea37eae5271\",\n  ",
+    "stderr": ""
+  },
+  {
+    "to": "oriel",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "message_digest": "blake3:a15a75e260383f6d82a435fc1e895f1314704ce2612e664bcccc585884f8760e",
+    "envelope_digest": "dac0ea3d597292f7e4dee14190e45554d946df23e763530abea9c047c35b692f",
+    "tag": "checkin65-oriel",
+    "stdout": "{\n  \"address\": \"192.168.0.2:8842\",\n  \"claim\": \"lifestream|Hesper|logs/authority/2026-12-24-hesper-name-row.jsonl|blake3:a15a75e260383f6d82a435fc1e895f1314704ce2612e664bcccc585884f8760e|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"detail\": \"Hesper posted on lifestream over TLS\",\n  \"envelope_digest\": \"dac0ea3d597292f7e4dee14190e45554d946df23e763530abea9c047c35b692f\",\n  \"frame_verified\": \"ae476aec506fe027cebf3be0807eb322512bdac5c3c6ac1aed28a5cc5154d07a signed by 2 distinct keys\",\n  \"held\": true,\n  \"member\": \"hesper\",\n  \"message_digest\": \"blake3:a15a75e260383f6d82a435fc1e895f1314704ce2612e664bcccc585884f8760e\",\n  ",
+    "stderr": ""
+  }
+]

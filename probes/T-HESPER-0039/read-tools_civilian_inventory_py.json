@@ -1,0 +1,10 @@
+{
+  "bytes": 493,
+  "content": "import collections\nimport json\nimport pathlib\nimport sys\n\nROOT = pathlib.Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\n\nimport civilian_scope\n\nrows = list(civilian_scope.ITEMS)\ncounts = collections.Counter(str(row.get(\"status\")) for row in rows)\nprint(\"count\", len(rows))\nprint(\"keys\", sorted(rows[0]) if rows else [])\nprint(\"statuses\", dict(sorted(counts.items())))\nfor row in rows:\n    print(\"|\".join(str(row.get(key, \"\")) for key in (\"id\", \"group\", \"status\", \"title\")))\n",
+  "digest": "blake3:67af9d7393eac35d6aa208170ef0c622147d9717f2696eef6dcb3631f1367137",
+  "held": true,
+  "lines": 17,
+  "path": "F:\\Documents\\popit-shell\\tools\\civilian_inventory.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

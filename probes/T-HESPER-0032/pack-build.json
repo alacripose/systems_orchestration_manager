@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/pack-vpk-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/pack_vpk' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:1e96d9b02dfdf7abb6cd879fe2c08f3d46788193734c46f4d14badd7707b244f",
+  "stdout": "ok: built hesper_pack_vpk.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-pack-vpk.exe\n",
+  "stdout_digest": "blake3:83e99106f5c623cdd779c054a59ddcc0a949cc5d344b9a7f9db90df074116283",
+  "ticket": "T-HESPER-0032 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 0,
+  "detail": "the read got no text, so it writes nothing and reports no digest",
+  "held": false,
+  "path": "C:\\Users\\ala\\.gemini\\config\\mcp_config.json",
+  "ref": null,
+  "refusal": "content-absent",
+  "status": "the read returned no text"
+}

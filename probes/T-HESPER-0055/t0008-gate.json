@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 32,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0055"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "15021"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Module named before act: frame.mjs blake3:1bd307cb2dac375e6ab09960e7d6"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 22",
+      "text": "Module named before act: frame.mjs blake3:1bd307cb2dac375e6ab09960e7d6"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "6250"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "4273"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Oracle: unmodified frame.mjs and corpus.mjs byte copies in real/fixtur"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 22",
+      "text": "Oracle: unmodified frame.mjs and corpus.mjs byte copies in real/fixtur"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 33",
+      "text": "Blood port lives/hesper/tree/blood/frame/main.blood digest blake3:fc64"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "> _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "4294967295"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "312832"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Compare: port-run exit 0 held true; 70/70 rows byte exact, diffs 0; re"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "is preserved"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Branch list in ticket; comma stop branch unreachable through tokenizer"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 22",
+      "text": "Original frame.mjs early-return 12-arg/13-param shape (claimShape [], "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "paragraph-budget 5",
+      "text": "Compare: port-run exit 0 held true; 70/70 rows byte exact, diffs 0; re"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 10,
+      "rule": "read-aloud: symbol",
+      "text": "= _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Deliberate break: r01 utterance changed 2 tasks to 3 tasks; expected o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/t0008-section.md",
+      "line": 12,
+      "rule": "sentence-budget 22",
+      "text": "Deliberate break: r01 utterance changed 2 tasks to 3 tasks; expected o"
+    }
+  ]
+}

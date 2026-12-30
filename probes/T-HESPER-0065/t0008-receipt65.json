@@ -1,0 +1,33 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\AGENTS.md"
+  },
+  "bytes": 231813,
+  "digest": "blake3:29a258eaeaaca5a251054ce9e52d6adb4afa393a010af2dd8f7ddf2de156132c",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\tickets\\T-HESPER-0008.md",
+  "permitted": [
+    "debian-read",
+    "debian-run",
+    "envelope",
+    "gate",
+    "hash",
+    "lifestream",
+    "list",
+    "prove-write",
+    "read",
+    "record",
+    "run",
+    "search",
+    "write"
+  ],
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\tickets\\T-HESPER-0008.md|blake3:29a258eaeaaca5a251054ce9e52d6adb4afa393a010af2dd8f7ddf2de156132c|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\hesper\\\\tree\\\\tickets\\\\T-HESPER-0008.md|blake3:29a258eaeaaca5a251054ce9e52d6adb4afa393a010af2dd8f7ddf2de156132c|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"9478e253e3ee386e7b787001324ce2f2295bcf18f5efac2763a90eb7f1dcd8ed\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"bdbcad5f38497e29760431fc4c022913f3f0ecee89d001829c5928482d842db52e60542995cff3013ff312ae5d1fe04d0ce7846c7ab8b7253f68fb4e5221e500\",\n    \"b2b9be2d9489187b87b9a01312a46294e9b59b57552d04c3529c9a1f19d9048c40fb1ca4e4f2f6322124898340689e7376ffd6b94bf78df487722421e39e060d\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "9478e253e3ee386e7b787001324ce2f2295bcf18f5efac2763a90eb7f1dcd8ed signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

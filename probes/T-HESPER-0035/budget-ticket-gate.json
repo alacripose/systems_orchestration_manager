@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 129,
+  "files_walked": 1,
+  "prose_strings": 129,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her). Project: syst"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 51",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, the proje"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 36",
+      "text": "check free space through the door first and put the number in the tick"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 33",
+      "text": "pick the single smallest module with one clear input and one clear out"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 21",
+      "text": "port it to Blood 0.0.22 under code with code before the build, and rec"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 40",
+      "text": "prove the twin on at least 8 real inputs taken from the project itself"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "sentence-budget 30",
+      "text": "record ticket, gate digest and pin, authority row with any amendment a"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 12,
+      "rule": "paragraph-budget 12",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, the proje"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 14,
+      "rule": "sentence-budget 86",
+      "text": "read code through the door read-only, measure free space before and af"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 15,
+      "rule": "paragraph-budget 4",
+      "text": "code. code from door code, read-only for source. code tree for the bra"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 16,
+      "rule": "sentence-budget 24",
+      "text": "code, code, code, code, code, code, code, code, code, code, code, code"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 17,
+      "rule": "paragraph-budget 6",
+      "text": "door code digest code has code root code. root list 40 entries digest "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 18,
+      "rule": "sentence-budget 24",
+      "text": "office door, Blood 0.0.22, Clang 21.1.8, cargo oracle draft under code"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 19,
+      "rule": "sentence-budget 30",
+      "text": "code and code, code, evidence files under code, lane mirror of evidenc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 20,
+      "rule": "sentence-budget 25",
+      "text": "at least 8 real inputs from shploingus-clean plus empty, unset, malfor"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 20,
+      "rule": "paragraph-budget 9",
+      "text": "root found from scope list with the correct suffix without guessing. f"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-HESPER-0035.md",
+      "line": 21,
+      "rule": "paragraph-budget 7",
+      "text": "door read, list and search. free space through door. Blood load, build"
+    }
+  ]
+}

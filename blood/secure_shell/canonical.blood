@@ -1,0 +1,617 @@
+// hesper-secure-shell: canonical_bytes from secure_shell_v2 impl/packages/identity.py lines 223-228.
+// Edge ports: UTF-8 encode, repr, _check_name, floats, specials, big integers, JSON last-wins, subject ellipsis, package_digest.
+// Source reference only. secure_shell_v2 is not modified.
+namespace hesper_secure_shell
+struct CanonField { key: str, value: CanonValue }
+enum CanonValue {
+    Null,
+    Bool(bool),
+    Int(i64),
+    Big(std.bigint.BigInt),
+    Float(f64),
+    Str(str),
+    Array(Vec<CanonValue>),
+    Object(Vec<CanonField>),
+    Bad { type_name: str, repr_text: str },
+}
+struct CanonAnswer { schema: str, state: str, allowed: bool, text: str, bytes: Vec<u8>, refusal: str, subject: str, reason: str }
+struct JsonPos { value: CanonValue, at: u64 }
+fn cf(k: str, v: CanonValue) -> CanonField { CanonField { key: k.clone(), value: v.clone() } }
+fn co(fields: Vec<CanonField>) -> CanonValue { CanonValue.Object(fields.clone()) }
+fn canon_less(a: str, b: str) -> bool {
+    let n = a.len()
+    if b.len() < n { n = b.len() }
+    for i in 0..n {
+        let x = a.byte(i)
+        let y = b.byte(i)
+        if x < y { return true }
+        if x > y { return false }
+    }
+    a.len() < b.len()
+}
+fn canon_escape(s: str) -> str {
+    let out = "\""
+    let start: u64 = 0
+    let hex = "0123456789abcdef"
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if b == 34 || b == 92 || b < 32 {
+            if i > start { out.push(s[start..i].clone()) }
+            if b == 34 { out.push("\\\"") }
+            else if b == 92 { out.push("\\\\") }
+            else if b == 8 { out.push("\\b") }
+            else if b == 12 { out.push("\\f") }
+            else if b == 10 { out.push("\\n") }
+            else if b == 13 { out.push("\\r") }
+            else if b == 9 { out.push("\\t") }
+            else {
+                let hi = (b / 16).to_u64()
+                let lo = (b % 16).to_u64()
+                out.push("\\u00")
+                out.push(hex[hi..hi + 1].clone())
+                out.push(hex[lo..lo + 1].clone())
+            }
+            start = i + 1
+        }
+    }
+    if start < s.len() { out.push(s[start..s.len()].clone()) }
+    out.push("\"")
+    out
+}
+fn canon_int_text(v: i64) -> str {
+    let out = ""
+    std.text.push_i64(mut out, v)
+    out
+}
+fn canon_float_text(x: f64) -> str {
+    let s = ""
+    std.text.push_f64_shortest(mut s, x)
+    if s == "inf" { return "Infinity" }
+    if s == "-inf" { return "-Infinity" }
+    if s == "NaN" { return "NaN" }
+    let found = false
+    let at: u64 = 0
+    for i in 0..s.len() {
+        if s.byte(i) == 101 { found = true; at = i }
+    }
+    if !found { return s }
+    let head = s[0..at].clone()
+    let tail = s[at + 1..s.len()].clone()
+    let sign = "+"
+    let digits = tail.clone()
+    if tail.len() > 0 && tail.byte(0) == 45 {
+        sign = "-"
+        digits = tail[1..tail.len()].clone()
+    } else if tail.len() > 0 && tail.byte(0) == 43 {
+        digits = tail[1..tail.len()].clone()
+    }
+    if digits.len() == 1 {
+        let padded = "0"
+        padded.push(digits.clone())
+        digits = padded
+    }
+    let out = head
+    out.push("e")
+    out.push(sign)
+    out.push(digits)
+    out
+}
+fn canon_repr_str(s: str) -> str {
+    let out = "'"
+    let start: u64 = 0
+    let hex = "0123456789abcdef"
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if b == 39 || b == 92 || b < 32 || b == 127 {
+            if i > start { out.push(s[start..i].clone()) }
+            if b == 39 { out.push("\\'") }
+            else if b == 92 { out.push("\\\\") }
+            else if b == 10 { out.push("\\n") }
+            else if b == 13 { out.push("\\r") }
+            else if b == 9 { out.push("\\t") }
+            else {
+                let hi = (b / 16).to_u64()
+                let lo = (b % 16).to_u64()
+                out.push("\\x")
+                out.push(hex[hi..hi + 1].clone())
+                out.push(hex[lo..lo + 1].clone())
+            }
+            start = i + 1
+        }
+    }
+    if start < s.len() { out.push(s[start..s.len()].clone()) }
+    out.push("'")
+    out
+}
+
+fn canon_float_repr(x: f64) -> str {
+    let t = canon_float_text(x)
+    if t == "Infinity" { return "inf" }
+    if t == "-Infinity" { return "-inf" }
+    if t == "NaN" { return "nan" }
+    t
+}
+fn canon_repr(value: CanonValue) -> str {
+    match value {
+        .Null => "None",
+        .Bool(v) => if v { "True" } else { "False" },
+        .Int(v) => canon_int_text(v),
+        .Big(v) => v.to_str(),
+        .Float(v) => canon_float_repr(v),
+        .Str(v) => canon_repr_str(v),
+        .Array(items) => {
+            let out = "["
+            for i in 0..items.len() {
+                if i > 0 { out.push(", ") }
+                out.push(canon_repr(items[i].clone()))
+            }
+            out.push("]")
+            out
+        },
+        .Object(fields) => {
+            let out = "{"
+            for i in 0..fields.len() {
+                if i > 0 { out.push(", ") }
+                out.push(canon_repr_str(fields[i].key.clone()))
+                out.push(": ")
+                out.push(canon_repr(fields[i].value.clone()))
+            }
+            out.push("}")
+            out
+        },
+        .Bad { type_name: _, repr_text } => repr_text,
+    }
+}
+fn canon_json(value: CanonValue) -> str {
+    match value {
+        .Null => "null",
+        .Bool(v) => if v { "true" } else { "false" },
+        .Int(v) => canon_int_text(v),
+        .Big(v) => v.to_str(),
+        .Float(v) => canon_float_text(v),
+        .Str(v) => canon_escape(v),
+        .Array(items) => {
+            let out = "["
+            for i in 0..items.len() {
+                if i > 0 { out.push(",") }
+                out.push(canon_json(items[i].clone()))
+            }
+            out.push("]")
+            out
+        },
+        .Object(fields) => {
+            let dedup = Vec.new<CanonField>()
+            for f in fields {
+                let kept = Vec.new<CanonField>()
+                let replaced = false
+                for d in dedup {
+                    if d.key == f.key {
+                        kept.push(f.clone())
+                        replaced = true
+                    } else {
+                        kept.push(d.clone())
+                    }
+                }
+                if !replaced { kept.push(f.clone()) }
+                dedup = kept
+            }
+            let sorted = Vec.new<CanonField>()
+            for f in dedup {
+                let inserted = false
+                let next = Vec.new<CanonField>()
+                for s in sorted {
+                    if !inserted && canon_less(f.key, s.key) {
+                        next.push(f.clone())
+                        inserted = true
+                    }
+                    next.push(s.clone())
+                }
+                if !inserted { next.push(f.clone()) }
+                sorted = next
+            }
+            let out = "{"
+            for i in 0..sorted.len() {
+                if i > 0 { out.push(",") }
+                out.push(canon_escape(sorted[i].key.clone()))
+                out.push(":")
+                out.push(canon_json(sorted[i].value.clone()))
+            }
+            out.push("}")
+            out
+        },
+        .Bad { type_name: _, repr_text: _ } => "",
+    }
+}
+fn canon_refuse(subject: str, reason: str) -> CanonAnswer {
+    CanonAnswer { schema: SCHEMA, state: REFUSED, allowed: false, text: "", bytes: Vec.new<u8>(), refusal: "manifest-malformed", subject: subject_of(subject), reason: reason.clone() }
+}
+fn canonical_bytes(value: CanonValue) -> CanonAnswer {
+    match value.clone() {
+        .Bad { type_name, repr_text } => {
+            let reason = "value is not canonically serializable: Object of type "
+            reason.push(type_name.clone())
+            reason.push(" is not JSON serializable")
+            canon_refuse(repr_text, reason)
+        },
+        other => {
+            let text = canon_json(other)
+            CanonAnswer { schema: SCHEMA, state: HELD, allowed: true, text: text.clone(), bytes: std.bytes.of_str(text), refusal: "none", subject: "", reason: "" }
+        },
+    }
+}
+fn canon_name_valid(name: str) -> bool {
+    if name.len() == 0 { return false }
+    let prev_hyphen = true
+    for i in 0..name.len() {
+        let b = name.byte(i)
+        let alnum = (b >= 97 && b <= 122) || (b >= 48 && b <= 57)
+        if alnum {
+            prev_hyphen = false
+        } else if b == 45 {
+            if prev_hyphen { return false }
+            prev_hyphen = true
+        } else {
+            return false
+        }
+    }
+    !prev_hyphen
+}
+fn check_name(name: str) -> CanonAnswer {
+    if !canon_name_valid(name.clone()) {
+        return CanonAnswer { schema: SCHEMA, state: REFUSED, allowed: false, text: "", bytes: Vec.new<u8>(), refusal: "name-invalid", subject: subject_of(name.clone()), reason: "name must be lowercase hyphen-separated [a-z0-9-]" }
+    }
+    CanonAnswer { schema: SCHEMA, state: HELD, allowed: true, text: name.clone(), bytes: std.bytes.of_str(name.clone()), refusal: "none", subject: "", reason: "" }
+}
+fn canon_excluded(key: str) -> bool {
+    key == "signature" || key == "signature_algorithm" || key == "received_at" || key == "admitted_at" || key == "hash" || key == "digest" || key == "nonce" || key == "chunk_frame"
+}
+fn canon_kept(value: CanonValue) -> CanonValue {
+    match value.clone() {
+        .Object(fields) => {
+            let kept = Vec.new<CanonField>()
+            for f in fields {
+                if !canon_excluded(f.key.clone()) { kept.push(f.clone()) }
+            }
+            CanonValue.Object(kept)
+        },
+        other => other,
+    }
+}
+fn hex_digest(bytes: [u8]) -> str {
+    let h = std.hash.blake3(bytes)
+    let hex = "0123456789abcdef"
+    let out = "blake3:"
+    for i in 0..32 {
+        let b = h[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(hex[hi..hi + 1].clone())
+        out.push(hex[lo..lo + 1].clone())
+    }
+    out
+}
+fn canon_package_digest(manifest: CanonValue, payload: Vec<u8>) -> str {
+    let kept = canon_kept(manifest)
+    let ans = canonical_bytes(kept)
+    if !ans.allowed { return ans.refusal.clone() }
+    let pre = std.bytes.Bytes.new()
+    pre.push_str("secure-shell.package/1")
+    pre.push_u64_be(ans.bytes.len())
+    pre.push_bytes(ans.bytes.clone())
+    pre.push_u64_be(payload.len())
+    pre.push_bytes(payload.clone())
+    hex_digest(pre.into_vec())
+}
+fn canon_big_parse(s: str) -> CanonValue {
+    let parsed = std.bigint.BigInt.parse(s.clone()) catch {
+        std.Malformed { .. } => return CanonValue.Bad { type_name: "integer", repr_text: s.clone() },
+    }
+    CanonValue.Big(parsed)
+}
+
+fn json_ws(s: str, at: u64) -> u64 {
+    loop (i: u64 = at) {
+        if i >= s.len() { break i }
+        let b = s.byte(i)
+        if b == 32 || b == 9 || b == 10 || b == 13 { continue(i + 1) }
+        break i
+    }
+}
+fn json_string_loop(s: str, i: u64, mut out: str) -> JsonPos {
+    if i >= s.len() { return JsonPos { value: CanonValue.Str(out.clone()), at: i } }
+    let b = s.byte(i)
+    if b == 34 { return JsonPos { value: CanonValue.Str(out.clone()), at: i + 1 } }
+    if b == 92 {
+        if i + 1 >= s.len() { return JsonPos { value: CanonValue.Str(out.clone()), at: i + 1 } }
+        let e = s.byte(i + 1)
+        if e == 110 { out.push("\n") }
+        else if e == 114 { out.push("\r") }
+        else if e == 116 { out.push("\t") }
+        else if e == 34 { out.push("\"") }
+        else if e == 92 { out.push("\\") }
+        else if e == 47 { out.push("/") }
+        else { out.push(s[i..i + 2].clone()) }
+        return json_string_loop(s, i + 2, mut out)
+    }
+    out.push(s[i..i + 1].clone())
+    json_string_loop(s, i + 1, mut out)
+}
+fn json_parse_string(s: str, at: u64) -> JsonPos {
+    let out = ""
+    json_string_loop(s, at + 1, mut out)
+}
+fn json_parse_number(s: str, at: u64) -> JsonPos {
+    let end = loop (i: u64 = at) {
+        if i >= s.len() { break i }
+        let b = s.byte(i)
+        if (b >= 48 && b <= 57) || b == 45 || b == 43 || b == 46 || b == 101 || b == 69 { continue(i + 1) }
+        break i
+    }
+    let text = s[at..end].clone()
+    let is_float = false
+    for i in 0..text.len() {
+        let b = text.byte(i)
+        if b == 46 || b == 101 || b == 69 { is_float = true }
+    }
+    if is_float {
+        let x = std.num.parse_f64(text.clone()) catch {
+            std.Malformed { .. } => 0.0,
+        }
+        return JsonPos { value: CanonValue.Float(x), at: end }
+    }
+    return JsonPos { value: canon_big_parse(text), at: end }
+}
+fn json_array_loop(s: str, i: u64, mut items: Vec<CanonValue>) -> JsonPos {
+    let at = json_ws(s, i)
+    if at < s.len() && s.byte(at) == 93 { return JsonPos { value: CanonValue.Array(items.clone()), at: at + 1 } }
+    let vp = json_parse_value(s, at)
+    let vat = vp.at
+    items.push(vp.value)
+    let j = json_ws(s, vat)
+    if j < s.len() && s.byte(j) == 44 { return json_array_loop(s, j + 1, mut items) }
+    return JsonPos { value: CanonValue.Array(items.clone()), at: j + 1 }
+}
+fn json_object_loop(s: str, i: u64, mut fields: Vec<CanonField>) -> JsonPos {
+    let at = json_ws(s, i)
+    if at < s.len() && s.byte(at) == 125 { return JsonPos { value: CanonValue.Object(fields.clone()), at: at + 1 } }
+    let kp = json_parse_string(s, at)
+    let kat = kp.at
+    let key = match kp.value {
+        .Str(v) => v,
+        _ => "",
+    }
+    let colon = json_ws(s, kat)
+    let vp = json_parse_value(s, colon + 1)
+    let vat = vp.at
+    fields.push(CanonField { key: key, value: vp.value })
+    let j = json_ws(s, vat)
+    if j < s.len() && s.byte(j) == 44 { return json_object_loop(s, j + 1, mut fields) }
+    return JsonPos { value: CanonValue.Object(fields.clone()), at: j + 1 }
+}
+fn json_parse_value(s: str, at: u64) -> JsonPos {
+    let i = json_ws(s, at)
+    if i >= s.len() { return JsonPos { value: CanonValue.Null, at: i } }
+    let b = s.byte(i)
+    if b == 123 {
+        let fields = Vec.new<CanonField>()
+        return json_object_loop(s, i + 1, mut fields)
+    }
+    if b == 91 {
+        let items = Vec.new<CanonValue>()
+        return json_array_loop(s, i + 1, mut items)
+    }
+    if b == 34 { return json_parse_string(s, i) }
+    if b == 116 { return JsonPos { value: CanonValue.Bool(true), at: i + 4 } }
+    if b == 102 { return JsonPos { value: CanonValue.Bool(false), at: i + 5 } }
+    if b == 110 { return JsonPos { value: CanonValue.Null, at: i + 4 } }
+    return json_parse_number(s, i)
+}
+fn load_json(text: str) -> CanonValue {
+    let p = json_parse_value(text, 0)
+    p.value
+}
+
+fn u64_text(n: u64) -> str {
+    let s = ""
+    std.text.push_u64(mut s, n)
+    s
+}
+fn proof_row(label: str, ans: CanonAnswer) -> str {
+    let out = "row "
+    out.push(label)
+    if ans.allowed {
+        out.push(" ok len ")
+        out.push(u64_text(ans.bytes.len()))
+        out.push(" digest ")
+        out.push(hex_digest(ans.bytes.clone()))
+        out.push(" bytes ")
+        out.push(ans.text)
+    } else {
+        out.push(" refused ")
+        out.push(ans.refusal)
+        out.push(" subjectlen ")
+        out.push(u64_text(ans.subject.len()))
+        out.push(" subjectdigest ")
+        out.push(hex_digest(std.bytes.of_str(ans.subject.clone())))
+        out.push(" subject ")
+        out.push(ans.subject)
+        out.push(" reason ")
+        out.push(ans.reason)
+    }
+    out
+}
+fn proof_digest_row(label: str, digest: str) -> str {
+    let out = "row "
+    out.push(label)
+    out.push(" digest ")
+    out.push(digest)
+    out
+}
+fn canon_big_literal(digits: str) -> CanonValue {
+    canon_big_parse(digits.clone())
+}
+fn canon_proof_a() -> str {
+    let out = ""
+    let f1 = Vec.new<CanonField>()
+    f1.push(cf("b", CanonValue.Int(1)))
+    f1.push(cf("a", CanonValue.Int(2)))
+    let c1 = canonical_bytes(co(f1))
+    let f1b = Vec.new<CanonField>()
+    f1b.push(cf("a", CanonValue.Int(2)))
+    f1b.push(cf("b", CanonValue.Int(1)))
+    let c1b = canonical_bytes(co(f1b))
+    let s1 = c1.allowed && c1b.allowed && c1.text == "{\"a\":2,\"b\":1}" && c1.text == c1b.text
+    out.push(if s1 { "held canonical-case-1 " } else { "FAILED canonical-case-1 " })
+    out.push(proof_row("canonical-case-1", c1))
+    out.push("\n")
+    let f2 = Vec.new<CanonField>()
+    f2.push(cf("revision", CanonValue.Int(1)))
+    f2.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c2 = canonical_bytes(co(f2))
+    let f2b = Vec.new<CanonField>()
+    f2b.push(cf("name", CanonValue.Str("secure-shell-store")))
+    f2b.push(cf("revision", CanonValue.Int(1)))
+    let c2b = canonical_bytes(co(f2b))
+    let s2 = c2.allowed && c2b.allowed && c2.text == "{\"name\":\"secure-shell-store\",\"revision\":1}" && c2.text == c2b.text
+    out.push(if s2 { "held canonical-case-2 " } else { "FAILED canonical-case-2 " })
+    out.push(proof_row("canonical-case-2", c2))
+    out.push("\n")
+    let f3 = Vec.new<CanonField>()
+    f3.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c3 = canonical_bytes(co(f3))
+    let f3b = Vec.new<CanonField>()
+    f3b.push(cf("extra", CanonValue.Bool(true)))
+    f3b.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c3b = canonical_bytes(co(f3b))
+    let s3 = c3.allowed && c3b.allowed && c3.text == "{\"name\":\"secure-shell-store\"}" && c3b.text == "{\"extra\":true,\"name\":\"secure-shell-store\"}"
+    out.push(if s3 { "held canonical-case-3a " } else { "FAILED canonical-case-3a " })
+    out.push(proof_row("canonical-case-3a", c3))
+    out.push("\n")
+    out.push(if s3 { "held canonical-case-3b " } else { "FAILED canonical-case-3b " })
+    out.push(proof_row("canonical-case-3b", c3b))
+    out.push("\n")
+    let badset = CanonValue.Bad { type_name: "set", repr_text: "{1, 2}" }
+    let rset = canonical_bytes(badset)
+    let s4 = !rset.allowed && rset.state == REFUSED && rset.refusal == "manifest-malformed" && rset.subject == "{1, 2}" && rset.reason == "value is not canonically serializable: Object of type set is not JSON serializable"
+    out.push(if s4 { "held canonical-refusal-set " } else { "FAILED canonical-refusal-set " })
+    out.push(proof_row("canonical-refusal-set", rset))
+    out.push("\n")
+    let r = canonical_bytes(CanonValue.Float(0.0))
+    out.push(proof_row("float-zero", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(-0.0))
+    out.push(proof_row("float-neg-zero", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(0.1))
+    out.push(proof_row("float-0.1", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1.0))
+    out.push(proof_row("float-one", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(123456789.125))
+    out.push(proof_row("float-123456789.125", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e-6))
+    out.push(proof_row("float-1e-6", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e-5))
+    out.push(proof_row("float-1e-5", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e-4))
+    out.push(proof_row("float-1e-4", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e15))
+    out.push(proof_row("float-1e15", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e16))
+    out.push(proof_row("float-1e16", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(1e17))
+    out.push(proof_row("float-1e17", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(std.f64.MAX))
+    out.push(proof_row("float-max", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(std.f64.from_bits(1)))
+    out.push(proof_row("float-min-positive", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(-std.f64.MAX))
+    out.push(proof_row("float-neg-max", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(std.f64.NAN))
+    out.push(proof_row("special-nan", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(std.f64.INFINITY))
+    out.push(proof_row("special-inf", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Float(-std.f64.INFINITY))
+    out.push(proof_row("special-neg-inf", r))
+    out.push("\n")
+    out
+}
+
+fn canon_proof_b() -> str {
+    let out = ""
+    let r = canonical_bytes(canon_big_literal("9223372036854775807"))
+    out.push(proof_row("big-63minus1", r))
+    out.push("\n")
+    r = canonical_bytes(canon_big_literal("9223372036854775808"))
+    out.push(proof_row("big-2pow63", r))
+    out.push("\n")
+    r = canonical_bytes(canon_big_literal("18446744073709551616"))
+    out.push(proof_row("big-2pow64", r))
+    out.push("\n")
+    r = canonical_bytes(canon_big_literal("-9223372036854775809"))
+    out.push(proof_row("big-neg-2pow63minus1", r))
+    out.push("\n")
+    let big200 = ""
+    for _ in 0..200 { big200.push("9") }
+    r = canonical_bytes(canon_big_literal(big200))
+    out.push(proof_row("big-200digit", r))
+    out.push("\n")
+    r = canonical_bytes(CanonValue.Str("café … 😀\n\t"))
+    out.push(proof_row("utf8-string", r))
+    out.push("\n")
+    let dup1 = load_json("{\"a\":1,\"a\":2}")
+    r = canonical_bytes(dup1)
+    out.push(proof_row("json-dup-a", r))
+    out.push("\n")
+    let dup2 = load_json("{\"x\":{\"k\":1,\"k\":2},\"a\":true,\"a\":false}")
+    r = canonical_bytes(dup2)
+    out.push(proof_row("json-dup-nested", r))
+    out.push("\n")
+    let dupm = load_json(r#"{"name":"first","name":"secure-shell-dup","revision":1,"schemas":["secure-shell.package/1"],"dependencies":[],"entry_points":["a.js"],"lengths":{"files":1,"payload":0},"revision":2}"#)
+    let dupans = canonical_bytes(dupm.clone())
+    out.push(proof_row("dup-manifest-bytes", dupans))
+    out.push("\n")
+    let empty_payload = Vec.new<u8>()
+    out.push(proof_digest_row("dup-manifest-package-digest", canon_package_digest(dupm.clone(), empty_payload)))
+    out.push("\n")
+    let xs = "b'"
+    for _ in 0..120 { xs.push("x") }
+    xs.push("'")
+    let longbad = CanonValue.Bad { type_name: "bytes", repr_text: xs }
+    let rlong = canonical_bytes(longbad)
+    out.push(proof_row("ellipsis-bytes", rlong))
+    out.push("\n")
+    let cn1 = check_name("secure-shell-store")
+    out.push(proof_row("checkname-valid", cn1))
+    out.push("\n")
+    let cn2 = check_name("Bad_Name")
+    out.push(proof_row("checkname-invalid", cn2))
+    out.push("\n")
+    let realm = load_json(r#"{"dependencies":[],"entry_points":["openlock_shell_data.js"],"lengths":{"files":1,"payload":184},"name":"secure-shell-openlock-shell-data","revision":1,"schemas":["secure-shell.package/1","secure-shell.stream/1"]}"#)
+    let realans = canonical_bytes(realm.clone())
+    out.push(proof_row("real-manifest-bytes", realans))
+    out.push("\n")
+    let realpayload = std.bytes.of_str(r#"{"files":[{"digest":"blake3:06a31aebbd1ec86ace0735996fe43a7b0fc8a6ed7545823a18b407b97654409e","length":482375,"path":"openlock_shell_data.js"}],"schema":"secure-shell.package.files/1"}"#)
+    out.push(proof_digest_row("real-manifest-package-digest", canon_package_digest(realm.clone(), realpayload)))
+    out.push("\n")
+    out
+}
+fn canon_proof() -> str {
+    let out = canon_proof_a()
+    out.push(canon_proof_b())
+    out
+}
+

@@ -1,0 +1,1034 @@
+{
+  "complete": false,
+  "count": 476,
+  "coverage": [
+    "skipped-by-size:40",
+    "skipped-by-extension:921",
+    "unreadable:300"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:6278f876f473a937dd1935568c44ef4c902c323d809fc2880e889c7b408773d8",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 13,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "\"index\": {\"state\": \"ready\", \"directories\": 6060, \"projects\": 8, \"truncated\": true,"
+    },
+    {
+      "line": 22,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "and `roots_detail` reports each drive's directories, projects, seconds, `truncated`, `timed_out` and"
+    },
+    {
+      "line": 25,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "424 s, `truncated: false`."
+    },
+    {
+      "line": 43,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "budget[\"truncated\"] = True"
+    },
+    {
+      "line": 51,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "**Now:** the byte is always added, the cap only sets `file_capped`, and `truncated` is reserved for a"
+    },
+    {
+      "line": 74,
+      "path": "F:\\Documents\\popit-shell\\data\\probes\\2026-11-26-archive-index-per-drive-and-act-codes.md",
+      "text": "`roots_detail`, no false `truncated`, no reparse `PermissionError`."
+    },
+    {
+      "line": 55,
+      "path": "F:\\Documents\\popit-shell\\docs\\family-failures.md",
+      "text": "| `fail:two_second_copy_rewrite.py` | 1 | deadlock-model-forge | 88 strings rewritten, 11 multiline misses; the inline heredoc that produced the rewrite was truncated first, and the installed-page swe"
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\agent_god_files\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; agent_god_files</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\agent_g"
+    },
+    {
+      "line": 3051,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\agent_god_files\\inventory.json",
+      "text": "\"text\": \"message-truncated: the sentence ends mid-thought\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; ala-system</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">F:\\Documents\\ala-system<"
+    },
+    {
+      "line": 547,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${sanitizeLabel(version)}; ${repos.length} repository/repositories found under the configured roots${walk.truncated ? ' (directory walk truncated)' : ''}\""
+    },
+    {
+      "line": 554,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${sanitizeLabel(version)}; ${repos.length} repository/repositories found under the configured roots${walk.truncated ? ' (directory walk truncated)' : ''}\""
+    },
+    {
+      "line": 561,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${sanitizeLabel(version)}; ${repos.length} repository/repositories found under the configured roots${walk.truncated ? ' (directory walk truncated)' : ''}\""
+    },
+    {
+      "line": 3277,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_PROJECTS_PER_PASS} projects are stored; a truncated pass would\""
+    },
+    {
+      "line": 3284,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_PROJECTS_PER_PASS} projects are stored; a truncated pass would\""
+    },
+    {
+      "line": 3613,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"(truncated: ${source.truncatedReason ?? 'limit reached'})\""
+    },
+    {
+      "line": 4145,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"truncated, and a truncated grouping silently under-reports each project\\\\u2019s\""
+    },
+    {
+      "line": 5006,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_ARTIFACTS_PER_LISTING} artifacts are stored; a truncated listing\""
+    },
+    {
+      "line": 5013,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_ARTIFACTS_PER_LISTING} artifacts are stored; a truncated listing\""
+    },
+    {
+      "line": 5062,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_CLAIMS_PER_RENDER} claims are stored; a truncated resume would omit\""
+    },
+    {
+      "line": 5069,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_CLAIMS_PER_RENDER} claims are stored; a truncated resume would omit\""
+    },
+    {
+      "line": 16283,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${sanitizeLabel(version)}; ${repos.length} repository/repositories found under the configured roots${walk.truncated ? ' (directory walk truncated)' : ''}\","
+    },
+    {
+      "line": 19336,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_PROJECTS_PER_PASS} projects are stored; a truncated pass would\","
+    },
+    {
+      "line": 19771,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"(truncated: ${source.truncatedReason ?? 'limit reached'})\","
+    },
+    {
+      "line": 20444,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"truncated, and a truncated grouping silently under-reports each project\\\\u2019s\","
+    },
+    {
+      "line": 21503,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_ARTIFACTS_PER_LISTING} artifacts are stored; a truncated listing\","
+    },
+    {
+      "line": 21540,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"more than ${MAX_CLAIMS_PER_RENDER} claims are stored; a truncated resume would omit\","
+    },
+    {
+      "line": 27029,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"stops at the limit and marks the listing as truncated\","
+    },
+    {
+      "line": 27036,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"propagates a truncated walk into the report\","
+    },
+    {
+      "line": 29699,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"truncates loudly rather than returning a silently partial corpus\","
+    },
+    {
+      "line": 29750,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"truncates loudly at the directory bound\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; civilian-restore</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">F:\\Documents\\civil"
+    },
+    {
+      "line": 336,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 343,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 350,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 3822,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\inventory.json",
+      "text": "\"text\": \"| X | cloud | yes | C Drive Space A… (truncated) (active → active); Updating Deadlock… (truncated) (active → active); St\""
+    },
+    {
+      "line": 12804,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\civilian-restore\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; db-mc-indev</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\db-mc-indev"
+    },
+    {
+      "line": 913,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"synthetic frames with a known trailer, a truncated length, a message followed by a length that cannot fit, and no header at all, run through the same --refdecode path\""
+    },
+    {
+      "line": 920,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"synthetic frames with a known trailer, a truncated length, a message followed by a length that cannot fit, and no header at all, run through the same --refdecode path\""
+    },
+    {
+      "line": 3160,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var shell: Shell; // `shploingus-clean/crates/voxel-client/src/debug.rs`: a view is a declared layer drawn on the thing // it reports on, toggled where it is looked at, never a separate test "
+    },
+    {
+      "line": 3188,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var debug_layer: i64 = 0; var remesh_budget: i64 = 96; var remesh_pending: i64 = 0; var remesh_rebuilt: i64 = 0; var remesh_quads: i64 = 0; var remesh_vertices: i64 = 0; var remesh_merged: i6"
+    },
+    {
+      "line": 3195,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var shell: Shell; // `shploingus-clean/crates/voxel-client/src/debug.rs`: a view is a declared layer drawn on the thing // it reports on, toggled where it is looked at, never a separate test "
+    },
+    {
+      "line": 3202,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var shell: Shell; // `shploingus-clean/crates/voxel-client/src/debug.rs`: a view is a declared layer drawn on the thing // it reports on, toggled where it is looked at, never a separate test "
+    },
+    {
+      "line": 3755,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// --- debug view layers ------------------------------------------------------ // `voxel-client/src/debug.rs`: the lanes are drawn on the thing they report on, in the class's own // hue, and"
+    },
+    {
+      "line": 3776,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"let DEBUG_MAX_VERTS = 12288; fn debug_ribbon(vertices: Vertex[>..]&, indices: u32[>..]&, ax: f32, ay: f32, az: f32, bx: f32, by: f32, bz: f32, w: f32, axis: i64, ink: u8) { if vertices.len + "
+    },
+    {
+      "line": 3790,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"fn debug_layers(vertices: Vertex[>..]&, indices: u32[>..]&) { debug_truncated = false; if debug_layer == 0 { return; } let pcx = (floor(player.feet.x) as i64) / CHUNK; let pcy = (floor(player"
+    },
+    {
+      "line": 3797,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// --- debug view layers ------------------------------------------------------ // `voxel-client/src/debug.rs`: the lanes are drawn on the thing they report on, in the class's own // hue, and"
+    },
+    {
+      "line": 3804,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// --- debug view layers ------------------------------------------------------ // `voxel-client/src/debug.rs`: the lanes are drawn on the thing they report on, in the class's own // hue, and"
+    },
+    {
+      "line": 3811,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// --- debug view layers ------------------------------------------------------ // `voxel-client/src/debug.rs`: the lanes are drawn on the thing they report on, in the class's own // hue, and"
+    },
+    {
+      "line": 3853,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var debug_verts: Vertex[>..] = []; var debug_ids: u32[>..] = []; debug_index_count = 0; if debug_layer != 0 { debug_layers(debug_verts, debug_ids); if debug_ids.len > 0 { let vb = bytes_of(de"
+    },
+    {
+      "line": 3860,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var debug_verts: Vertex[>..] = []; var debug_ids: u32[>..] = []; debug_index_count = 0; if debug_layer != 0 { debug_layers(debug_verts, debug_ids); if debug_ids.len > 0 { let vb = bytes_of(de"
+    },
+    {
+      "line": 3867,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var debug_verts: Vertex[>..] = []; var debug_ids: u32[>..] = []; debug_index_count = 0; if debug_layer != 0 { debug_layers(debug_verts, debug_ids); if debug_ids.len > 0 { let vb = bytes_of(de"
+    },
+    {
+      "line": 3937,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"text(out, x + 16.0, y + 180.0, if connected { \\\"SESSION REMOTE\\\" } else { \\\"SESSION LOCAL\\\" }, MUTED, 1.0); rect(out, x + 16.0, y + 198.0, 208.0, 1.0, DIVIDER); var layer_line: u8[>..] = []; "
+    },
+    {
+      "line": 3944,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"text(out, x + 16.0, y + 180.0, if connected { \\\"SESSION REMOTE\\\" } else { \\\"SESSION LOCAL\\\" }, MUTED, 1.0); rect(out, x + 16.0, y + 198.0, 208.0, 1.0, DIVIDER); var layer_line: u8[>..] = []; "
+    },
+    {
+      "line": 3951,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"text(out, x + 16.0, y + 180.0, if connected { \\\"SESSION REMOTE\\\" } else { \\\"SESSION LOCAL\\\" }, MUTED, 1.0); rect(out, x + 16.0, y + 198.0, 208.0, 1.0, DIVIDER); var layer_line: u8[>..] = []; "
+    },
+    {
+      "line": 4252,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// Inks name a lane's class, not a layer's: 1 structure, 2 affordance, 3 world, 4 change, // 5 state. Every view below is one class's claim, which is why a picture of it can be read. // Views"
+    },
+    {
+      "line": 4259,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"fn debug_layers(vertices: Vertex[>..]&, indices: u32[>..]&) { debug_truncated = false; if debug_layer < 5 { return; } let pcx = (floor(player.feet.x) as i64) / CHUNK; let pcy = (floor(player."
+    },
+    {
+      "line": 4322,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// Inks name a lane's class, not a layer's: 1 structure, 2 affordance, 3 world, 4 change, // 5 state. Every view below is one class's claim, which is why a picture of it can be read. // Views"
+    },
+    {
+      "line": 4329,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// Inks name a lane's class, not a layer's: 1 structure, 2 affordance, 3 world, 4 change, // 5 state. Every view below is one class's claim, which is why a picture of it can be read. // Views"
+    },
+    {
+      "line": 17919,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"synthetic frames with a known trailer, a truncated length, a message followed by a length that cannot fit, and no header at all, run through the same --refdecode path\","
+    },
+    {
+      "line": 21043,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var shell: Shell; // `shploingus-clean/crates/voxel-client/src/debug.rs`: a view is a declared layer drawn on the thing // it reports on, toggled where it is looked at, never a separate test "
+    },
+    {
+      "line": 21288,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// --- debug view layers ------------------------------------------------------ // `voxel-client/src/debug.rs`: the lanes are drawn on the thing they report on, in the class's own // hue, and"
+    },
+    {
+      "line": 21327,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"var debug_verts: Vertex[>..] = []; var debug_ids: u32[>..] = []; debug_index_count = 0; if debug_layer != 0 { debug_layers(debug_verts, debug_ids); if debug_ids.len > 0 { let vb = bytes_of(de"
+    },
+    {
+      "line": 21387,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"text(out, x + 16.0, y + 180.0, if connected { \\\"SESSION REMOTE\\\" } else { \\\"SESSION LOCAL\\\" }, MUTED, 1.0); rect(out, x + 16.0, y + 198.0, 208.0, 1.0, DIVIDER); var layer_line: u8[>..] = []; "
+    },
+    {
+      "line": 21674,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"// Inks name a lane's class, not a layer's: 1 structure, 2 affordance, 3 world, 4 change, // 5 state. Every view below is one class's claim, which is why a picture of it can be read. // Views"
+    },
+    {
+      "line": 22450,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\db-mc-indev\\inventory.json",
+      "text": "\"text\": \"path is truncated\","
+    },
+    {
+      "line": 4806,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\deadlock-model-forge\\inventory.json",
+      "text": "\"text\": \"A 9 KB rewrite passed through a heredoc was truncated (X), and the first sweep launched a constructed X path that does n\""
+    },
+    {
+      "line": 8985,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\deadlock-model-forge\\inventory.json",
+      "text": "\"text\": \"| X | collision X, a 9 KB rewrite truncated mid-string, cause recorded as *generated a long program inline instead of wr\""
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; dl-enclave</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\dl-enclave</"
+    },
+    {
+      "line": 326,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"region\\\" data-region=\\\"title\\\"> <rect x=\\\"${px.x}\\\" y=\\\"${px.y}\\\" width=\\\"${px.w}\\\" height=\\\"${px.h}\\\" ${paint(scene, \\\"meta\\\")}/> <text x=\\\"${px.x + padding}\\\" y=\\\"${baseline}\\\" f"
+    },
+    {
+      "line": 333,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"region\\\" data-region=\\\"title\\\"> <rect x=\\\"${px.x}\\\" y=\\\"${px.y}\\\" width=\\\"${px.w}\\\" height=\\\"${px.h}\\\" ${paint(scene, \\\"meta\\\")}/> <text x=\\\"${px.x + padding}\\\" y=\\\"${baseline}\\\" f"
+    },
+    {
+      "line": 368,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"detail\\\"> <text x=\\\"${px.x + padding}\\\" y=\\\"${rowY}\\\" font-size=\\\"${inspector.labelLineSize}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, \\\"muted\\\")}>${escapeXm"
+    },
+    {
+      "line": 375,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"detail\\\"> <text x=\\\"${px.x + padding}\\\" y=\\\"${rowY}\\\" font-size=\\\"${inspector.labelLineSize}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, \\\"muted\\\")}>${escapeXm"
+    },
+    {
+      "line": 396,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${window.body.x}\\\" y=\\\"${baseline}\\\" xml:space=\\\"preserve\\\" font-size=\\\"${window.body.size}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"muted\\\" "
+    },
+    {
+      "line": 403,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${window.body.x}\\\" y=\\\"${baseline}\\\" xml:space=\\\"preserve\\\" font-size=\\\"${window.body.size}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"muted\\\" "
+    },
+    {
+      "line": 424,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"window\\\" data-window=\\\"${escapeXml(window.id)}\\\" data-focused=\\\"${window.focused}\\\" data-active=\\\"${window.active}\\\" data-status=\\\"${window.status}\\\"> <defs><clipPath id=\\\"${clip}\\"
+    },
+    {
+      "line": 431,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"window\\\" data-window=\\\"${escapeXml(window.id)}\\\" data-focused=\\\"${window.focused}\\\" data-active=\\\"${window.active}\\\" data-status=\\\"${window.status}\\\"> <defs><clipPath id=\\\"${clip}\\"
+    },
+    {
+      "line": 536,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"pod\\\" data-anchor=\\\"${pod.anchor}\\\" data-menu=\\\"${pod.computer.open}\\\"> <ellipse cx=\\\"${cx}\\\" cy=\\\"${cy + r * 0.72}\\\" rx=\\\"${r * 0.94}\\\" ry=\\\"12\\\" fill=\\\"#000000\\\" fill-opacity=\\\"0"
+    },
+    {
+      "line": 543,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"pod\\\" data-anchor=\\\"${pod.anchor}\\\" data-menu=\\\"${pod.computer.open}\\\"> <ellipse cx=\\\"${cx}\\\" cy=\\\"${cy + r * 0.72}\\\" rx=\\\"${r * 0.94}\\\" ry=\\\"12\\\" fill=\\\"#000000\\\" fill-opacity=\\\"0"
+    },
+    {
+      "line": 585,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"toast\\\" data-toast=\\\"${escapeXml(toast.code)}\\\" data-severity=\\\"${escapeXml(toast.severity)}\\\"> <rect x=\\\"${x}\\\" y=\\\"${y}\\\" width=\\\"${w}\\\" height=\\\"${h}\\\" rx=\\\"6\\\" ${paint(scene, \\"
+    },
+    {
+      "line": 592,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"toast\\\" data-toast=\\\"${escapeXml(toast.code)}\\\" data-severity=\\\"${escapeXml(toast.severity)}\\\"> <rect x=\\\"${x}\\\" y=\\\"${y}\\\" width=\\\"${w}\\\" height=\\\"${h}\\\" rx=\\\"6\\\" ${paint(scene, \\"
+    },
+    {
+      "line": 599,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${x + 12}\\\" y=\\\"${y + 40 + index * 18}\\\" font-size=\\\"11\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"ink\\\" : \\\"muted\\\")}>${escapeXml(truncate(lin"
+    },
+    {
+      "line": 613,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${x + 12}\\\" y=\\\"${y + 40 + index * 18}\\\" font-size=\\\"11\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"ink\\\" : \\\"muted\\\")}>${escapeXml(truncate(lin"
+    },
+    {
+      "line": 1313,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \", included stylesheet | The addon loader refuses XML and the surface node set is flat; the host truncates a value to the window, it does not wrap it. | | package frame | \\\\\""
+    },
+    {
+      "line": 1320,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \", included stylesheet | The addon loader refuses XML and the surface node set is flat; the host truncates a value to the window, it does not wrap it.\""
+    },
+    {
+      "line": 1327,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \", included stylesheet | The addon loader refuses XML and the surface node set is flat; the host truncates a value to the window, it does not wrap it. | | package frame | \\\\\""
+    },
+    {
+      "line": 1334,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \", included stylesheet | The addon loader refuses XML and the surface node set is flat; the host truncates a value to the window, it does not wrap it. | | package frame | \\\\\""
+    },
+    {
+      "line": 7452,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"titles, and a title never wraps to three lines — it truncates and puts the rest in the inspector.\""
+    },
+    {
+      "line": 17673,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"region\\\" data-region=\\\"title\\\"> <rect x=\\\"${px.x}\\\" y=\\\"${px.y}\\\" width=\\\"${px.w}\\\" height=\\\"${px.h}\\\" ${paint(scene, \\\"meta\\\")}/> <text x=\\\"${px.x + padding}\\\" y=\\\"${baseline}\\\" f"
+    },
+    {
+      "line": 17703,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"detail\\\"> <text x=\\\"${px.x + padding}\\\" y=\\\"${rowY}\\\" font-size=\\\"${inspector.labelLineSize}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, \\\"muted\\\")}>${escapeXm"
+    },
+    {
+      "line": 17722,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${window.body.x}\\\" y=\\\"${baseline}\\\" xml:space=\\\"preserve\\\" font-size=\\\"${window.body.size}\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"muted\\\" "
+    },
+    {
+      "line": 17742,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"window\\\" data-window=\\\"${escapeXml(window.id)}\\\" data-focused=\\\"${window.focused}\\\" data-active=\\\"${window.active}\\\" data-status=\\\"${window.status}\\\"> <defs><clipPath id=\\\"${clip}\\"
+    },
+    {
+      "line": 17838,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"pod\\\" data-anchor=\\\"${pod.anchor}\\\" data-menu=\\\"${pod.computer.open}\\\"> <ellipse cx=\\\"${cx}\\\" cy=\\\"${cy + r * 0.72}\\\" rx=\\\"${r * 0.94}\\\" ry=\\\"12\\\" fill=\\\"#000000\\\" fill-opacity=\\\"0"
+    },
+    {
+      "line": 17868,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<g class=\\\"toast\\\" data-toast=\\\"${escapeXml(toast.code)}\\\" data-severity=\\\"${escapeXml(toast.severity)}\\\"> <rect x=\\\"${x}\\\" y=\\\"${y}\\\" width=\\\"${w}\\\" height=\\\"${h}\\\" rx=\\\"6\\\" ${paint(scene, \\"
+    },
+    {
+      "line": 17878,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"<text x=\\\"${x + 12}\\\" y=\\\"${y + 40 + index * 18}\\\" font-size=\\\"11\\\" font-family=\\\"Segoe UI, system-ui, sans-serif\\\" ${paint(scene, index === 0 ? \\\"ink\\\" : \\\"muted\\\")}>${escapeXml(truncate(lin"
+    },
+    {
+      "line": 19464,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \", included stylesheet | The addon loader refuses XML and the surface node set is flat; the host truncates a value to the window, it does not wrap it. | | package frame | \\\\\","
+    },
+    {
+      "line": 6275,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\openlock_modern\\inventory.json",
+      "text": "\"text\": \"declaring it out of scope, truncated, or someone else's problem.\""
+    },
+    {
+      "line": 6681,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\openlock_modern\\inventory.json",
+      "text": "\"text\": \"  than declaring it out of scope, truncated, or someone else's problem.\""
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; popit-shell</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">F:\\Documents\\popit-shel"
+    },
+    {
+      "line": 1649,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"${index.projects || 0} projects${index.truncated || index.timed_out ? \\\" · walk cut short\\\" : \\\"\\\"}\""
+    },
+    {
+      "line": 1656,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"${index.projects || 0} projects${index.truncated || index.timed_out ? \\\" · walk cut short\\\" : \\\"\\\"}\""
+    },
+    {
+      "line": 2713,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 2720,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 2727,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\""
+    },
+    {
+      "line": 10650,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\popit-shell\\inventory.json",
+      "text": "\"text\": \"a partial `{\\\"type\\\":\\\"json\\\"}` marker survived in prose; the frame is truncated, so re-emit the call as one complete ```tool block\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; secure_shell_v2</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\secure_"
+    },
+    {
+      "line": 1044,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated. Two hashes with different widths now exist and the record na"
+    },
+    {
+      "line": 1051,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated.\""
+    },
+    {
+      "line": 1058,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated. Two hashes with different widths now exist and the record na"
+    },
+    {
+      "line": 1065,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated. Two hashes with different widths now exist and the record na"
+    },
+    {
+      "line": 1072,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated. Two hashes with different widths now exist and the record na"
+    },
+    {
+      "line": 1079,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"The format identity is 32 hex characters (128 bits), truncated; the package hash ruling says the full 32-byte output, untruncated. Two hashes with different widths now exist and the record na"
+    },
+    {
+      "line": 1737,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Rule the id width: the code truncates to 32 hex, so a 64-hex id is a change to the format, not a formatting choice.\""
+    },
+    {
+      "line": 1744,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Rule the id width: the code truncates to 32 hex, so a 64-hex id is a change to the format, not a formatting choice.\""
+    },
+    {
+      "line": 1751,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Rule the id width: the code truncates to 32 hex, so a 64-hex id is a change to the format, not a formatting choice.\""
+    },
+    {
+      "line": 2045,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 2052,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 2234,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 2241,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 2248,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 2255,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 3648,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Truncation is detected against the declared size and the digest, not against the transport closing. The refusal is `stream-truncated`.\""
+    },
+    {
+      "line": 3655,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Truncation is detected against the declared size and the digest, not against the transport closing. The refusal is `stream-truncated`.\""
+    },
+    {
+      "line": 3662,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Truncation is detected against the declared size and the digest, not against the transport closing. The refusal is `stream-truncated`.\""
+    },
+    {
+      "line": 4621,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 4628,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 4677,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 4684,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 4691,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 4698,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 5755,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"| X | A cancelled tool call killed the scanner mid-walk, and the document it had already truncated stayed truncated | th\""
+    },
+    {
+      "line": 7050,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Recorded by ruling (Q063–Q076, N047). The output is the full 32 bytes, untruncated. The preimage begins with a fixed dom\""
+    },
+    {
+      "line": 7057,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Recorded by ruling (Q063–Q076, N047). The output is the full 32 bytes, untruncated. The preimage begins with a fixed dom\""
+    },
+    {
+      "line": 10641,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"It flushes rows and refuses truncated streams, but its own text says the tag walk is already materialised and it adds no\""
+    },
+    {
+      "line": 12146,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"| X | Full 32-byte output, untruncated | superseded | Owner ruling 2026-11-04: full 64 hex for both hashes. The 32-hex f\""
+    },
+    {
+      "line": 15528,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\","
+    },
+    {
+      "line": 15579,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\","
+    },
+    {
+      "line": 17301,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"refuses a truncated stream\","
+    },
+    {
+      "line": 17673,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"Rule the id width: the code truncates to 32 hex, so a 64-hex id is a change to the format, not a formatting choice.\","
+    },
+    {
+      "line": 17886,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\","
+    },
+    {
+      "line": 18090,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure_shell_v2\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\","
+    },
+    {
+      "line": 2253,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"| Package manifest — label truncated | *package name, manifest version, dependencies, entry points* | X · X *serialized \""
+    },
+    {
+      "line": 2904,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"Tamper-evident ledger — hash-chained, append-only, so a rewritten or truncated history is\""
+    },
+    {
+      "line": 8945,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"contributes nothing at all\\\"*, and a truncated lineage would say the project stopped revising — a\""
+    },
+    {
+      "line": 11248,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"MISSION — Make a rewritten or truncated history detectable, and bind every artifact to\""
+    },
+    {
+      "line": 11276,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"EVIDENCE — a mutated record is detected; a truncated chain is detected; a dirty worktree\""
+    },
+    {
+      "line": 12025,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\shploingus-game\\inventory.json",
+      "text": "\"text\": \"overflows its window must refuse, not truncate — the project's rule for over-budget context\""
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\soul-lens\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; soul-lens</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\soul-lens</sp"
+    },
+    {
+      "line": 4001,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\soul-lens\\inventory.json",
+      "text": "\"text\": \"v2 header is truncated\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; testport1</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\testport1</sp"
+    },
+    {
+      "line": 1268,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 1275,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\""
+    },
+    {
+      "line": 1324,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 1331,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 1338,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 1345,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\""
+    },
+    {
+      "line": 1660,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"the length in the preimage so a truncated payload cannot collide with a longer one; refuses an older or\""
+    },
+    {
+      "line": 13742,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"means: the length is in the preimage, so a truncated payload cannot collide with a longer one; an older\""
+    },
+    {
+      "line": 14211,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"- `audit-stream-truncated`: a root hit its budget and still produced a partial row.\","
+    },
+    {
+      "line": 14262,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\testport1\\inventory.json",
+      "text": "\"text\": \"s. Each root is flushed as it completes; `truncated: yes` is a refusal, not a pass.\","
+    },
+    {
+      "line": 1,
+      "path": "F:\\Documents\\popit-shell\\logs\\authority\\2026-11-23-archive-full-scan.jsonl",
+      "text": "{\"at\": \"2026-11-23T02:04:00+00:00\", \"kind\": \"archive-full-scan\", \"roots\": [\"C:\\\\\", \"D:\\\\\", \"E:\\\\\", \"F:\\\\\", \"H:\\\\\", \"J:\\\\\"], \"discovery\": {\"directories\": 142611, \"projects\": 133, \"folders\": 119, \"loose"
+    },
+    {
+      "line": 1,
+      "path": "F:\\Documents\\popit-shell\\logs\\authority\\2026-11-23-archive-window.jsonl",
+      "text": "{\"at\": \"2026-11-23T01:20:00+00:00\", \"kind\": \"archive-window\", \"window\": \"Popit session archive\", \"placement\": [370, 136, 1550, 896], \"bar\": [0, 1032, 1920, 1080], \"index\": {\"projects\": 37, \"files\": 11"
+    },
+    {
+      "line": 8,
+      "path": "F:\\Documents\\popit-shell\\logs\\authority\\2026-11-26-dialin-call-and-phone-line.jsonl",
+      "text": "{\"at\": \"2026-11-26T01:46:35Z\", \"kind\": \"correction\", \"verbatim\": \"why does it play a set of number dialtones at the start instead of the actual called in numbers\", \"shape\": \"call_tone built its digits"
+    },
+    {
+      "line": 15,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 49,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 83,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 116,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 153,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 190,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 221,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 258,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 289,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 320,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 363,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 394,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 427,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 455,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 487,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 518,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 549,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 577,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 605,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 633,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 661,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 689,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 717,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 745,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 775,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 803,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 831,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 859,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 887,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 917,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 948,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 976,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 1004,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 1032,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 1063,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    },
+    {
+      "line": 1099,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\archive-index.json",
+      "text": "\"truncated\": false,"
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "truncate",
+  "refusal": null,
+  "returned": 200,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 8.007,
+  "skipped_by_extension": 921,
+  "skipped_by_size": 40,
+  "skipped_unreadable": 300,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 3152
+}

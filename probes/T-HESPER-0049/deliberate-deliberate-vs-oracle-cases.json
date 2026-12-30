@@ -1,0 +1,13 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "expected_file": "expected-cases.txt",
+  "port_file": "port-deliberate.out",
+  "rows": 133,
+  "mismatches": [
+    {
+      "row": 1,
+      "expected": "1\tcount\tR\t2451",
+      "port": "1\tcount\tR\t2708"
+    }
+  ]
+}

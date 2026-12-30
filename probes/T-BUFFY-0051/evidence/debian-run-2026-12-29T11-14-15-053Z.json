@@ -1,0 +1,9 @@
+{
+  "detail": "C:/Program Files/Git/usr/bin/sqlite3 is not an absolute program path this carrier may run",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "debian-program-refused",
+  "returned_bytes": 89,
+  "total_bytes": 89,
+  "truncated": false
+}

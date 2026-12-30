@@ -1,0 +1,39 @@
+{
+  "read_exit": true,
+  "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+  "bytes": 378,
+  "content": {
+    "mcpServers": {
+      "kiroku": {
+        "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+        "args": [
+          "mcp"
+        ],
+        "env": {
+          "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+          "KIROKU_AGENT_ID": "hesper",
+          "KIROKU_BRIEF_BUDGET": "8192"
+        }
+      }
+    }
+  },
+  "command_absolute": true,
+  "top_keys": [
+    "mcpServers"
+  ],
+  "mcp_servers_keys": [
+    "kiroku"
+  ],
+  "kiroku_keys": [
+    "command",
+    "args",
+    "env"
+  ],
+  "env_keys": [
+    "KIROKU_DATA_DIR",
+    "KIROKU_AGENT_ID",
+    "KIROKU_BRIEF_BUDGET"
+  ],
+  "ok": true,
+  "why": ""
+}

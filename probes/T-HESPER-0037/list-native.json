@@ -1,0 +1,80 @@
+{
+  "count": 14,
+  "digest": "blake3:636d3ac6472f6986a55e6b538b4f86ceeb66fdff0ce7876c522d408fc5805a3a",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "DeadlockClassic.Civilian"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "DeadlockClassic.Items"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "DeadlockClassic.NoComeback"
+    },
+    {
+      "bytes": 46509,
+      "dir": false,
+      "name": "DeadlockClassic.NoComeback.zip"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "DeadlockClassic.Pve"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "DeadlockClassic.Siphon"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveBuild"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveClient"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveInspect"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveJoin"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PvePack"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveStatus"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveVpk"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "PveWin"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\native",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

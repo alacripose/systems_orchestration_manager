@@ -1,0 +1,10 @@
+{
+  "bytes": 1464,
+  "content": "import { execFileSync } from \"node:child_process\";\nimport { existsSync, mkdirSync, readFileSync, rmSync } from \"node:fs\";\nimport { describe, expect, it } from \"vitest\";\n\n// The door has two acts: edit an existing file, and create a new one. Both leave a\n// receipt row, and a path outside this workspace is refused by name.\nconst door = [\"tools/kit-write.mjs\"];\nconst run = (args: string[]) => execFileSync(process.execPath, [...door, ...args], { encoding: \"utf8\" });\nconst b64 = (text: string) => Buffer.from(text, \"utf8\").toString(\"base64\");\n\ndescribe(\"write door\", () => {\n  it(\"creates a new file and records a create receipt\", () => {\n    mkdirSync(\"artifacts/door-test\", { recursive: true });\n    const path = \"artifacts/door-test/created.txt\";\n    if (existsSync(path)) rmSync(path);\n    const out = run([\"--target\", path, \"--create\", b64(\"created by the door\\n\")]);\n    expect(out).toContain(\"KIT-WRITE-OK\");\n    expect(readFileSync(path, \"utf8\")).toBe(\"created by the door\\n\");\n    const rows = readFileSync(\"artifacts/receipts/kit-writes.jsonl\", \"utf8\").trim().split(/\\r?\\n/);\n    const last = JSON.parse(rows[rows.length - 1]);\n    expect(last.act).toBe(\"create\");\n    expect(last.target).toBe(path);\n    rmSync(path);\n  });\n\n  it(\"refuses a path outside the workspace\", () => {\n    expect(() => run([\"--target\", \"../outside-workspace.txt\", \"--create\", b64(\"nope\")])).toThrow();\n    expect(existsSync(\"../outside-workspace.txt\")).toBe(false);\n  });\n});\n",
+  "digest": "blake3:6653f12dab2e6d3a9034f57312131720c993c28d588f8ca12d0b3c8ad764a832",
+  "held": true,
+  "lines": 30,
+  "path": "F:\\Documents\\brass-meridian\\tests\\kitWrite.test.ts",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

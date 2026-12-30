@@ -1,0 +1,154 @@
+{
+  "mode": "first",
+  "tokens": {
+    "hesper": "live-hesper-amber-063",
+    "marlowe": "live-marlowe-cobalt-063"
+  },
+  "records": [
+    {
+      "ok": true,
+      "author": "hesper",
+      "title": "T063 live Hesper note: amber",
+      "narrative": "T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.",
+      "episode_id": "ep-2026-12-26-hesper-private-192fe8",
+      "recorded": true,
+      "visibility": "private"
+    },
+    {
+      "ok": true,
+      "author": "marlowe",
+      "title": "T063 live Marlowe note: cobalt",
+      "narrative": "T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record.",
+      "episode_id": "ep-2026-12-26-marlowe-private-99405e",
+      "recorded": true,
+      "visibility": "private"
+    }
+  ],
+  "searches": {
+    "hesper_searches_hesper": {
+      "ok": true,
+      "query": "live-hesper-amber-063",
+      "caller": "hesper",
+      "count": 1,
+      "hits": [
+        {
+          "item_id": "ep-2026-12-26-hesper-private-192fe8",
+          "author_agent": "hesper",
+          "snippet": "T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.",
+          "title": "T063 live Hesper note: amber",
+          "visibility": "private"
+        }
+      ]
+    },
+    "hesper_searches_marlowe": {
+      "ok": true,
+      "query": "live-marlowe-cobalt-063",
+      "caller": "hesper",
+      "count": 0,
+      "hits": []
+    },
+    "marlowe_searches_hesper": {
+      "ok": true,
+      "query": "live-hesper-amber-063",
+      "caller": "marlowe",
+      "count": 0,
+      "hits": []
+    },
+    "marlowe_searches_marlowe": {
+      "ok": true,
+      "query": "live-marlowe-cobalt-063",
+      "caller": "marlowe",
+      "count": 1,
+      "hits": [
+        {
+          "item_id": "ep-2026-12-26-marlowe-private-99405e",
+          "author_agent": "marlowe",
+          "snippet": "T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record.",
+          "title": "T063 live Marlowe note: cobalt",
+          "visibility": "private"
+        }
+      ]
+    }
+  },
+  "assertions": {
+    "register_ok": true,
+    "record_ok": true,
+    "hesper_readback_own": true,
+    "hesper_search_other_absent": true,
+    "marlowe_readback_own": true,
+    "marlowe_search_other_absent": true,
+    "each_voice_only_own": true,
+    "text_shown_hesper": "T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.",
+    "text_shown_marlowe": "T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record."
+  },
+  "note_on_prior_assertion_bug": "The first harness exit was 1 because its raw-text assertion searched the whole JSON response, which includes the query string of a zero-hit search. Correct isolation is count=0 and hits=[] as recorded here.",
+  "launch_shape": {
+    "exe": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+    "args": [
+      "mcp"
+    ],
+    "config_env_keys": [
+      "KIROKU_DATA_DIR",
+      "KIROKU_AGENT_ID",
+      "KIROKU_BRIEF_BUDGET"
+    ],
+    "config_env": {
+      "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+      "KIROKU_AGENT_ID": "hesper",
+      "KIROKU_BRIEF_BUDGET": "8192"
+    },
+    "isolation_env_keys": [
+      "HOME",
+      "USERPROFILE",
+      "LOCALAPPDATA",
+      "APPDATA",
+      "TMP",
+      "TEMP",
+      "TMPDIR"
+    ],
+    "isolation_env": {
+      "HOME": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+      "USERPROFILE": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+      "LOCALAPPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Local",
+      "APPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Roaming",
+      "TMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+      "TEMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+      "TMPDIR": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch"
+    },
+    "cwd": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063",
+    "command_absolute": true,
+    "note": "process env is ambient + isolation + exact three config values; the three launch values equal the live settings file env"
+  },
+  "initialize": {
+    "serverInfo": {
+      "name": "kiroku",
+      "version": "1.4.12"
+    },
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    }
+  },
+  "tools_list": {
+    "count": 11,
+    "names": [
+      "kiroku_boot",
+      "kiroku_timeline",
+      "kiroku_search",
+      "kiroku_read",
+      "kiroku_record",
+      "kiroku_fact_set",
+      "kiroku_consolidate",
+      "kiroku_core_update",
+      "kiroku_amend",
+      "kiroku_agents",
+      "kiroku_pending"
+    ]
+  },
+  "started_utc": "2026-12-26T13:20:39.834Z",
+  "finished_utc": "2026-12-26T13:20:51.528Z",
+  "stderr": "",
+  "pass": true
+}

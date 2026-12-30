@@ -1,0 +1,9 @@
+{
+  "status": 401,
+  "text": "{\"detail\":\"the Ed25519 signature does not verify over method, path, query and body\",\"held\":false,\"refusal\":\"route-signature-invalid\"}",
+  "json": {
+    "detail": "the Ed25519 signature does not verify over method, path, query and body",
+    "held": false,
+    "refusal": "route-signature-invalid"
+  }
+}

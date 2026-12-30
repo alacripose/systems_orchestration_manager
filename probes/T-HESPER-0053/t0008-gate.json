@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 43,
+  "files_walked": 1,
+  "prose_strings": 6,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Opened through door first: tickets/T-HESPER-0053.md opening digest bla"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 19",
+      "text": "Registers read: contract blake3:ac4a8497980eeeb4cd2729784f65b8a3853363"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0053"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "16314"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Public docs and releases read with own read tools. Brief said 1.5.0 wa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "was announced"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 21",
+      "text": "Issue 24 duplicate-episode socket timeout closed as fixed in commit ed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 26",
+      "text": "Door run first refused dist exe path with run-script-program-refused; "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "paragraph-budget 6",
+      "text": "Public docs and releases read with own read tools. Brief said 1.5.0 wa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "404"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "7042710"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "135"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "All env data/config/temp/home in lane; config edited before daemon: wa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "word: harness",
+      "text": "All env data/config/temp/home in lane; config edited before daemon: wa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 28",
+      "text": "All env data/config/temp/home in lane; config edited before daemon: wa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 31",
+      "text": "init --data-dir lane/data --skip-model --no-watcher --user-aliases use"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 24",
+      "text": "MCP standalone: 11 tools, agents hesper and marlowe registered, 3 epis"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 30",
+      "text": "CLI search/boot readback exit 0; Marlowe search did not see Hesper pri"
+    }
+  ]
+}

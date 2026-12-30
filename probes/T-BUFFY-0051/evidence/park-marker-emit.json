@@ -1,0 +1,25 @@
+{
+  "bytes": 816,
+  "digest": "blake3:e663b935f44ec1d3c7beb58808a1c01ce3305d24629551d3093dd13f2962b5fd",
+  "door_digest": "blake3:d43c1fe7ec2867170e260a580e68775bef5f72c0f71f719f3c7749e39b6d6e2a",
+  "held": true,
+  "parent_commit": "e915aedda56eaca23a116f75c35636abc0da5dae",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\evidence\\park-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:e1971d8bf32e2351d5948e39b109079e01d0068f6c7aecf0b46558a3b654750d"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:d43c1fe7ec2867170e260a580e68775bef5f72c0f71f719f3c7749e39b6d6e2a",
+  "emitted_at": "2026-12-29T12:54:54Z",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "parent_commit": "e915aedda56eaca23a116f75c35636abc0da5dae",
+  "refusal": null,
+  "returned_bytes": 69,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:e1971d8bf32e2351d5948e39b109079e01d0068f6c7aecf0b46558a3b654750d",
+  "total_bytes": 69,
+  "truncated": false
+}

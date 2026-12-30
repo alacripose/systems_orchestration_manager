@@ -137,6 +137,7 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 **Current work, current step:** a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
 **Header digest:** `blake3:dfeae584bb2b6a1f09a4615f2e2d6874be86f3eae7ac5e39d37fb83ccae9ae3a`
 **family-permanent-fixture:end**
+**Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone and no live root covers it. The fixture row above stays readable.
 
 ## Current state
 
@@ -494,6 +495,7 @@ This block is generated from `civilian-restore/probes/family_project_audit.py`.
 Refresh it from the canonical record. Do not hand-edit it.
 Block digest: `blake3:06107000de2f`.
 **family-project-audit:end**
+**Retired marks (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone. `deadlock-tech-transcripts` is retired under `T-RUAN-0025` because the transcript folder is gone. The rows above stay readable, and no live root covers either project.
 ## 2026-12-08 - no temp workspace, and no writes to C:
 
 **Owner, verbatim:** *"are you seriously doing work in a fucking temp directory without the devkit fuck you"* and *"I don't have fucking space on my C drive for you to do fucking work in a fucking temp directory asshole"*.
@@ -569,4 +571,4 @@ its own row: `six-file-scope` and `window-less-verdict`.
 - **Frames are game states.** A file's frame count is the number of states its own control records advance through, not
   a target to be forced. A difference between versions is a difference in state, and only the window says which state the
   file is in.
-**Register digest:** `blake3:d1c44a243544916f26db6dceaccd0bdd7598cbac2896e204a50382f62362bcf7`
+**Register digest:** `blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2`

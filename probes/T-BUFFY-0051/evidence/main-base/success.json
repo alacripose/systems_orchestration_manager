@@ -1,0 +1,30 @@
+{
+  "branch": "scratch-ok",
+  "commons": {
+    "actor": "Buffy",
+    "flush": {
+      "action": "flush",
+      "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+      "held": false,
+      "refusal": "outbox-address-absent",
+      "route": "outbox",
+      "sent": 0,
+      "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox-main-base.jsonl",
+      "summary": "8 row(s) waiting",
+      "waiting": 8
+    },
+    "held": true,
+    "row_id": "r-mainmerge-18f5a33ac40cf7a0",
+    "row_time": "2026-12-29T05:44:58Z",
+    "state": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/commons-outbox-main-base.jsonl"
+  },
+  "detail": null,
+  "held": true,
+  "identity": "buffy",
+  "new_main": "63e7dcfa9e7ab9777d30d487bf468489c8f45adb",
+  "old_main": "5226ff5885504b78f6dca8dc9408c7e1bacb21c0",
+  "refusal": null,
+  "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/merge-test-repo-main-base",
+  "route": "main-merge",
+  "ticket": "T-BUFFY-0051"
+}

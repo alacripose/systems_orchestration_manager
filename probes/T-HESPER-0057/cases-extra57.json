@@ -1,0 +1,9 @@
+[
+  {
+    "id": "b01",
+    "kind": "B",
+    "lib": "real",
+    "op": "module-load",
+    "missing": "node_modules packages vec3 and mineflayer-pathfinder absent in missing-corpus sandbox; body.mjs first import vec3 fails"
+  }
+]

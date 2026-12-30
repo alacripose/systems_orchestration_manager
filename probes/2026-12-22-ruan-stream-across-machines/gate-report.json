@@ -1,0 +1,15 @@
+{
+  "root": "lives/ruan/stream-across-machines/probes/2026-12-22-ruan-stream-across-machines/gate",
+  "state": "pass",
+  "code": "",
+  "prose_files": 2,
+  "prose_strings": 318,
+  "partial": false,
+  "files": 2,
+  "copy_strings": 0,
+  "floor": 1,
+  "findings": 0,
+  "sample": [],
+  "capped": false,
+  "skipped_large": 0
+}

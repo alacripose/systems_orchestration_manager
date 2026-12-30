@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-29T14:32:31.312Z",
+  "actions": [
+    {
+      "at": "2026-12-29T14:33:22.994Z",
+      "action": "created backup .old-11af7598",
+      "exe_sha256": "678c8ebce0725c148008e1818088fec8688848c65f465d26494f3743c088e4a9"
+    },
+    {
+      "at": "2026-12-29T14:33:23.185Z",
+      "action": "copied candidate and marker to live",
+      "live_sha256": "0a5a7d3855e454fda8387a7bbb9ce3a60b320330f7283fc69150a65312bd3b82",
+      "door_digest": "blake3:a7efbf3014c5cc7dd5e6f8f016c3ec4d91f139174664e428e8e72b491cf7e546"
+    }
+  ],
+  "checks": {},
+  "branch_head": "3caf227f885ac56c624c0671cb2a6a89cd67459c",
+  "main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "origin_main_before": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+  "before": {
+    "live_exe_sha256": "678c8ebce0725c148008e1818088fec8688848c65f465d26494f3743c088e4a9",
+    "live_marker_parent": "11af7598a111e757ce73c44ea282629035c8bf7e",
+    "live_marker_door_digest": "blake3:3ac8488380723c98a651863c5b0689b5ff1fcff54360dbdc5bafb3ca41149a32",
+    "live_marker_sha256": "68fc5bc5f2a71f77dee35b2a766355d187d5a423c4ea969ee8452b1763f1ac85",
+    "backups": {
+      "exe/devkit-example.exe.old": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+      "exe/devkit-example.exe.old-1d265eb4": "deb08af6c7909e66a39361618cef223006c79abed361281d25ff0495ab481ae6",
+      "exe/devkit-example.exe.old-22b094c2": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+      "exe/devkit-example.exe.old-517340b9": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+      "exe/devkit-example.exe.old-6947dd0d": "6d48f27b60cbf868bfca035ddb07b4f2395f6ec888ecf75e9253334a20437517",
+      "exe/devkit-example.exe.old-751afab5": "87aa673dcc130e0b85ce0e82f4bcacbc1e83b6fd2a2e0cd9751162d09901c01a",
+      "exe/devkit-example.exe.old-771939a4": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+      "exe/devkit-example.exe.old-865b362c": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+      "exe/devkit-example.exe.old-be29ae6b": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae",
+      "exe/devkit-example.exe.old-cc1e5122": "9f8bff3d692b63c10715ebf53d8f753889881f76f0d0073978777087b641d56b",
+      "exe/devkit-example.exe.old-e915aedd": "a1d8ebead28c37c6593ebc8699bc1244bbf3201a3ed3b37705f4562869a6b426",
+      "marker/devkit-marker.json.old": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+      "marker/devkit-marker.json.old-1d265eb4": "cdda097061a9f24bdf2676052cfa8c1395a883905ac30b832fb9471d918271c9",
+      "marker/devkit-marker.json.old-517340b9": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+      "marker/devkit-marker.json.old-6947dd0d": "92a943a5119b810aae1da54e9ff4c8cd52ac0262a0f418ddee1fa479d87c9cf5",
+      "marker/devkit-marker.json.old-751afab5": "01666602da64f56bf16e9aa3aef1a7e6de1a2ad18ca075af19f0fe962f5fbbf3",
+      "marker/devkit-marker.json.old-771939a4": "24c5804d639d12a528fe7df8e537086defa149699a2699ba412cba7b83e18d88",
+      "marker/devkit-marker.json.old-865b362c": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+      "marker/devkit-marker.json.old-be29ae6b": "f5071a496d6b3a68ed284e12d11be37c131b4920553bc297fdf2f5ebe2aef168",
+      "marker/devkit-marker.json.old-cc1e5122": "7bd919c9d796d62fa14455adf15fe36a1fbce85aa90a70dc708e1c975149a9d6",
+      "marker/devkit-marker.json.old-e915aedd": "0967d45599c08159a82c433ed8ff6d3fa81bdb632a8885372f070e99d225d10e"
+    },
+    "live_queue": {
+      "sha256": "a9a51b95b68666689b0fadc7f397f4a975046967c1262881ebc5ea12441b5d0f",
+      "sent_sha256": "3be6f49cd077dc8d20f4c7600c33bfb2c1a16bba977edeab09d200f1c7cc04a3",
+      "parked_sha256": "378db9bfc73bfa66c5dc8f018c3e023f977905ffd303347a8c36e948f0a5c69d",
+      "count": 1,
+      "sent_count": 198,
+      "parked_count": 16
+    }
+  },
+  "after": {
+    "at": "2026-12-29T14:33:29.022Z",
+    "live_exe_sha256": "0a5a7d3855e454fda8387a7bbb9ce3a60b320330f7283fc69150a65312bd3b82",
+    "live_marker_parent": "3caf227f885ac56c624c0671cb2a6a89cd67459c",
+    "live_marker_door_digest": "blake3:a7efbf3014c5cc7dd5e6f8f016c3ec4d91f139174664e428e8e72b491cf7e546",
+    "live_marker_source_digest": "blake3:916582bb433079f421c68242058a190e53cb851477dbbbe80b4300fb592879c2",
+    "live_marker_sha256": "b567f860d56f8bae27274544a02be4ab8256f9b8eb371e882d2d4b06717a5f81",
+    "live_drift_check": {
+      "detail": "the parent commit, the door bytes and the source all match the marker",
+      "door_digest": "blake3:a7efbf3014c5cc7dd5e6f8f016c3ec4d91f139174664e428e8e72b491cf7e546",
+      "emitted_at": "2026-12-29T14:22:00Z",
+      "held": true,
+      "hint": "answer returned whole; no next page.",
+      "parent_commit": "3caf227f885ac56c624c0671cb2a6a89cd67459c",
+      "refusal": null,
+      "returned_bytes": 69,
+      "schema": "popit.door-drift/1",
+      "signers": 2,
+      "source_digest": "blake3:916582bb433079f421c68242058a190e53cb851477dbbbe80b4300fb592879c2",
+      "total_bytes": 69,
+      "truncated": false
+    },
+    "live_hash": "blake3:a7efbf3014c5cc7dd5e6f8f016c3ec4d91f139174664e428e8e72b491cf7e546",
+    "live_version_raw": "{\n  \"door_digest\": \"blake3:a7efbf3014c5cc7dd5e6f8f016c3ec4d91f139174664e428e8e72b491cf7e546\",\n  \"held\": true,\n  \"name\": \"devkit-example\",\n  \"parent_commit\": \"3caf227f885ac56c624c0671cb2a6a89cd67459c\",\n  \"refusal\": null,\n  \"route\": \"version\",\n  \"source_digest\": \"blake3:916582bb433079f421c68242058a190e53cb851477dbbbe80b4300fb592879c2\",\n  \"version\": \"0.1.0\"\n}",
+    "live_outbox_status": {
+      "waiting": 1,
+      "sent": 198,
+      "warnings": []
+    },
+    "live_pending_row": "r-outboxdrain-18f5bee04fd7ed60",
+    "live_outbox_unchanged": true,
+    "backups": {
+      "new_exe_backup_sha256": "678c8ebce0725c148008e1818088fec8688848c65f465d26494f3743c088e4a9",
+      "new_marker_backup_sha256": "68fc5bc5f2a71f77dee35b2a766355d187d5a423c4ea969ee8452b1763f1ac85",
+      "older_unchanged": {
+        "exe/devkit-example.exe.old": "f2b332c83d3c43d24bda12848ddd2ad249a7be5060cb94dd5da1e38e693b7f9c",
+        "exe/devkit-example.exe.old-1d265eb4": "deb08af6c7909e66a39361618cef223006c79abed361281d25ff0495ab481ae6",
+        "exe/devkit-example.exe.old-22b094c2": "2bed59c25940050e7e4259786395b4863feeb039786a73b2ab9406b8d906f537",
+        "exe/devkit-example.exe.old-517340b9": "71493e6eebe1d5b7ee4fd200715e671ebd927343416fc5c0c35da39ea6c1fa9b",
+        "exe/devkit-example.exe.old-6947dd0d": "6d48f27b60cbf868bfca035ddb07b4f2395f6ec888ecf75e9253334a20437517",
+        "exe/devkit-example.exe.old-751afab5": "87aa673dcc130e0b85ce0e82f4bcacbc1e83b6fd2a2e0cd9751162d09901c01a",
+        "exe/devkit-example.exe.old-771939a4": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+        "exe/devkit-example.exe.old-865b362c": "41bed7d7060b0cd0fc4b95e4e50a3b9cd5a1efb36ff949233a55d997b1ca5dcf",
+        "exe/devkit-example.exe.old-be29ae6b": "44cf24c89c0ed41a75338614459ec1e6022e5f45aacd0e22c866382ff2d89bae",
+        "exe/devkit-example.exe.old-cc1e5122": "9f8bff3d692b63c10715ebf53d8f753889881f76f0d0073978777087b641d56b",
+        "exe/devkit-example.exe.old-e915aedd": "a1d8ebead28c37c6593ebc8699bc1244bbf3201a3ed3b37705f4562869a6b426",
+        "marker/devkit-marker.json.old": "47dd71dd29a02e4d95560cafad4e19971c72a055adb5c6f081de230a36d9ce69",
+        "marker/devkit-marker.json.old-1d265eb4": "cdda097061a9f24bdf2676052cfa8c1395a883905ac30b832fb9471d918271c9",
+        "marker/devkit-marker.json.old-517340b9": "cf5cc65d1ffc68d81e6cd251ae4e4b376ef72051c11af43bd9d8c1ee776f5077",
+        "marker/devkit-marker.json.old-6947dd0d": "92a943a5119b810aae1da54e9ff4c8cd52ac0262a0f418ddee1fa479d87c9cf5",
+        "marker/devkit-marker.json.old-751afab5": "01666602da64f56bf16e9aa3aef1a7e6de1a2ad18ca075af19f0fe962f5fbbf3",
+        "marker/devkit-marker.json.old-771939a4": "24c5804d639d12a528fe7df8e537086defa149699a2699ba412cba7b83e18d88",
+        "marker/devkit-marker.json.old-865b362c": "21a73d12bbf1e30a995edf2ec603066ddec9fbd1adc96f546678e9af38622ae7",
+        "marker/devkit-marker.json.old-be29ae6b": "f5071a496d6b3a68ed284e12d11be37c131b4920553bc297fdf2f5ebe2aef168",
+        "marker/devkit-marker.json.old-cc1e5122": "7bd919c9d796d62fa14455adf15fe36a1fbce85aa90a70dc708e1c975149a9d6",
+        "marker/devkit-marker.json.old-e915aedd": "0967d45599c08159a82c433ed8ff6d3fa81bdb632a8885372f070e99d225d10e"
+      }
+    },
+    "main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c",
+    "origin_main_after": "defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c"
+  }
+}

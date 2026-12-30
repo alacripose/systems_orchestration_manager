@@ -1,0 +1,10 @@
+{
+  "bytes": 199680,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:05f0b0888c1772e2ced3f228fa1b3494edbdc0b6952f8a81fb942e37156fccd6",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-verbs.exe",
+  "refusal": "read-binary-refused"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "write|C:\\Users\\ala\\.gemini\\config\\mcp_config.json|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini",
+  "digest": "a3d9161166b92c256d1aa05201bd7f612f12a2ef4f477e106ec536c4d8919f2e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "109836b9ade2457610483c76b082b5f8ddd4cdb0af5eba175eb71c31b2b64729aaa2d7aaefea45949abdc127a8f20381571f5a73942f60244b3cf86f28c5e50a",
+    "2741e6a5a948ca00ca6c9a26dcff43c8a55621a89fdcd5ffe110facd4097da4a6ea0f461e05fdc383ad188ca9f1a1e0287561184ce69381af4a61e9b6e5b8908"
+  ]
+}

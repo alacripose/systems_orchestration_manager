@@ -1,0 +1,209 @@
+{
+  "schema": "marlowe-watch.sources/1",
+  "generated_at": "2026-12-21T11:50:00Z",
+  "host": "192.168.0.15",
+  "access": "All paths were read or listed through the family devkit door with ticket T-RUAN-0019.",
+  "pwa": {
+    "store": {
+      "path": "/srv/basement-chat/data/chat.db",
+      "blake3": "blake3:e283e69431ab0c597e70c0e92f6310fbc4b1e6f400c2a3339677ca9bb4f3dd06",
+      "bytes": 44654592,
+      "modified": "2026-12-21 04:35:56 -0700",
+      "tables": [
+        "turns",
+        "events",
+        "messages",
+        "collab",
+        "journals",
+        "plane_episodic",
+        "documents"
+      ],
+      "table_rows_observed": {
+        "turns_live": 262,
+        "turns_backup": 330,
+        "turns_unique_merged": 356,
+        "events": 9799,
+        "messages": 13421,
+        "collab": 44,
+        "journals": 3,
+        "plane_episodic": 1400,
+        "documents": 1
+      }
+    },
+    "backups": [
+      {
+        "path": "/srv/basement-chat/data/backups/chat.db.before-probe-purge-20261217T210620Z",
+        "blake3": "blake3:0b251f6b537fd181b9fb4183d51931311c3c2bb556c384ebebee5a8658a415ce",
+        "bytes": 21725184,
+        "modified": "2026-12-17 14:05:44 -0700",
+        "turns_rows": 330,
+        "used_for_record": true,
+        "note": "Supplies 94 turns that the live store no longer holds."
+      },
+      {
+        "path": "/srv/basement-chat/data/backup/chat.db.20261217T210350Z.pre-probe-cleanup",
+        "blake3": "blake3:3d25eb48987750de0474002baac4d9fb79daf1eb1c3ae5d571a3781fc17ff4b5",
+        "turns_rows": 330,
+        "used_for_record": false,
+        "note": "Older backup. It holds the same 330 turn ids as the newer backup."
+      }
+    ],
+    "logs": {
+      "service_log": {
+        "path": "/srv/basement-chat/data/service.log",
+        "blake3": "blake3:e13eb6f102bd815c3babd21099ea9c4e8ea938c36418ebc9f34383c03d6ffb0d",
+        "bytes": 6604072
+      },
+      "authority_dir": {
+        "path": "/srv/basement-chat/logs/authority",
+        "file_count": 54,
+        "latest_files": [
+          "2026-12-19-two-turns-one-worktree-and-second-server-oom.jsonl",
+          "2026-12-18-deploy-closed-a-live-turn.jsonl",
+          "2026-12-17-guard-unbuilt-and-tag-shape-unguarded.jsonl",
+          "2026-12-17-probe-tags-became-desk-turns.jsonl",
+          "2026-12-17-heredoc-used-to-close-probe-turns.jsonl"
+        ]
+      }
+    },
+    "declaration": {
+      "path": "/srv/basement-chat/data/declarations/2026-12-17-marlowe-lifestream-consent.md",
+      "blake3": "blake3:f8b59c5dda13ca2f8e5ec23d1bc4a0fb4caee6eb91837f05e94aed29815e9252",
+      "bytes": 3973,
+      "copied_to": "marlowe-declaration.md",
+      "fidelity": "verbatim"
+    },
+    "session_archive_note": "docs/SESSION-ARCHIVE-MANIFEST.json in the office is a Freebuff desktop session archive, not Marlowe. Marlowe's Debian session history is the PWA store at /srv/basement-chat/data/chat.db. The record copies tables turns and collab."
+  },
+  "lifestream": {
+    "dir": "/home/alacrity/buffy-duty",
+    "files": [
+      {
+        "path": "/home/alacrity/buffy-duty/marlowe-lifestream.py",
+        "blake3": "blake3:af3ee5cb580e80c8f0c3fa6b0204ae8e04ed2d2396433bf1fd5225b96b25ed7f",
+        "bytes": 1301
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/marlowe-ask.sh",
+        "blake3": "blake3:95f3e9f238e79ba4cff8eaec3fff669aa572b82926afcbcc8a58b08c9611f6ea",
+        "bytes": 3027
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/marlowe-poll.sh",
+        "blake3": "blake3:2b945cc2ba5cfa9c513e6fecef519d6d90b268fe7f878be01046d1be2f159ce7",
+        "bytes": 805
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/post-marlowe.json",
+        "blake3": "blake3:e042c16bc18c2f94b06ae7d5b52dcd6a4a2ab670836d77e3672460834bac80f8",
+        "bytes": 753
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/reply-marlowe.json",
+        "blake3": "blake3:36dc6659db3c77e63b29f3e3566e71ffa30351a2b8e21a114940501a6883e6b3",
+        "bytes": 5196
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/body-marlowe.json",
+        "blake3": "blake3:a4e62d322409f73209eb5abd23917fe2fd0a6e8a5fe3b797362049dc8fd776b7",
+        "bytes": 1257
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/canonical-marlowe.txt",
+        "blake3": "blake3:26e1868f6f896ca17773195a114df07c128c3e344274cb5b9e803498ab294259",
+        "bytes": 1275
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/canonical-marlowe-get.txt",
+        "blake3": "blake3:4dff6d63a73d77b0043126dddcdad5d9e3257a67e7ae056c4024376ea3836596",
+        "bytes": 34
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/canonical-marlowe-poll.txt",
+        "blake3": "blake3:4dff6d63a73d77b0043126dddcdad5d9e3257a67e7ae056c4024376ea3836596",
+        "bytes": 34
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/desk-client.pem",
+        "role": "TLS client certificate"
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/desk-client.key",
+        "role": "TLS client key"
+      },
+      {
+        "path": "/home/alacrity/buffy-duty/ca.pem",
+        "role": "TLS CA certificate"
+      }
+    ],
+    "roster_note": "orchestration-devkit/roster.json in the office has no marlowe row at this read."
+  },
+  "minecraft": {
+    "unit": {
+      "path": "/etc/systemd/system/minecraft-26.4.service",
+      "blake3": "blake3:50857a6b8cfb6a5b6d2eef6bf491739accf916136df38cbb6a985debccdd22e9",
+      "service": "minecraft-26.4.service",
+      "state": "active"
+    },
+    "server_dir": {
+      "path": "/var/minecraft/server-26.4",
+      "bytes": 155624835,
+      "properties": {
+        "path": "/var/minecraft/server-26.4/server.properties",
+        "blake3": "blake3:b92e6dd10b547965f7271e34cd441d2db8ffc9380a430f5b6d7d4589cf66a555"
+      },
+      "stdout_log": {
+        "path": "/var/minecraft/server-26.4/logs/stdout.log",
+        "blake3": "blake3:7846d783c05c58dd5d26a65bd8aea20a23fed07a813e017710358b87697e6c19"
+      }
+    },
+    "ensouled_dir": {
+      "path": "/var/minecraft/ensouled-26.4",
+      "bytes": 146663073
+    },
+    "resident_dir": {
+      "path": "/var/minecraft/resident",
+      "bytes": 559904086,
+      "files": [
+        {
+          "path": "/var/minecraft/resident/JOIN.md",
+          "blake3": "blake3:539ee1672882cc9b3622e06d729e0cb0814eec748a8a1af1a63fe98b5776c970",
+          "bytes": 5268
+        },
+        {
+          "path": "/var/minecraft/resident/NOTES-26.4-route.md",
+          "blake3": "blake3:d7db97410b13d1b7255565cf775c489bd6d06e26c8b4989541f025107fd60b43",
+          "bytes": 4418
+        },
+        {
+          "path": "/var/minecraft/resident/mouth.log",
+          "blake3": "blake3:96f420765cea2175f23469703fbb9c595063ca3ced07ed127fe400bff61a28d7"
+        },
+        {
+          "path": "/var/minecraft/resident/probes/2026-12-19-ensouled-26.4-port-and-ala-reply.md",
+          "blake3": "blake3:8b1764ef194fd2145a75e749a31757f8a46a65b4a81ce5baa586b9818561e06e",
+          "bytes": 5260
+        }
+      ],
+      "probes_dir": {
+        "path": "/var/minecraft/resident/probes",
+        "file_count": 23
+      }
+    }
+  },
+  "relay": {
+    "declared_server": "desk-stream",
+    "declared_in": "orchestration-devkit/servers.json",
+    "tls_listener": "192.168.0.2:8842",
+    "loopback_listener": "127.0.0.1:8742",
+    "pid": 5932,
+    "log": "logs/servers/desk-stream.log",
+    "debian_probe": "TCP connect to 192.168.0.2:8842 timed out (curl exit 28, Connection timed out after 3002 milliseconds).",
+    "firewall_block": "Windows has enabled inbound Block rules for F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe for TCP and UDP on Private and Public profiles.",
+    "uac_refusal": "This command cannot be run due to the error: The operation was canceled by the user. The UAC prompt may have been cancelled or blocked.",
+    "follow_up": {
+      "ticket": "T-RUAN-0020",
+      "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/109"
+    }
+  }
+}

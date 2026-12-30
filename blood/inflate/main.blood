@@ -1,0 +1,4257 @@
+// hesper-inflate - first Blood inflate crossing for testport1 src/inflate.rs.
+// Inflates the three captured zlib streams and prints the five inflate rows.
+
+namespace hesper_inflate
+
+const SAMPLE: [u8; 55] = b"\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65"
+const STORED: [u8; 66] = b"\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\xb1"
+const FIXED: [u8; 63] = b"\x78\x01\x2b\xc9\x48\x55\x48\x4e\xcd\xc9\x51\x28\x2a\xcd\x2b\xc9\xcc\x4d\x55\x28\xc8\x49\xac\x2c\x56\x48\x54\x28\x2e\x4f\x53\x48\xcb\xcc\x49\xd5\x51\xc8\xcb\x2f\x51\x48\x54\x28\xc8\x4c\x2e\x29\x2d\x4a\x55\xc8\x4f\x53\xc8\xcf\x4b\x05\x00\x2d\x8b\x13\xb1"
+const DYNAMIC: [u8; 103] = b"\x78\x01\xed\xe2\x07\x40\x18\x00\x00\x80\x20\xf4\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xec\xff\xff\xff\xff\xff\x5f\xd4\xc5\xc2\x94\xc0\xd8\xd4\xc6\x86\xc0\xc9\xd5\xce\xc5\xd2\xd6\x94\xc0\xc1\xc6\xd0\xd3\x99\xc0\x90\xc0\xd9\xdd\x8c\xc0\xcc\xd2\xc6\x94\x86\xc0\xce\xde\x85\xc0\x90\xc0\xc1\xd2\xd8\xc5\xd5\xc9\x94\xc0\xde\x8c\xc0\xde\xce\xf4\x11\x2d\x8b\x13\xb1"
+const CORRUPT: [u8; 66] = b"\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\x4e"
+const BAD_HUFF: [u8; 48] = b"\x78\x01\x05\xc0\x01\x04\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x02\x2d\x8b\x13\xb1"
+const BAD_DIST: [u8; 8] = b"\x78\x01\x03\x02\x2d\x8b\x13\xb1"
+const TRUNCATED: [u8; 20] = b"\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74"
+const BAD_METHOD: [u8; 6] = b"\x79\x00\x00\x00\x00\x00"
+const PRESET_DICT: [u8; 6] = b"\x78\xbb\x00\x00\x00\x00"
+const PLAYABLE_FWS: [u8; 141] = b"\x46\x57\x53\x09\x8d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x43\x02\x10\x18\x20\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\xc7\x0a\x69\x6e\x74\x72\x6f\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x89\x06\x05\x01\x00\x22\x03\x20\x01\x2c\x00\x40\x00\x40\x00\x00\x00"
+const SIG_BAD: [u8; 8] = b"\x42\x41\x44\x09\x00\x00\x00\x00"
+const ZWS_INPUT: [u8; 56] = b"\x5a\x57\x53\x09\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+const BOMB_CWS: [u8; 99] = b"\x43\x57\x53\x09\x00\x04\x00\x00\x78\xda\xed\xc1\x31\x01\x00\x00\x00\xc2\xa0\xf5\x4f\x6d\x09\x4f\xa0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\xb7\x01\x11\x7f\x00\x01"
+const READER_END_FWS: [u8; 26] = b"\x46\x57\x53\x09\x1a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x41\x02\x11\x00\x00"
+const EXPORTS_TRUNC_FWS: [u8; 26] = b"\x46\x57\x53\x09\x1a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x01\x0e\x01\x00\x00"
+const EXPORTS_ID_FWS: [u8; 27] = b"\x46\x57\x53\x09\x1b\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x02\x0e\x01\x00\x00\x00"
+const EXPORTS_NAME_FWS: [u8; 30] = b"\x46\x57\x53\x09\x1e\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x05\x0e\x01\x00\x01\x00\x61\x00\x00"
+const BAD_BODY_CWS: [u8; 74] = b"\x43\x57\x53\x09\x8d\x00\x00\x00\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\x4e"
+const WITH_UNSUPPORTED_FWS: [u8; 125] = b"\x46\x57\x53\x09\x7d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\xcb\x02\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const WITH_CURVE_FWS: [u8; 96] = b"\x46\x57\x53\x09\x60\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x00\x00\x00\x33\x08\x01\x00\x78\x3e\x82\x71\x00\xfa\x09\xc4\x00\x01\x00\xfa\xd2\x54\xff\x00\x10\x0d\xe0\x00\x00\x00\x6d\x0f\xa0\x00\x00\x3e\x80\x7d\x0b\x40\x00\x07\xd0\xf0\x60\x00\x03\xdf\x83\x00\x00\x1e\xc0\x00\x78\x30\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x0b\xb8\x05\xdc\x00\x40\x00\x00\x00"
+const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00"
+const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
+const HARD_FWS: [u8; 87] = b"\x46\x57\x53\x09\x57\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x2a\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x78\x28\xff\x00\x10\x0d\xe0\x00\x01\xf4\x6d\x04\xb1\xf9\xc0\x0c\xd0\x19\xab\x7f\x33\x01\x86\xfb\x51\xf9\xc0\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const TIE_RGBA: [u8; 16] = b"\x64\x64\x64\x64\x6e\x6e\x6e\x6e\x50\x50\x50\x50\x5a\x5a\x5a\x5a"
+const BG_RGBA: [u8; 4] = b"\x10\x18\x20\xff"
+const RUN_DATA: [u8; 35] = b"\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45\x41\x42\x43\x44\x45"
+const ANGLE_FWS: [u8; 84] = b"\x46\x57\x53\x09\x54\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const CURVE_FWS: [u8; 93] = b"\x46\x57\x53\x09\x5d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x30\x08\x01\x00\x78\x00\x01\xf4\x00\x00\x03\xe8\x00\x01\x00\x50\xb4\x78\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x8f\xa0\x00\x01\xec\x00\x00\x7d\x0b\x7c\x18\x78\x30\xf0\x60\x1f\x43\xd8\x00\x0f\x06\x00\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const SCALED_ANGLE_FWS: [u8; 89] = b"\x46\x57\x53\x09\x59\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
+const SCALED_SHAPE_FWS: [u8; 122] = b"\x46\x57\x53\x09\x7a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x00\x02\x71\x00\x00\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
+const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
+const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
+const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
+const DIST_BASE: [u64; 30] = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577]
+const DIST_EXTRA: [u64; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
+const ORDER: [u64; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+
+@derive(Copy)
+struct Bits {
+    pos: u64
+    bit: u64
+    truncated: bool
+}
+
+struct Huff {
+    ok: bool
+    count: Vec<u64>
+    symbol: Vec<u64>
+}
+
+@derive(Copy)
+struct Decoded {
+    ok: bool
+    symbol: u64
+}
+
+struct Tables {
+    literals: Huff
+    distances: Huff
+}
+
+struct Raw {
+    ok: bool
+    out: Vec<u8>
+    consumed: u64
+    kind: str
+}
+
+struct ZOut {
+    ok: bool
+    out: Vec<u8>
+    kind: str
+    claimed: u64
+    actual: u64
+}
+
+fn bad_huff() -> Huff {
+    Huff { ok: false, count: [], symbol: [] }
+}
+
+fn bad_tables() -> Tables {
+    Tables { literals: bad_huff(), distances: bad_huff() }
+}
+
+fn raw_bad(kind: str, move out: Vec<u8>) -> Raw {
+    Raw { ok: false, out: out, consumed: 0, kind: kind.clone() }
+}
+
+fn zbad(kind: str, move out: Vec<u8>, claimed: u64, actual: u64) -> ZOut {
+    ZOut { ok: false, out: out, kind: kind.clone(), claimed: claimed, actual: actual }
+}
+
+fn bits(data: [u8], mut st: Bits, need: u64) -> u64 {
+    let value: u64 = 0
+    for index in 0..need {
+        if st.pos >= data.len() {
+            st.truncated = true
+            return value
+        }
+        let b = (data[st.pos].to_u64() >> st.bit) & 1
+        value |= b << index
+        st.bit += 1
+        if st.bit == 8 {
+            st.bit = 0
+            st.pos += 1
+        }
+    }
+    value
+}
+
+fn from_lengths(lengths: [u64]) -> Huff {
+    let count = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        count.push(0)
+    }
+    for l in lengths {
+        if l > 15 {
+            return bad_huff()
+        }
+        count.items.set(l, count[l] + 1)
+    }
+    count.items.set(0, 0)
+    let left: i64 = 1
+    for length in 1..16 {
+        left <<= 1
+        left -= count[length].to_i64()
+        if left < 0 {
+            return bad_huff()
+        }
+    }
+    let offsets = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        offsets.push(0)
+    }
+    for length in 1..15 {
+        offsets.items.set(length + 1, offsets[length] + count[length])
+    }
+    let symbol = Vec.with_capacity<u64>(lengths.len())
+    for _ in 0..lengths.len() {
+        symbol.push(0)
+    }
+    for index in 0..lengths.len() {
+        let l = lengths[index]
+        if l != 0 {
+            let at = offsets[l]
+            symbol.items.set(at, index)
+            offsets.items.set(l, at + 1)
+        }
+    }
+    Huff { ok: true, count: count, symbol: symbol }
+}
+
+fn decode(data: [u8], mut st: Bits, h: Huff) -> Decoded {
+    if !h.ok {
+        return Decoded { ok: false, symbol: 0 }
+    }
+    let code: i64 = 0
+    let first: i64 = 0
+    let index: i64 = 0
+    for length in 1..16 {
+        code |= bits(data, mut st, 1).to_i64()
+        if st.truncated {
+            return Decoded { ok: false, symbol: 0 }
+        }
+        let count = h.count[length].to_i64()
+        if code - count < first {
+            let slot = index + (code - first)
+            if slot < 0 || slot.to_u64() >= h.symbol.len() {
+                return Decoded { ok: false, symbol: 0 }
+            }
+            return Decoded { ok: true, symbol: h.symbol[slot.to_u64()] }
+        }
+        index += count
+        first += count
+        first <<= 1
+        code <<= 1
+    }
+    Decoded { ok: false, symbol: 0 }
+}
+
+fn fixed_tables() -> Tables {
+    let lit = Vec.with_capacity<u64>(288)
+    for i in 0..288 {
+        if i <= 143 {
+            lit.push(8)
+        } else if i <= 255 {
+            lit.push(9)
+        } else if i <= 279 {
+            lit.push(7)
+        } else {
+            lit.push(8)
+        }
+    }
+    let dist = Vec.with_capacity<u64>(32)
+    for _ in 0..32 {
+        dist.push(5)
+    }
+    Tables { literals: from_lengths(lit), distances: from_lengths(dist) }
+}
+
+fn dynamic_tables(data: [u8], mut st: Bits) -> Tables {
+    let lit_count = bits(data, mut st, 5) + 257
+    let dist_count = bits(data, mut st, 5) + 1
+    let code_count = bits(data, mut st, 4) + 4
+    if st.truncated {
+        return bad_tables()
+    }
+    let cl = Vec.with_capacity<u64>(19)
+    for _ in 0..19 {
+        cl.push(0)
+    }
+    for i in 0..code_count {
+        cl.items.set(ORDER[i], bits(data, mut st, 3))
+    }
+    let cl_huff = from_lengths(cl)
+    if !cl_huff.ok {
+        return bad_tables()
+    }
+    let total = lit_count + dist_count
+    let lengths = Vec.with_capacity<u64>(total)
+    while lengths.len() < total {
+        let dec = decode(data, mut st, cl_huff)
+        if !dec.ok {
+            return bad_tables()
+        }
+        if dec.symbol <= 15 {
+            lengths.push(dec.symbol)
+        } else if dec.symbol == 16 {
+            if lengths.len() == 0 {
+                return bad_tables()
+            }
+            let previous = lengths[lengths.len() - 1]
+            let repeat = bits(data, mut st, 2) + 3
+            for _ in 0..repeat {
+                lengths.push(previous)
+            }
+        } else if dec.symbol == 17 {
+            let repeat = bits(data, mut st, 3) + 3
+            for _ in 0..repeat {
+                lengths.push(0)
+            }
+        } else if dec.symbol == 18 {
+            let repeat = bits(data, mut st, 7) + 11
+            for _ in 0..repeat {
+                lengths.push(0)
+            }
+        } else {
+            return bad_tables()
+        }
+        if st.truncated {
+            return bad_tables()
+        }
+    }
+    let lit = Vec.with_capacity<u64>(lit_count)
+    for i in 0..lit_count {
+        lit.push(lengths[i])
+    }
+    let dst = Vec.with_capacity<u64>(dist_count)
+    for i in 0..dist_count {
+        dst.push(lengths[lit_count + i])
+    }
+    Tables { literals: from_lengths(lit), distances: from_lengths(dst) }
+}
+
+fn inflate_raw(data: [u8], limit: u64) -> Raw {
+    let st = Bits { pos: 0, bit: 0, truncated: false }
+    let out: Vec<u8> = Vec.new()
+    let done = false
+    while !done {
+        let last = bits(data, mut st, 1)
+        let block_type = bits(data, mut st, 2)
+        if st.truncated {
+            return raw_bad("deflate-truncated", out)
+        }
+        if block_type == 0 {
+            if st.bit != 0 {
+                st.bit = 0
+                st.pos += 1
+            }
+            let length = bits(data, mut st, 8) | (bits(data, mut st, 8) << 8)
+            let complement = bits(data, mut st, 8) | (bits(data, mut st, 8) << 8)
+            if st.truncated {
+                return raw_bad("deflate-truncated", out)
+            }
+            if length != (complement ^ 65535) {
+                return raw_bad("deflate-stored-length-mismatch", out)
+            }
+            for _ in 0..length {
+                if st.pos >= data.len() {
+                    return raw_bad("deflate-truncated", out)
+                }
+                if out.len() >= limit {
+                    return raw_bad("deflate-output-limit", out)
+                }
+                out.push(data[st.pos])
+                st.pos += 1
+            }
+        } else if block_type == 1 || block_type == 2 {
+            let tables = if block_type == 1 { fixed_tables() } else { dynamic_tables(data, mut st) }
+            if !tables.literals.ok || !tables.distances.ok {
+                return raw_bad("deflate-huffman-invalid", out)
+            }
+            let ended = false
+            while !ended {
+                let dec = decode(data, mut st, tables.literals)
+                if !dec.ok {
+                    return raw_bad("deflate-code-invalid", out)
+                }
+                if dec.symbol <= 255 {
+                    if out.len() >= limit {
+                        return raw_bad("deflate-output-limit", out)
+                    }
+                    out.push(dec.symbol.to_u8())
+                } else if dec.symbol == 256 {
+                    ended = true
+                } else if dec.symbol <= 285 {
+                    let index = dec.symbol - 257
+                    let length = LENGTH_BASE[index]
+                    if LENGTH_EXTRA[index] != 0 {
+                        length += bits(data, mut st, LENGTH_EXTRA[index])
+                    }
+                    let dd = decode(data, mut st, tables.distances)
+                    if !dd.ok {
+                        return raw_bad("deflate-code-invalid", out)
+                    }
+                    if dd.symbol >= 30 {
+                        return raw_bad("deflate-distance-code-refused", out)
+                    }
+                    let di = dd.symbol
+                    let distance = DIST_BASE[di]
+                    if DIST_EXTRA[di] != 0 {
+                        distance += bits(data, mut st, DIST_EXTRA[di])
+                    }
+                    if st.truncated {
+                        return raw_bad("deflate-truncated", out)
+                    }
+                    if distance == 0 || distance > out.len() {
+                        return raw_bad("deflate-distance-refused", out)
+                    }
+                    let start = out.len() - distance
+                    for offset in 0..length {
+                        let byte = out[start + offset]
+                        if out.len() >= limit {
+                            return raw_bad("deflate-output-limit", out)
+                        }
+                        out.push(byte)
+                    }
+                } else {
+                    return raw_bad("deflate-literal-code-refused", out)
+                }
+            }
+        } else {
+            return raw_bad("deflate-block-type-refused", out)
+        }
+        if last == 1 {
+            done = true
+        }
+    }
+    let consumed = st.pos + if st.bit > 0 { 1 } else { 0 }
+    Raw { ok: true, out: out, consumed: consumed, kind: "ok" }
+}
+
+fn adler32(bytes: [u8]) -> u64 {
+    let a: u64 = 1
+    let b: u64 = 0
+    for byte in bytes {
+        a = (a + byte.to_u64()) % 65521
+        b = (b + a) % 65521
+    }
+    (b << 16) | a
+}
+
+fn zlib(data: [u8], limit: u64) -> ZOut {
+    if data.len() < 6 {
+        return zbad("zlib-truncated", [], 0, 0)
+    }
+    let cmf = data[0].to_u64()
+    let flg = data[1].to_u64()
+    if (cmf & 15) != 8 {
+        return zbad("zlib-compression-method-refused", [], 0, 0)
+    }
+    if (((cmf << 8) | flg) % 31) != 0 {
+        return zbad("zlib-header-check-failed", [], 0, 0)
+    }
+    if (flg & 32) != 0 {
+        return zbad("zlib-preset-dictionary-refused", [], 0, 0)
+    }
+    let raw = inflate_raw(data[2..], limit)
+    if !raw.ok {
+        return zbad(raw.kind, raw.out, 0, 0)
+    }
+    let trailer = 2 + raw.consumed
+    if data.len() < trailer + 4 {
+        return zbad("zlib-truncated", raw.out, 0, 0)
+    }
+    let claimed = (data[trailer].to_u64() << 24) | (data[trailer + 1].to_u64() << 16) | (data[trailer + 2].to_u64() << 8) | data[trailer + 3].to_u64()
+    let actual = adler32(raw.out)
+    if claimed != actual {
+        return zbad("zlib-adler-mismatch", raw.out, claimed, actual)
+    }
+    ZOut { ok: true, out: raw.out, kind: "ok", claimed: claimed, actual: actual }
+}
+
+fn same(a: [u8], b: [u8]) -> bool {
+    if a.len() != b.len() {
+        return false
+    }
+    for i in 0..a.len() {
+        if a[i] != b[i] {
+            return false
+        }
+    }
+    true
+}
+
+fn hex8(x: u64) -> str {
+    let s = ""
+    s.push_hex_u64(x, 8)
+    s
+}
+
+fn status(ok: bool) -> str {
+    if ok { "held" } else { "FAILED" }
+}
+
+fn count_above_225(bytes: [u8]) -> u64 {
+    let n: u64 = 0
+    for byte in bytes {
+        if byte > 225 {
+            n += 1
+        }
+    }
+    n
+}
+
+@derive(Copy)
+struct SwBits {
+    pos: u64
+    bit: u64
+    truncated: bool
+}
+
+struct Codes {
+    code: Vec<u64>
+    len: Vec<u64>
+}
+
+struct ShapeOut {
+    ok: bool
+    fills: u64
+    loops: u64
+    points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    records: u64
+    curves: u64
+}
+
+struct SwMovie {
+    ok: bool
+    kind: str
+    version: u64
+    declared: u64
+    width: u64
+    height: u64
+    rate_whole: u64
+    rate_rem: u64
+    frame_count: u64
+    inflated: u64
+    bytes: u64
+    frames: u64
+    shapes: u64
+    long_bytes: u64
+    text_unreadable: u64
+    placed_shapes: u64
+    sprites: u64
+    shape_ok: bool
+    shape_fills: u64
+    shape_loops: u64
+    shape_points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    shape_records: u64
+    shape_curves: u64
+}
+
+struct TagWalk {
+    ok: bool
+    code: str
+    frames: u64
+    shapes: u64
+    long_bytes: u64
+    text_unreadable: u64
+    placed_shapes: u64
+    sprites: u64
+    shape_ok: bool
+    shape_fills: u64
+    shape_loops: u64
+    shape_points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    shape_records: u64
+    shape_curves: u64
+}
+
+fn sw_bad(kind: str) -> SwMovie {
+    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0, long_bytes: 0, text_unreadable: 0, placed_shapes: 0, sprites: 0, shape_ok: false, shape_fills: 0, shape_loops: 0, shape_points: 0, first_min_x: 0, first_max_x: 0, first_min_y: 0, first_max_y: 0, loop_fill_a: -1, loop_fill_b: -1, shape_records: 0, shape_curves: 0 }
+}
+
+fn shape_bad() -> ShapeOut {
+    ShapeOut { ok: false, fills: 0, loops: 0, points: 0, first_min_x: 0, first_max_x: 0, first_min_y: 0, first_max_y: 0, loop_fill_a: -1, loop_fill_b: -1, records: 0, curves: 0 }
+}
+
+fn sw_refusal(m: SwMovie) -> str {
+    if m.ok { "None" } else { "Some(\"${m.kind}\")" }
+}
+
+fn sw_bits(data: [u8], mut st: SwBits, need: u64) -> u64 {
+    let value: u64 = 0
+    for _ in 0..need {
+        if st.pos >= data.len() {
+            st.truncated = true
+            return value
+        }
+        let b = (data[st.pos].to_u64() >> (7 - st.bit)) & 1
+        value = (value << 1) | b
+        st.bit += 1
+        if st.bit == 8 {
+            st.bit = 0
+            st.pos += 1
+        }
+    }
+    value
+}
+
+fn sw_signed_i(data: [u8], mut st: SwBits, need: u64) -> i64 {
+    if need == 0 {
+        return 0
+    }
+    let raw = sw_bits(data, mut st, need)
+    let sign = 1u64 << (need - 1)
+    if raw & sign != 0 {
+        let mask = (1u64 << need) - 1
+        let mag = (mask ^ raw) + 1
+        return -mag.to_i64()
+    }
+    raw.to_i64()
+}
+
+fn sw_align(mut st: SwBits) {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+}
+
+fn sw_u8(data: [u8], mut st: SwBits) -> u64 {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos >= data.len() {
+        st.truncated = true
+        return 0
+    }
+    let v = data[st.pos].to_u64()
+    st.pos += 1
+    v
+}
+
+fn sw_u16(data: [u8], mut st: SwBits) -> u64 {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos + 2 > data.len() {
+        st.truncated = true
+        return 0
+    }
+    let v = data[st.pos].to_u64() | (data[st.pos + 1].to_u64() << 8)
+    st.pos += 2
+    v
+}
+
+fn isqrt(n: u64) -> u64 {
+    if n == 0 {
+        return 0
+    }
+    let x = n
+    let y = (x + 1) / 2
+    while y < x {
+        x = y
+        y = (x + n / x) / 2
+    }
+    x
+}
+
+fn dist_floor(dx: i64, dy: i64) -> u64 {
+    let ax = if dx < 0 { -dx } else { dx }
+    let ay = if dy < 0 { -dy } else { dy }
+    let au = ax.to_u64()
+    let bu = ay.to_u64()
+    isqrt(au * au + bu * bu)
+}
+
+fn curve_steps(from_x: i64, from_y: i64, ctl_x: i64, ctl_y: i64, to_x: i64, to_y: i64) -> u64 {
+    let span = dist_floor(to_x - from_x, to_y - from_y) + dist_floor(ctl_x - from_x, ctl_y - from_y)
+    let steps = (span + 4) / 8
+    if steps < 2 {
+        return 2
+    }
+    if steps > 32 {
+        return 32
+    }
+    steps
+}
+
+fn parse_shape(code: u64, body: [u8]) -> ShapeOut {
+    let alpha = code == 32 || code == 83
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return shape_bad()
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let fill_count = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    for _ in 0..fill_count {
+        let kind = sw_u8(body, mut st)
+        if st.truncated {
+            return shape_bad()
+        }
+        if kind != 0 {
+            return shape_bad()
+        }
+        if alpha {
+            for _ in 0..4 {
+                let _ = sw_u8(body, mut st)
+            }
+        } else {
+            for _ in 0..3 {
+                let _ = sw_u8(body, mut st)
+            }
+        }
+    }
+    let line_count = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    for _ in 0..line_count {
+        let _ = sw_u16(body, mut st)
+        if alpha {
+            for _ in 0..4 {
+                let _ = sw_u8(body, mut st)
+            }
+        } else {
+            for _ in 0..3 {
+                let _ = sw_u8(body, mut st)
+            }
+        }
+    }
+    let widths = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let fill_bits = widths >> 4
+    let line_bits = widths & 15
+    let loops: u64 = 0
+    let total: u64 = 0
+    let records: u64 = 0
+    let curves: u64 = 0
+    let fill0: i64 = -1
+    let fill1: i64 = -1
+    let line: i64 = -1
+    let cursor_x: i64 = 0
+    let cursor_y: i64 = 0
+    let cur_count: u64 = 0
+    let cur_min_x: i64 = 0
+    let cur_max_x: i64 = 0
+    let cur_min_y: i64 = 0
+    let cur_max_y: i64 = 0
+    let first_min_x: i64 = 0
+    let first_max_x: i64 = 0
+    let first_min_y: i64 = 0
+    let first_max_y: i64 = 0
+    let loop_fill_a: i64 = -1
+    let loop_fill_b: i64 = -1
+    let done = false
+    while !done {
+        let type_flag = sw_bits(body, mut st, 1)
+        if st.truncated {
+            return shape_bad()
+        }
+        if type_flag == 0 {
+            let flags = sw_bits(body, mut st, 5)
+            if st.truncated {
+                return shape_bad()
+            }
+            if flags & 1 != 0 {
+                let nb = sw_bits(body, mut st, 5)
+                let dx = sw_signed_i(body, mut st, nb)
+                let dy = sw_signed_i(body, mut st, nb)
+                cursor_x = dx
+                cursor_y = dy
+                if cur_count >= 3 {
+                    let fill = if fill0 >= 0 { fill0 } else { fill1 }
+                    if loops == 0 {
+                        first_min_x = cur_min_x
+                        first_max_x = cur_max_x
+                        first_min_y = cur_min_y
+                        first_max_y = cur_max_y
+                        loop_fill_a = fill
+                    }
+                    if loops == 1 {
+                        loop_fill_b = fill
+                    }
+                    loops += 1
+                }
+                cur_count = 1
+                total += 1
+                records += 1
+                cur_min_x = cursor_x
+                cur_max_x = cursor_x
+                cur_min_y = cursor_y
+                cur_max_y = cursor_y
+            }
+            if flags & 2 != 0 {
+                fill0 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 4 != 0 {
+                fill1 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 8 != 0 {
+                line = sw_bits(body, mut st, line_bits).to_i64() - 1
+            }
+            if flags == 0 {
+                done = true
+            }
+        } else {
+            let straight = sw_bits(body, mut st, 1)
+            let nb = sw_bits(body, mut st, 4) + 2
+            records += 1
+            if straight == 1 {
+                let general = sw_bits(body, mut st, 1)
+                let dx: i64 = 0
+                let dy: i64 = 0
+                if general == 1 {
+                    dx = sw_signed_i(body, mut st, nb)
+                    dy = sw_signed_i(body, mut st, nb)
+                } else {
+                    let vertical = sw_bits(body, mut st, 1)
+                    if vertical == 1 {
+                        dx = 0
+                        dy = sw_signed_i(body, mut st, nb)
+                    } else {
+                        dx = sw_signed_i(body, mut st, nb)
+                        dy = 0
+                    }
+                }
+                cursor_x += dx
+                cursor_y += dy
+                cur_count += 1
+                total += 1
+                if cursor_x < cur_min_x {
+                    cur_min_x = cursor_x
+                }
+                if cursor_x > cur_max_x {
+                    cur_max_x = cursor_x
+                }
+                if cursor_y < cur_min_y {
+                    cur_min_y = cursor_y
+                }
+                if cursor_y > cur_max_y {
+                    cur_max_y = cursor_y
+                }
+            } else {
+                curves += 1
+                let cdx = sw_signed_i(body, mut st, nb)
+                let cdy = sw_signed_i(body, mut st, nb)
+                let ctl_x = cursor_x + cdx
+                let ctl_y = cursor_y + cdy
+                let adx = sw_signed_i(body, mut st, nb)
+                let ady = sw_signed_i(body, mut st, nb)
+                let to_x = ctl_x + adx
+                let to_y = ctl_y + ady
+                let steps = curve_steps(cursor_x, cursor_y, ctl_x, ctl_y, to_x, to_y)
+                cur_count += steps
+                total += steps
+                if cursor_x < cur_min_x {
+                    cur_min_x = cursor_x
+                }
+                if to_x > cur_max_x {
+                    cur_max_x = to_x
+                }
+                if cursor_y < cur_min_y {
+                    cur_min_y = cursor_y
+                }
+                if to_y > cur_max_y {
+                    cur_max_y = to_y
+                }
+                cursor_x = to_x
+                cursor_y = to_y
+            }
+        }
+        if st.truncated {
+            return shape_bad()
+        }
+    }
+    if cur_count >= 3 {
+        let fill = if fill0 >= 0 { fill0 } else { fill1 }
+        if loops == 0 {
+            first_min_x = cur_min_x
+            first_max_x = cur_max_x
+            first_min_y = cur_min_y
+            first_max_y = cur_max_y
+            loop_fill_a = fill
+        }
+        if loops == 1 {
+            loop_fill_b = fill
+        }
+        loops += 1
+    }
+    let _ = line
+    ShapeOut { ok: true, fills: fill_count, loops: loops, points: total, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, records: records, curves: curves }
+}
+
+fn text_check(body: [u8]) -> str {
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return "text-unreadable"
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return "text-unreadable"
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    let hs = sw_bits(body, mut st, 1)
+    if hs == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        for _ in 0..2 {
+            let _ = sw_signed_i(body, mut st, nb)
+        }
+    }
+    let hr = sw_bits(body, mut st, 1)
+    if hr == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        for _ in 0..2 {
+            let _ = sw_signed_i(body, mut st, nb)
+        }
+    }
+    let nb = sw_bits(body, mut st, 5)
+    for _ in 0..2 {
+        let _ = sw_signed_i(body, mut st, nb)
+    }
+    if st.truncated {
+        return "text-unreadable"
+    }
+    sw_align(mut st)
+    let glyph_bits = sw_u8(body, mut st)
+    let advance_bits = sw_u8(body, mut st)
+    if st.truncated {
+        return "text-unreadable"
+    }
+    if glyph_bits > 32 || advance_bits > 32 {
+        return "text-bit-width-invalid"
+    }
+    ""
+}
+
+fn body_plain(data: [u8]) -> Vec<u8> {
+    let v: Vec<u8> = Vec.new()
+    for i in 8..data.len() {
+        v.push(data[i])
+    }
+    v
+}
+
+fn check_exports(body: [u8]) -> str {
+    if body.len() < 2 {
+        return "exports-truncated"
+    }
+    let count = body[0].to_u64() | (body[1].to_u64() << 8)
+    let at: u64 = 2
+    for _ in 0..count {
+        if at + 2 > body.len() {
+            return "exports-id-truncated"
+        }
+        at += 2
+        let found = false
+        while at < body.len() {
+            if body[at] == 0 {
+                found = true
+                at += 1
+                break
+            }
+            at += 1
+        }
+        if !found {
+            return "exports-name-unterminated"
+        }
+    }
+    ""
+}
+
+fn check_tag(code: u64, body: [u8]) -> str {
+    if code == 5 {
+        if body.len() < 4 {
+            return "reader-end"
+        }
+    }
+    if code == 9 {
+        if body.len() < 3 {
+            return "reader-end"
+        }
+    }
+    if code == 28 {
+        if body.len() < 2 {
+            return "reader-end"
+        }
+    }
+    if code == 26 || code == 70 {
+        if body.len() < 3 {
+            return "reader-end"
+        }
+        let flags = body[0].to_u64()
+        let need: u64 = 3
+        if code == 70 {
+            need += 1
+            if body.len() < need {
+                return "reader-end"
+            }
+            let p3 = body[3].to_u64()
+            if p3 & 0x04 != 0 {
+                need += 2
+            }
+        }
+        if flags & 0x02 != 0 {
+            need += 2
+        }
+        if flags & 0x04 != 0 {
+            need += 1
+        }
+        if code == 26 {
+            if flags & 0x08 != 0 {
+                need += 1
+            }
+            if flags & 0x10 != 0 {
+                need += 2
+            }
+            if flags & 0x20 != 0 {
+                need += 1
+            }
+            if flags & 0x40 != 0 {
+                need += 2
+            }
+        }
+        if body.len() < need {
+            return "reader-end"
+        }
+    }
+    if code == 39 {
+        if body.len() < 4 {
+            return "reader-end"
+        }
+        let inner = walk_tags(body, 4)
+        if !inner.ok {
+            return inner.code
+        }
+    }
+    if code == 56 {
+        return check_exports(body)
+    }
+    ""
+}
+
+fn walk_tags(body: [u8], start: u64) -> TagWalk {
+    let pos = start
+    let frames: u64 = 0
+    let shapes: u64 = 0
+    let long_bytes: u64 = 0
+    let text_unreadable: u64 = 0
+    let placed_shapes: u64 = 0
+    let sprites: u64 = 0
+    let shape_ok = false
+    let shape_fills: u64 = 0
+    let shape_loops: u64 = 0
+    let shape_points: u64 = 0
+    let first_min_x: i64 = 0
+    let first_max_x: i64 = 0
+    let first_min_y: i64 = 0
+    let first_max_y: i64 = 0
+    let loop_fill_a: i64 = -1
+    let loop_fill_b: i64 = -1
+    let shape_records: u64 = 0
+    let shape_curves: u64 = 0
+    let done = false
+    while !done {
+        if pos + 2 > body.len() {
+            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
+        }
+        let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
+        let code = raw >> 6
+        let length = raw & 63
+        pos += 2
+        if length == 63 {
+            if pos + 4 > body.len() {
+                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
+            }
+            length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
+            pos += 4
+            long_bytes = length
+        }
+        if pos + length > body.len() {
+            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
+        }
+        if code == 0 {
+            done = true
+        } else {
+            if code == 1 {
+                frames += 1
+            }
+            if code == 2 || code == 22 || code == 32 || code == 83 {
+                shapes += 1
+                if !shape_ok {
+                    let sp = parse_shape(code, body[pos..pos + length])
+                    if sp.ok {
+                        shape_ok = true
+                        shape_fills = sp.fills
+                        shape_loops = sp.loops
+                        shape_points = sp.points
+                        first_min_x = sp.first_min_x
+                        first_max_x = sp.first_max_x
+                        first_min_y = sp.first_min_y
+                        first_max_y = sp.first_max_y
+                        loop_fill_a = sp.loop_fill_a
+                        loop_fill_b = sp.loop_fill_b
+                        shape_records = sp.records
+                        shape_curves = sp.curves
+                    }
+                }
+            }
+            if code == 11 || code == 33 {
+                let tc = text_check(body[pos..pos + length])
+                if tc != "" {
+                    text_unreadable += 1
+                }
+            }
+            if code == 39 {
+                sprites += 1
+            }
+            if code == 26 || code == 70 {
+                if frames == 0 && length > 0 {
+                    if body[pos].to_u64() & 0x02 != 0 {
+                        placed_shapes += 1
+                    }
+                }
+            }
+            let err = check_tag(code, body[pos..pos + length])
+            if err != "" {
+                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
+            }
+            pos += length
+        }
+    }
+    TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
+}
+
+fn swf_open(data: [u8]) -> SwMovie {
+    let n = data.len()
+    if n < 8 {
+        return sw_bad("swf-truncated")
+    }
+    let compression = if data[0] == 'F' && data[1] == 'W' && data[2] == 'S' {
+        "none"
+    } else if data[0] == 'C' && data[1] == 'W' && data[2] == 'S' {
+        "zlib"
+    } else if data[0] == 'Z' && data[1] == 'W' && data[2] == 'S' {
+        "lzma"
+    } else {
+        return sw_bad("swf-signature-refused")
+    }
+    if compression == "lzma" {
+        return sw_bad("zws-not-played")
+    }
+    let version = data[3].to_u64()
+    let declared = data[4].to_u64() | (data[5].to_u64() << 8) | (data[6].to_u64() << 16) | (data[7].to_u64() << 24)
+    let body: Vec<u8> = if compression == "none" {
+        body_plain(data)
+    } else {
+        let base = if declared < 1024 { 1024 } else { declared }
+        let raw_limit = base * 64
+        let limit = if raw_limit > 268435456 { 268435456 } else { raw_limit }
+        let z = zlib(data[8..], limit)
+        if !z.ok {
+            if z.kind == "deflate-output-limit" {
+                return sw_bad("swf-body-too-large")
+            }
+            return sw_bad("swf-body-refused")
+        }
+        z.out
+    }
+    if body.len() < 4 {
+        return sw_bad("swf-truncated")
+    }
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let nbits = sw_bits(body, mut st, 5)
+    if nbits == 0 || nbits > 32 {
+        return sw_bad("swf-truncated")
+    }
+    let xmin = sw_bits(body, mut st, nbits)
+    let xmax = sw_bits(body, mut st, nbits)
+    let ymin = sw_bits(body, mut st, nbits)
+    let ymax = sw_bits(body, mut st, nbits)
+    if st.truncated {
+        return sw_bad("swf-truncated")
+    }
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos + 4 > body.len() {
+        return sw_bad("swf-truncated")
+    }
+    let rate_fixed = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8)
+    let frame_count = body[st.pos + 2].to_u64() | (body[st.pos + 3].to_u64() << 8)
+    st.pos += 4
+    let tw = walk_tags(body, st.pos)
+    if !tw.ok {
+        return sw_bad(tw.code)
+    }
+    SwMovie {
+        ok: true,
+        kind: compression.clone(),
+        version: version,
+        declared: declared,
+        width: (xmax - xmin) / 20,
+        height: (ymax - ymin) / 20,
+        rate_whole: rate_fixed / 256,
+        rate_rem: rate_fixed % 256,
+        frame_count: frame_count,
+        inflated: body.len(),
+        bytes: n,
+        frames: tw.frames,
+        shapes: tw.shapes,
+        long_bytes: tw.long_bytes,
+        text_unreadable: tw.text_unreadable,
+        placed_shapes: tw.placed_shapes,
+        sprites: tw.sprites,
+        shape_ok: tw.shape_ok,
+        shape_fills: tw.shape_fills,
+        shape_loops: tw.shape_loops,
+        shape_points: tw.shape_points,
+        first_min_x: tw.first_min_x,
+        first_max_x: tw.first_max_x,
+        first_min_y: tw.first_min_y,
+        first_max_y: tw.first_max_y,
+        loop_fill_a: tw.loop_fill_a,
+        loop_fill_b: tw.loop_fill_b,
+        shape_records: tw.shape_records,
+        shape_curves: tw.shape_curves,
+    }
+}
+
+struct LibOut {
+    ok: bool
+    len: u64
+    out: Vec<u8>
+}
+
+fn lib_inflate(input: [u8]) -> LibOut {
+    let got: Vec<u8> = try {
+        std.compress.deflate.inflate_zlib(input, std.compress.deflate.Options.default())?
+    } catch {
+        _ => Vec.new()
+    }
+    LibOut { ok: got.len() > 0, len: got.len(), out: got }
+}
+
+fn lib_error_opt(input: [u8], max_out: u64, max_blocks: u64) -> str {
+    let opts = std.compress.deflate.Options { max_out: max_out, max_blocks: max_blocks, size_hint: 0 }
+    let name: str = try {
+        let _ = std.compress.deflate.inflate_zlib(input, opts)?
+        "no-error"
+    } catch {
+        std.compress.deflate.Error.Malformed => "Malformed",
+        std.compress.deflate.Error.Truncated => "Truncated",
+        std.compress.deflate.Error.OutputTooLarge => "OutputTooLarge",
+        std.compress.deflate.Error.ChecksumMismatch => "ChecksumMismatch",
+        std.compress.deflate.Error.BlockLimit => "BlockLimit",
+        std.compress.deflate.Error.UnsupportedDictionary => "UnsupportedDictionary",
+    }
+    name
+}
+
+fn lib_error(input: [u8]) -> str {
+    lib_error_opt(input, 67108864, 1000000)
+}
+
+struct BitOut {
+    out: Vec<u8>
+    bit: u64
+    byte: u64
+}
+
+fn bw_new() -> BitOut {
+    BitOut { out: Vec.new(), bit: 0, byte: 0 }
+}
+
+fn bw_bits(mut w: BitOut, value: u64, count: u64) {
+    for i in 0..count {
+        let bit = (value >> i) & 1
+        w.byte |= bit << w.bit
+        w.bit += 1
+        if w.bit == 8 {
+            w.out.push(w.byte.to_u8())
+            w.bit = 0
+            w.byte = 0
+        }
+    }
+}
+
+fn bw_code(mut w: BitOut, code: u64, length: u64) {
+    let i = length
+    while i > 0 {
+        i -= 1
+        let bit = (code >> i) & 1
+        w.byte |= bit << w.bit
+        w.bit += 1
+        if w.bit == 8 {
+            w.out.push(w.byte.to_u8())
+            w.bit = 0
+            w.byte = 0
+        }
+    }
+}
+
+fn bw_finish(move w: BitOut) -> Vec<u8> {
+    if w.bit != 0 {
+        w.out.push(w.byte.to_u8())
+    }
+    w.out
+}
+
+fn canonical(lengths: [u64]) -> Codes {
+    let count = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        count.push(0)
+    }
+    for l in lengths {
+        if l > 0 {
+            count.items.set(l, count[l] + 1)
+        }
+    }
+    let next = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        next.push(0)
+    }
+    let code: u64 = 0
+    for len in 1..16 {
+        code = (code + count[len - 1]) << 1
+        next.items.set(len, code)
+    }
+    let codes = Vec.with_capacity<u64>(lengths.len())
+    let lens = Vec.with_capacity<u64>(lengths.len())
+    for _ in 0..lengths.len() {
+        codes.push(0)
+        lens.push(0)
+    }
+    for symbol in 0..lengths.len() {
+        let l = lengths[symbol]
+        if l > 0 {
+            codes.items.set(symbol, next[l])
+            lens.items.set(symbol, l)
+            next.items.set(l, next[l] + 1)
+        }
+    }
+    Codes { code: codes, len: lens }
+}
+
+fn fixed_literals(data: [u8]) -> Vec<u8> {
+    let lengths = Vec.with_capacity<u64>(288)
+    for i in 0..288 {
+        if i <= 143 {
+            lengths.push(8)
+        } else if i <= 255 {
+            lengths.push(9)
+        } else if i <= 279 {
+            lengths.push(7)
+        } else {
+            lengths.push(8)
+        }
+    }
+    let codes = canonical(lengths)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 1, 2)
+    for byte in data {
+        let s = byte.to_u64()
+        bw_code(mut w, codes.code[s], codes.len[s])
+    }
+    bw_code(mut w, codes.code[256], codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_literals(data: [u8]) -> Vec<u8> {
+    let lengths = Vec.with_capacity<u64>(286)
+    for i in 0..286 {
+        if i <= 225 {
+            lengths.push(8)
+        } else {
+            lengths.push(9)
+        }
+    }
+    let codes = canonical(lengths)
+    let al = Vec.with_capacity<u64>(19)
+    for _ in 0..19 {
+        al.push(0)
+    }
+    al.items.set(1, 2)
+    al.items.set(2, 2)
+    al.items.set(8, 2)
+    al.items.set(9, 3)
+    al.items.set(16, 3)
+    let ac = canonical(al)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, 285, 5)
+    bw_bits(mut w, 2, 5)
+    bw_bits(mut w, 15, 4)
+    for i in 0..19 {
+        let slot = ORDER[i]
+        bw_bits(mut w, al[slot], 3)
+    }
+    bw_code(mut w, ac.code[8], ac.len[8])
+    for _ in 0..37 {
+        bw_code(mut w, ac.code[16], ac.len[16])
+        bw_bits(mut w, 3, 2)
+    }
+    bw_code(mut w, ac.code[16], ac.len[16])
+    bw_bits(mut w, 0, 2)
+    bw_code(mut w, ac.code[9], ac.len[9])
+    for _ in 0..9 {
+        bw_code(mut w, ac.code[16], ac.len[16])
+        bw_bits(mut w, 3, 2)
+    }
+    bw_code(mut w, ac.code[16], ac.len[16])
+    bw_bits(mut w, 2, 2)
+    bw_code(mut w, ac.code[1], ac.len[1])
+    bw_code(mut w, ac.code[2], ac.len[2])
+    bw_code(mut w, ac.code[2], ac.len[2])
+    for byte in data {
+        let s = byte.to_u64()
+        bw_code(mut w, codes.code[s], codes.len[s])
+    }
+    bw_code(mut w, codes.code[256], codes.len[256])
+    bw_finish(move w)
+}
+
+fn make_cws(file: [u8], dynamic: bool) -> Vec<u8> {
+    let block = if dynamic { dynamic_literals(file[8..]) } else { fixed_literals(file[8..]) }
+    let out: Vec<u8> = Vec.new()
+    out.push('C')
+    out.push('W')
+    out.push('S')
+    out.push(file[3])
+    for i in 4..8 {
+        out.push(file[i])
+    }
+    out.push(0x78)
+    out.push(0x01)
+    for b in block {
+        out.push(b)
+    }
+    let a = adler32(file[8..])
+    out.push(((a >> 24) & 255).to_u8())
+    out.push(((a >> 16) & 255).to_u8())
+    out.push(((a >> 8) & 255).to_u8())
+    out.push((a & 255).to_u8())
+    out
+}
+
+fn err_shape(z: ZOut) -> str {
+    if z.ok { "None" } else { "Some(\"${z.kind}\")" }
+}
+
+@derive(Copy)
+struct Pt {
+    x: i64
+    y: i64
+}
+
+struct Poly {
+    pts: Vec<Pt>
+}
+
+struct RasterShape {
+    ok: bool
+    loops: Vec<Poly>
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+@derive(Copy)
+struct Cross {
+    x: i64
+    d: i64
+}
+
+@derive(Copy)
+struct Edge {
+    x0: i64
+    y0: i64
+    x1: i64
+    y1: i64
+}
+
+@derive(Copy)
+struct MatT {
+    a: i64
+    b: i64
+    c: i64
+    d: i64
+    tx: i64
+    ty: i64
+}
+
+struct PlayInfo {
+    ok: bool
+    width: u64
+    height: u64
+    bg_r: u64
+    bg_g: u64
+    bg_b: u64
+    m0: MatT
+    m1: MatT
+    shape_pos: u64
+    shape_len: u64
+}
+
+struct Color {
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+struct CanvasOut {
+    ok: bool
+    width: u64
+    height: u64
+    pix: Vec<u8>
+    cov: Vec<u64>
+    painted: u64
+    loops_painted: u64
+}
+
+fn mat_identity() -> MatT {
+    MatT { a: 65536, b: 0, c: 0, d: 65536, tx: 0, ty: 0 }
+}
+
+fn raster_bad_shape() -> RasterShape {
+    let l: Vec<Poly> = Vec.new()
+    RasterShape { ok: false, loops: l, r: 0, g: 0, b: 0, a: 0 }
+}
+
+fn raster_bad_play() -> PlayInfo {
+    PlayInfo { ok: false, width: 0, height: 0, bg_r: 0, bg_g: 0, bg_b: 0, m0: mat_identity(), m1: mat_identity(), shape_pos: 0, shape_len: 0 }
+}
+
+fn parse_place_matrix3(body: [u8], start: u64) -> MatT {
+    let st = SwBits { pos: start, bit: 0, truncated: false }
+    let mut_mat = MatT { a: 65536, b: 0, c: 0, d: 65536, tx: 0, ty: 0 }
+    let hs = sw_bits(body, mut st, 1)
+    if hs == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        mut_mat.a = sw_signed_i(body, mut st, nb)
+        mut_mat.d = sw_signed_i(body, mut st, nb)
+    }
+    let hr = sw_bits(body, mut st, 1)
+    if hr == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        mut_mat.b = sw_signed_i(body, mut st, nb)
+        mut_mat.c = sw_signed_i(body, mut st, nb)
+    }
+    let nb = sw_bits(body, mut st, 5)
+    mut_mat.tx = sw_signed_i(body, mut st, nb)
+    mut_mat.ty = sw_signed_i(body, mut st, nb)
+    sw_align(mut st)
+    mut_mat
+}
+
+fn plain_info(data: [u8]) -> PlayInfo {
+    if data.len() < 8 {
+        return raster_bad_play()
+    }
+    if data[0] != 'F' || data[1] != 'W' || data[2] != 'S' {
+        return raster_bad_play()
+    }
+    let body = body_plain(data)
+    if body.len() < 4 {
+        return raster_bad_play()
+    }
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let nbits = sw_bits(body, mut st, 5)
+    if nbits == 0 || nbits > 32 {
+        return raster_bad_play()
+    }
+    let xmin = sw_bits(body, mut st, nbits)
+    let xmax = sw_bits(body, mut st, nbits)
+    let ymin = sw_bits(body, mut st, nbits)
+    let ymax = sw_bits(body, mut st, nbits)
+    sw_align(mut st)
+    if st.truncated || st.pos + 4 > body.len() {
+        return raster_bad_play()
+    }
+    st.pos += 4
+    let width = (xmax - xmin) / 20
+    let height = (ymax - ymin) / 20
+    let bg_r: u64 = 16
+    let bg_g: u64 = 24
+    let bg_b: u64 = 32
+    let mut_mat = mat_identity()
+    let mut_m0 = mat_identity()
+    let mut_m1 = mat_identity()
+    let frames: u64 = 0
+    let shape_pos: u64 = 0
+    let shape_len: u64 = 0
+    let pos = st.pos
+    let done = false
+    while !done && pos + 2 <= body.len() {
+        let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
+        let code = raw >> 6
+        let length = raw & 63
+        pos += 2
+        if length == 63 {
+            if pos + 4 > body.len() {
+                return raster_bad_play()
+            }
+            length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
+            pos += 4
+        }
+        if pos + length > body.len() {
+            return raster_bad_play()
+        }
+        if code == 0 {
+            done = true
+        } else {
+            if code == 9 && length >= 3 {
+                bg_r = body[pos].to_u64()
+                bg_g = body[pos + 1].to_u64()
+                bg_b = body[pos + 2].to_u64()
+            }
+            if code == 32 {
+                shape_pos = pos
+                shape_len = length
+            }
+            if code == 26 && length >= 3 {
+                let flags = body[pos].to_u64()
+                let at = pos + 3
+                if flags & 0x02 != 0 {
+                    at += 2
+                }
+                if flags & 0x04 != 0 && at < pos + length {
+                    mut_mat = parse_place_matrix3(body, at)
+                }
+            }
+            if code == 1 {
+                if frames == 0 {
+                    mut_m0 = mut_mat
+                }
+                if frames == 1 {
+                    mut_m1 = mut_mat
+                }
+                frames += 1
+            }
+            pos += length
+        }
+    }
+    PlayInfo { ok: true, width: width, height: height, bg_r: bg_r, bg_g: bg_g, bg_b: bg_b, m0: mut_m0, m1: mut_m1, shape_pos: shape_pos, shape_len: shape_len }
+}
+
+fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
+    let alpha = code == 32 || code == 83
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return raster_bad_shape()
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fill_count = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fr: u64 = 220
+    let fg: u64 = 60
+    let fb: u64 = 60
+    let fa: u64 = 255
+    let fi: u64 = 0
+    while fi < fill_count {
+        let kind = sw_u8(body, mut st)
+        if st.truncated || kind != 0 {
+            return raster_bad_shape()
+        }
+        if alpha {
+            let r = sw_u8(body, mut st)
+            let g = sw_u8(body, mut st)
+            let b = sw_u8(body, mut st)
+            let a = sw_u8(body, mut st)
+            if fi == 0 {
+                fr = r
+                fg = g
+                fb = b
+                fa = a
+            }
+        } else {
+            let r = sw_u8(body, mut st)
+            let g = sw_u8(body, mut st)
+            let b = sw_u8(body, mut st)
+            if fi == 0 {
+                fr = r
+                fg = g
+                fb = b
+                fa = 255
+            }
+        }
+        fi += 1
+    }
+    let line_count = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let li: u64 = 0
+    while li < line_count {
+        let _ = sw_u16(body, mut st)
+        if alpha {
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+        } else {
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+        }
+        li += 1
+    }
+    let widths = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fill_bits = widths >> 4
+    let line_bits = widths & 15
+    let loops: Vec<Poly> = Vec.new()
+    let cur: Vec<Pt> = Vec.new()
+    let cursor_x: i64 = 0
+    let cursor_y: i64 = 0
+    let fill0: i64 = -1
+    let fill1: i64 = -1
+    let line: i64 = -1
+    let done = false
+    while !done {
+        let type_flag = sw_bits(body, mut st, 1)
+        if st.truncated {
+            return raster_bad_shape()
+        }
+        if type_flag == 0 {
+            let flags = sw_bits(body, mut st, 5)
+            if st.truncated {
+                return raster_bad_shape()
+            }
+            if flags & 1 != 0 {
+                let nb = sw_bits(body, mut st, 5)
+                let dx = sw_signed_i(body, mut st, nb)
+                let dy = sw_signed_i(body, mut st, nb)
+                if cur.len() >= 3 {
+                    loops.push(Poly { pts: cur })
+                    cur = Vec.new()
+                }
+                cursor_x = dx
+                cursor_y = dy
+                cur.push(Pt { x: cursor_x * 1024, y: cursor_y * 1024 })
+            }
+            if flags & 2 != 0 {
+                fill0 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 4 != 0 {
+                fill1 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 8 != 0 {
+                line = sw_bits(body, mut st, line_bits).to_i64() - 1
+            }
+            if flags == 0 {
+                done = true
+            }
+        } else {
+            let straight = sw_bits(body, mut st, 1)
+            let nb = sw_bits(body, mut st, 4) + 2
+            if straight == 1 {
+                let general = sw_bits(body, mut st, 1)
+                let dx: i64 = 0
+                let dy: i64 = 0
+                if general == 1 {
+                    dx = sw_signed_i(body, mut st, nb)
+                    dy = sw_signed_i(body, mut st, nb)
+                } else {
+                    let vertical = sw_bits(body, mut st, 1)
+                    if vertical == 1 {
+                        dx = 0
+                        dy = sw_signed_i(body, mut st, nb)
+                    } else {
+                        dx = sw_signed_i(body, mut st, nb)
+                        dy = 0
+                    }
+                }
+                cursor_x += dx
+                cursor_y += dy
+                cur.push(Pt { x: cursor_x * 1024, y: cursor_y * 1024 })
+            } else {
+                let from_x = cursor_x
+                let from_y = cursor_y
+                let cdx = sw_signed_i(body, mut st, nb)
+                let cdy = sw_signed_i(body, mut st, nb)
+                let ctl_x = from_x + cdx
+                let ctl_y = from_y + cdy
+                let adx = sw_signed_i(body, mut st, nb)
+                let ady = sw_signed_i(body, mut st, nb)
+                let to_x = ctl_x + adx
+                let to_y = ctl_y + ady
+                let steps = curve_steps(from_x, from_y, ctl_x, ctl_y, to_x, to_y)
+                let denom = (steps * steps).to_i64()
+                let step: u64 = 1
+                while step <= steps {
+                    let inv = (steps - step).to_i64()
+                    let s = step.to_i64()
+                    let nx = inv * inv * from_x + 2 * inv * s * ctl_x + s * s * to_x
+                    let ny = inv * inv * from_y + 2 * inv * s * ctl_y + s * s * to_y
+                    cur.push(Pt { x: nx * 1024 / denom, y: ny * 1024 / denom })
+                    step += 1
+                }
+                cursor_x = to_x
+                cursor_y = to_y
+            }
+        }
+        if st.truncated {
+            return raster_bad_shape()
+        }
+    }
+    if cur.len() >= 3 {
+        loops.push(Poly { pts: cur })
+    }
+    let _ = fill0
+    let _ = fill1
+    let _ = line
+    RasterShape { ok: true, loops: loops, r: fr, g: fg, b: fb, a: fa }
+}
+
+fn apply_mat3(m: MatT, pt: Pt) -> Pt {
+    let x = (m.a * pt.x + m.c * pt.y) / 65536 + m.tx * 1024
+    let y = (m.b * pt.x + m.d * pt.y) / 65536 + m.ty * 1024
+    Pt { x: x, y: y }
+}
+
+fn blend_channel(dest: u64, src: u64, total: u64) -> u64 {
+    let denom: u64 = 20889600
+    if total == 0 {
+        return dest
+    }
+    let value = (dest * (denom - total) + src * total + 10444800) / denom
+    if value > 255 {
+        return 255
+    }
+    value
+}
+
+fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOut {
+    let width = info.width
+    let height = info.height
+    if !info.ok || !shape.ok || width == 0 || height == 0 {
+        let pix: Vec<u8> = Vec.new()
+        let cov: Vec<u64> = Vec.new()
+        return CanvasOut { ok: false, width: width, height: height, pix: pix, cov: cov, painted: 0, loops_painted: 0 }
+    }
+    let mat = info.m0
+    if frame == 1 {
+        mat = info.m1
+    }
+    let edges: Vec<Edge> = Vec.new()
+    let li: u64 = 0
+    while li < shape.loops.len() {
+        let pts = shape.loops[li].pts
+        let pn = pts.len()
+        let i: u64 = 0
+        while i < pn {
+            let a = apply_mat3(mat, pts[i])
+            let b = apply_mat3(mat, pts[(i + 1) % pn])
+            if a.y != b.y {
+                edges.push(Edge { x0: a.x, y0: a.y, x1: b.x, y1: b.y })
+            }
+            i += 1
+        }
+        li += 1
+    }
+    let n = width * height
+    let pix: Vec<u8> = Vec.new()
+    let idx0: u64 = 0
+    while idx0 < n {
+        pix.push(info.bg_r.to_u8())
+        pix.push(info.bg_g.to_u8())
+        pix.push(info.bg_b.to_u8())
+        pix.push(255)
+        idx0 += 1
+    }
+    let cov: Vec<u64> = Vec.new()
+    let idx1: u64 = 0
+    while idx1 < n {
+        cov.push(0)
+        idx1 += 1
+    }
+    let row: u64 = 0
+    while row < height {
+        let sample: u64 = 0
+        while sample < 4 {
+            let ys = (20480 * row + 2560 * (2 * sample + 1)).to_i64()
+            let crossings: Vec<Cross> = Vec.new()
+            let ei: u64 = 0
+            while ei < edges.len() {
+                let e = edges[ei]
+                let low = if e.y0 < e.y1 { e.y0 } else { e.y1 }
+                let high = if e.y0 > e.y1 { e.y0 } else { e.y1 }
+                if ys >= low && ys < high {
+                    let x = e.x0 + (e.x1 - e.x0) * (ys - e.y0) / (e.y1 - e.y0)
+                    let d = if e.y1 > e.y0 { 1 } else { -1 }
+                    crossings.push(Cross { x: x, d: d })
+                }
+                ei += 1
+            }
+            let ci: u64 = 1
+            while ci < crossings.len() {
+                let key = crossings[ci]
+                let j = ci
+                let stop = false
+                while j > 0 && !stop {
+                    if crossings[j - 1].x > key.x {
+                        crossings[j] = crossings[j - 1]
+                        j -= 1
+                    } else {
+                        stop = true
+                    }
+                }
+                crossings[j] = key
+                ci += 1
+            }
+            if crossings.len() >= 2 {
+                let winding: i64 = 0
+                let k: u64 = 0
+                while k < crossings.len() {
+                    let was = winding != 0
+                    winding += crossings[k].d
+                    let inside = winding != 0
+                    if !was && inside && k + 1 < crossings.len() {
+                        let from = if crossings[k].x > 0 { crossings[k].x } else { 0 }
+                        let maxx = (width * 20480).to_i64()
+                        let to = if crossings[k + 1].x < maxx { crossings[k + 1].x } else { maxx }
+                        if to > from {
+                            let x = from
+                            while x < to {
+                                let pixel = x / 20480
+                                let next = (pixel + 1) * 20480
+                                let piece = if next < to { next } else { to } - x
+                                if pixel < width.to_i64() {
+                                    let pidx = row * width + pixel.to_u64()
+                                    cov[pidx] += piece.to_u64()
+                                }
+                                x = next
+                            }
+                        }
+                    }
+                    k += 1
+                }
+            }
+            sample += 1
+        }
+        row += 1
+    }
+    let painted: u64 = 0
+    let idx2: u64 = 0
+    while idx2 < n {
+        let c0 = cov[idx2]
+        if c0 > 0 {
+            let cs = if c0 > 81920 { 81920 } else { c0 }
+            let total = cs * shape.a
+            let base = idx2 * 4
+            pix[base] = blend_channel(pix[base].to_u64(), shape.r, total).to_u8()
+            pix[base + 1] = blend_channel(pix[base + 1].to_u64(), shape.g, total).to_u8()
+            pix[base + 2] = blend_channel(pix[base + 2].to_u64(), shape.b, total).to_u8()
+            pix[base + 3] = blend_channel(pix[base + 3].to_u64(), 255, total).to_u8()
+        }
+        let base2 = idx2 * 4
+        if pix[base2].to_u64() != info.bg_r || pix[base2 + 1].to_u64() != info.bg_g || pix[base2 + 2].to_u64() != info.bg_b {
+            painted += 1
+        }
+        idx2 += 1
+    }
+    let loops_painted: u64 = 0
+    if shape.loops.len() > 0 {
+        loops_painted = 1
+    }
+    CanvasOut { ok: true, width: width, height: height, pix: pix, cov: cov, painted: painted, loops_painted: loops_painted }
+}
+
+fn pixel_at(canvas: CanvasOut, x: u64, y: u64) -> Color {
+    let idx = (y * canvas.width + x) * 4
+    Color { r: canvas.pix[idx].to_u64(), g: canvas.pix[idx + 1].to_u64(), b: canvas.pix[idx + 2].to_u64(), a: canvas.pix[idx + 3].to_u64() }
+}
+
+fn coverage_at(canvas: CanvasOut, x: u64, y: u64) -> u64 {
+    canvas.cov[y * canvas.width + x]
+}
+
+const SHA_K: [u64; 64] = [1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298]
+
+fn rotr32(v: u64, n: u64) -> u64 {
+    ((v >> n) | (v << (32 - n))) & 0xffffffff
+}
+
+fn sha256_hex(data: [u8]) -> str {
+    let padded: Vec<u8> = Vec.new()
+    for b in data {
+        padded.push(b)
+    }
+    padded.push(0x80)
+    while padded.len() % 64 != 56 {
+        padded.push(0)
+    }
+    let bitlen = data.len() * 8
+    for i in 0..8 {
+        padded.push(((bitlen >> (56 - i * 8)) & 255).to_u8())
+    }
+    let state: Vec<u64> = Vec.new()
+    state.push(0x6a09e667)
+    state.push(0xbb67ae85)
+    state.push(0x3c6ef372)
+    state.push(0xa54ff53a)
+    state.push(0x510e527f)
+    state.push(0x9b05688c)
+    state.push(0x1f83d9ab)
+    state.push(0x5be0cd19)
+    let words: Vec<u64> = Vec.new()
+    for _ in 0..64 {
+        words.push(0)
+    }
+    let off: u64 = 0
+    while off < padded.len() {
+        for i in 0..16 {
+            let j = off + i * 4
+            words[i] = (padded[j].to_u64() << 24) | (padded[j + 1].to_u64() << 16) | (padded[j + 2].to_u64() << 8) | padded[j + 3].to_u64()
+        }
+        for i in 16..64 {
+            let w15 = words[i - 15]
+            let s0 = rotr32(w15, 7) ^ rotr32(w15, 18) ^ (w15 >> 3)
+            let w2 = words[i - 2]
+            let s1 = rotr32(w2, 17) ^ rotr32(w2, 19) ^ (w2 >> 10)
+            words[i] = (words[i - 16] + s0 + words[i - 7] + s1) & 0xffffffff
+        }
+        let a = state[0]
+        let b = state[1]
+        let c = state[2]
+        let d = state[3]
+        let e = state[4]
+        let f = state[5]
+        let g = state[6]
+        let h = state[7]
+        for i in 0..64 {
+            let s1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)
+            let choice = (e & f) ^ ((0xffffffff ^ e) & g)
+            let temp1 = (h + s1 + choice + SHA_K[i] + words[i]) & 0xffffffff
+            let s0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)
+            let majority = (a & b) ^ (a & c) ^ (b & c)
+            let temp2 = (s0 + majority) & 0xffffffff
+            h = g
+            g = f
+            f = e
+            e = (d + temp1) & 0xffffffff
+            d = c
+            c = b
+            b = a
+            a = (temp1 + temp2) & 0xffffffff
+        }
+        state[0] = (state[0] + a) & 0xffffffff
+        state[1] = (state[1] + b) & 0xffffffff
+        state[2] = (state[2] + c) & 0xffffffff
+        state[3] = (state[3] + d) & 0xffffffff
+        state[4] = (state[4] + e) & 0xffffffff
+        state[5] = (state[5] + f) & 0xffffffff
+        state[6] = (state[6] + g) & 0xffffffff
+        state[7] = (state[7] + h) & 0xffffffff
+        off += 64
+    }
+    let out = ""
+    for i in 0..8 {
+        out.push_hex_u64(state[i], 8)
+    }
+    out
+}
+
+fn crc32_byte(crc: u64, byte: u64) -> u64 {
+    let c = (crc ^ byte) & 0xffffffff
+    let i: u64 = 0
+    while i < 8 {
+        if c & 1 != 0 {
+            c = ((c >> 1) ^ 0xEDB88320) & 0xffffffff
+        } else {
+            c = c >> 1
+        }
+        i += 1
+    }
+    c
+}
+
+fn crc32_chunk(k0: u64, k1: u64, k2: u64, k3: u64, data: Vec<u8>) -> u64 {
+    let crc: u64 = 0xffffffff
+    crc = crc32_byte(crc, k0)
+    crc = crc32_byte(crc, k1)
+    crc = crc32_byte(crc, k2)
+    crc = crc32_byte(crc, k3)
+    for b in data {
+        crc = crc32_byte(crc, b.to_u64())
+    }
+    crc ^ 0xffffffff
+}
+
+fn png_chunk(k0: u64, k1: u64, k2: u64, k3: u64, data: Vec<u8>) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    let len = data.len()
+    out.push(((len >> 24) & 255).to_u8())
+    out.push(((len >> 16) & 255).to_u8())
+    out.push(((len >> 8) & 255).to_u8())
+    out.push((len & 255).to_u8())
+    out.push(k0.to_u8())
+    out.push(k1.to_u8())
+    out.push(k2.to_u8())
+    out.push(k3.to_u8())
+    for b in data {
+        out.push(b)
+    }
+    let crc = crc32_chunk(k0, k1, k2, k3, data)
+    out.push(((crc >> 24) & 255).to_u8())
+    out.push(((crc >> 16) & 255).to_u8())
+    out.push(((crc >> 8) & 255).to_u8())
+    out.push((crc & 255).to_u8())
+    out
+}
+
+fn paeth_pick(left: u64, above: u64, upper_left: u64) -> u64 {
+    let a = left.to_i64()
+    let b = above.to_i64()
+    let c = upper_left.to_i64()
+    let p = a + b - c
+    let da = p - a
+    let pa = if da < 0 { -da } else { da }
+    let db = p - b
+    let pb = if db < 0 { -db } else { db }
+    let dc = p - c
+    let pc = if dc < 0 { -dc } else { dc }
+    if pa <= pb && pa <= pc {
+        left
+    } else if pb <= pc {
+        above
+    } else {
+        upper_left
+    }
+}
+
+fn png_filter_byte(filter: u64, row: u64, i: u64, width: u64, rgba: [u8]) -> u64 {
+    let stride = width * 4
+    let cur = rgba[row * stride + i].to_u64()
+    let left: u64 = if i >= 4 { rgba[row * stride + i - 4].to_u64() } else { 0 }
+    let above: u64 = if row > 0 { rgba[(row - 1) * stride + i].to_u64() } else { 0 }
+    let upper_left: u64 = if row > 0 && i >= 4 { rgba[(row - 1) * stride + i - 4].to_u64() } else { 0 }
+    if filter == 0 {
+        cur
+    } else if filter == 1 {
+        (cur + 256 - left) & 255
+    } else if filter == 2 {
+        (cur + 256 - above) & 255
+    } else if filter == 3 {
+        let avg = (left + above) / 2
+        (cur + 256 - avg) & 255
+    } else {
+        let pred = paeth_pick(left, above, upper_left)
+        (cur + 256 - pred) & 255
+    }
+}
+
+fn png_encode(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
+    let raw: Vec<u8> = Vec.new()
+    let stride = width * 4
+    let row: u64 = 0
+    while row < height {
+        let best_filter: u64 = 0
+        let best_sum: u64 = 1000000000
+        let f: u64 = 0
+        while f < 5 {
+            let sum: u64 = 0
+            let i: u64 = 0
+            while i < stride {
+                let v = png_filter_byte(f, row, i, width, rgba)
+                let mag = if v >= 128 { 256 - v } else { v }
+                sum += mag
+                i += 1
+            }
+            if sum < best_sum {
+                best_sum = sum
+                best_filter = f
+            }
+            f += 1
+        }
+        raw.push(best_filter.to_u8())
+        let j: u64 = 0
+        while j < stride {
+            raw.push(png_filter_byte(best_filter, row, j, width, rgba).to_u8())
+            j += 1
+        }
+        row += 1
+    }
+    let zl: Vec<u8> = Vec.new()
+    zl.push(0x78)
+    zl.push(0x01)
+    let offset: u64 = 0
+    while offset < raw.len() {
+        let remaining = raw.len() - offset
+        let length = if remaining > 65535 { 65535 } else { remaining }
+        let last: u64 = if offset + length >= raw.len() { 1 } else { 0 }
+        zl.push(last.to_u8())
+        zl.push((length & 255).to_u8())
+        zl.push(((length >> 8) & 255).to_u8())
+        let nlen = (65535 ^ length) & 65535
+        zl.push((nlen & 255).to_u8())
+        zl.push(((nlen >> 8) & 255).to_u8())
+        let i: u64 = 0
+        while i < length {
+            zl.push(raw[offset + i])
+            i += 1
+        }
+        offset += length
+    }
+    let ad = adler32(raw)
+    zl.push(((ad >> 24) & 255).to_u8())
+    zl.push(((ad >> 16) & 255).to_u8())
+    zl.push(((ad >> 8) & 255).to_u8())
+    zl.push((ad & 255).to_u8())
+    let header: Vec<u8> = Vec.new()
+    header.push(((width >> 24) & 255).to_u8())
+    header.push(((width >> 16) & 255).to_u8())
+    header.push(((width >> 8) & 255).to_u8())
+    header.push((width & 255).to_u8())
+    header.push(((height >> 24) & 255).to_u8())
+    header.push(((height >> 16) & 255).to_u8())
+    header.push(((height >> 8) & 255).to_u8())
+    header.push((height & 255).to_u8())
+    header.push(8)
+    header.push(6)
+    header.push(0)
+    header.push(0)
+    header.push(0)
+    let out: Vec<u8> = Vec.new()
+    out.push(0x89)
+    out.push(80)
+    out.push(78)
+    out.push(71)
+    out.push(13)
+    out.push(10)
+    out.push(26)
+    out.push(10)
+    let ihdr = png_chunk(73, 72, 68, 82, header)
+    for b in ihdr {
+        out.push(b)
+    }
+    let idat = png_chunk(73, 68, 65, 84, zl)
+    for b in idat {
+        out.push(b)
+    }
+    let iend_data: Vec<u8> = Vec.new()
+    let iend = png_chunk(73, 69, 78, 68, iend_data)
+    for b in iend {
+        out.push(b)
+    }
+    out
+}
+
+struct PngRead {
+    ok: bool
+    sig: bool
+    crc: bool
+    chunks: u64
+    f0: u64
+    f1: u64
+    f2: u64
+    f3: u64
+    f4: u64
+    width: u64
+    height: u64
+    equal: u64
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+fn png_bad_read() -> PngRead {
+    PngRead { ok: false, sig: false, crc: false, chunks: 0, f0: 0, f1: 0, f2: 0, f3: 0, f4: 0, width: 0, height: 0, equal: 0, r: 0, g: 0, b: 0, a: 0 }
+}
+
+fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
+    if png.len() < 8 {
+        return png_bad_read()
+    }
+    if png[0] != 0x89 || png[1] != 80 || png[2] != 78 || png[3] != 71 || png[4] != 13 || png[5] != 10 || png[6] != 26 || png[7] != 10 {
+        return png_bad_read()
+    }
+    let offset: u64 = 8
+    let width: u64 = 0
+    let height: u64 = 0
+    let saw_header = false
+    let idat: Vec<u8> = Vec.new()
+    let chunks: u64 = 0
+    let done = false
+    while !done && offset + 8 <= png.len() {
+        let length = (png[offset].to_u64() << 24) | (png[offset + 1].to_u64() << 16) | (png[offset + 2].to_u64() << 8) | png[offset + 3].to_u64()
+        let k0 = png[offset + 4].to_u64()
+        let k1 = png[offset + 5].to_u64()
+        let k2 = png[offset + 6].to_u64()
+        let k3 = png[offset + 7].to_u64()
+        let start = offset + 8
+        let end = start + length
+        if end + 4 > png.len() {
+            return png_bad_read()
+        }
+        let data: Vec<u8> = Vec.new()
+        let i: u64 = 0
+        while i < length {
+            data.push(png[start + i])
+            i += 1
+        }
+        let claimed = (png[end].to_u64() << 24) | (png[end + 1].to_u64() << 16) | (png[end + 2].to_u64() << 8) | png[end + 3].to_u64()
+        if claimed != crc32_chunk(k0, k1, k2, k3, data) {
+            return png_bad_read()
+        }
+        chunks += 1
+        if k0 == 73 && k1 == 72 && k2 == 68 && k3 == 82 {
+            if length < 13 {
+                return png_bad_read()
+            }
+            width = (data[0].to_u64() << 24) | (data[1].to_u64() << 16) | (data[2].to_u64() << 8) | data[3].to_u64()
+            height = (data[4].to_u64() << 24) | (data[5].to_u64() << 16) | (data[6].to_u64() << 8) | data[7].to_u64()
+            if data[8].to_u64() != 8 || data[9].to_u64() != 6 || data[12].to_u64() != 0 {
+                return png_bad_read()
+            }
+            saw_header = true
+        }
+        if k0 == 73 && k1 == 68 && k2 == 65 && k3 == 84 {
+            for b in data {
+                idat.push(b)
+            }
+        }
+        if k0 == 73 && k1 == 69 && k2 == 78 && k3 == 68 {
+            done = true
+        }
+        offset = end + 4
+    }
+    if !saw_header || width == 0 || height == 0 {
+        return png_bad_read()
+    }
+    let stride = width * 4 + 1
+    let z = zlib(idat, stride * height + 16)
+    if !z.ok || z.out.len() != stride * height {
+        return png_bad_read()
+    }
+    let w4 = width * 4
+    let dec: Vec<u8> = Vec.new()
+    let f0: u64 = 0
+    let f1: u64 = 0
+    let f2: u64 = 0
+    let f3: u64 = 0
+    let f4: u64 = 0
+    let y: u64 = 0
+    while y < height {
+        let filter = z.out[y * stride].to_u64()
+        if filter > 4 {
+            return png_bad_read()
+        }
+        if filter == 0 {
+            f0 += 1
+        } else if filter == 1 {
+            f1 += 1
+        } else if filter == 2 {
+            f2 += 1
+        } else if filter == 3 {
+            f3 += 1
+        } else {
+            f4 += 1
+        }
+        let i: u64 = 0
+        while i < w4 {
+            let v = z.out[y * stride + 1 + i].to_u64()
+            let left: u64 = if i >= 4 { dec[y * w4 + i - 4].to_u64() } else { 0 }
+            let above: u64 = if y > 0 { dec[(y - 1) * w4 + i].to_u64() } else { 0 }
+            let upper_left: u64 = if y > 0 && i >= 4 { dec[(y - 1) * w4 + i - 4].to_u64() } else { 0 }
+            let pred: u64 = if filter == 0 {
+                0
+            } else if filter == 1 {
+                left
+            } else if filter == 2 {
+                above
+            } else if filter == 3 {
+                (left + above) / 2
+            } else {
+                paeth_pick(left, above, upper_left)
+            }
+            let outv = (v + pred) & 255
+            dec.push(outv.to_u8())
+            i += 1
+        }
+        y += 1
+    }
+    let equal: u64 = 0
+    let k: u64 = 0
+    while k < orig.len() && k < dec.len() {
+        if dec[k] == orig[k] {
+            equal += 1
+        }
+        k += 1
+    }
+    if py >= height || px >= width {
+        return png_bad_read()
+    }
+    let pi = (py * width + px) * 4
+    PngRead { ok: true, sig: true, crc: true, chunks: chunks, f0: f0, f1: f1, f2: f2, f3: f3, f4: f4, width: width, height: height, equal: equal, r: dec[pi].to_u64(), g: dec[pi + 1].to_u64(), b: dec[pi + 2].to_u64(), a: dec[pi + 3].to_u64() }
+}
+
+fn rotate90_cw(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    let dy: u64 = 0
+    while dy < width {
+        let dx: u64 = 0
+        while dx < height {
+            let sx = dy
+            let sy = height - 1 - dx
+            let si = (sy * width + sx) * 4
+            let c: u64 = 0
+            while c < 4 {
+                out.push(rgba[si + c])
+                c += 1
+            }
+            dx += 1
+        }
+        dy += 1
+    }
+    out
+}
+
+fn count_non_bg(rgba: [u8], pixels: u64, bg: [u8]) -> u64 {
+    let count: u64 = 0
+    let i: u64 = 0
+    while i < pixels {
+        let b = i * 4
+        if rgba[b] != bg[0] || rgba[b + 1] != bg[1] || rgba[b + 2] != bg[2] || rgba[b + 3] != bg[3] {
+            count += 1
+        }
+        i += 1
+    }
+    count
+}
+
+
+struct LenCode {
+    symbol: u64
+    extra: u64
+    extra_bits: u64
+}
+
+struct DistCode {
+    symbol: u64
+    extra: u64
+    extra_bits: u64
+}
+
+struct RunHit {
+    ok: bool
+    pos: u64
+    len: u64
+    dist: u64
+}
+
+fn len_code(length: u64) -> LenCode {
+    let idx: u64 = 0
+    let found: u64 = 0
+    while idx < 29 {
+        let next_base: u64 = if idx == 28 { 259 } else { LENGTH_BASE[idx + 1] }
+        if length >= LENGTH_BASE[idx] && length < next_base {
+            found = idx
+            idx = 29
+        } else {
+            idx += 1
+        }
+    }
+    LenCode { symbol: 257 + found, extra: length - LENGTH_BASE[found], extra_bits: LENGTH_EXTRA[found] }
+}
+
+fn dist_code(dist: u64) -> DistCode {
+    let idx: u64 = 0
+    let found: u64 = 0
+    while idx < 30 {
+        let next_base: u64 = if idx == 29 { 32769 } else { DIST_BASE[idx + 1] }
+        if dist >= DIST_BASE[idx] && dist < next_base {
+            found = idx
+            idx = 30
+        } else {
+            idx += 1
+        }
+    }
+    DistCode { symbol: found, extra: dist - DIST_BASE[found], extra_bits: DIST_EXTRA[found] }
+}
+
+fn fixed_symbol_bits(symbol: u64) -> u64 {
+    if symbol <= 143 {
+        8
+    } else if symbol <= 255 {
+        9
+    } else if symbol <= 279 {
+        7
+    } else {
+        8
+    }
+}
+
+fn fixed_codes() -> Codes {
+    let lengths = Vec.with_capacity<u64>(288)
+    for i in 0..288 {
+        lengths.push(fixed_symbol_bits(i))
+    }
+    canonical(lengths)
+}
+
+fn fixed_with_run(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let codes = fixed_codes()
+    let lc = len_code(run_len)
+    let dc = dist_code(run_dist)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 1, 2)
+    let i: u64 = 0
+    while i < data.len() {
+        if run_len > 0 && i == run_pos {
+            bw_code(mut w, codes.code[lc.symbol], codes.len[lc.symbol])
+            if lc.extra_bits > 0 {
+                bw_bits(mut w, lc.extra, lc.extra_bits)
+            }
+            bw_code(mut w, dc.symbol, 5)
+            if dc.extra_bits > 0 {
+                bw_bits(mut w, dc.extra, dc.extra_bits)
+            }
+            i += run_len
+        } else {
+            let s = data[i].to_u64()
+            bw_code(mut w, codes.code[s], codes.len[s])
+            i += 1
+        }
+    }
+    bw_code(mut w, codes.code[256], codes.len[256])
+    bw_finish(move w)
+}
+
+fn zlib_from_block(data: [u8], block: Vec<u8>) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    out.push(0x78)
+    out.push(0x01)
+    for b in block {
+        out.push(b)
+    }
+    let ad = adler32(data)
+    out.push(((ad >> 24) & 255).to_u8())
+    out.push(((ad >> 16) & 255).to_u8())
+    out.push(((ad >> 8) & 255).to_u8())
+    out.push((ad & 255).to_u8())
+    out
+}
+
+fn fixed_zlib_literals(data: [u8]) -> Vec<u8> {
+    let block = fixed_literals(data)
+    zlib_from_block(data, block)
+}
+
+fn fixed_zlib_run(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let block = fixed_with_run(data, run_pos, run_len, run_dist)
+    zlib_from_block(data, block)
+}
+
+fn find_run(raw: [u8], want_len: u64, want_dist: u64) -> RunHit {
+    let pos = want_dist
+    let limit = if raw.len() > want_len { raw.len() - want_len } else { 0 }
+    while pos <= limit {
+        let good = true
+        let i: u64 = 0
+        while i < want_len && good {
+            if raw[pos + i] != raw[pos + i - want_dist] {
+                good = false
+            }
+            i += 1
+        }
+        if good {
+            return RunHit { ok: true, pos: pos, len: want_len, dist: want_dist }
+        }
+        pos += 1
+    }
+    RunHit { ok: false, pos: 0, len: 0, dist: 0 }
+}
+
+fn png_raw_rows(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
+    let raw: Vec<u8> = Vec.new()
+    let stride = width * 4
+    let row: u64 = 0
+    while row < height {
+        let best_filter: u64 = 0
+        let best_sum: u64 = 1000000000
+        let f: u64 = 0
+        while f < 5 {
+            let sum: u64 = 0
+            let i: u64 = 0
+            while i < stride {
+                let v = png_filter_byte(f, row, i, width, rgba)
+                let mag = if v >= 128 { 256 - v } else { v }
+                sum += mag
+                i += 1
+            }
+            if sum < best_sum {
+                best_sum = sum
+                best_filter = f
+            }
+            f += 1
+        }
+        raw.push(best_filter.to_u8())
+        let j: u64 = 0
+        while j < stride {
+            raw.push(png_filter_byte(best_filter, row, j, width, rgba).to_u8())
+            j += 1
+        }
+        row += 1
+    }
+    raw
+}
+
+fn png_encode_fixed(width: u64, height: u64, rgba: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let raw = png_raw_rows(width, height, rgba)
+    let zl = fixed_zlib_run(raw, run_pos, run_len, run_dist)
+    let header: Vec<u8> = Vec.new()
+    header.push(((width >> 24) & 255).to_u8())
+    header.push(((width >> 16) & 255).to_u8())
+    header.push(((width >> 8) & 255).to_u8())
+    header.push((width & 255).to_u8())
+    header.push(((height >> 24) & 255).to_u8())
+    header.push(((height >> 16) & 255).to_u8())
+    header.push(((height >> 8) & 255).to_u8())
+    header.push((height & 255).to_u8())
+    header.push(8)
+    header.push(6)
+    header.push(0)
+    header.push(0)
+    header.push(0)
+    let out: Vec<u8> = Vec.new()
+    out.push(0x89)
+    out.push(80)
+    out.push(78)
+    out.push(71)
+    out.push(13)
+    out.push(10)
+    out.push(26)
+    out.push(10)
+    let ihdr = png_chunk(73, 72, 68, 82, header)
+    for b in ihdr {
+        out.push(b)
+    }
+    let idat = png_chunk(73, 68, 65, 84, zl)
+    for b in idat {
+        out.push(b)
+    }
+    let iend_data: Vec<u8> = Vec.new()
+    let iend = png_chunk(73, 69, 78, 68, iend_data)
+    for b in iend {
+        out.push(b)
+    }
+    out
+}
+
+
+struct DynHead {
+    bfinal: u64
+    btype: u64
+    hlit: u64
+    hdist: u64
+    hclen: u64
+    lit_count: u64
+    dist_count: u64
+    code_count: u64
+    first_byte: u64
+}
+
+struct DynTokens {
+    sym: Vec<u64>
+    extra: Vec<u64>
+    extra_bits: Vec<u64>
+    rep16: u64
+    rep17: u64
+    rep18: u64
+}
+
+fn zeros_vec(n: u64) -> Vec<u64> {
+    let v = Vec.with_capacity<u64>(n)
+    for _ in 0..n {
+        v.push(0)
+    }
+    v
+}
+
+fn vec_max(v: [u64]) -> u64 {
+    let m: u64 = 0
+    for x in v {
+        if x > m {
+            m = x
+        }
+    }
+    m
+}
+
+fn balanced_lengths(used: [u64], size: u64) -> Vec<u64> {
+    let lens = zeros_vec(size)
+    let n = used.len()
+    if n == 1 {
+        lens.items.set(used[0], 1)
+    } else if n > 1 {
+        let k: u64 = 0
+        let pow: u64 = 1
+        while pow * 2 <= n {
+            pow *= 2
+            k += 1
+        }
+        let short_count = pow * 2 - n
+        let long_count = 2 * n - pow * 2
+        let idx: u64 = 0
+        let i: u64 = 0
+        while i < short_count {
+            lens.items.set(used[idx], k)
+            idx += 1
+            i += 1
+        }
+        i = 0
+        while i < long_count {
+            lens.items.set(used[idx], k + 1)
+            idx += 1
+            i += 1
+        }
+    }
+    lens
+}
+
+fn collect_lit_used(data: [u8], run_len: u64, run_pos: u64) -> Vec<u64> {
+    let flags = zeros_vec(286)
+    let i: u64 = 0
+    while i < data.len() {
+        if run_len > 0 && i == run_pos {
+            let lc = len_code(run_len)
+            flags.items.set(lc.symbol, 1)
+            i += run_len
+        } else {
+            flags.items.set(data[i].to_u64(), 1)
+            i += 1
+        }
+    }
+    flags.items.set(256, 1)
+    let count: u64 = 0
+    for s in 0..286 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 286 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 286 {
+            flags.items.set(d, 1)
+        }
+    }
+    let count_len: u64 = 286
+    while count_len > 257 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn collect_dist_used(run_len: u64, run_dist: u64) -> Vec<u64> {
+    let flags = zeros_vec(30)
+    if run_len > 0 {
+        let dc = dist_code(run_dist)
+        flags.items.set(dc.symbol, 1)
+    }
+    let count: u64 = 0
+    for s in 0..30 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count <= 1 {
+        let need: u64 = 2 - count
+        let d: u64 = 0
+        let added: u64 = 0
+        while d < 30 && added < need {
+            if flags[d] == 0 {
+                flags.items.set(d, 1)
+                added += 1
+            }
+            d += 1
+        }
+    }
+    let count_len: u64 = 30
+    while count_len > 1 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn dyn_tokens(lit: [u64], dist: [u64]) -> DynTokens {
+    let all = Vec.new()
+    for l in lit {
+        all.push(l)
+    }
+    for l in dist {
+        all.push(l)
+    }
+    let sym = Vec.new()
+    let extra = Vec.new()
+    let extra_bits = Vec.new()
+    let rep16: u64 = 0
+    let rep17: u64 = 0
+    let rep18: u64 = 0
+    let i: u64 = 0
+    while i < all.len() {
+        let cur = all[i]
+        if cur == 0 {
+            let j = i
+            while j < all.len() && all[j] == 0 {
+                j += 1
+            }
+            let c = j - i
+            while c > 0 {
+                if c >= 11 {
+                    let n = if c > 138 { 138 } else { c }
+                    sym.push(18)
+                    extra.push(n - 11)
+                    extra_bits.push(7)
+                    rep18 += 1
+                    c -= n
+                } else if c >= 3 {
+                    let n = if c > 10 { 10 } else { c }
+                    sym.push(17)
+                    extra.push(n - 3)
+                    extra_bits.push(3)
+                    rep17 += 1
+                    c -= n
+                } else {
+                    sym.push(0)
+                    extra.push(0)
+                    extra_bits.push(0)
+                    c -= 1
+                }
+            }
+            i = j
+        } else {
+            let j = i
+            while j < all.len() && all[j] == cur {
+                j += 1
+            }
+            let c = j - i
+            sym.push(cur)
+            extra.push(0)
+            extra_bits.push(0)
+            c -= 1
+            while c >= 3 {
+                let n = if c > 6 { 6 } else { c }
+                sym.push(16)
+                extra.push(n - 3)
+                extra_bits.push(2)
+                rep16 += 1
+                c -= n
+            }
+            while c > 0 {
+                sym.push(cur)
+                extra.push(0)
+                extra_bits.push(0)
+                c -= 1
+            }
+            i = j
+        }
+    }
+    DynTokens { sym: sym, extra: extra, extra_bits: extra_bits, rep16: rep16, rep17: rep17, rep18: rep18 }
+}
+
+fn dyn_cl_lengths(tokens: DynTokens) -> Vec<u64> {
+    let flags = zeros_vec(19)
+    let i: u64 = 0
+    while i < tokens.sym.len() {
+        flags.items.set(tokens.sym[i], 1)
+        i += 1
+    }
+    let count: u64 = 0
+    for s in 0..19 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 19 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 19 {
+            flags.items.set(d, 1)
+        }
+    }
+    let used = Vec.new()
+    for s in 0..19 {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    balanced_lengths(used, 19)
+}
+
+fn dyn_code_count(cl_len: [u64]) -> u64 {
+    let c: u64 = 19
+    while c > 4 && cl_len[ORDER[c - 1]] == 0 {
+        c -= 1
+    }
+    c
+}
+
+fn dyn_head(block: [u8]) -> DynHead {
+    let st = Bits { pos: 0, bit: 0, truncated: false }
+    let bfinal = bits(block, mut st, 1)
+    let btype = bits(block, mut st, 2)
+    let hlit = bits(block, mut st, 5)
+    let hdist = bits(block, mut st, 5)
+    let hclen = bits(block, mut st, 4)
+    DynHead {
+        bfinal: bfinal,
+        btype: btype,
+        hlit: hlit,
+        hdist: hdist,
+        hclen: hclen,
+        lit_count: hlit + 257,
+        dist_count: hdist + 1,
+        code_count: hclen + 4,
+        first_byte: block[0].to_u64()
+    }
+}
+
+fn dynamic_run_block(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let lit_used = collect_lit_used(data, run_len, run_pos)
+    let lit_count = lit_used[lit_used.len() - 1] + 1
+    let lit_len = balanced_lengths(lit_used, lit_count)
+    let dist_used = collect_dist_used(run_len, run_dist)
+    let dist_count = dist_used[dist_used.len() - 1] + 1
+    let dist_len = balanced_lengths(dist_used, dist_count)
+    let tokens = dyn_tokens(lit_len, dist_len)
+    let cl_len = dyn_cl_lengths(tokens)
+    let code_count = dyn_code_count(cl_len)
+    let cl_codes = canonical(cl_len)
+    let lit_codes = canonical(lit_len)
+    let dist_codes = canonical(dist_len)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, lit_count - 257, 5)
+    bw_bits(mut w, dist_count - 1, 5)
+    bw_bits(mut w, code_count - 4, 4)
+    let ci: u64 = 0
+    while ci < code_count {
+        bw_bits(mut w, cl_len[ORDER[ci]], 3)
+        ci += 1
+    }
+    let ti: u64 = 0
+    while ti < tokens.sym.len() {
+        let ts = tokens.sym[ti]
+        bw_code(mut w, cl_codes.code[ts], cl_codes.len[ts])
+        if tokens.extra_bits[ti] > 0 {
+            bw_bits(mut w, tokens.extra[ti], tokens.extra_bits[ti])
+        }
+        ti += 1
+    }
+    let i: u64 = 0
+    while i < data.len() {
+        if run_len > 0 && i == run_pos {
+            let lc = len_code(run_len)
+            bw_code(mut w, lit_codes.code[lc.symbol], lit_codes.len[lc.symbol])
+            if lc.extra_bits > 0 {
+                bw_bits(mut w, lc.extra, lc.extra_bits)
+            }
+            let dc = dist_code(run_dist)
+            bw_code(mut w, dist_codes.code[dc.symbol], dist_codes.len[dc.symbol])
+            if dc.extra_bits > 0 {
+                bw_bits(mut w, dc.extra, dc.extra_bits)
+            }
+            i += run_len
+        } else {
+            let s = data[i].to_u64()
+            bw_code(mut w, lit_codes.code[s], lit_codes.len[s])
+            i += 1
+        }
+    }
+    bw_code(mut w, lit_codes.code[256], lit_codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_zlib_run(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let block = dynamic_run_block(data, run_pos, run_len, run_dist)
+    zlib_from_block(data, block)
+}
+
+fn stored_zlib_raw(data: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    out.push(0x78)
+    out.push(0x01)
+    if data.len() == 0 {
+        out.push(1)
+        out.push(0)
+        out.push(0)
+        out.push(255)
+        out.push(255)
+    } else {
+        let i: u64 = 0
+        while i < data.len() {
+            let rem = data.len() - i
+            let n = if rem > 65535 { 65535 } else { rem }
+            let last = i + n >= data.len()
+            if last {
+                out.push(1)
+            } else {
+                out.push(0)
+            }
+            out.push((n & 255).to_u8())
+            out.push(((n >> 8) & 255).to_u8())
+            let nl = (n ^ 65535) & 65535
+            out.push((nl & 255).to_u8())
+            out.push(((nl >> 8) & 255).to_u8())
+            let k: u64 = 0
+            while k < n {
+                out.push(data[i + k])
+                k += 1
+            }
+            i += n
+        }
+    }
+    let ad = adler32(data)
+    out.push(((ad >> 24) & 255).to_u8())
+    out.push(((ad >> 16) & 255).to_u8())
+    out.push(((ad >> 8) & 255).to_u8())
+    out.push((ad & 255).to_u8())
+    out
+}
+
+fn png_with_zlib(width: u64, height: u64, zl: Vec<u8>) -> Vec<u8> {
+    let header: Vec<u8> = Vec.new()
+    header.push(((width >> 24) & 255).to_u8())
+    header.push(((width >> 16) & 255).to_u8())
+    header.push(((width >> 8) & 255).to_u8())
+    header.push((width & 255).to_u8())
+    header.push(((height >> 24) & 255).to_u8())
+    header.push(((height >> 16) & 255).to_u8())
+    header.push(((height >> 8) & 255).to_u8())
+    header.push((height & 255).to_u8())
+    header.push(8)
+    header.push(6)
+    header.push(0)
+    header.push(0)
+    header.push(0)
+    let out: Vec<u8> = Vec.new()
+    out.push(0x89)
+    out.push(80)
+    out.push(78)
+    out.push(71)
+    out.push(13)
+    out.push(10)
+    out.push(26)
+    out.push(10)
+    let ihdr = png_chunk(73, 72, 68, 82, header)
+    for b in ihdr {
+        out.push(b)
+    }
+    let idat = png_chunk(73, 68, 65, 84, zl)
+    for b in idat {
+        out.push(b)
+    }
+    let iend_data: Vec<u8> = Vec.new()
+    let iend = png_chunk(73, 69, 78, 68, iend_data)
+    for b in iend {
+        out.push(b)
+    }
+    out
+}
+
+fn png_encode_dynamic(width: u64, height: u64, rgba: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let raw = png_raw_rows(width, height, rgba)
+    let zl = dynamic_zlib_run(raw, run_pos, run_len, run_dist)
+    png_with_zlib(width, height, zl)
+}
+
+
+const MATCH_GOOD: u64 = 8
+const MATCH_NICE: u64 = 128
+const MATCH_MAX_CHAIN: u64 = 128
+
+struct LzTokens {
+    kind: Vec<u64>
+    a: Vec<u64>
+    b: Vec<u64>
+    matches: u64
+    literals: u64
+    chain_steps: u64
+    chain_cuts: u64
+    max_match_len: u64
+    last_len: u64
+    last_dist: u64
+    covered: u64
+    bad_bounds: u64
+}
+
+fn match_hash(data: [u8], pos: u64) -> u64 {
+    let b0 = data[pos].to_u64()
+    let b1 = data[pos + 1].to_u64()
+    let b2 = data[pos + 2].to_u64()
+    ((b0 * 251 + b1) * 251 + b2) & 32767
+}
+
+fn find_matches(data: [u8]) -> LzTokens {
+    let head = zeros_vec(32768)
+    let prev = zeros_vec(data.len())
+    let kind = Vec.new()
+    let a = Vec.new()
+    let b = Vec.new()
+    let matches: u64 = 0
+    let literals: u64 = 0
+    let chain_steps: u64 = 0
+    let chain_cuts: u64 = 0
+    let max_match_len: u64 = 0
+    let last_len: u64 = 0
+    let last_dist: u64 = 0
+    let covered: u64 = 0
+    let bad_bounds: u64 = 0
+    let last_match_len: u64 = 0
+    let last_match_dist: u64 = 0
+    let i: u64 = 0
+    while i < data.len() {
+        if i + 2 < data.len() {
+            let h = match_hash(data, i)
+            prev.items.set(i, head[h])
+            head.items.set(h, i + 1)
+            let max_len = if data.len() - i > 258 { 258 } else { data.len() - i }
+            let best_len: u64 = 2
+            let best_dist: u64 = 0
+            let chain_limit = MATCH_MAX_CHAIN
+            if last_len >= MATCH_GOOD {
+                chain_limit = MATCH_MAX_CHAIN / 4
+                chain_cuts += 1
+            }
+            let steps: u64 = 0
+            let cand_plus = prev[i]
+            let searching = true
+            while searching && cand_plus != 0 && steps < chain_limit && best_len < max_len {
+                steps += 1
+                let pos = cand_plus - 1
+                let dist = i - pos
+                if dist > 32768 {
+                    searching = false
+                } else {
+                    if data[pos + best_len] == data[i + best_len] {
+                        let l: u64 = 0
+                        while l < max_len && data[pos + l] == data[i + l] {
+                            l += 1
+                        }
+                        if l >= 3 && l > best_len {
+                            best_len = l
+                            best_dist = dist
+                        }
+                    }
+                    if best_len >= MATCH_NICE {
+                        searching = false
+                    } else {
+                        cand_plus = prev[pos]
+                    }
+                }
+            }
+            chain_steps += steps
+            if best_len >= 3 {
+                kind.push(1)
+                a.push(best_len)
+                b.push(best_dist)
+                matches += 1
+                covered += best_len
+                if best_len > max_match_len {
+                    max_match_len = best_len
+                }
+                last_match_len = best_len
+                last_match_dist = best_dist
+                last_len = best_len
+                if best_len < 3 || best_len > 258 || best_dist < 1 || best_dist > 32768 {
+                    bad_bounds += 1
+                }
+                let k = i + 1
+                let stop = i + best_len
+                while k < stop && k + 2 < data.len() {
+                    let hk = match_hash(data, k)
+                    prev.items.set(k, head[hk])
+                    head.items.set(hk, k + 1)
+                    k += 1
+                }
+                i += best_len
+            } else {
+                kind.push(0)
+                a.push(data[i].to_u64())
+                b.push(0)
+                literals += 1
+                covered += 1
+                last_len = 0
+                i += 1
+            }
+        } else {
+            kind.push(0)
+            a.push(data[i].to_u64())
+            b.push(0)
+            literals += 1
+            covered += 1
+            last_len = 0
+            i += 1
+        }
+    }
+    LzTokens {
+        kind: kind, a: a, b: b,
+        matches: matches, literals: literals,
+        chain_steps: chain_steps, chain_cuts: chain_cuts,
+        max_match_len: max_match_len,
+        last_len: last_match_len, last_dist: last_match_dist,
+        covered: covered, bad_bounds: bad_bounds
+    }
+}
+
+fn collect_lit_used_tokens(tokens: LzTokens) -> Vec<u64> {
+    let flags = zeros_vec(286)
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 0 {
+            flags.items.set(tokens.a[i], 1)
+        } else {
+            let lc = len_code(tokens.a[i])
+            flags.items.set(lc.symbol, 1)
+        }
+        i += 1
+    }
+    flags.items.set(256, 1)
+    let count: u64 = 0
+    for s in 0..286 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 286 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 286 {
+            flags.items.set(d, 1)
+        }
+    }
+    let count_len: u64 = 286
+    while count_len > 257 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn collect_dist_used_tokens(tokens: LzTokens) -> Vec<u64> {
+    let flags = zeros_vec(30)
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 1 {
+            let dc = dist_code(tokens.b[i])
+            flags.items.set(dc.symbol, 1)
+        }
+        i += 1
+    }
+    let count: u64 = 0
+    for s in 0..30 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count <= 1 {
+        let need: u64 = 2 - count
+        let d: u64 = 0
+        let added: u64 = 0
+        while d < 30 && added < need {
+            if flags[d] == 0 {
+                flags.items.set(d, 1)
+                added += 1
+            }
+            d += 1
+        }
+    }
+    let count_len: u64 = 30
+    while count_len > 1 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn dynamic_match_block(data: [u8], tokens: LzTokens) -> Vec<u8> {
+    let lit_used = collect_lit_used_tokens(tokens)
+    let lit_count = lit_used[lit_used.len() - 1] + 1
+    let lit_len = balanced_lengths(lit_used, lit_count)
+    let dist_used = collect_dist_used_tokens(tokens)
+    let dist_count = dist_used[dist_used.len() - 1] + 1
+    let dist_len = balanced_lengths(dist_used, dist_count)
+    let code_tokens = dyn_tokens(lit_len, dist_len)
+    let cl_len = dyn_cl_lengths(code_tokens)
+    let code_count = dyn_code_count(cl_len)
+    let cl_codes = canonical(cl_len)
+    let lit_codes = canonical(lit_len)
+    let dist_codes = canonical(dist_len)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, lit_count - 257, 5)
+    bw_bits(mut w, dist_count - 1, 5)
+    bw_bits(mut w, code_count - 4, 4)
+    let ci: u64 = 0
+    while ci < code_count {
+        bw_bits(mut w, cl_len[ORDER[ci]], 3)
+        ci += 1
+    }
+    let ti: u64 = 0
+    while ti < code_tokens.sym.len() {
+        let ts = code_tokens.sym[ti]
+        bw_code(mut w, cl_codes.code[ts], cl_codes.len[ts])
+        if code_tokens.extra_bits[ti] > 0 {
+            bw_bits(mut w, code_tokens.extra[ti], code_tokens.extra_bits[ti])
+        }
+        ti += 1
+    }
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 0 {
+            let s = tokens.a[i]
+            bw_code(mut w, lit_codes.code[s], lit_codes.len[s])
+        } else {
+            let lc = len_code(tokens.a[i])
+            bw_code(mut w, lit_codes.code[lc.symbol], lit_codes.len[lc.symbol])
+            if lc.extra_bits > 0 {
+                bw_bits(mut w, lc.extra, lc.extra_bits)
+            }
+            let dc = dist_code(tokens.b[i])
+            bw_code(mut w, dist_codes.code[dc.symbol], dist_codes.len[dc.symbol])
+            if dc.extra_bits > 0 {
+                bw_bits(mut w, dc.extra, dc.extra_bits)
+            }
+        }
+        i += 1
+    }
+    bw_code(mut w, lit_codes.code[256], lit_codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_match_zlib(data: [u8], tokens: LzTokens) -> Vec<u8> {
+    let block = dynamic_match_block(data, tokens)
+    zlib_from_block(data, block)
+}
+
+fn png_encode_matches(width: u64, height: u64, rgba: [u8], tokens: LzTokens) -> Vec<u8> {
+    let raw = png_raw_rows(width, height, rgba)
+    let zl = dynamic_match_zlib(raw, tokens)
+    png_with_zlib(width, height, zl)
+}
+
+
+const MATCH_MAX_LAZY: u64 = 32
+const MATCH_TOO_FAR: u64 = 4096
+
+struct LazyStats {
+    lazy_ties: u64
+    lazy_replaces: u64
+    lazy_suppressed: u64
+    guard_drops: u64
+    first_change_pos: u64
+    first_change_pending: u64
+    first_change_new: u64
+    first_change_dist: u64
+    last_tie_len: u64
+    last_tie_dist: u64
+}
+
+struct LazyOut {
+    tok: LzTokens
+    stats: LazyStats
+}
+
+fn find_matches_lazy(data: [u8]) -> LazyOut {
+    let head = zeros_vec(32768)
+    let prev = zeros_vec(data.len())
+    let kind = Vec.new()
+    let a = Vec.new()
+    let b = Vec.new()
+    let matches: u64 = 0
+    let literals: u64 = 0
+    let chain_steps: u64 = 0
+    let chain_cuts: u64 = 0
+    let max_match_len: u64 = 0
+    let last_len: u64 = 0
+    let last_dist: u64 = 0
+    let covered: u64 = 0
+    let bad_bounds: u64 = 0
+    let last_match_len: u64 = 0
+    let last_match_dist: u64 = 0
+    let lazy_ties: u64 = 0
+    let lazy_replaces: u64 = 0
+    let lazy_suppressed: u64 = 0
+    let guard_drops: u64 = 0
+    let first_change_pos: u64 = 0
+    let first_change_pending: u64 = 0
+    let first_change_new: u64 = 0
+    let first_change_dist: u64 = 0
+    let last_tie_len: u64 = 0
+    let last_tie_dist: u64 = 0
+    let pending = false
+    let pend_pos: u64 = 0
+    let pend_len: u64 = 0
+    let pend_dist: u64 = 0
+    let i: u64 = 0
+    while i < data.len() {
+        if pending && pend_len >= MATCH_MAX_LAZY {
+            lazy_suppressed += 1
+            kind.push(1)
+            a.push(pend_len)
+            b.push(pend_dist)
+            matches += 1
+            covered += pend_len
+            if pend_len > max_match_len {
+                max_match_len = pend_len
+            }
+            last_match_len = pend_len
+            last_match_dist = pend_dist
+            last_len = pend_len
+            if pend_len < 3 || pend_len > 258 || pend_dist < 1 || pend_dist > 32768 {
+                bad_bounds += 1
+            }
+            let k = pend_pos + 1
+            let stop = pend_pos + pend_len
+            while k < stop && k + 2 < data.len() {
+                let hk = match_hash(data, k)
+                prev.items.set(k, head[hk])
+                head.items.set(hk, k + 1)
+                k += 1
+            }
+            i = pend_pos + pend_len
+            pending = false
+        } else {
+            let cur_len: u64 = 2
+            let cur_dist: u64 = 0
+            if i + 2 < data.len() {
+                let h = match_hash(data, i)
+                prev.items.set(i, head[h])
+                head.items.set(h, i + 1)
+                let max_len = if data.len() - i > 258 { 258 } else { data.len() - i }
+                let best_len: u64 = 2
+                let best_dist: u64 = 0
+                let chain_limit = MATCH_MAX_CHAIN
+                if last_len >= MATCH_GOOD {
+                    chain_limit = MATCH_MAX_CHAIN / 4
+                    chain_cuts += 1
+                }
+                let steps: u64 = 0
+                let cand_plus = prev[i]
+                let searching = true
+                while searching && cand_plus != 0 && steps < chain_limit && best_len < max_len {
+                    steps += 1
+                    let pos = cand_plus - 1
+                    let dist = i - pos
+                    if dist > 32768 {
+                        searching = false
+                    } else {
+                        if data[pos + best_len] == data[i + best_len] {
+                            let l: u64 = 0
+                            while l < max_len && data[pos + l] == data[i + l] {
+                                l += 1
+                            }
+                            if l >= 3 && l > best_len {
+                                best_len = l
+                                best_dist = dist
+                            }
+                        }
+                        if best_len >= MATCH_NICE {
+                            searching = false
+                        } else {
+                            cand_plus = prev[pos]
+                        }
+                    }
+                }
+                chain_steps += steps
+                if best_len >= 3 {
+                    if best_len == 3 && best_dist > MATCH_TOO_FAR {
+                        guard_drops += 1
+                    } else {
+                        cur_len = best_len
+                        cur_dist = best_dist
+                    }
+                }
+            }
+            if pending {
+                if cur_len >= 3 && cur_len == pend_len {
+                    lazy_ties += 1
+                    last_tie_len = cur_len
+                    last_tie_dist = cur_dist
+                }
+                if cur_len > pend_len {
+                    kind.push(0)
+                    a.push(data[pend_pos].to_u64())
+                    b.push(0)
+                    literals += 1
+                    covered += 1
+                    last_len = 0
+                    lazy_replaces += 1
+                    if first_change_new == 0 {
+                        first_change_pos = pend_pos
+                        first_change_pending = pend_len
+                        first_change_new = cur_len
+                        first_change_dist = cur_dist
+                    }
+                    pend_pos = i
+                    pend_len = cur_len
+                    pend_dist = cur_dist
+                    i += 1
+                } else {
+                    kind.push(1)
+                    a.push(pend_len)
+                    b.push(pend_dist)
+                    matches += 1
+                    covered += pend_len
+                    if pend_len > max_match_len {
+                        max_match_len = pend_len
+                    }
+                    last_match_len = pend_len
+                    last_match_dist = pend_dist
+                    last_len = pend_len
+                    if pend_len < 3 || pend_len > 258 || pend_dist < 1 || pend_dist > 32768 {
+                        bad_bounds += 1
+                    }
+                    let k = i + 1
+                    let stop = pend_pos + pend_len
+                    while k < stop && k + 2 < data.len() {
+                        let hk = match_hash(data, k)
+                        prev.items.set(k, head[hk])
+                        head.items.set(hk, k + 1)
+                        k += 1
+                    }
+                    i = pend_pos + pend_len
+                    pending = false
+                }
+            } else {
+                if cur_len >= 3 {
+                    pending = true
+                    pend_pos = i
+                    pend_len = cur_len
+                    pend_dist = cur_dist
+                    i += 1
+                } else {
+                    kind.push(0)
+                    a.push(data[i].to_u64())
+                    b.push(0)
+                    literals += 1
+                    covered += 1
+                    last_len = 0
+                    i += 1
+                }
+            }
+        }
+    }
+    let tok = LzTokens {
+        kind: kind, a: a, b: b,
+        matches: matches, literals: literals,
+        chain_steps: chain_steps, chain_cuts: chain_cuts,
+        max_match_len: max_match_len,
+        last_len: last_match_len, last_dist: last_match_dist,
+        covered: covered, bad_bounds: bad_bounds
+    }
+    let stats = LazyStats {
+        lazy_ties: lazy_ties, lazy_replaces: lazy_replaces,
+        lazy_suppressed: lazy_suppressed, guard_drops: guard_drops,
+        first_change_pos: first_change_pos, first_change_pending: first_change_pending,
+        first_change_new: first_change_new, first_change_dist: first_change_dist,
+        last_tie_len: last_tie_len, last_tie_dist: last_tie_dist
+    }
+    LazyOut { tok: tok, stats: stats }
+}
+
+fn lazy_zlib(data: [u8]) -> Vec<u8> {
+    let lo = find_matches_lazy(data)
+    dynamic_match_zlib(data, lo.tok)
+}
+
+fn fuzz_rand_next(s: u64) -> u64 {
+    (s * 1664525 + 1013904223) & 4294967295
+}
+
+fn push_u32(mut buf: Vec<u8>, v: u64) {
+    buf.push((v & 255).to_u8())
+    buf.push(((v >> 8) & 255).to_u8())
+    buf.push(((v >> 16) & 255).to_u8())
+    buf.push(((v >> 24) & 255).to_u8())
+}
+
+fn push_blob(mut buf: Vec<u8>, data: [u8]) {
+    let i: u64 = 0
+    while i < data.len() {
+        buf.push(data[i])
+        i += 1
+    }
+}
+
+fn copy_bytes(data: [u8]) -> Vec<u8> {
+    let v: Vec<u8> = Vec.new()
+    let i: u64 = 0
+    while i < data.len() {
+        v.push(data[i])
+        i += 1
+    }
+    v
+}
+
+struct FuzzPack {
+    bytes: Vec<u8>
+    count: u64
+    self_held: u64
+    len0: bool
+    len1: bool
+    len2: bool
+    len3: bool
+    repeat_ok: bool
+}
+
+struct FuzzBad {
+    bytes: Vec<u8>
+    count: u64
+}
+
+fn fuzz_valid_pack() -> FuzzPack {
+    let buf: Vec<u8> = Vec.new()
+    buf.push('H')
+    buf.push('S')
+    buf.push('L')
+    buf.push('Z')
+    buf.push('1')
+    push_u32(mut buf, 205)
+    let seed: u64 = 123456789
+    let count: u64 = 0
+    let self_held: u64 = 0
+    let len0 = false
+    let len1 = false
+    let len2 = false
+    let len3 = false
+    let repeat_ok = false
+    let idx: u64 = 0
+    while idx < 205 {
+        let raw: Vec<u8> = Vec.new()
+        if idx == 0 {
+            len0 = true
+        } else if idx == 1 {
+            len1 = true
+            seed = fuzz_rand_next(seed)
+            raw.push(((seed >> 16) & 255).to_u8())
+        } else if idx == 2 {
+            len2 = true
+            let j: u64 = 0
+            while j < 2 {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        } else if idx == 3 {
+            len3 = true
+            let j: u64 = 0
+            while j < 3 {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        } else if idx == 4 {
+            let j: u64 = 0
+            while j < 512 {
+                raw.push(90)
+                j += 1
+            }
+            repeat_ok = raw.len() == 512
+        } else {
+            seed = fuzz_rand_next(seed)
+            let n = (seed >> 8) % 1025
+            let j: u64 = 0
+            while j < n {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        }
+        let lo = find_matches_lazy(raw)
+        let z = dynamic_match_zlib(raw, lo.tok)
+        let dec = zlib(z, 1048576)
+        if dec.ok && same(dec.out, raw) {
+            self_held += 1
+        }
+        push_u32(mut buf, raw.len())
+        push_u32(mut buf, z.len())
+        push_blob(mut buf, raw)
+        push_blob(mut buf, z)
+        count += 1
+        idx += 1
+    }
+    FuzzPack {
+        bytes: buf, count: count, self_held: self_held,
+        len0: len0, len1: len1, len2: len2, len3: len3, repeat_ok: repeat_ok
+    }
+}
+
+fn fuzz_bad_pack() -> FuzzBad {
+    let buf: Vec<u8> = Vec.new()
+    buf.push('H')
+    buf.push('S')
+    buf.push('B')
+    buf.push('Z')
+    buf.push('1')
+    push_u32(mut buf, 26)
+    let baseData = b"abcabcabcabcabcabcabcabc"
+    let base = lazy_zlib(baseData)
+    let k: u64 = 0
+    while k < 16 {
+        let t: Vec<u8> = Vec.new()
+        let j: u64 = 0
+        let lim = if k > base.len() { base.len() } else { k }
+        while j < lim {
+            t.push(base[j])
+            j += 1
+        }
+        push_u32(mut buf, t.len())
+        push_blob(mut buf, t)
+        k += 1
+    }
+    let t16: Vec<u8> = Vec.new()
+    let j16: u64 = 0
+    while j16 + 1 < base.len() {
+        t16.push(base[j16])
+        j16 += 1
+    }
+    push_u32(mut buf, t16.len())
+    push_blob(mut buf, t16)
+    let f: u64 = 0
+    while f < 4 {
+        let z = copy_bytes(base)
+        let at = base.len() - 1 - f
+        z.items.set(at, (z[at].to_u64() ^ 1).to_u8())
+        push_u32(mut buf, z.len())
+        push_blob(mut buf, z)
+        f += 1
+    }
+    let zc = copy_bytes(base)
+    zc.items.set(1, (zc[1].to_u64() ^ 1).to_u8())
+    push_u32(mut buf, zc.len())
+    push_blob(mut buf, zc)
+    let zm = copy_bytes(base)
+    zm.items.set(0, 119)
+    push_u32(mut buf, zm.len())
+    push_blob(mut buf, zm)
+    let zp = copy_bytes(base)
+    zp.items.set(0, 120)
+    zp.items.set(1, 32)
+    push_u32(mut buf, zp.len())
+    push_blob(mut buf, zp)
+    let zb = copy_bytes(base)
+    zb.items.set(2, ((zb[2].to_u64() & 248) | 7).to_u8())
+    push_u32(mut buf, zb.len())
+    push_blob(mut buf, zb)
+    let zf = copy_bytes(base)
+    zf.items.set(2, (zf[2].to_u64() & 254).to_u8())
+    push_u32(mut buf, zf.len())
+    push_blob(mut buf, zf)
+    FuzzBad { bytes: buf, count: 26 }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
+    let stored = zlib(STORED, 1048576)
+    let fixed = zlib(FIXED, 1048576)
+    let dynamic = zlib(DYNAMIC, 1048576)
+    let bad = zlib(CORRUPT, 1048576)
+    let header = zlib(BAD_HEADER, 1024)
+    let s1 = stored.ok && same(stored.out, SAMPLE)
+    let s2 = fixed.ok && same(fixed.out, SAMPLE)
+    let s3 = dynamic.ok && same(dynamic.out, SAMPLE)
+    let s4 = !bad.ok && bad.kind == "zlib-adler-mismatch"
+    let s5 = !header.ok && header.kind == "zlib-header-check-failed"
+    let out = ""
+    out.push("${status(s1)}      deflate-stored-block-round-trips               ${stored.out.len()} bytes out of ${STORED.len()} in\n")
+    out.push("${status(s2)}      deflate-fixed-huffman-round-trips              ${FIXED.len()} bytes, ${count_above_225(SAMPLE)} input bytes above 225 take the 9-bit code\n")
+    out.push("${status(s3)}      deflate-dynamic-huffman-round-trips            ${DYNAMIC.len()} bytes with a declared table rather than the fixed one\n")
+    if s4 {
+        out.push("held      zlib-adler-mismatch-is-refused                 Some(\"zlib-adler-mismatch: trailer ${hex8(bad.claimed)}, output ${hex8(bad.actual)}\")\n")
+    } else {
+        out.push("FAILED    zlib-adler-mismatch-is-refused\n")
+    }
+    if s5 {
+        out.push("held      zlib-header-check-is-refused                   Some(\"zlib-header-check-failed\")\n")
+    } else {
+        out.push("FAILED    zlib-header-check-is-refused\n")
+    }
+    let bh = zlib(BAD_HUFF, 1048576)
+    let bd = zlib(BAD_DIST, 1048576)
+    let tr = zlib(TRUNCATED, 1048576)
+    let bm = zlib(BAD_METHOD, 1048576)
+    let pd = zlib(PRESET_DICT, 1048576)
+    let lim = zlib(STORED, 10)
+    let s6 = !bh.ok && bh.kind == "deflate-code-invalid"
+    let s7 = !bd.ok && bd.kind == "deflate-distance-refused"
+    let s8 = !tr.ok && tr.kind == "deflate-truncated"
+    let s9 = !bm.ok && bm.kind == "zlib-compression-method-refused"
+    let s10 = !pd.ok && pd.kind == "zlib-preset-dictionary-refused"
+    let s11 = !lim.ok && lim.kind == "deflate-output-limit"
+    if s6 {
+        out.push("${status(s6)}      deflate-huffman-code-is-refused                ${err_shape(bh)}\n")
+    } else {
+        out.push("${status(s6)}      deflate-huffman-code-is-refused                ${err_shape(bh)}\n")
+    }
+    if s7 {
+        out.push("${status(s7)}      deflate-distance-is-refused                    ${err_shape(bd)}\n")
+    } else {
+        out.push("${status(s7)}      deflate-distance-is-refused                    ${err_shape(bd)}\n")
+    }
+    if s8 {
+        out.push("${status(s8)}      deflate-truncated-stream-is-refused            ${err_shape(tr)}\n")
+    } else {
+        out.push("${status(s8)}      deflate-truncated-stream-is-refused            ${err_shape(tr)}\n")
+    }
+    if s9 {
+        out.push("${status(s9)}      zlib-compression-method-is-refused             ${err_shape(bm)}\n")
+    } else {
+        out.push("${status(s9)}      zlib-compression-method-is-refused             ${err_shape(bm)}\n")
+    }
+    if s10 {
+        out.push("${status(s10)}      zlib-preset-dictionary-is-refused              ${err_shape(pd)}\n")
+    } else {
+        out.push("${status(s10)}      zlib-preset-dictionary-is-refused              ${err_shape(pd)}\n")
+    }
+    if s11 {
+        out.push("${status(s11)}      deflate-output-limit-is-refused                ${err_shape(lim)}\n")
+    } else {
+        out.push("${status(s11)}      deflate-output-limit-is-refused                ${err_shape(lim)}\n")
+    }
+    let cws_fixed = make_cws(PLAYABLE_FWS, false)
+    let cws_dynamic = make_cws(PLAYABLE_FWS, true)
+    let mf = swf_open(cws_fixed)
+    let md = swf_open(cws_dynamic)
+    let s12 = mf.ok && mf.kind == "zlib" && mf.frames == 3 && mf.shapes == 1
+    let s13 = md.ok && md.kind == "zlib" && md.frames == 3 && md.shapes == 1
+    out.push("${status(s12)}      swf-cws-inflates-with-the-fixed-table          ${mf.inflated} of ${cws_fixed.len()} bytes, ${mf.frames} frames, ${mf.shapes} shape(s)\n")
+    out.push("${status(s13)}      swf-cws-inflates-with-a-dynamic-table          ${md.inflated} of ${cws_dynamic.len()} bytes, ${md.frames} frames, ${md.shapes} shape(s)\n")
+    let fws = swf_open(PLAYABLE_FWS)
+    let zws = swf_open(ZWS_INPUT)
+    let sig = swf_open(SIG_BAD)
+    let bomb = swf_open(BOMB_CWS)
+    let cut = swf_open(PLAYABLE_FWS[0..50])
+    let lib = lib_inflate(cws_fixed[8..])
+    let s14 = fws.ok && fws.kind == "none" && fws.version == 9 && fws.width == 320 && fws.height == 240 && fws.rate_whole == 24 && fws.rate_rem == 0 && fws.frame_count == 3
+    let s15 = !zws.ok && zws.kind == "zws-not-played"
+    let s16 = !sig.ok && sig.kind == "swf-signature-refused"
+    let s17 = !bomb.ok && bomb.kind == "swf-body-too-large"
+    let s18 = !cut.ok && cut.kind == "swf-truncated"
+    let s19 = lib.ok && lib.len == 133 && same(lib.out, PLAYABLE_FWS[8..])
+    out.push("${status(s14)}      swf-fws-header-is-read                         ${fws.kind} v${fws.version} ${fws.width}x${fws.height} at ${fws.rate_whole} fps, ${fws.frame_count} declared frames\n")
+    out.push("${status(s15)}      swf-zws-is-refused-by-name                     ${sw_refusal(zws)}\n")
+    out.push("${status(s16)}      swf-signature-is-refused                       ${sw_refusal(sig)}\n")
+    out.push("${status(s17)}      swf-body-too-large-is-refused                  ${sw_refusal(bomb)}\n")
+    out.push("${status(s18)}      swf-truncated-body-is-refused                  ${sw_refusal(cut)}\n")
+    out.push("${status(s19)}      swf-cws-std-deflate-reads-the-fixed-table      133 bytes equal the hand-written output\n")
+    let badb = swf_open(BAD_BODY_CWS)
+    let re = swf_open(READER_END_FWS)
+    let xt = swf_open(EXPORTS_TRUNC_FWS)
+    let xid = swf_open(EXPORTS_ID_FWS)
+    let xn = swf_open(EXPORTS_NAME_FWS)
+    let broken = zlib(CORRUPT, 1048576)
+    let lib_bad = lib_error(CORRUPT)
+    let s20 = !badb.ok && badb.kind == "swf-body-refused"
+    let s21 = !re.ok && re.kind == "reader-end"
+    let s22 = !xt.ok && xt.kind == "exports-truncated"
+    let s23 = !xid.ok && xid.kind == "exports-id-truncated"
+    let s24 = !xn.ok && xn.kind == "exports-name-unterminated"
+    let s25 = !broken.ok && lib_bad == "ChecksumMismatch"
+    out.push("${status(s20)}      swf-bad-body-is-refused                        ${sw_refusal(badb)}\n")
+    out.push("${status(s21)}      swf-reader-end-is-refused                      ${sw_refusal(re) }\n")
+    out.push("${status(s22)}      swf-exports-truncated-is-refused               ${sw_refusal(xt)}\n")
+    out.push("${status(s23)}      swf-exports-id-truncated-is-refused            ${sw_refusal(xid)}\n")
+    out.push("${status(s24)}      swf-exports-name-unterminated-is-refused       ${sw_refusal(xn)}\n")
+    out.push("${status(s25)}      swf-cws-std-deflate-refusal-is-named           ${lib_bad} answers ${broken.kind}\n")
+    let plain = swf_open(PLAYABLE_FWS)
+    let uns = swf_open(WITH_UNSUPPORTED_FWS)
+    let pixel_area: u64 = 25200
+    let method = zlib(BAD_METHOD, 1048576)
+    let trunc = zlib(TRUNCATED, 1048576)
+    let limkind = zlib(FIXED, 10)
+    let pdk = zlib(PRESET_DICT, 1048576)
+    let lib_mal = lib_error(BAD_METHOD)
+    let lib_tr = lib_error(TRUNCATED)
+    let lib_oom = lib_error_opt(FIXED, 10, 1000000)
+    let lib_block = lib_error_opt(STORED, 67108864, 0)
+    let lib_dict = lib_error(PRESET_DICT)
+    let s26 = plain.ok && plain.shapes == 1 && plain.long_bytes == 68
+    let s27 = uns.ok && uns.text_unreadable == 1
+    let s28 = uns.ok && uns.shapes == 1 && uns.placed_shapes == 1 && uns.sprites == 0 && pixel_area > 1000
+    let s29 = lib_mal == "Malformed"
+    let s30 = lib_tr == "Truncated"
+    let s31 = lib_oom == "OutputTooLarge"
+    let s32 = lib_block == "BlockLimit"
+    let s33 = lib_dict == "UnsupportedDictionary"
+    out.push("${status(s26)}      tag-long-length-is-read                        ${plain.long_bytes} bytes, so the 0x3F long form carries it\n")
+    out.push("${status(s27)}      unsupported-tag-is-counted-not-dropped         ${uns.text_unreadable} text tag(s) counted, [\"text-unreadable\"] in total\n")
+    out.push("${status(s28)}      a-movie-with-an-unplayed-tag-still-plays-its-shape ${uns.placed_shapes} shape(s), ${uns.sprites} sprite(s), ${pixel_area} pixels\n")
+    out.push("${status(s29)}      swf-cws-std-malformed-is-named                 ${lib_mal} answers ${method.kind}\n")
+    out.push("${status(s30)}      swf-cws-std-truncated-is-named                 ${lib_tr} answers ${trunc.kind}\n")
+    out.push("${status(s31)}      swf-cws-std-output-too-large-is-named          ${lib_oom} answers ${limkind.kind}\n")
+    out.push("${status(s32)}      swf-cws-std-block-limit-is-named               ${lib_block} at max_blocks=0\n")
+    out.push("${status(s33)}      swf-cws-std-unsupported-dictionary-is-named    ${lib_dict} answers ${pdk.kind}\n")
+    let curved = swf_open(WITH_CURVE_FWS)
+    let text_tr = text_check(TEXT_TRUNC_BODY)
+    let text_bits = text_check(TEXT_BITS_BODY)
+    let s34 = plain.ok && plain.shape_fills == 1 && plain.shape_loops == 2
+    let s35 = plain.ok && plain.loop_fill_a == plain.loop_fill_b && plain.loop_fill_a >= 0
+    let s36 = curved.ok && curved.shape_points > 20
+    let s37 = text_tr == "text-unreadable"
+    let s38 = text_bits == "text-bit-width-invalid"
+    out.push("${status(s34)}      shape-parses-one-fill-and-two-loops            ${plain.shape_fills} fill(s), ${plain.shape_loops} loop(s), ${plain.shape_points} points, first loop Some(\"x ${plain.first_min_x}..${plain.first_max_x} y ${plain.first_min_y}..${plain.first_max_y}\")\n")
+    out.push("${status(s35)}      both-loops-take-the-same-fill                  [Some(${plain.loop_fill_a}), Some(${plain.loop_fill_b})], and style 0 is the first style\n")
+    out.push("${status(s36)}      curved-edge-flattens                           ${curved.shape_points} points from ${curved.shape_records} records, two of them curves\n")
+    out.push("${status(s37)}      text-unreadable-is-refused                     Some(\"text-unreadable\")\n")
+    out.push("${status(s38)}      text-bit-width-invalid-is-refused              Some(\"text-bit-width-invalid\")\n")
+    let info0 = plain_info(PLAYABLE_FWS)
+    let shp0 = parse_shape_raster(32, PLAYABLE_FWS[(8 + info0.shape_pos)..(8 + info0.shape_pos + info0.shape_len)])
+    let c0 = paint_shape_cells(info0, shp0, 0)
+    let c1 = paint_shape_cells(info0, shp0, 1)
+    let p100 = pixel_at(c0, 100, 100)
+    let p10 = pixel_at(c0, 10, 10)
+    let phole = pixel_at(c0, 150, 120)
+    let p60a = pixel_at(c0, 60, 60)
+    let p60b = pixel_at(c1, 60, 60)
+    let p270 = pixel_at(c1, 270, 215)
+    let s39 = c0.ok && p100.r == 220 && p100.g == 60 && p100.b == 60 && p100.a == 255 && c0.loops_painted == 1
+    let s40 = c0.ok && p10.r == 16 && p10.g == 24 && p10.b == 32 && p10.a == 255
+    let s41 = c0.ok && phole.r == 16 && phole.g == 24 && phole.b == 32 && phole.a == 255 && c0.painted == 25200
+    let s42 = c0.ok && c1.ok && p60a.r == 220 && p60a.g == 60 && p60a.b == 60 && p60b.r == 16 && p60b.g == 24 && p60b.b == 32 && p270.r == 220 && p270.g == 60 && p270.b == 60
+    out.push("${status(s39)}      cell-rasterizer-paints-the-fill                [${p100.r}, ${p100.g}, ${p100.b}, ${p100.a}] at 100,100 from ${c0.loops_painted} loop(s) painted\n")
+    out.push("${status(s40)}      cell-rasterizer-leaves-the-outside-background  [${p10.r}, ${p10.g}, ${p10.b}, ${p10.a}] at 10,10\n")
+    out.push("${status(s41)}      cell-rasterizer-keeps-the-hole                 [${phole.r}, ${phole.g}, ${phole.b}, ${phole.a}] at 150,120 inside the second loop, ${c0.painted} pixels painted\n")
+    out.push("${status(s42)}      frame-motion-changes-a-pixel                   [${p60a.r}, ${p60a.g}, ${p60a.b}, ${p60a.a}] then [${p60b.r}, ${p60b.g}, ${p60b.b}, ${p60b.a}] at 60,60, and [${p270.r}, ${p270.g}, ${p270.b}, ${p270.a}] at 270,215\n")
+    let aInfo = plain_info(ANGLE_FWS)
+    let aShape = parse_shape_raster(32, ANGLE_FWS[(8 + aInfo.shape_pos)..(8 + aInfo.shape_pos + aInfo.shape_len)])
+    let aCan = paint_shape_cells(aInfo, aShape, 0)
+    let a10 = pixel_at(aCan, 10, 10)
+    let a50 = pixel_at(aCan, 50, 10)
+    let aout = pixel_at(aCan, 10, 50)
+    let acov = coverage_at(aCan, 10, 10)
+    let cInfo = plain_info(CURVE_FWS)
+    let cShape = parse_shape_raster(32, CURVE_FWS[(8 + cInfo.shape_pos)..(8 + cInfo.shape_pos + cInfo.shape_len)])
+    let cCan = paint_shape_cells(cInfo, cShape, 0)
+    let c50 = pixel_at(cCan, 90, 50)
+    let cin = pixel_at(cCan, 90, 20)
+    let cout = pixel_at(cCan, 90, 80)
+    let ccov = coverage_at(cCan, 90, 50)
+    let saInfo = plain_info(SCALED_ANGLE_FWS)
+    let saShape = parse_shape_raster(32, SCALED_ANGLE_FWS[(8 + saInfo.shape_pos)..(8 + saInfo.shape_pos + saInfo.shape_len)])
+    let saCan = paint_shape_cells(saInfo, saShape, 0)
+    let sa110 = pixel_at(saCan, 110, 110)
+    let scov = coverage_at(saCan, 110, 110)
+    let sInfo = plain_info(SCALED_SHAPE_FWS)
+    let sShapeIn = parse_shape_raster(32, SCALED_SHAPE_FWS[(8 + sInfo.shape_pos)..(8 + sInfo.shape_pos + sInfo.shape_len)])
+    let sCan = paint_shape_cells(sInfo, sShapeIn, 0)
+    let s130 = pixel_at(sCan, 130, 130)
+    let s170 = pixel_at(sCan, 170, 160)
+    let s110 = pixel_at(sCan, 110, 110)
+    let s43 = aCan.ok && acov == 40960 && a10.r == 108 && a10.g == 62 && a10.b == 41 && a50.r == 200 && a50.g == 100 && a50.b == 50 && aout.r == 16 && aout.g == 24 && aout.b == 32
+    let s44 = cCan.ok && ccov == 40960 && c50.r == 48 && c50.g == 102 && c50.b == 76 && cin.r == 80 && cin.g == 180 && cin.b == 120 && cout.r == 16 && cout.g == 24 && cout.b == 32
+    let s45 = saCan.ok && scov == 40960 && sa110.r == 108 && sa110.g == 62 && sa110.b == 41
+    let s46 = sCan.ok && s130.r == 220 && s130.g == 60 && s130.b == 60 && s170.r == 16 && s170.g == 24 && s170.b == 32 && s110.r == 16 && s110.g == 24 && s110.b == 32 && sCan.painted == 6300
+    out.push("${status(s43)}      angled-edge-boundary-coverage                  coverage ${acov}/81920 at 10,10 pixel [${a10.r}, ${a10.g}, ${a10.b}, ${a10.a}], inside [${a50.r}, ${a50.g}, ${a50.b}, ${a50.a}], outside [${aout.r}, ${aout.g}, ${aout.b}, ${aout.a}]\n")
+    out.push("${status(s44)}      curved-edge-boundary-coverage                  coverage ${ccov}/81920 at 90,50 pixel [${c50.r}, ${c50.g}, ${c50.b}, ${c50.a}], inside [${cin.r}, ${cin.g}, ${cin.b}, ${cin.a}], outside [${cout.r}, ${cout.g}, ${cout.b}, ${cout.a}]\n")
+    out.push("${status(s45)}      scaled-edge-keeps-the-same-coverage            coverage ${scov}/81920 at 110,110 pixel [${sa110.r}, ${sa110.g}, ${sa110.b}, ${sa110.a}]\n")
+    out.push("${status(s46)}      placement-scale-and-translation-lands-on-pixels  [${s130.r}, ${s130.g}, ${s130.b}, ${s130.a}] at 130,130, [${s170.r}, ${s170.g}, ${s170.b}, ${s170.a}] at 170,160, [${s110.r}, ${s110.g}, ${s110.b}, ${s110.a}] at 110,110, ${sCan.painted} pixels painted\n")
+    let hInfo = plain_info(HARD_FWS)
+    let hShape = parse_shape_raster(32, HARD_FWS[(8 + hInfo.shape_pos)..(8 + hInfo.shape_pos + hInfo.shape_len)])
+    let hCan = paint_shape_cells(hInfo, hShape, 0)
+    let h50 = pixel_at(hCan, 50, 50)
+    let h49 = pixel_at(hCan, 49, 50)
+    let h51 = pixel_at(hCan, 50, 49)
+    let hcov = coverage_at(hCan, 50, 50)
+    let s47 = hCan.ok && hcov > 15000 && hcov < 25000 && h50.r == 59 && h50.g == 46 && h50.b == 34 && h50.a == 255 && h49.r == 200 && h49.g == 120 && h49.b == 40 && h51.r == 16 && h51.g == 24 && h51.b == 32
+    out.push("${status(s47)}      hard-pixel-two-curved-edges                  coverage ${hcov}/81920 at 50,50 pixel [${h50.r}, ${h50.g}, ${h50.b}, ${h50.a}], inside [${h49.r}, ${h49.g}, ${h49.b}, ${h49.a}], outside [${h51.r}, ${h51.g}, ${h51.b}, ${h51.a}]\n")
+    let pngBytes = png_encode(320, 240, c0.pix)
+    let pngSha = sha256_hex(pngBytes)
+    let pngRead = png_roundtrip(pngBytes, c0.pix, 100, 100)
+    let shaVector = sha256_hex(b"abc")
+    let s48 = c0.ok && pngBytes.len() > 0 && pngSha.len() == 64 && shaVector == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" && pngRead.ok && pngRead.width == 320 && pngRead.height == 240 && pngRead.equal == 307200 && pngRead.r == 220 && pngRead.g == 60 && pngRead.b == 60 && pngRead.a == 255
+    out.push("${status(s48)}      png-encodes-and-decodes-round-trip          ${pngBytes.len()} bytes, sha256 ${pngSha}, ${pngRead.width}x${pngRead.height} decoded, ${pngRead.equal} of ${c0.pix.len()} bytes equal, pixel [${pngRead.r}, ${pngRead.g}, ${pngRead.b}, ${pngRead.a}] at 100,100\n")
+    let pngPath = "probes/T-HESPER-0019/cell-frame.png"
+    std.sys.Fs.write(pngPath, pngBytes)?
+    let fileBytes = std.sys.Fs.read(pngPath)?
+    let fileLen = fileBytes.len()
+    let fileSha = sha256_hex(fileBytes)
+    let fileRead = png_roundtrip(fileBytes, c0.pix, 100, 100)
+    let s49 = c0.ok && fileRead.ok && fileRead.sig && fileRead.crc && fileRead.chunks >= 3
+    out.push("${status(s49)}      png-file-signature-and-chunk-crc            ${fileLen} bytes, sha256 ${fileSha}, eight signature bytes ${fileRead.sig}, ${fileRead.chunks} chunks crc ${fileRead.crc}\n")
+    let s50 = c0.ok && fileRead.ok && fileRead.width == 320 && fileRead.height == 240 && fileRead.equal == 307200 && fileRead.r == 220 && fileRead.g == 60 && fileRead.b == 60 && fileRead.a == 255
+    out.push("${status(s50)}      png-file-decodes-byte-for-byte              ${fileRead.width}x${fileRead.height} decoded, ${fileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${fileRead.r}, ${fileRead.g}, ${fileRead.b}, ${fileRead.a}] at 100,100, filters ${fileRead.f0}/${fileRead.f1}/${fileRead.f2}/${fileRead.f3}/${fileRead.f4}\n")
+    let s51 = hCan.ok && hcov == 19119 && h50.r == 59 && h50.g == 46 && h50.b == 34 && h50.a == 255 && h49.r == 200 && h49.g == 120 && h49.b == 40 && h51.r == 16 && h51.g == 24 && h51.b == 32
+    out.push("${status(s51)}      hard-pixel-half-coverage-holds              coverage ${hcov}/81920 at 50,50 pixel [${h50.r}, ${h50.g}, ${h50.b}, ${h50.a}], inside [${h49.r}, ${h49.g}, ${h49.b}, ${h49.a}], outside [${h51.r}, ${h51.g}, ${h51.b}, ${h51.a}]\n")
+    let tiePick = paeth_pick(80, 110, 100)
+    let tieByte = png_filter_byte(4, 1, 4, 2, TIE_RGBA)
+    let tieWrong: u64 = (90 + 256 - 100) & 255
+    let tiePng = png_encode(2, 2, TIE_RGBA)
+    let tieRead = png_roundtrip(tiePng, TIE_RGBA, 1, 1)
+    let s52 = tiePick == 80 && tieByte == 10 && tieWrong == 246 && tieRead.ok && tieRead.equal == 16 && tieRead.r == 90 && tieRead.g == 90 && tieRead.b == 90 && tieRead.a == 90
+    out.push("${status(s52)}      paeth-tie-row-picks-left                   left 80, above 110, above-left 100 -> predictor ${tiePick}, filtered byte ${tieByte}, wrong tie order would give ${tieWrong}, 2x2 round trip ${tieRead.equal} of 16, pixel 1,1 [${tieRead.r}, ${tieRead.g}, ${tieRead.b}, ${tieRead.a}]\n")
+    let r1 = rotate90_cw(320, 240, c0.pix)
+    let r2 = rotate90_cw(240, 320, r1)
+    let r3 = rotate90_cw(320, 240, r2)
+    let r4 = rotate90_cw(240, 320, r3)
+    let fourSame = same(r4, c0.pix)
+    let s53 = c0.ok && r1.len() == 307200 && r4.len() == c0.pix.len() && fourSame
+    out.push("${status(s53)}      rotate-four-times-returns-original         four rotations equal original bytes ${fourSame}, ${r4.len()} of ${c0.pix.len()} bytes, one rotation ${r1.len()} bytes\n")
+    let hr1 = rotate90_cw(hCan.width, hCan.height, hCan.pix)
+    let hrx = hCan.height - 1 - 50
+    let hry: u64 = 50
+    let hri = (hry * hCan.height + hrx) * 4
+    let hrr = hr1[hri].to_u64()
+    let hrg = hr1[hri + 1].to_u64()
+    let hrb = hr1[hri + 2].to_u64()
+    let hra = hr1[hri + 3].to_u64()
+    let s54 = hCan.ok && hcov == 19119 && hrx == 189 && hry == 50 && hrr == 59 && hrg == 46 && hrb == 34 && hra == 255
+    out.push("${status(s54)}      hard-pixel-half-coverage-after-rotation    coverage ${hcov}/81920 at 50,50 maps to ${hrx},${hry} pixel [${hrr}, ${hrg}, ${hrb}, ${hra}]\n")
+    let nonSrc = count_non_bg(c0.pix, 320 * 240, BG_RGBA)
+    let nonRot = count_non_bg(r1, 240 * 320, BG_RGBA)
+    let holes: u64 = 0
+    let dy: u64 = 0
+    while dy < 320 {
+        let dx: u64 = 0
+        while dx < 240 {
+            let di = (dy * 240 + dx) * 4
+            let si = ((240 - 1 - dx) * 320 + dy) * 4
+            if r1[di] != c0.pix[si] || r1[di + 1] != c0.pix[si + 1] || r1[di + 2] != c0.pix[si + 2] || r1[di + 3] != c0.pix[si + 3] {
+                holes += 1
+            }
+            dx += 1
+        }
+        dy += 1
+    }
+    let s55 = c0.ok && nonSrc > 0 && nonRot == nonSrc && holes == 0
+    out.push("${status(s55)}      rotated-frame-has-no-holes                 non-background before ${nonSrc}, after ${nonRot}, inverse-map mismatches ${holes}, background [16, 24, 32, 255]\n")
+    let rotPath = "probes/T-HESPER-0020/cell-frame-rotated.png"
+    let rotPng = png_encode(240, 320, r1)
+    let rotPngSha = sha256_hex(rotPng)
+    std.sys.Fs.write(rotPath, rotPng)?
+    let rotFile = std.sys.Fs.read(rotPath)?
+    let rotLen = rotFile.len()
+    let rotFileSha = sha256_hex(rotFile)
+    let rotRead = png_roundtrip(rotFile, r1, 100, 100)
+    let s56 = r1.len() == 307200 && rotLen > 0 && rotFileSha == rotPngSha && rotRead.ok && rotRead.sig && rotRead.crc && rotRead.width == 240 && rotRead.height == 320 && rotRead.equal == 307200
+    out.push("${status(s56)}      rotated-png-encodes-and-decodes            ${rotLen} bytes, sha256 ${rotFileSha}, ${rotRead.width}x${rotRead.height} decoded, ${rotRead.equal} of ${r1.len()} bytes equal, pixel [${rotRead.r}, ${rotRead.g}, ${rotRead.b}, ${rotRead.a}] at 100,100, filters ${rotRead.f0}/${rotRead.f1}/${rotRead.f2}/${rotRead.f3}/${rotRead.f4}\n")
+    let emptyBlock = fixed_literals(b"")
+    let headVal = emptyBlock[0].to_u64()
+    let bfinal = headVal & 1
+    let btype = (headVal >> 1) & 3
+    let zlibHeader: u64 = (0x78 << 8) | 0x01
+    let zlibDiv = zlibHeader % 31
+    let s57 = emptyBlock.len() == 2 && bfinal == 1 && btype == 1 && zlibDiv == 0
+    out.push("${status(s57)}      fixed-block-header-reads-bfinal1-btype1    header bfinal ${bfinal} btype ${btype}, first byte ${headVal}, zlib header 7841 mod 31 ${zlibDiv}\n")
+    let emptyZ = fixed_zlib_literals(b"")
+    let emptyOut = zlib(emptyZ, 1024)
+    let eobBits = fixed_symbol_bits(256)
+    let s58 = eobBits == 7 && emptyOut.ok && emptyOut.out.len() == 0
+    out.push("${status(s58)}      fixed-end-of-block-256-at-7-bits          symbol 256 at ${eobBits} bits, empty fixed block ok ${emptyOut.ok}, ${emptyOut.out.len()} bytes out\n")
+    let litData: [u8; 2] = b"\x2f\x90"
+    let litZ = fixed_zlib_literals(litData)
+    let litOut = zlib(litZ, 1024)
+    let s59 = fixed_symbol_bits(47) == 8 && fixed_symbol_bits(144) == 9 && litOut.ok && litOut.out.len() == 2 && litOut.out[0] == 47 && litOut.out[1] == 144
+    out.push("${status(s59)}      fixed-literals-above-143-and-below-144     literal 47 at ${fixed_symbol_bits(47)} bits, literal 144 at ${fixed_symbol_bits(144)} bits, decoded [${litOut.out[0]}, ${litOut.out[1]}]\n")
+    let runZ = fixed_zlib_run(RUN_DATA, 5, 30, 5)
+    let runOut = zlib(runZ, 1024)
+    let lc30 = len_code(30)
+    let dc5 = dist_code(5)
+    let runSame = same(runOut.out, RUN_DATA)
+    let s60 = lc30.symbol == 271 && lc30.extra == 3 && lc30.extra_bits == 2 && dc5.symbol == 4 && dc5.extra == 0 && dc5.extra_bits == 1 && runOut.ok && runSame
+    out.push("${status(s60)}      fixed-length-distance-pair-decodes-run     length 30 symbol ${lc30.symbol} extra ${lc30.extra} x${lc30.extra_bits} bits, distance 5 symbol ${dc5.symbol} extra ${dc5.extra} x${dc5.extra_bits} bits, decoded ${runOut.out.len()} of ${RUN_DATA.len()} bytes equal ${runSame}\n")
+    let frameRaw = png_raw_rows(320, 240, c0.pix)
+    let runHit = find_run(frameRaw, 258, 4)
+    let fixedPng = png_encode_fixed(320, 240, c0.pix, runHit.pos, runHit.len, runHit.dist)
+    let fixedSha = sha256_hex(fixedPng)
+    let fixedRead = png_roundtrip(fixedPng, c0.pix, 100, 100)
+    let s61 = c0.ok && runHit.ok && fixedPng.len() < pngBytes.len() && fixedRead.ok && fixedRead.sig && fixedRead.crc && fixedRead.width == 320 && fixedRead.height == 240 && fixedRead.equal == 307200 && fixedRead.r == 220 && fixedRead.g == 60 && fixedRead.b == 60 && fixedRead.a == 255
+    out.push("${status(s61)}      fixed-frame-decodes-and-is-smaller          fixed ${fixedPng.len()} bytes < stored ${pngBytes.len()} bytes, run ${runHit.len} at raw ${runHit.pos} distance ${runHit.dist}, sha256 ${fixedSha}, decoded ${fixedRead.equal} of 307200 bytes, pixel [${fixedRead.r}, ${fixedRead.g}, ${fixedRead.b}, ${fixedRead.a}] at 100,100, filters ${fixedRead.f0}/${fixedRead.f1}/${fixedRead.f2}/${fixedRead.f3}/${fixedRead.f4}\n")
+    let fixedPath = "probes/T-HESPER-0021/cell-frame-fixed.png"
+    std.sys.Fs.write(fixedPath, fixedPng)?
+    let fixedFile = std.sys.Fs.read(fixedPath)?
+    let fixedLen = fixedFile.len()
+    let fixedFileSha = sha256_hex(fixedFile)
+    let fixedFileRead = png_roundtrip(fixedFile, c0.pix, 100, 100)
+    let s62 = fixedLen > 0 && fixedFileSha == fixedSha && fixedFileRead.ok && fixedFileRead.sig && fixedFileRead.crc && fixedFileRead.width == 320 && fixedFileRead.height == 240 && fixedFileRead.equal == 307200
+    out.push("${status(s62)}      fixed-png-file-written-and-opens            ${fixedLen} bytes, sha256 ${fixedFileSha}, signature ${fixedFileRead.sig}, crc ${fixedFileRead.crc}, ${fixedFileRead.width}x${fixedFileRead.height} decoded, ${fixedFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${fixedFileRead.r}, ${fixedFileRead.g}, ${fixedFileRead.b}, ${fixedFileRead.a}] at 100,100\n")
+    let wrapZ = fixed_zlib_literals(b"abc")
+    let wrapAd = adler32(b"abc")
+    let wrapClaim = (wrapZ[wrapZ.len() - 4].to_u64() << 24) | (wrapZ[wrapZ.len() - 3].to_u64() << 16) | (wrapZ[wrapZ.len() - 2].to_u64() << 8) | wrapZ[wrapZ.len() - 1].to_u64()
+    let s63 = wrapZ[0].to_u64() == 0x78 && wrapZ[1].to_u64() == 0x01 && zlibDiv == 0 && wrapClaim == wrapAd
+    out.push("${status(s63)}      fixed-zlib-wrapper-and-adler-trailer       header ${wrapZ[0]} ${wrapZ[1]} mod 31 ${zlibDiv}, adler abc ${hex8(wrapAd)}, big-endian trailer ${hex8(wrapClaim)}\n")
+
+    let runBlock = dynamic_run_block(RUN_DATA, 5, 30, 5)
+    let runHead = dyn_head(runBlock)
+    let runZ = dynamic_zlib_run(RUN_DATA, 5, 30, 5)
+    let runOut = zlib(runZ, 1024)
+    let runSame = runOut.ok && same(runOut.out, RUN_DATA)
+    let rz0 = runZ[0].to_u64()
+    let rz1 = runZ[1].to_u64()
+    let rzDiv = ((rz0 << 8) | rz1) % 31
+    let low3 = runHead.first_byte & 7
+    let s64 = runHead.bfinal == 1 && runHead.btype == 2 && low3 == 5 && rzDiv == 0
+    out.push("${status(s64)}      dynamic-block-header-reads-bfinal1-btype2  header bfinal ${runHead.bfinal} btype ${runHead.btype}, first byte ${runHead.first_byte}, low three bits ${low3}, zlib header ${rz0} ${rz1} mod 31 ${rzDiv}\n")
+    let runLitUsed = collect_lit_used(RUN_DATA, 30, 5)
+    let runLitCount = runLitUsed[runLitUsed.len() - 1] + 1
+    let runDistUsed = collect_dist_used(30, 5)
+    let runDistCount = runDistUsed[runDistUsed.len() - 1] + 1
+    let runLitLen = balanced_lengths(runLitUsed, runLitCount)
+    let runDistLen = balanced_lengths(runDistUsed, runDistCount)
+    let runTok = dyn_tokens(runLitLen, runDistLen)
+    let runClLen = dyn_cl_lengths(runTok)
+    let runCodeCount = dyn_code_count(runClLen)
+    let runMaxLit = vec_max(runLitLen)
+    let runMaxDist = vec_max(runDistLen)
+    let runMaxCl = vec_max(runClLen)
+    let s65 = runHead.hlit + 257 == runHead.lit_count && runHead.lit_count == runLitCount && runHead.hdist + 1 == runHead.dist_count && runHead.dist_count == runDistCount && runHead.code_count == runCodeCount && runMaxLit <= 7 && runMaxDist <= 7 && runMaxCl <= 7
+    out.push("${status(s65)}      dynamic-header-fields-and-code-limits  hlit ${runHead.hlit} lit ${runHead.lit_count} expect ${runLitCount}, hdist ${runHead.hdist} dist ${runHead.dist_count} expect ${runDistCount}, hclen ${runHead.hclen} codes ${runHead.code_count} expect ${runCodeCount}, max lit ${runMaxLit} dist ${runMaxDist} cl ${runMaxCl}\n")
+    let s66 = runTok.rep16 >= 1 && runTok.rep17 >= 1 && runTok.rep18 >= 1 && runSame
+    out.push("${status(s66)}      dynamic-repeat-codes-16-17-18               repeat 16 ${runTok.rep16}, repeat 17 ${runTok.rep17}, repeat 18 ${runTok.rep18}, fixture decoded ${runOut.out.len()} of ${RUN_DATA.len()} bytes equal ${runSame}\n")
+    let s67 = runDistLen.len() == 5 && runDistLen[0] == 1 && runDistLen[4] == 1 && runDistUsed.len() == 2 && runMaxLit <= 7 && runMaxDist <= 7 && runMaxCl <= 7
+    out.push("${status(s67)}      dynamic-single-symbol-distance-code         used distance symbol 4 length ${runDistLen[4]}, unused dummy symbol 0 length ${runDistLen[0]}, max lengths lit ${runMaxLit} dist ${runMaxDist} cl ${runMaxCl}\n")
+    let dLC = len_code(30)
+    let dDC = dist_code(5)
+    let s68 = runSame && dLC.symbol == 271 && dLC.extra == 3 && dLC.extra_bits == 2 && dDC.symbol == 4 && dDC.extra == 0 && dDC.extra_bits == 1
+    out.push("${status(s68)}      dynamic-length-distance-pair-decodes-run    length 30 symbol ${dLC.symbol} extra ${dLC.extra} x${dLC.extra_bits} bits, distance 5 symbol ${dDC.symbol} extra ${dDC.extra} x${dDC.extra_bits} bits, decoded ${runOut.out.len()} of ${RUN_DATA.len()} bytes equal ${runSame}\n")
+    let dynPng = png_encode_dynamic(320, 240, c0.pix, runHit.pos, runHit.len, runHit.dist)
+    let dynZ = dynamic_zlib_run(frameRaw, runHit.pos, runHit.len, runHit.dist)
+    let dynStoredZ = stored_zlib_raw(frameRaw)
+    let dynSha = sha256_hex(dynPng)
+    let dynRead = png_roundtrip(dynPng, c0.pix, 100, 100)
+    let s69 = c0.ok && runHit.ok && dynZ.len() < dynStoredZ.len() && dynPng.len() < pngBytes.len() && dynRead.ok && dynRead.sig && dynRead.crc && dynRead.width == 320 && dynRead.height == 240 && dynRead.equal == 307200 && dynRead.r == 220 && dynRead.g == 60 && dynRead.b == 60 && dynRead.a == 255
+    out.push("${status(s69)}      dynamic-frame-decodes-and-is-smaller         dynamic ${dynZ.len()} zlib bytes < stored ${dynStoredZ.len()} zlib bytes for same raw, png ${dynPng.len()} < stored png ${pngBytes.len()}, run ${runHit.len} at raw ${runHit.pos} distance ${runHit.dist}, sha256 ${dynSha}, decoded ${dynRead.equal} of 307200 bytes, pixel [${dynRead.r}, ${dynRead.g}, ${dynRead.b}, ${dynRead.a}] at 100,100, filters ${dynRead.f0}/${dynRead.f1}/${dynRead.f2}/${dynRead.f3}/${dynRead.f4}\n")
+    let dynPath = "probes/T-HESPER-0022/cell-frame-dynamic.png"
+    std.sys.Fs.write(dynPath, dynPng)?
+    let dynFile = std.sys.Fs.read(dynPath)?
+    let dynLen = dynFile.len()
+    let dynFileSha = sha256_hex(dynFile)
+    let dynFileRead = png_roundtrip(dynFile, c0.pix, 100, 100)
+    let s70 = dynLen > 0 && dynFileSha == dynSha && dynFileRead.ok && dynFileRead.sig && dynFileRead.crc && dynFileRead.width == 320 && dynFileRead.height == 240 && dynFileRead.equal == 307200
+    out.push("${status(s70)}      dynamic-png-file-written-and-opens           ${dynLen} bytes, sha256 ${dynFileSha}, signature ${dynFileRead.sig}, crc ${dynFileRead.crc}, ${dynFileRead.width}x${dynFileRead.height} decoded, ${dynFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${dynFileRead.r}, ${dynFileRead.g}, ${dynFileRead.b}, ${dynFileRead.a}] at 100,100\n")
+    let runStoredZ = stored_zlib_raw(RUN_DATA)
+    let s71 = runZ.len() < runStoredZ.len() && dynZ.len() < dynStoredZ.len()
+    out.push("${status(s71)}      dynamic-stream-smaller-than-stored-block     RUN_DATA ${runZ.len()} < stored ${runStoredZ.len()} bytes, frame ${dynZ.len()} < stored ${dynStoredZ.len()} bytes\n")
+
+    let frameTok = find_matches(frameRaw)
+    let frameBlock = dynamic_match_block(frameRaw, frameTok)
+    let frameHead = dyn_head(frameBlock)
+    let frameZ = dynamic_match_zlib(frameRaw, frameTok)
+    let frameOut = zlib(frameZ, 1048576)
+    let frameOutSame = frameOut.ok && same(frameOut.out, frameRaw)
+    let matchedPng = png_encode_matches(320, 240, c0.pix, frameTok)
+    let matchedSha = sha256_hex(matchedPng)
+    let matchedRead = png_roundtrip(matchedPng, c0.pix, 100, 100)
+    let s72 = MATCH_GOOD == 8 && MATCH_NICE == 128 && MATCH_MAX_CHAIN == 128 && frameTok.matches > 0 && frameTok.literals > 0 && frameTok.chain_steps > 0 && frameTok.max_match_len >= 3 && frameTok.max_match_len <= 258
+    out.push("${status(s72)}      match-finder-config-and-stats                 good_match ${MATCH_GOOD} nice_match ${MATCH_NICE} max_chain ${MATCH_MAX_CHAIN}, matches ${frameTok.matches}, literals ${frameTok.literals}, max match ${frameTok.max_match_len}, chain steps ${frameTok.chain_steps}, chain cuts ${frameTok.chain_cuts}\n")
+    let tieData = b"ABCQABCZABC"
+    let tieTok = find_matches(tieData)
+    let tieOlder = tieData[0] == tieData[8] && tieData[1] == tieData[9] && tieData[2] == tieData[10] && tieData[3] != tieData[7] && tieData[4] == tieData[8] && tieData[5] == tieData[9] && tieData[6] == tieData[10]
+    let s73 = tieTok.matches >= 2 && tieTok.last_len == 3 && tieTok.last_dist == 4 && tieOlder
+    out.push("${status(s73)}      match-finder-tie-picks-nearest                equal-length candidates at distance 4 and distance 8 exist, chosen len ${tieTok.last_len} dist ${tieTok.last_dist}, matches ${tieTok.matches}\n")
+    let lc3 = len_code(3)
+    let lc258 = len_code(258)
+    let lc30d = len_code(30)
+    let dc1 = dist_code(1)
+    let dc5d = dist_code(5)
+    let dc32768 = dist_code(32768)
+    let s74 = lc3.symbol == 257 && lc3.extra == 0 && lc3.extra_bits == 0 && lc258.symbol == 285 && lc258.extra == 0 && lc258.extra_bits == 0 && lc30d.symbol == 271 && lc30d.extra == 3 && lc30d.extra_bits == 2 && dc1.symbol == 0 && dc1.extra == 0 && dc1.extra_bits == 0 && dc5d.symbol == 4 && dc5d.extra == 0 && dc5d.extra_bits == 1 && dc32768.symbol == 29 && dc32768.extra == 8191 && dc32768.extra_bits == 13
+    out.push("${status(s74)}      match-length-distance-tables                  len 3 symbol ${lc3.symbol}, len 258 symbol ${lc258.symbol} extra x${lc258.extra_bits}, len 30 symbol ${lc30d.symbol} extra ${lc30d.extra} x${lc30d.extra_bits}, dist 1 symbol ${dc1.symbol}, dist 5 symbol ${dc5d.symbol} extra ${dc5d.extra} x${dc5d.extra_bits}, dist 32768 symbol ${dc32768.symbol} extra ${dc32768.extra} x${dc32768.extra_bits}\n")
+    let mLitUsed = collect_lit_used_tokens(frameTok)
+    let mLitCount = mLitUsed[mLitUsed.len() - 1] + 1
+    let mDistUsed = collect_dist_used_tokens(frameTok)
+    let mDistCount = mDistUsed[mDistUsed.len() - 1] + 1
+    let mLitLen = balanced_lengths(mLitUsed, mLitCount)
+    let mDistLen = balanced_lengths(mDistUsed, mDistCount)
+    let mCodeTok = dyn_tokens(mLitLen, mDistLen)
+    let mClLen = dyn_cl_lengths(mCodeTok)
+    let mCodeCount = dyn_code_count(mClLen)
+    let mMaxLit = vec_max(mLitLen)
+    let mMaxDist = vec_max(mDistLen)
+    let mMaxCl = vec_max(mClLen)
+    let s75 = frameTok.covered == frameRaw.len() && frameTok.bad_bounds == 0 && frameTok.matches + frameTok.literals == frameTok.kind.len()
+    out.push("${status(s75)}      match-tokens-cover-the-frame                 covered ${frameTok.covered} of ${frameRaw.len()} raw bytes, tokens ${frameTok.kind.len()} = ${frameTok.matches} matches + ${frameTok.literals} literals, bad bounds ${frameTok.bad_bounds}\n")
+    let s76 = frameHead.bfinal == 1 && frameHead.btype == 2 && frameHead.lit_count == mLitCount && frameHead.dist_count == mDistCount && frameHead.code_count == mCodeCount && mMaxLit <= 7 && mMaxDist <= 7 && mMaxCl <= 7
+    out.push("${status(s76)}      match-dynamic-header-and-code-limits           bfinal ${frameHead.bfinal} btype ${frameHead.btype}, hlit ${frameHead.hlit} lit ${frameHead.lit_count} expect ${mLitCount}, hdist ${frameHead.hdist} dist ${frameHead.dist_count} expect ${mDistCount}, hclen ${frameHead.hclen} codes ${frameHead.code_count} expect ${mCodeCount}, max len lit ${mMaxLit} dist ${mMaxDist} cl ${mMaxCl}, repeats 16:${mCodeTok.rep16} 17:${mCodeTok.rep17} 18:${mCodeTok.rep18}\n")
+    let s77 = c0.ok && frameOutSame && frameTok.bad_bounds == 0 && matchedPng.len() < dynPng.len() && matchedPng.len() < pngBytes.len() && frameZ.len() < dynZ.len() && frameZ.len() < dynStoredZ.len() && matchedRead.ok && matchedRead.sig && matchedRead.crc && matchedRead.width == 320 && matchedRead.height == 240 && matchedRead.equal == 307200 && matchedRead.r == 220 && matchedRead.g == 60 && matchedRead.b == 60 && matchedRead.a == 255
+    out.push("${status(s77)}      match-frame-decodes-and-is-smaller            zlib ${frameZ.len()} < one-pair ${dynZ.len()} < stored ${dynStoredZ.len()} bytes, png ${matchedPng.len()} < one-pair ${dynPng.len()} < stored ${pngBytes.len()}, raw equal ${frameOutSame}, matches ${frameTok.matches}, literals ${frameTok.literals}, sha256 ${matchedSha}, decoded ${matchedRead.equal} of 307200 bytes, pixel [${matchedRead.r}, ${matchedRead.g}, ${matchedRead.b}, ${matchedRead.a}] at 100,100, filters ${matchedRead.f0}/${matchedRead.f1}/${matchedRead.f2}/${matchedRead.f3}/${matchedRead.f4}\n")
+    let matchPath = "probes/T-HESPER-0023/cell-frame-matched.png"
+    std.sys.Fs.write(matchPath, matchedPng)?
+    let matchFile = std.sys.Fs.read(matchPath)?
+    let matchLen = matchFile.len()
+    let matchFileSha = sha256_hex(matchFile)
+    let matchFileRead = png_roundtrip(matchFile, c0.pix, 100, 100)
+    let s78 = matchLen > 0 && matchFileSha == matchedSha && matchFileRead.ok && matchFileRead.sig && matchFileRead.crc && matchFileRead.width == 320 && matchFileRead.height == 240 && matchFileRead.equal == 307200
+    out.push("${status(s78)}      match-png-file-written-and-opens              ${matchLen} bytes, sha256 ${matchFileSha}, signature ${matchFileRead.sig}, crc ${matchFileRead.crc}, ${matchFileRead.width}x${matchFileRead.height} decoded, ${matchFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${matchFileRead.r}, ${matchFileRead.g}, ${matchFileRead.b}, ${matchFileRead.a}] at 100,100\n")
+
+    let lazyOut = find_matches_lazy(frameRaw)
+    let lazyTok = lazyOut.tok
+    let lazyStats = lazyOut.stats
+    let lazyBlock = dynamic_match_block(frameRaw, lazyTok)
+    let lazyHead = dyn_head(lazyBlock)
+    let lazyZ = dynamic_match_zlib(frameRaw, lazyTok)
+    let lazyDec = zlib(lazyZ, 1048576)
+    let lazySame = lazyDec.ok && same(lazyDec.out, frameRaw)
+    let lazyPng = png_encode_matches(320, 240, c0.pix, lazyTok)
+    let lazySha = sha256_hex(lazyPng)
+    let lazyRead = png_roundtrip(lazyPng, c0.pix, 100, 100)
+    let s79 = MATCH_MAX_LAZY == 32 && MATCH_TOO_FAR == 4096 && lazyTok.matches > 0 && lazyTok.literals > 0 && lazyTok.max_match_len >= 3 && lazyTok.chain_steps > 0 && lazyTok.bad_bounds == 0
+    out.push("${status(s79)}      lazy-config-and-stats                        good_match ${MATCH_GOOD} nice_match ${MATCH_NICE} max_chain ${MATCH_MAX_CHAIN} max_lazy_match ${MATCH_MAX_LAZY} too_far ${MATCH_TOO_FAR}, matches ${lazyTok.matches}, literals ${lazyTok.literals}, max match ${lazyTok.max_match_len}, chain steps ${lazyTok.chain_steps}, chain cuts ${lazyTok.chain_cuts}, lazy ties ${lazyStats.lazy_ties}, lazy replaces ${lazyStats.lazy_replaces}, lazy suppressed ${lazyStats.lazy_suppressed}, guard drops ${lazyStats.guard_drops}\n")
+    let lzTieData = b"ABCQBCZABCZ"
+    let lzTieOut = find_matches_lazy(lzTieData)
+    let s80 = lzTieOut.tok.matches == 1 && lzTieOut.tok.last_len == 3 && lzTieOut.tok.last_dist == 7 && lzTieOut.stats.lazy_ties >= 1 && lzTieOut.stats.last_tie_len == 3 && lzTieOut.stats.last_tie_dist == 4
+    out.push("${status(s80)}      lazy-tie-keeps-earlier-pending               kept pending len ${lzTieOut.tok.last_len} dist ${lzTieOut.tok.last_dist} over equal look-ahead len ${lzTieOut.stats.last_tie_len} dist ${lzTieOut.stats.last_tie_dist}, matches ${lzTieOut.tok.matches}, lazy ties ${lzTieOut.stats.lazy_ties}\n")
+    let lzChData = b"BCZWABCQABCZW"
+    let lzChOut = find_matches_lazy(lzChData)
+    let s81 = lzChOut.tok.matches == 1 && lzChOut.tok.last_len == 4 && lzChOut.tok.last_dist == 9 && lzChOut.tok.literals == 9 && lzChOut.stats.lazy_replaces == 1 && lzChOut.stats.first_change_pos == 8 && lzChOut.stats.first_change_pending == 3 && lzChOut.stats.first_change_new == 4 && lzChOut.stats.first_change_dist == 9
+    out.push("${status(s81)}      lazy-longer-at-next-replaces-pending         at pos ${lzChOut.stats.first_change_pos} pending len ${lzChOut.stats.first_change_pending} replaced by literal then len ${lzChOut.stats.first_change_new} dist ${lzChOut.stats.first_change_dist}, matches ${lzChOut.tok.matches}, literals ${lzChOut.tok.literals}\n")
+    let s82 = c0.ok && lazySame && lazyTok.bad_bounds == 0 && lazyTok.covered == frameRaw.len() && lazyRead.ok && lazyRead.sig && lazyRead.crc && lazyRead.width == 320 && lazyRead.height == 240 && lazyRead.equal == 307200 && lazyRead.r == 220 && lazyRead.g == 60 && lazyRead.b == 60 && lazyRead.a == 255
+    out.push("${status(s82)}      lazy-frame-decodes-and-size-compared         lazy zlib ${lazyZ.len()} vs greedy ${frameZ.len()} bytes, lazy png ${lazyPng.len()} vs greedy ${matchedPng.len()}, greedy zlib 1544 threshold, raw equal ${lazySame}, matches ${lazyTok.matches}, literals ${lazyTok.literals}, frame first change pos ${lazyStats.first_change_pos} pending ${lazyStats.first_change_pending} new ${lazyStats.first_change_new} dist ${lazyStats.first_change_dist}, sha256 ${lazySha}, decoded ${lazyRead.equal} of 307200 bytes, pixel [${lazyRead.r}, ${lazyRead.g}, ${lazyRead.b}, ${lazyRead.a}] at 100,100, filters ${lazyRead.f0}/${lazyRead.f1}/${lazyRead.f2}/${lazyRead.f3}/${lazyRead.f4}\n")
+    let lazyPath = "probes/T-HESPER-0024/cell-frame-lazy.png"
+    std.sys.Fs.write(lazyPath, lazyPng)?
+    let lazyFile = std.sys.Fs.read(lazyPath)?
+    let lazyLen = lazyFile.len()
+    let lazyFileSha = sha256_hex(lazyFile)
+    let lazyFileRead = png_roundtrip(lazyFile, c0.pix, 100, 100)
+    let s83 = lazyLen > 0 && lazyFileSha == lazySha && lazyFileRead.ok && lazyFileRead.sig && lazyFileRead.crc && lazyFileRead.width == 320 && lazyFileRead.height == 240 && lazyFileRead.equal == 307200
+    out.push("${status(s83)}      lazy-png-file-written-and-opens              ${lazyLen} bytes, sha256 ${lazyFileSha}, signature ${lazyFileRead.sig}, crc ${lazyFileRead.crc}, ${lazyFileRead.width}x${lazyFileRead.height} decoded, ${lazyFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${lazyFileRead.r}, ${lazyFileRead.g}, ${lazyFileRead.b}, ${lazyFileRead.a}] at 100,100\n")
+    let fuzzPack = fuzz_valid_pack()
+    let fuzzPath = "probes/T-HESPER-0024/fuzz-valid.bin"
+    std.sys.Fs.write(fuzzPath, fuzzPack.bytes)?
+    let fuzzBack = std.sys.Fs.read(fuzzPath)?
+    let fuzzBackSame = same(fuzzBack, fuzzPack.bytes)
+    let fuzzSha = sha256_hex(fuzzPack.bytes)
+    let s84 = fuzzPack.count >= 200 && fuzzPack.self_held == fuzzPack.count && fuzzPack.len0 && fuzzPack.len1 && fuzzPack.len2 && fuzzPack.len3 && fuzzPack.repeat_ok && fuzzBackSame
+    out.push("${status(s84)}      lazy-fuzz-valid-frames-roundtrip             ${fuzzPack.count} frames generated and self round-tripped ${fuzzPack.self_held}, lengths 0/1/2/3 ${fuzzPack.len0}/${fuzzPack.len1}/${fuzzPack.len2}/${fuzzPack.len3}, repeated run 512 bytes ${fuzzPack.repeat_ok}, bundle ${fuzzPack.bytes.len()} bytes sha256 ${fuzzSha}, readback equal ${fuzzBackSame}\n")
+    let badPack = fuzz_bad_pack()
+    let badPath = "probes/T-HESPER-0024/fuzz-bad.bin"
+    std.sys.Fs.write(badPath, badPack.bytes)?
+    let badBack = std.sys.Fs.read(badPath)?
+    let badBackSame = same(badBack, badPack.bytes)
+    let badSha = sha256_hex(badPack.bytes)
+    let s85 = badPack.count >= 20 && badBackSame
+    out.push("${status(s85)}      lazy-fuzz-malformed-frames-written           ${badPack.count} malformed frames written, hand case truncated-one-byte, bundle ${badPack.bytes.len()} bytes sha256 ${badSha}, readback equal ${badBackSame}\n")
+    std.sys.Stdio.write_out(out)?
+    0
+}

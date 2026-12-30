@@ -1,0 +1,10 @@
+{
+  "bytes": 368,
+  "content": "import subprocess, sys, json\nroot = \"/mnt/f/Documents/systems_orchestration_manager/lives/hesper/tree\"\npaths = sys.argv[1:]\nr = subprocess.run([\"git\", \"-C\", root, \"sparse-checkout\", \"add\", \"--skip-checks\"] + paths, capture_output=True, text=True)\nprint(json.dumps({\"exit\": r.returncode, \"paths\": paths, \"stdout\": r.stdout, \"stderr\": r.stderr}))\nsys.exit(r.returncode)\n",
+  "digest": "blake3:102059ad7843ba50228a28ce8cba36b52e0105fc3aff002715d916b223edd62a",
+  "held": true,
+  "lines": 6,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0055\\git-sparse.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

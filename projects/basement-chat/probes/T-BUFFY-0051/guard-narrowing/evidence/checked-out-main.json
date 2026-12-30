@@ -1,0 +1,42 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "scratch-ok",
+    "checkout_state": "clean",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "2 row(s) waiting",
+        "waiting": 2
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac4620a91e94",
+      "row_time": "2026-12-29T08:30:43Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/checked-out-main-wt-main; move it away before promoting so no checkout sits behind a moved ref",
+    "dirty": false,
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "fab9111b1bda0d54c9c0beb8d61605ee08750c9f",
+    "old_main": "fab9111b1bda0d54c9c0beb8d61605ee08750c9f",
+    "operation": null,
+    "refusal": "main-merge-main-checked-out",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/checked-out-main",
+    "returned_bytes": 224,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 224,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/checked-out-main-wt-main"
+  },
+  "main_before": "fab9111b1bda0d54c9c0beb8d61605ee08750c9f",
+  "main_after": "fab9111b1bda0d54c9c0beb8d61605ee08750c9f"
+}

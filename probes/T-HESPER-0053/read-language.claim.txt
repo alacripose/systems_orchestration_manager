@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\lives\hesper\tree\probes\T-HESPER-0053\read-language.json|blake3:c1c216eccf6911377a13040a2fcf5d09d8ee50fade97f29a0b1dffbd53eb54e4|T-HESPER-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

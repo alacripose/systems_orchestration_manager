@@ -1,0 +1,76 @@
+{
+  "time": "2026-12-26T03:52:45.2493428-07:00",
+  "kiroku": [],
+  "port47731": [],
+  "listeners": [],
+  "firewallWindows": [],
+  "firewallKiroku": [],
+  "firewallRuleCount": 886,
+  "dataFiles": [
+    {
+      "rel": ".backup.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".boot_seen_versions.json",
+      "bytes": 47
+    },
+    {
+      "rel": ".daemon.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".http_token",
+      "bytes": 65
+    },
+    {
+      "rel": ".integrity_heads.json",
+      "bytes": 531
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "config.toml",
+      "bytes": 8090
+    },
+    {
+      "rel": "kiroku.db",
+      "bytes": 327680
+    },
+    {
+      "rel": "kiroku.db-shm",
+      "bytes": 32768
+    },
+    {
+      "rel": "kiroku.db-wal",
+      "bytes": 160712
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-b53661.md",
+      "bytes": 576
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-e0d997.md",
+      "bytes": 542
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-trial-note-search-token-740ffb.md",
+      "bytes": 560
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-daemon-trial-marlowe-sha-497154.md",
+      "bytes": 582
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-trial-note-marlowe-share-e77b6e.md",
+      "bytes": 538
+    }
+  ],
+  "totalBytes": null
+}

@@ -1,0 +1,14 @@
+{
+  "status": 1,
+  "answer": {
+    "detail": "the Ed25519 signature does not verify over method, path, query and body",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "refusal": "main-merge-signature-invalid",
+    "returned_bytes": 71,
+    "total_bytes": 71,
+    "truncated": false
+  },
+  "main_before": "6e138b8d22c0767e20c879415964e7a13effd3c0",
+  "main_after": "6e138b8d22c0767e20c879415964e7a13effd3c0"
+}
