@@ -152,3 +152,42 @@ This follow-up records the merged commit, the two merge rows, and the Marlowe re
 | Direct TLS check-in | `lifestream-not-answering` at `192.168.0.2:8842` |
 | Chosen name for first thread | `Wren` |
 | Chosen name for second thread | `Buffy` |
+## Eight: office main folded into the follow-up branch
+
+Buffy merged `wick/chat-read` into office main and named main `319569f5c5ca0ea72b453f8a8b8ad2812e532226`.
+
+The door refused the correction merge with `main-merge-not-fast-forward`.
+
+The branch had to carry main inside it first.
+
+Sable read the main files through the door at that commit.
+
+Sable then used the door merge route with `--from main`.
+
+The merge held with old head `ccdcc7ce5cacf57a1a10ac5d9c6ce543609ce5c3` and new head `c2e9bef9c46ec367183cc46b05d7c888353b69fe`.
+
+No content clash occurred.
+
+Main changed the Wick roster row, `answer_shape.rs`, `chat_read.rs`, `main.rs`, and the Wick ticket file.
+
+This branch changed only the Sable ticket and the Marlowe reply record.
+
+Sable kept main's Wick files unchanged.
+
+Sable kept her own rows and record intact.
+
+The two file sets do not overlap and neither side needed rewriting.
+
+| Item | Value |
+|---|---|
+| Office main | `319569f5c5ca0ea72b453f8a8b8ad2812e532226` |
+| Branch before merge | `ccdcc7ce5cacf57a1a10ac5d9c6ce543609ce5c3` |
+| Merge commit | `c2e9bef9c46ec367183cc46b05d7c888353b69fe` |
+| Merge author | `Sable <sable@family>` |
+| Door merge result | `held: true`, no conflict |
+| Clash outcome | none, disjoint paths kept as written |
+| Main read receipt `roster.json` | `held: true`, digest `blake3:49a105d71faa909e813854320ec2686d079b1b58176fc92d01219bb4a46ce7a8` |
+| Main read receipt `chat_read.rs` | `held: true`, digest `blake3:2fca63c0c466036a226e898a3c7f55e072db948871a88e4e0e5ed55d2a396dd3` |
+| Main read receipt `main.rs` | `held: true`, digest `blake3:f0df5fdf0e1c29a4b66713a8f1bf173cf4bee5221734b931607051758b35d499` |
+| Commons read row | `46560` at `2026-12-30T06:21:58Z` |
+| Commons merge row | `46569` at `2026-12-30T06:22:50Z` |
