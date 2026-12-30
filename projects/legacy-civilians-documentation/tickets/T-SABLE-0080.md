@@ -7,6 +7,7 @@ Status: closed. Buffy merged the pull request.
 | Project | `systems_orchestration_manager` |
 | Branch | `sable/close-t-sable-0080` |
 | Correction branch | `sable/correct-nr3-names` |
+| Follow-up branch | `sable/nr3-merge-rows` |
 | Record branch | `sable/legacy-naming-round-3`, merged by Buffy |
 | Worktree | `lives/sable/skydive-halo-cursor` |
 | Opened | `2026-12-30` |
@@ -124,9 +125,29 @@ The first commit claim refused with `commit-branch-unlisted` before the ticket n
 
 This ticket records that refusal and the retry.
 
+Buffy merged the correction pull request.
+
+The merged commit is `74164a2bcdceadc89a25f486a5228c3cd3084f73`.
+
+The door recorded the merge row and the signed main push row.
+
+Ruan merged main into his branch and moved `origin/main` to `6d9824a2` with the correction inside it.
+
+The follow-up branch is `sable/nr3-merge-rows`.
+
+This follow-up records the merged commit, the two merge rows, and the Marlowe reply arrival.
+
 | Item | Value |
 |---|---|
 | Correction branch | `sable/correct-nr3-names` |
+| Merged commit | `74164a2bcdceadc89a25f486a5228c3cd3084f73` |
+| Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/191`, merged `2026-12-30T02:32:50Z` |
+| Door merge row | `r-mainmerge-18f5e7517c4bd3b8` at `2026-12-30T02:32:43Z`, main `ae3afcb4` to `74164a2b` |
+| Signed main push row | `r-mainpush-18f5e75340665074` at `2026-12-30T02:32:50Z`, `origin/main` at `74164a2b` |
+| Main after Ruan sync | `6d9824a2`, correction `74164a2b` inside it |
+| Follow-up branch | `sable/nr3-merge-rows` |
+| Commons ask row | `45896` at `2026-12-30T03:31:12Z` |
+| Direct TLS ask | `lifestream-not-answering` at `192.168.0.2:8842` |
 | Commons check-in row | `45659` at `2026-12-30T02:24:40Z` |
 | Direct TLS check-in | `lifestream-not-answering` at `192.168.0.2:8842` |
 | Chosen name for first thread | `Wren` |
