@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /root/.ssh/desktop_ed25519.pub|T-BUFFY-0039@debian",
+  "digest": "ba998a862f60952fd8a7e56b96ac9df0cf521c6bb8951d4752f0dea413c6a217",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ecd2988be8c9aa43285dbb1946ce5c21dce85b49107279a0b96a25aac675d85fd4cc13a486ac23cd5d5b9eee04fdde3beb094623bdf4ad45c8c0aadcc9cd200d",
+    "07bbc9b221df1c0a47d0b6164eb32fe0f1afd3a6e5956cc03a81cc10a14e8529cc6e4dc3a62e36c2eab1faac133625cb6f50039c83e4e9727d84dd998a53d20f"
+  ]
+}

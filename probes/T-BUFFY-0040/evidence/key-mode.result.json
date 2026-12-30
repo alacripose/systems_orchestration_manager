@@ -1,0 +1,25 @@
+AT=2026-12-27T22:14:51Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chmod",
+    "0600",
+    "/srv/external-family-chat-sandbox/data/hearth-key.pem"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0600 /srv/external-family-chat-sandbox/data/hearth-key.pem|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 326,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "516009ac3c6f0e5b13b6a63052d299c2f4f0b5b9bd568677fc14faf915d7dfe7 signed by 2 distinct keys"
+}

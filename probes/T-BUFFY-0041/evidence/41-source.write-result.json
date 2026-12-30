@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 312292,
+  "digest": "blake3:8d5a6e0ef962701b6eaee7523f8433fbda4d42b021d6e07692326c5564501991",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\server\\posix\\hearth_posix.cpp",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\server\\posix\\hearth_posix.cpp|blake3:8d5a6e0ef962701b6eaee7523f8433fbda4d42b021d6e07692326c5564501991|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0041\\evidence\\41-source.write-proof.json",
+    "signers": 2,
+    "verified": "4467ceefaa570bdfb2697f424eec06d36cf1a9c6a72fd1bfe921123f4c9f2ece signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

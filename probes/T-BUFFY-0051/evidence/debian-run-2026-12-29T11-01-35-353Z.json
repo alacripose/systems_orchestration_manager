@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "pragma busy_timeout=15000; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select 'done15', count(*) from turns where state='done' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'failed15', count(*) from turns where state='failed' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'finished15', count(*) from turns where state in ('done','failed') and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'running', count(*) from turns where state='running';"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db pragma busy_timeout=15000; select 'now', strftime('%Y-%m-%dT%H:%M:%SZ','now'); select 'done15', count(*) from turns where state='done' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'failed15', count(*) from turns where state='failed' and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'finished15', count(*) from turns where state in ('done','failed') and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes'); select 'running', count(*) from turns where state='running';|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 710,
+  "refusal": null,
+  "returned_bytes": 76,
+  "stderr": "",
+  "stdout": "15000\nnow|2026-12-29T11:01:35Z\ndone15|0\nfailed15|0\nfinished15|0\nrunning|317\n",
+  "stdout_digest": "blake3:11edce07794f00dfaa44cb6610b36aeb4616375b9a8b95ca81cf85a06f9b216a",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 76,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c0ec40edc67859dcc7597a4e7eadd7202c3689f4dd43e0c08761562b5a5fc9e0 signed by 2 distinct keys"
+}

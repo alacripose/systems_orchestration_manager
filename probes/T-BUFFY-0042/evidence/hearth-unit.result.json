@@ -1,0 +1,26 @@
+AT=2026-12-27T23:31:00Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "cat",
+    "hearth-sandbox.service",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl cat hearth-sandbox.service --no-pager|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 713,
+  "refusal": null,
+  "returned_bytes": 1158,
+  "stderr": "",
+  "stdout": "# /etc/systemd/system/hearth-sandbox.service\n[Unit]\nDescription=Hearth sandbox chat server on port 8444\nDocumentation=file:///srv/external-family-chat-sandbox/app/hearth_posix.cpp\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nUser=hearth\nGroup=hearth\nWorkingDirectory=/srv/external-family-chat-sandbox\nEnvironment=HOME=/srv/external-family-chat-sandbox\nExecStart=/srv/external-family-chat-sandbox/app/hearth-posix --host 127.0.0.1 --port 8444 --web /srv/external-family-chat-sandbox/web --data /srv/external-family-chat-sandbox/data --secret /srv/external-family-chat-sandbox/secret --origin https://127.0.0.1:8444\nExecStartPost=/usr/bin/node /srv/external-family-chat-sandbox/app/hearth-commons-up.mjs --secret /srv/external-family-chat-sandbox/secret --port 8444\nRestart=always\nRestartSec=5\nStandardOutput=append:/srv/external-family-chat-sandbox/logs/service.log\nStandardError=append:/srv/external-family-chat-sandbox/logs/service.log\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nReadWritePaths=/srv/external-family-chat-sandbox\nPrivateDevices=yes\n\n[Install]\nWantedBy=multi-user.target\n",
+  "stdout_digest": "blake3:b018d75c6708f2037590269406e2b823b455be9eb406152f3c519b6b7d3fc0e4",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 1158,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "104ecd1f293441ee230d203ad9092e9e5b5417c416702da4c3f29d78681f3cb1 signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 30 /srv/basement-chat/data/service.log|T-BUFFY-0042@debian",
+  "digest": "1042c736d475073d508f1118197384dc2fdc90ac6b84060d5f737abaa1e2f532",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f8d5dfa309c89e1f25abf46dd952f04ac5b78107bed0d1f266d2c4e4fd4f08cbb7d98b6749c7603cbd066a670e1e7556ef9ed8ee523c1fadaa176b7b71201c08",
+    "e998fd6da8f3518e8eb8bbd6bf9e01e8f9e8944e60e7fc4d394ebdd1debbf420fdf43932215d4d63b611cf612144b8595cbc1ecbbc68789230dde300d1dcfe0c"
+  ]
+}

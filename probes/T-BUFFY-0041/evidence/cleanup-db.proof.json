@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db BEGIN IMMEDIATE; DELETE FROM desk_sessions WHERE account_id IN (SELECT id FROM accounts WHERE username='hearth-probe'); DELETE FROM accounts WHERE username='hearth-probe'; COMMIT; SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'hearth_probe_account',COUNT(*) FROM accounts WHERE username='hearth-probe' UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions;|T-BUFFY-0041@debian",
+  "digest": "6c30cba61160efd97f68c7264143940c00a12a76bc410a5efe644f642891ccde",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b398a9a0347f95f5e4e11cfac14c2cf1e690d3dd23411caf375316349ea4601483f34c33445326c73f50a72a344c48401ecfba9eb24322077cc9022579f6fa08",
+    "0f67011050bc9c06f0bb9e13e7b746dd7e5c825845c7275301580620544fd956a6233ae734c79e9b8efdf535cadf6db8b8e58e2108cabf5a28fbe039243a0803"
+  ]
+}

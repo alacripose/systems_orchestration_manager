@@ -1,0 +1,12 @@
+AT=2026-12-27T22:10:02Z REMOTE=/srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh DIGEST=blake3:7a9237395b7c85831e3702762eb9c61fcc8e8ed6610806e8686e314af2340e46 BYTES=597 EXIT=0
+{
+  "after": "blake3:7a9237395b7c85831e3702762eb9c61fcc8e8ed6610806e8686e314af2340e46",
+  "before": "absent",
+  "bytes": 597,
+  "digest": "blake3:7a9237395b7c85831e3702762eb9c61fcc8e8ed6610806e8686e314af2340e46",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh",
+  "refusal": null,
+  "ticket": "T-BUFFY-0040@debian"
+}

@@ -1,0 +1,13 @@
+{
+  "bytes": 2446,
+  "digest": "blake3:ec678071e2ef4be06698dc869f13f1b9d3ba5c258b672714ff31077364c2f5f2",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\build\\tls\\cert.pfx",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\build\\tls\\cert.pfx|blake3:ec678071e2ef4be06698dc869f13f1b9d3ba5c258b672714ff31077364c2f5f2|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "aa8711b64ae4c6c0b0f014d7c8ed1f33c5ef93c19d3f194b0ef01344d00525a1 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

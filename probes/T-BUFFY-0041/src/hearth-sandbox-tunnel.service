@@ -1,0 +1,24 @@
+[Unit]
+Description=Hearth sandbox quick cloudflared tunnel to 8444
+After=network-online.target hearth-sandbox.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=hearth
+Group=hearth
+WorkingDirectory=/srv/external-family-chat-sandbox
+Environment=HOME=/srv/external-family-chat-sandbox
+ExecStart=/usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh
+Restart=always
+RestartSec=5
+StandardOutput=append:/srv/external-family-chat-sandbox/logs/tunnel-systemd.log
+StandardError=append:/srv/external-family-chat-sandbox/logs/tunnel-systemd.log
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/external-family-chat-sandbox
+
+[Install]
+WantedBy=multi-user.target

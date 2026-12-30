@@ -1,0 +1,26 @@
+AT=2026-12-27T22:14:31Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/external-family-chat-sandbox/data",
+    "/srv/external-family-chat-sandbox/secret"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/secret|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1369,
+  "refusal": null,
+  "returned_bytes": 347,
+  "stderr": "",
+  "stdout": "/srv/external-family-chat-sandbox/data:\ntotal 12\ndrwxr-x--- 2 hearth hearth 4096 Dec 27 15:10 .\ndrwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 ..\n-rw-r--r-- 1 hearth hearth   13 Dec 27 15:10 invites.txt\n\n/srv/external-family-chat-sandbox/secret:\ntotal 8\ndrwx------ 2 hearth hearth 4096 Dec 27 15:09 .\ndrwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 ..\n",
+  "stdout_digest": "blake3:7f29309368100dcd7719bc17c4e83dc57088321e6c38776467bae612391f5893",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 347,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c459bb1bba8cd1a9a6515dc9c7affdea43a7c890ea58141b4a9d8fcb4b1056ce signed by 2 distinct keys"
+}

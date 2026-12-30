@@ -1,0 +1,42 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "scratch-ok",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "3 row(s) waiting",
+        "waiting": 3
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac47085068c4",
+      "row_time": "2026-12-29T08:30:47Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "the repository is mid-merge: MERGE_HEAD is present in worktree F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/merge-head; finish or abort it before promoting",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "mid_merge_state": "MERGE_HEAD",
+    "new_main": "cceeb07be9ea618c2d375a70839339583ce46aa3",
+    "old_main": "cceeb07be9ea618c2d375a70839339583ce46aa3",
+    "refusal": "main-merge-merge-head-present",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/merge-head",
+    "returned_bytes": 217,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 217,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/merge-head"
+  },
+  "merge_head_exists": true,
+  "unmerged_count": 0,
+  "main_before": "cceeb07be9ea618c2d375a70839339583ce46aa3",
+  "main_after": "cceeb07be9ea618c2d375a70839339583ce46aa3"
+}

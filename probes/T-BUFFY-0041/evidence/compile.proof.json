@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/g++ -O2 -s -std=c++17 -Wall -o /srv/external-family-chat-sandbox/app/hearth-posix /srv/external-family-chat-sandbox/app/hearth_posix.cpp -lssl -lcrypto -lsqlite3 -pthread|T-BUFFY-0041@debian",
+  "digest": "f53cf8df88c8845b78b00e99e524165d48864657843979a3c886b37ea2d8ec11",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b92d177390076f0a6323de7b3f7bf2a4087dd120bf531f994336eff0f3fd460239e013e3dbc0f20e842acdcca35822c2618571862d97ef4b67fba9668dda7c02",
+    "55eb44201937fc2c5710abba4a99134f0e7429440698fcab121af0d3bc52951e221114607526ecd95d70b04754ac87c1cee3921a20b043438c7648086b168209"
+  ]
+}

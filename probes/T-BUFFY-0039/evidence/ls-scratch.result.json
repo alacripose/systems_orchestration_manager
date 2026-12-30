@@ -1,0 +1,25 @@
+AT=2026-12-27T21:26:35Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/scratch"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/scratch|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2970,
+  "refusal": null,
+  "returned_bytes": 648,
+  "stderr": "",
+  "stdout": "total 52\ndrwxr-x---  7 alacrity alacrity  4096 Dec 27 13:23 .\ndrwxr-xr-x  9 root     root      4096 Dec  8 01:18 ..\ndrwxr-xr-x  2 root     root      4096 Dec 31  2025 exp-pinned\ndrwxr-xr-x 13 alacrity alacrity  4096 Nov 30 14:01 family-ingest\ndrwx------  2 root     root     16384 Nov  6 08:50 lost+found\n-rw-rw-r--  1 alacrity alacrity  2406 Nov 25 11:36 popit-dialin-rebuild.json\n-rw-rw-r--  1 alacrity alacrity  3594 Nov 25 11:19 popit-look-wishes.json\n-rw-r--r--  1 root     root      1850 Dec 11 13:35 popit-remote-http.py\ndrwxrwxr-x 56 alacrity alacrity  4096 Dec  1 00:26 prose-staging\ndrwxr-xr-x  2 root     root      4096 Dec  8 21:12 tub\n",
+  "stdout_digest": "blake3:29ef37b6d5af219b8cd29673b958a90b257511359eb12dd91cdcf5c4c0f74e66",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 648,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "7c3471448a801c01fe34b417d59e2fd5ff6cb5f480360f46829f8e3b77446313 signed by 2 distinct keys"
+}

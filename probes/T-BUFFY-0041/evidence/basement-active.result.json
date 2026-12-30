@@ -1,0 +1,26 @@
+AT=2026-12-27T23:03:35Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "is-active",
+    "basement-chat.service",
+    "basement-chat-tunnel.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl is-active basement-chat.service basement-chat-tunnel.service|T-BUFFY-0041@debian",
+  "exit": 4,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 251,
+  "refusal": null,
+  "returned_bytes": 18,
+  "stderr": "",
+  "stdout": "inactive\ninactive\n",
+  "stdout_digest": "blake3:d51ab03aaca3e7c44c21fbab91991fb3f0c6b8f28f0c2075cb63f7d7204bdbea",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 18,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "14747306817c842d559452d9c3d61c0fc05fedd6af653786d4973d68d389bb00 signed by 2 distinct keys"
+}

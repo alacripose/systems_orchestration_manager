@@ -1,0 +1,24 @@
+AT=2026-12-27T22:09:41Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/proc/loadavg"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /proc/loadavg|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1298,
+  "refusal": null,
+  "returned_bytes": 29,
+  "stderr": "",
+  "stdout": "6.35 7.32 8.32 1/846 1613995\n",
+  "stdout_digest": "blake3:204053695255c537d81ab268714b435dd6814ddaec6bb8d92e1e0b9f1ab00f2d",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 29,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a3cea7f796a50d9e7b6af3a1afb768ee3d4b507b45a43759742521be31d25186 signed by 2 distinct keys"
+}

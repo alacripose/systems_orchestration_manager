@@ -1,0 +1,15 @@
+{
+  "detail": "there is no tickets/T-BUFFY-0043.md and no tickets/archive/T-BUFFY-0043.md, so there is no window to measure against",
+  "field": "tickets/T-BUFFY-0043.md",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "measured_against": "contract clause 17 items 5, 6 and 7",
+  "path": "F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0043.md",
+  "refusal": "ticket-window-absent",
+  "register": null,
+  "returned_bytes": 116,
+  "signatures": 0,
+  "stage": "ratchet",
+  "total_bytes": 116,
+  "truncated": false
+}

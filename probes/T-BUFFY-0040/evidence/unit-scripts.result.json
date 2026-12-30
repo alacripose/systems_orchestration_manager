@@ -1,0 +1,24 @@
+AT=2026-12-27T22:01:26Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "/usr/local/bin"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls /usr/local/bin|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 230,
+  "refusal": null,
+  "returned_bytes": 76,
+  "stderr": "",
+  "stdout": "basement-chat-tunnel-address.py\nbasement-desk\ncloudflared\nollama\npopit-call\n",
+  "stdout_digest": "blake3:6c7da90d9a7bf62e4ca5abfcb5c1d5e6c63ebbbaf825bc14f14714160f0fc7e5",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 76,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "36d7ecf5d44a8f355a0ad8f5ee16848cfa4b245d0ea8aa510931d5c51844644c signed by 2 distinct keys"
+}

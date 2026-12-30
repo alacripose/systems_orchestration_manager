@@ -1,0 +1,26 @@
+AT=2026-12-27T22:57:32Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'hearth_probe_account',COUNT(*) FROM accounts WHERE username='hearth-probe' UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'hearth_probe_account',COUNT(*) FROM accounts WHERE username='hearth-probe' UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions;|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 211,
+  "refusal": null,
+  "returned_bytes": 45,
+  "stderr": "",
+  "stdout": "accounts|0\nhearth_probe_account|0\nsessions|0\n",
+  "stdout_digest": "blake3:360ea172333225c053db0b0f2219dfebaf90141bebbc6169cfdbba77c39ce1bc",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 45,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "2831f47bfa912c5c13e9f17ff9b4ef51b9684eb435aab7b20c5761ff94f7f7d4 signed by 2 distinct keys"
+}

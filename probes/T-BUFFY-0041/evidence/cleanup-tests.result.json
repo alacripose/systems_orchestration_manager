@@ -1,0 +1,25 @@
+AT=2026-12-27T23:03:30Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "BEGIN IMMEDIATE; DELETE FROM desk_sessions WHERE account_id IN (SELECT id FROM accounts WHERE username IN ('invite-probe','invite-race')); DELETE FROM accounts WHERE username IN ('invite-probe','invite-race'); DELETE FROM invites WHERE name IN ('invite-probe','invite-race','invite-expired'); COMMIT; SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions UNION ALL SELECT 'invites',COUNT(*) FROM invites;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db BEGIN IMMEDIATE; DELETE FROM desk_sessions WHERE account_id IN (SELECT id FROM accounts WHERE username IN ('invite-probe','invite-race')); DELETE FROM accounts WHERE username IN ('invite-probe','invite-race'); DELETE FROM invites WHERE name IN ('invite-probe','invite-race','invite-expired'); COMMIT; SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions UNION ALL SELECT 'invites',COUNT(*) FROM invites;|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1757,
+  "refusal": null,
+  "returned_bytes": 32,
+  "stderr": "",
+  "stdout": "accounts|0\nsessions|0\ninvites|0\n",
+  "stdout_digest": "blake3:e937251655d2a3617ddb761eba3efccb72971d0b26d8e2f4f6491af074a8e738",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 32,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ff877bbfbeb5fbf52cb9f269e69ebcbe680e51adfcdbca6a83bf5434941b001d signed by 2 distinct keys"
+}

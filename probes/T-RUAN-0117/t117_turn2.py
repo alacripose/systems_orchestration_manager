@@ -36,8 +36,8 @@ def run(args, timeout=600):
     return {"exit": done.returncode, "stdout": done.stdout, "stderr": done.stderr}
 
 
-def run_git(args, timeout=600):
-    git = [
+def git_cmd():
+    return [
         "git",
         "-c",
         "core.autocrlf=false",
@@ -46,7 +46,15 @@ def run_git(args, timeout=600):
         "--work-tree",
         str(wt),
     ]
-    return run([*git, *args], timeout=timeout)
+
+
+def run_git(args, timeout=600):
+    return run([*git_cmd(), *args], timeout=timeout)
+
+
+def run_git_bytes(args, timeout=600, stdin_data=None):
+    done = subprocess.run([*git_cmd(), *args], cwd=str(wt), input=stdin_data, capture_output=True, env=env, timeout=timeout)
+    return done.returncode, done.stdout, done.stderr
 
 
 if mode == "reset":
@@ -114,6 +122,81 @@ elif mode == "fixgate":
         "held": after == blob and not status["stdout"].strip(),
     }
     (lane / "evidence/fixgate-t117.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=2, sort_keys=True))
+elif mode == "mergemain":
+    reset = run_git(["reset", "--hard", "HEAD"], timeout=900)
+    clean = run_git(["clean", "-fd"], timeout=900)
+    status_before = run_git(["status", "--porcelain"], timeout=120)
+    merge = run_git(["merge", "--no-ff", "--no-commit", "origin/main"], timeout=900)
+    conflicted = run_git(["diff", "--name-only", "--diff-filter=U"], timeout=120)["stdout"].splitlines()
+    take_main = {
+        ".gitignore",
+        "orchestration-devkit/Cargo.lock",
+        "orchestration-devkit/Cargo.toml",
+        "orchestration-devkit/README.md",
+        "orchestration-devkit/scope/programs.json",
+        "orchestration-devkit/src/act.rs",
+        "orchestration-devkit/src/main.rs",
+        "projects/basement-chat/contract/references/gist-llm-ui-smells.html",
+        "projects/basement-chat/web/app.js",
+        "projects/basement-chat/web/sw.js",
+        "tools/prose_check.py",
+    }
+    resolved = []
+    unexpected = []
+    for rel in conflicted:
+        if rel == ".github/workflows/ci.yml":
+            main_ci = run_git_bytes(["show", "origin/main:.github/workflows/ci.yml"])[1].decode("utf-8")
+            branch_ci = run_git_bytes(["show", "HEAD:.github/workflows/ci.yml"])[1].decode("utf-8")
+            job_start = branch_ci.index("  asset-gate:\n")
+            job_end = branch_ci.index("\n  path-rule:\n", job_start)
+            job = branch_ci[job_start:job_end].rstrip("\n") + "\n\n"
+            new_ci = main_ci.replace(
+                "# Five jobs, each on a push to the branch and on a pull request to it:",
+                "# Six jobs, each on a push to the branch and on a pull request to it:",
+                1,
+            ).replace(
+                "#   secrets-gate    the tree and the full history for keys, tokens and private keys\n",
+                "#   secrets-gate    the tree and the full history for keys, tokens and private keys\n"
+                "#   asset-gate      no swf files and no swf extraction content; other game files stay allowed\n",
+                1,
+            )
+            pos = new_ci.index("  path-rule:\n")
+            new_ci = new_ci[:pos] + job + new_ci[pos:]
+            (wt / rel).write_bytes(new_ci.encode("utf-8"))
+            added = run_git(["add", "--", rel], timeout=120)
+            resolved.append({"path": rel, "resolution": "main plus asset-gate job", "exit": added["exit"], "detail": added["stderr"]})
+        elif rel in take_main:
+            taken = run_git(["checkout", "origin/main", "--", rel], timeout=120)
+            resolved.append({"path": rel, "resolution": "main version", "exit": taken["exit"], "detail": taken["stderr"]})
+        else:
+            unexpected.append(rel)
+    unmerged = run_git(["diff", "--name-only", "--diff-filter=U"], timeout=120)["stdout"].splitlines()
+    held = not unexpected and not unmerged and all(row["exit"] == 0 for row in resolved)
+    if not held:
+        abort = run_git(["merge", "--abort"], timeout=300)
+    else:
+        abort = {"exit": None, "stdout": "", "stderr": ""}
+    ci_bytes = (wt / ".github/workflows/ci.yml").read_bytes()
+    out = {
+        "ticket": "T-RUAN-0117",
+        "time_utc": now(),
+        "head_before": run_git(["rev-parse", "HEAD"], timeout=60)["stdout"].strip(),
+        "main": run_git(["rev-parse", "origin/main"], timeout=60)["stdout"].strip(),
+        "status_before_lines": status_before["stdout"].splitlines()[:20],
+        "reset": reset,
+        "clean": clean,
+        "merge": merge,
+        "conflicted": conflicted,
+        "resolved": resolved,
+        "unexpected": unexpected,
+        "unmerged_after": unmerged,
+        "abort": abort,
+        "ci_bytes": len(ci_bytes),
+        "ci_digest": digest(ci_bytes),
+        "held": held,
+    }
+    (lane / "evidence/merge-main-t117.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2, sort_keys=True))
 elif mode == "fixtures":
     rows = []
@@ -208,6 +291,7 @@ elif mode == "publish":
         ("t117_turn2.py", lane / "t117_turn2.py"),
         ("final-ticket-t117.md", lane / "final-ticket-t117.md"),
         ("evidence/reset-t117.json", lane / "evidence/reset-t117.json"),
+        ("evidence/merge-main-t117.json", lane / "evidence/merge-main-t117.json"),
         ("evidence/fixture-files-t117.json", lane / "evidence/fixture-files-t117.json"),
         ("evidence/commit-fixtures-t117.json", lane / "evidence/commit-fixtures-t117.json"),
         ("evidence/gate-proof-fixtures-t117.json", lane / "evidence/gate-proof-fixtures-t117.json"),

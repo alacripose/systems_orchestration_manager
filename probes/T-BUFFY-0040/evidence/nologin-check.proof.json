@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -l /usr/sbin/nologin /usr/bin/nologin|T-BUFFY-0040@debian",
+  "digest": "4bdb4c1186d53593c32e2651f0fd4d59dbba2b03aa4a913533cda69acd1ccb21",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9756402937b23c6265ab67be3f641cf9d1341e3c0c9fdbb4ffa06cb29d4a6805632a6f0a6f6dbae768672c1ea59e131a998ddbc76f55ade36be41aaaaab06404",
+    "90b286fd4bd898110cc1a26691e591047d3f74ee2ccae4a5aa49e6071906111fd950e0171527ca14567764213496a791c04e1819f54be8f8dea81276aed4150d"
+  ]
+}

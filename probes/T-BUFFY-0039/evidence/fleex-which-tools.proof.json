@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/which g++ gcc make cmake node npm python3 openssl curl git sqlite3|T-BUFFY-0039@debian",
+  "digest": "430351e2fc2b68adc582f02e769e55c9b3fbcfd7e37fbe15cead614133f697ac",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ac7f4338576aee4423892f9ae101d6f25004b9fca2aed52e82fb640669a34a6ceb381591dcb34db27d44972ea90fef27b78a4349f5758c4cd9a621c339c5fd0b",
+    "19a59a41b30b17f0b7a185e1e25a66c35a5e82a9f869e7f4ce0a002d8fc54a66e9a47447e0335f58325bf96d7c03e1ed0580ada159ed06bb1c5fde799896bd07"
+  ]
+}

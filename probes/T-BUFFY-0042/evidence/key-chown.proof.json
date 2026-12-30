@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/secret/tokenrouter.key|T-BUFFY-0042@debian",
+  "digest": "be2b1e7f45f65fda5015e453edce1c490b5056773b2711c0db4f9f9fe2488fff",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "83e55062c50fac069d93fa48043e355281588258bfe9f2b8b1c84df9c618542bb156651a2ad57da0083e34be62d241782bb5ceb0d552c742dc42a57b441af007",
+    "4c38ed10f5225124e32336e34655c7e85c0bc948f694368dd45f8f9b722da9f7e07c7bb46ece027b619da1a4c79c8f7aecfee76a7bbe91a53e22a61d8dc83602"
+  ]
+}

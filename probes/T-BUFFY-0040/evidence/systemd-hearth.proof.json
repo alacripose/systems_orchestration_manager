@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl list-unit-files --no-pager|T-BUFFY-0040@debian",
+  "digest": "b3cd23afd59102aa78bfe56c3e6518051bd43567621c3ec2653c4f45ec5ff6a9",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "283bf0a54965bf4d06ad861ca4fc32bbbe01e560e77a3019499e9da9026336be98f4d1a6df2ea6462f26ac26a21f37527b065cec6e9fd20c69af62ec4ad6c702",
+    "db31e76f334ef0fef7f0633c272cb6f240634d21d3249ec8f66dbccec44ca4cb8f91570ddddac183f37107d42ea7993fd8c50e553ce7df4b0ee4791f9bab4401"
+  ]
+}

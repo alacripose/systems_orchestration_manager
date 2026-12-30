@@ -1,0 +1,28 @@
+AT=2026-12-27T21:24:54Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh-keyscan",
+    "-T",
+    "5",
+    "-p",
+    "22",
+    "192.168.0.38"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh-keyscan -T 5 -p 22 192.168.0.38|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1202,
+  "refusal": null,
+  "returned_bytes": 1124,
+  "stderr": "",
+  "stdout": "# 192.168.0.38:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\n192.168.0.38 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDUZDM6X8++qkAoRZDQ4f9LnEvu+jk26PgHZz2vAQ9xvfooNpVIRbhyO67D551tKZmPVFykXKoNmte/RwypBKwODmSMBbPBwkBEnLUeZ9tTON5mbGZR6stPZ1HcR8pq9w4Rq4HW622ZmCk/g5b48uG0UD6AVru+JOw5TgxapJaHrLgghWgdY8Px5Cm65oIqhQtr+wwX8b0d8v6evhM+ENXkUIHccO702VoEgHVI6HAvMbOeti0Vs4J4OON8vO3PexoY+n1Ao4mutmljRI8gQATwFVmDdhzDhPTj5QJYVFZzODvKutOH6yelwDV+lL/AJMQ2M742PDbxjoe+qB2HBFP4lN6VYsRvwhRqmuM6MUkaVGXP0BQ80TGZw/1u5NYrkjWjkX4UKEzTRKjbWElAuyBGxD/2SklZ4QDO2lmDVLaU5aqwY9Td+/6xH9ESauo3lG8mAq0sm1dMaEV/GfILH/c4nc6B1SBoXnzNgqGvhsRGkKtezkKxc2y1Y+7XhKpTd7U=\n# 192.168.0.38:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\n192.168.0.38 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM0RkroYTSyaXZ30BpjdmfjHWBCmsmqaUntcuS0/9y+2vpHldaZhRUpvhlvHqlkb4gk9AfS/N+LgHV8WX6JTk2w=\n# 192.168.0.38:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\n192.168.0.38 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA4rVf7CWLFPMS4645mL17FBhn2kA37wdVQOPGASQ53h\n# 192.168.0.38:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\n# 192.168.0.38:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\n",
+  "stdout_digest": "blake3:71413f51cd3be26a384fd44d51fcc0a60f38cb74ea03298e8c43f5588d75da44",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 1124,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c24d58f331a587a14045f68d0c85a1c2ce36de434eb8406d81c512e7cb16fa56 signed by 2 distinct keys"
+}

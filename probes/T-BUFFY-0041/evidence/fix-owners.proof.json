@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/app/hearth_posix.cpp /srv/external-family-chat-sandbox/app/hearth-commons-up.mjs /srv/external-family-chat-sandbox/app/hearth-fleex-install.sh /srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh /srv/external-family-chat-sandbox/web/pages/sign-up.html|T-BUFFY-0041@debian",
+  "digest": "a842c301f7187b01e5df71a0ad07301ef83fe0b3e14ffae76fbd224220cea0e3",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4182e32955bb46993c7212b0e3affea7dac898f85d477e3d8e02ac8d286745c9414bff29c98d56bd3a57dbf9081cb9605fb786d456b7629b3b4476bbaeee2e08",
+    "138b1a1f4cb7600d62e461564999ab9877f1d62776b3214d88f57949448678d07e06fffeaf39b5803393e76f1655da39832981683769139c71cbce34f359d605"
+  ]
+}

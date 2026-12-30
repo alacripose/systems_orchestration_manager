@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/rm /srv/external-family-chat-sandbox/app/make-commons-key.mjs|T-BUFFY-0042@debian",
+  "digest": "7ba7cf20f3eaec7efd1adcb30e227c512cc7e3f9a021d73c7e2c142a4d311ed0",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cf25466518c6ae10b46dcd4ce4bfb362a01cd202d28589f60c831f4dd5b866cff1d11107dcb2039303feefcf61f62b8f24605c8d515f3e2ecd43c71de9736d04",
+    "686e73523e6113be024fb07895a772f642384106325a407fbca3b5a1632ba8e7e6abd19470ca2b01c9b16c701d79de05981e35d49ffb56a80b0670894e512a05"
+  ]
+}

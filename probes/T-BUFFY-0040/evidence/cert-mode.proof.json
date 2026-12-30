@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0644 /srv/external-family-chat-sandbox/data/hearth-cert.pem|T-BUFFY-0040@debian",
+  "digest": "2e8fffef61a125e89b5b5804b508c82dd43cc901d8ac937715db3b02309caf0a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ed7100491ac49c01db47fab9a77f7a2d86867a2db6cf21e7e152966f706bed292ab38e9a963db14f3cd5fea0cd1782394f7b54163b03f0178a0fa03ae12caf0b",
+    "69eec71d2a5330105a48b6e0ce124514160a71f8d5f2d60b5044da49db361bd5e36a08098ab65dc624d0359f2b07fc8256e6fd27e86f337c4fd9fc4d829b8f08"
+  ]
+}

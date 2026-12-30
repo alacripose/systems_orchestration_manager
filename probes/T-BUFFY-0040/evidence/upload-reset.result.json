@@ -1,0 +1,12 @@
+AT=2026-12-27T22:10:06Z REMOTE=/srv/external-family-chat-sandbox/web/pages/reset.html DIGEST=blake3:91ea5c06a119bdfb04ac4c19f0cb7b60d6322884d5bdc6e1816c9b2f0dd936d8 BYTES=1056 EXIT=0
+{
+  "after": "blake3:91ea5c06a119bdfb04ac4c19f0cb7b60d6322884d5bdc6e1816c9b2f0dd936d8",
+  "before": "absent",
+  "bytes": 1056,
+  "digest": "blake3:91ea5c06a119bdfb04ac4c19f0cb7b60d6322884d5bdc6e1816c9b2f0dd936d8",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/web/pages/reset.html",
+  "refusal": null,
+  "ticket": "T-BUFFY-0040@debian"
+}

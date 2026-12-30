@@ -1,0 +1,82 @@
+{
+  "answer_commons": {
+    "actor": "Buffy",
+    "flush": {
+      "action": "flush",
+      "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+      "held": false,
+      "refusal": "outbox-address-absent",
+      "route": "outbox",
+      "sent": 0,
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl",
+      "summary": "5 row(s) waiting",
+      "waiting": 5
+    },
+    "held": true,
+    "row_id": "r-mainpush-18f5afc959d3d1c4",
+    "row_time": "2026-12-29T09:35:05Z",
+    "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\main-push-commons-outbox.jsonl"
+  },
+  "row": {
+    "act": "main-push result pushed refusal none ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:05Z",
+    "actor": "Buffy",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-mainpush-18f5afc959d3d1c4",
+    "state": "pending",
+    "text": "I am Buffy. I did main-push result pushed refusal none ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:05Z. Row r-mainpush-18f5afc959d3d1c4 at 2026-12-29T09:35:05Z.",
+    "time": "2026-12-29T09:35:05Z"
+  },
+  "all_rows": [
+    {
+      "act": "main-push result refused refusal main-push-ticket-absent ticket T-BUFFY-9999 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:02Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5afc891de6ef4",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result refused refusal main-push-ticket-absent ticket T-BUFFY-9999 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:02Z. Row r-mainpush-18f5afc891de6ef4 at 2026-12-29T09:35:02Z.",
+      "time": "2026-12-29T09:35:02Z"
+    },
+    {
+      "act": "main-push result refused refusal main-push-old-mismatch ticket T-BUFFY-0051 old a872bd514df0d049f65e68dd55f397eadbb190b0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:02Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5afc8b1293a3c",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result refused refusal main-push-old-mismatch ticket T-BUFFY-0051 old a872bd514df0d049f65e68dd55f397eadbb190b0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:02Z. Row r-mainpush-18f5afc8b1293a3c at 2026-12-29T09:35:02Z.",
+      "time": "2026-12-29T09:35:02Z"
+    },
+    {
+      "act": "main-push result refused refusal main-push-local-main-mismatch ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 8a67a013290a9009e32a35af5d477a39f6d847d0 at 2026-12-29T09:35:02Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5afc8bca03fdc",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result refused refusal main-push-local-main-mismatch ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 8a67a013290a9009e32a35af5d477a39f6d847d0 at 2026-12-29T09:35:02Z. Row r-mainpush-18f5afc8bca03fdc at 2026-12-29T09:35:02Z.",
+      "time": "2026-12-29T09:35:02Z"
+    },
+    {
+      "act": "main-push result refused refusal main-push-not-fast-forward ticket T-BUFFY-0051 old a872bd514df0d049f65e68dd55f397eadbb190b0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:04Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5afc90083791c",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result refused refusal main-push-not-fast-forward ticket T-BUFFY-0051 old a872bd514df0d049f65e68dd55f397eadbb190b0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:04Z. Row r-mainpush-18f5afc90083791c at 2026-12-29T09:35:04Z.",
+      "time": "2026-12-29T09:35:04Z"
+    },
+    {
+      "act": "main-push result pushed refusal none ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:05Z",
+      "actor": "Buffy",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-mainpush-18f5afc959d3d1c4",
+      "state": "pending",
+      "text": "I am Buffy. I did main-push result pushed refusal none ticket T-BUFFY-0051 old 8a67a013290a9009e32a35af5d477a39f6d847d0 new 7a508c0ed33efafbb044a880bc1352332b7409db at 2026-12-29T09:35:05Z. Row r-mainpush-18f5afc959d3d1c4 at 2026-12-29T09:35:05Z.",
+      "time": "2026-12-29T09:35:05Z"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "bytes": 11631,
-  "digest": "blake3:7590372e1436a143b2d1063135b1be148a642ef19e7c68a778c4694db529b311",
+  "bytes": 11872,
+  "digest": "blake3:6c420133d689e56ef003b42caaa0503d3cdb826ab017465aa0c70d94fc1d2591",
   "held": true,
   "path": "tickets/T-RUAN-0117.md",
   "ticket": "T-RUAN-0117",
-  "time_utc": "2026-12-30T01:30:01Z"
+  "time_utc": "2026-12-30T02:12:28Z"
 }

@@ -1,0 +1,26 @@
+AT=2026-12-27T19:21:58Z EXIT=0
+{
+  "argv": [
+    "/bin/systemctl",
+    "show",
+    "popit-basement-chat-tunnel.service",
+    "--property=ActiveState,SubState,UnitFileState,MainPID,ExecMainStartTimestamp,ExecMainExitTimestamp,Result,NRestarts,ExecMainStatus"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/systemctl show popit-basement-chat-tunnel.service --property=ActiveState,SubState,UnitFileState,MainPID,ExecMainStartTimestamp,ExecMainExitTimestamp,Result,NRestarts,ExecMainStatus|T-BUFFY-0038@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1782,
+  "refusal": null,
+  "returned_bytes": 192,
+  "stderr": "",
+  "stdout": "MainPID=1392321\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Sun 2026-12-27 12:16:20 MST\nExecMainExitTimestamp=\nExecMainStatus=0\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+  "stdout_digest": "blake3:ea187324aea7f36e6a131f5cceddb497d2f444f1e31a452edf0448031c36faa6",
+  "ticket": "T-BUFFY-0038@debian",
+  "total_bytes": 192,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "183802f1225a0798cb3d57616d3a04049d2ba3fc76ec222e73334fbf2c852d01 signed by 2 distinct keys"
+}

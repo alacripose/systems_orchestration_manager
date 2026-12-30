@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-29T08:31:05.375Z",
+  "status": 1,
+  "answer": {
+    "branch": "wick/buffy-main-merge",
+    "checkout_state": "dirty",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "9 row(s) waiting",
+        "waiting": 9
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac4b3a40f55c",
+      "row_time": "2026-12-29T08:31:05Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-real-main-wt and the worktree is dirty; clean or move it away before promoting",
+    "dirty": true,
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "operation": null,
+    "refusal": "main-merge-main-checked-out",
+    "repo": "F:/Documents/systems_orchestration_manager",
+    "returned_bytes": 198,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 198,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-real-main-wt"
+  },
+  "worktree": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-real-main-wt",
+  "real_main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "real_main_after": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "origin_main_after": "196c49305ac8949c1893bffc2c9b8197f794c36c"
+}

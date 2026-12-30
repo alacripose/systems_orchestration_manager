@@ -1,0 +1,13 @@
+{
+  "bytes": 1654,
+  "digest": "blake3:a89ee55d4c8da66a95c8983d057a50ac329e7bbd0d63655949abd45409050972",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0039\\commons\\proof-debian-commons.json",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0039\\commons\\proof-debian-commons.json|blake3:a89ee55d4c8da66a95c8983d057a50ac329e7bbd0d63655949abd45409050972|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "a0fcde3800b0e1668957594271d2defb9139127762c9b1d5d42a0d713a5a76f5 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

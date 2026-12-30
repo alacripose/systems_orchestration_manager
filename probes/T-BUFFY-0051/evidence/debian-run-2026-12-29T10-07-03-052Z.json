@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "PRAGMA busy_timeout=1000; SELECT 'ACCT',id,username,role FROM accounts ORDER BY id DESC LIMIT 15;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db PRAGMA busy_timeout=1000; SELECT 'ACCT',id,username,role FROM accounts ORDER BY id DESC LIMIT 15;|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2638,
+  "refusal": null,
+  "returned_bytes": 416,
+  "stderr": "",
+  "stdout": "1000\nACCT|34|ala-external|member\nACCT|33|hesper|owner\nACCT|32|Wick|member\nACCT|31|buffy|orchestrating civilian\nACCT|30|sable|private officer\nACCT|29|oriel|partner\nACCT|28|ipad-pwa|owner\nACCT|27|ipad|owner\nACCT|26|marlowe-desk|owner\nACCT|25|ember|owner\nACCT|24|windows-pwa|owner\nACCT|23|windows-desktop|owner\nACCT|22|page-probe-1796947085|owner\nACCT|21|page-probe-1796946990|owner\nACCT|20|page-probe-1796946763|owner\n",
+  "stdout_digest": "blake3:49392435f792cfd2a926db4118a6fe0a4690a2baec79bf947a75a98a17c7be4f",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 416,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "bdc9639e522c2c057190a0a4d5526ed50cac7f46c9fff0112c08ee5287b21ff1 signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+AT=2026-12-27T22:10:07Z REMOTE=/srv/external-family-chat-sandbox/data/invites.txt DIGEST=blake3:b8d58fe77799c8860a47fd0db58d627c4cf19bacc65ee579db922152a148dfda BYTES=13 EXIT=0
+{
+  "after": "blake3:b8d58fe77799c8860a47fd0db58d627c4cf19bacc65ee579db922152a148dfda",
+  "before": "absent",
+  "bytes": 13,
+  "digest": "blake3:b8d58fe77799c8860a47fd0db58d627c4cf19bacc65ee579db922152a148dfda",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/data/invites.txt",
+  "refusal": null,
+  "ticket": "T-BUFFY-0040@debian"
+}

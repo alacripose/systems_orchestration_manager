@@ -1,0 +1,34 @@
+AT=2026-12-27T22:56:10Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/g++",
+    "-O2",
+    "-s",
+    "-std=c++17",
+    "-Wall",
+    "-o",
+    "/srv/external-family-chat-sandbox/app/hearth-posix",
+    "/srv/external-family-chat-sandbox/app/hearth_posix.cpp",
+    "-lssl",
+    "-lcrypto",
+    "-lsqlite3",
+    "-pthread"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/g++ -O2 -s -std=c++17 -Wall -o /srv/external-family-chat-sandbox/app/hearth-posix /srv/external-family-chat-sandbox/app/hearth_posix.cpp -lssl -lcrypto -lsqlite3 -pthread|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 57434,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "/srv/external-family-chat-sandbox/app/hearth_posix.cpp:2234:13: warning: 'bool deepseek_call(const std::string&, const std::string&, std::string&, int&, std::string&)' defined but not used [-Wunused-function]\n 2234 | static bool deepseek_call(const std::string& key, const std::string& request_json,\n      |             ^~~~~~~~~~~~~\n/srv/external-family-chat-sandbox/app/hearth_posix.cpp: In function 'std::string sh_run(const std::string&, int&, int)':\n/srv/external-family-chat-sandbox/app/hearth_posix.cpp:2738:11: warning: 'int fclose(FILE*)' called on pointer returned from a mismatched allocation function [-Wmismatched-dealloc]\n 2738 |     fclose(pipe);\n      |     ~~~~~~^~~~~~\n/srv/external-family-chat-sandbox/app/hearth_posix.cpp:2732:23: note: returned from 'FILE* popen(const char*, const char*)'\n 2732 |     FILE* pipe = popen(full.c_str(), \"r\");\n      |                  ~~~~~^~~~~~~~~~~~~~~~~~~\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "f53cf8df88c8845b78b00e99e524165d48864657843979a3c886b37ea2d8ec11 signed by 2 distinct keys"
+}

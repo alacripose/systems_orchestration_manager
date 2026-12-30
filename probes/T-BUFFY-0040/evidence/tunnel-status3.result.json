@@ -1,0 +1,27 @@
+AT=2026-12-27T22:18:51Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "status",
+    "hearth-sandbox-tunnel.service",
+    "--no-pager",
+    "-l"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl status hearth-sandbox-tunnel.service --no-pager -l|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3234,
+  "refusal": null,
+  "returned_bytes": 1148,
+  "stderr": "",
+  "stdout": "● hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444\n     Loaded: loaded (/etc/systemd/system/hearth-sandbox-tunnel.service; disabled; preset: enabled)\n     Active: active (running) since Sun 2026-12-27 15:17:59 MST; 55s ago\n Invocation: 72a2e4364b4d4fa2949d16f4f2b5f467\n   Main PID: 1624079 (bash)\n      Tasks: 15 (limit: 6893)\n     Memory: 30.5M (peak: 43.9M)\n        CPU: 490ms\n     CGroup: /system.slice/hearth-sandbox-tunnel.service\n             ├─1624079 /usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh\n             ├─1624179 /usr/local/bin/cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8444 --no-tls-verify\n             └─1624180 /usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh\n\nDec 27 15:17:59 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:17:59 cua-driver systemd[1]: Stopped hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\n",
+  "stdout_digest": "blake3:c6f2cf1a30cc5aec7af2d7f628cab03faa75b69af7e6a9b6fbf7f20e0058f693",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 1148,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "73121561b90773791e34b7b2fd2f2580f926dc359407329fbca7dd781bd72ea1 signed by 2 distinct keys"
+}

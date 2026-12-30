@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\server\\posix\\hearth_posix.cpp|blake3:8d5a6e0ef962701b6eaee7523f8433fbda4d42b021d6e07692326c5564501991|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "4467ceefaa570bdfb2697f424eec06d36cf1a9c6a72fd1bfe921123f4c9f2ece",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "a27c052b8fee49175761a8323e1b6013f917953ac0dabda0e61b4a17575d9b3e52685e5aa6b8d04ca60226a7e5b360192fc7fd9a604f3c8e735033d24fa2ec03",
+    "4b382b88211e689f8d48eca8a987a10d04b67e274562e9bb12442d4ebf55a08f1cd50c47020e8e3123b1ea8f4c15fa410cc7e4c244eb1c678b02fc341ffd000d"
+  ]
+}

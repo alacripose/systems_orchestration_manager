@@ -1,0 +1,24 @@
+AT=2026-12-27T17:05:44Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/etc/systemd/system/popit-desktop-link.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-desktop-link.service|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 16363,
+  "refusal": null,
+  "returned_bytes": 372,
+  "stderr": "",
+  "stdout": "[Unit]\nDescription=Desktop link watch (loopback reverse tunnel from the owner's Windows machine)\nAfter=network-online.target ssh.service\nWants=network-online.target\n\n[Service]\nType=simple\nExecStart=/usr/local/sbin/popit-desktop-link-watch\nRestart=always\nRestartSec=2\n# The watcher writes /run/popit-desktop-link, which /health reads.\n\n[Install]\nWantedBy=multi-user.target\n",
+  "stdout_digest": "blake3:6413978de34d90e6669e7987342fee54143e97c036ec9bdde020a4123351c233",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 372,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "54cf3b13c9ed8f0e273d58666325b25cf568aa3560ec549f61344f3ac3de51a1 signed by 2 distinct keys"
+}

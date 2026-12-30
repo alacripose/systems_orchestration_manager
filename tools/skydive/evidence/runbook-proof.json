@@ -1,0 +1,177 @@
+{
+  "schema": "family.skydive-runbook-proof/1",
+  "at": "2026-12-28T10:11:00.000Z",
+  "runbook": "tools/skydive/RUNBOOK.md",
+  "project": "alacripose-landing",
+  "cold_start": {
+    "before_logs_stream": "absent",
+    "surface_pid_before": "absent",
+    "first_call": "cursor_start",
+    "surface_start_row": {
+      "at": "2026-12-28T10:04:53.492Z",
+      "action": "start",
+      "pid": 10828,
+      "project": "alacripose-landing",
+      "quiet_stop_seconds": 120,
+      "idle_stop_seconds": 30
+    }
+  },
+  "calls": {
+    "cursor_start": {
+      "held": true,
+      "cursor": { "x": 1700, "y": 260 },
+      "agent_file": "logs/stream/agents/Sable.jsonl"
+    },
+    "cursor_move": {
+      "held": true,
+      "cursor": { "x": 1200, "y": 600 },
+      "smoothed": { "x": 1387.5, "y": 472.5 }
+    },
+    "bubble_show": {
+      "held": true,
+      "bubble_id": "sable-1798452300027-1",
+      "text": "Ready for the next step.",
+      "ttl_seconds": 60
+    },
+    "turn_publish": {
+      "held": true,
+      "verified": true,
+      "agent": "Sable",
+      "turn": "runbook-check",
+      "project": "alacripose-landing",
+      "capture_sha256": "fac7fb18007b38edf323d217a82459aa61d1812468eaae74fd9c7e7d918bf780",
+      "annotated_capture_sha256": "306e0b79baa9b68cee418c5e0bc6f1fb0182f579ac815007cad77caa42ada14c",
+      "capture_read_file": "logs/stream/captures/runbook-check.annotated.png",
+      "turn_page": "logs/stream/turn-pages/runbook-check.html",
+      "reader_page": "logs/stream/latest-turn.html"
+    },
+    "turn_read": {
+      "held": true,
+      "verified": true,
+      "sha256_match": true,
+      "annotated_exists": true,
+      "annotated_match": true,
+      "capture_read_file": "logs/stream/captures/runbook-check.annotated.png"
+    }
+  },
+  "files_after_publish": [
+    "logs/stream/turns/runbook-check.json",
+    "logs/stream/stream.jsonl",
+    "logs/stream/captures/runbook-check.png",
+    "logs/stream/captures/runbook-check.annotated.png",
+    "logs/stream/latest-turn.html",
+    "logs/stream/turn-pages/runbook-check.html",
+    "logs/stream/agents/Sable.jsonl",
+    "logs/stream/skydive.html",
+    "logs/stream/surface-life.jsonl",
+    "logs/stream/surface.log"
+  ],
+  "reader_page_checks": {
+    "annotated_file_named": "logs/stream/captures/runbook-check.annotated.png",
+    "hash_with_note_verified": true,
+    "image_alt": "Turn capture with note",
+    "untouched_file_beside": "logs/stream/captures/runbook-check.png"
+  },
+  "annotated_image_observed": "Viewed the PNG directly: the bubble 'Ready for the next step.' is above the cursor point and 'Sable' is under the point.",
+  "idle_stop": {
+    "at": "2026-12-28T10:07:01.715Z",
+    "action": "shutdown",
+    "pid": 10828,
+    "reason": "idle-no-agent-working",
+    "release_log": "skydive: released Sable: no agent move for 120s",
+    "pid_after": "absent",
+    "surface_log": "skydive: shutting down: idle-no-agent-working"
+  },
+  "guard_stop_in_new_project": {
+    "call": "client.mjs --project <dir> call surface_stop {\"agent\":\"Sable\"}",
+    "held": true,
+    "stopping": true,
+    "reason": "surface-stop",
+    "stopped_by": "Sable",
+    "pid_after": "absent",
+    "life_rows": "start pid 1716 then shutdown pid 1716 reason surface-stop at 2026-12-28T10:08:56.598Z"
+  },
+  "turn_pages_rotation": {
+    "planted_old_pages": 11,
+    "pages_before_new_publish": 12,
+    "new_turn": "rotation-check",
+    "count_after": 10,
+    "kept": [
+      "rotation-check.html",
+      "runbook-check.html",
+      "old-04.html",
+      "old-05.html",
+      "old-06.html",
+      "old-07.html",
+      "old-08.html",
+      "old-09.html",
+      "old-10.html",
+      "old-11.html"
+    ],
+    "dropped": ["old-01.html", "old-02.html", "old-03.html"],
+    "pid_after": "absent"
+  },
+  "fallback_reader": {
+    "script": "openlock study/fpv/tools/stream_reader.ps1",
+    "annotated_record": {
+      "turn": "capture-note-bubble",
+      "capture": "logs/stream/captures/capture-note-bubble.annotated.png",
+      "annotated": true,
+      "capture_sha256": "f951ef612a47a8cdad88bfabc54613438d6577db0f7dbbc06b0e4bf07051feee",
+      "verified": true
+    },
+    "legacy_record": {
+      "turn": "door-5c91729bf0f3",
+      "capture": "logs/stream/captures/door-5c91729bf0f3.png",
+      "annotated": false,
+      "capture_sha256": "a54505448e9e522f70db2eb0e66c21761fddf2c2081f9bc4d843adef450598a5",
+      "verified": true
+    }
+  },
+  "gaps_found_and_fixed": [
+    {
+      "where": "The four working calls intro",
+      "what": "The draft said a normal turn makes four calls but did not say the surface has eight calls in total; the helper calls appeared later.",
+      "fix": "The page now says the surface has eight calls in total and four working calls."
+    },
+    {
+      "where": "The four working calls, step 4",
+      "what": "The draft did not say turn_publish.mjs sends through client.mjs and starts the surface on demand.",
+      "fix": "The page now states that turn_publish.mjs starts the surface on demand too."
+    },
+    {
+      "where": "The four working calls, step 4 expected fields",
+      "what": "The draft omitted capture_sha256_match and annotated_capture_sha256_match from the expected reply fields.",
+      "fix": "The page now lists both match fields."
+    },
+    {
+      "where": "What the door hook does by itself",
+      "what": "The draft said the hook always passes --ticket, but the hook passes --ticket only when the commit message has a Ticket: line.",
+      "fix": "The page now says --ticket is passed only when the commit message has a Ticket: line."
+    },
+    {
+      "where": "Record, captures and pages",
+      "what": "The draft named study/fpv/tools/stream_reader.ps1 without saying that path is in openlock.",
+      "fix": "The page now says 'In openlock, the old fallback reader...'."
+    },
+    {
+      "where": "Cold start in a new project, step 1 (now step 2)",
+      "what": "The draft said to make sure no other surface is running but did not say how to be sure or how to stop a surface started for another project.",
+      "fix": "The page now tells the reader to call surface_stop once with --project <dir>; it stops a running host surface, and if none is running the client starts one and the call stops it. This was tested."
+    },
+    {
+      "where": "Cold start in a new project, turn_read step",
+      "what": "The draft said 'both hash checks true' without naming the reply fields.",
+      "fix": "The page now names verify.sha256_match and verify.annotated_match."
+    },
+    {
+      "where": "Cold start in a new project, idle stop step",
+      "what": "The draft said the surface shuts down on the idle window after the 120 second release, which could be read as 120 plus 30 seconds. The proof observed the stop at the next timer tick about 121 seconds after the last move because the 30 second idle window was already met.",
+      "fix": "The page now says to expect the stop about two minutes after the last move, with the cursor released at 120 seconds and the idle window already met."
+    }
+  ],
+  "notes": [
+    "The third project logs/stream runtime files were created by this proof and are untracked.",
+    "The reader HTML was checked for its annotated file, hash row and image marker; the annotated PNG was viewed directly. The HTML was not opened in a browser."
+  ]
+}

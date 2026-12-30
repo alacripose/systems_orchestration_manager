@@ -1,0 +1,188 @@
+{
+  "read_at": "2026-12-29T12:41:52.661Z",
+  "ticket": "T-BUFFY-0051",
+  "waiting": 183,
+  "sent": 21,
+  "warnings": [
+    "account missing for unknown: F:/Documents/systems_orchestration_manager\\private/commons\\unknown.json"
+  ],
+  "unknown_count": 16,
+  "rows": [
+    {
+      "row_id": "r-debianwrite-18f5916442fd9170",
+      "time": "2026-12-29T00:18:06Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did debian-write /usr/local/bin/basement-chat-tunnel-watch.py. Row r-debianwrite-18f5916442fd9170 at 2026-12-29T00:18:06Z.",
+      "text_first_300": "I am unknown. I did debian-write /usr/local/bin/basement-chat-tunnel-watch.py. Row r-debianwrite-18f5916442fd9170 at 2026-12-29T00:18:06Z.",
+      "text_len": 138,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-debianwrite-18f59164fe918b80",
+      "time": "2026-12-29T00:18:09Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.service. Row r-debianwrite-18f59164fe918b80 at 2026-12-29T00:18:09Z.",
+      "text_first_300": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.service. Row r-debianwrite-18f59164fe918b80 at 2026-12-29T00:18:09Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-debianwrite-18f591654c0caa84",
+      "time": "2026-12-29T00:18:10Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.timer. Row r-debianwrite-18f591654c0caa84 at 2026-12-29T00:18:10Z.",
+      "text_first_300": "I am unknown. I did debian-write /etc/systemd/system/basement-chat-tunnel-watch.timer. Row r-debianwrite-18f591654c0caa84 at 2026-12-29T00:18:10Z.",
+      "text_len": 146,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-debianwrite-18f59165f540cb08",
+      "time": "2026-12-29T00:18:13Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did debian-write /etc/systemd/system/popit-basement-chat-tunnel.service. Row r-debianwrite-18f59165f540cb08 at 2026-12-29T00:18:13Z.",
+      "text_first_300": "I am unknown. I did debian-write /etc/systemd/system/popit-basement-chat-tunnel.service. Row r-debianwrite-18f59165f540cb08 at 2026-12-29T00:18:13Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f5933750abc498",
+      "time": "2026-12-29T00:51:31Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/perf-monitor da3bc5448da603bb0ace654f7cfd4d3180c74452. Row r-push-18f5933750abc498 at 2026-12-29T00:51:31Z.",
+      "text_first_300": "I am unknown. I did push branch sable/perf-monitor da3bc5448da603bb0ace654f7cfd4d3180c74452. Row r-push-18f5933750abc498 at 2026-12-29T00:51:31Z.",
+      "text_len": 145,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-historyrewri-18f594fd903b1038",
+      "time": "2026-12-29T01:24:02Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did history-rewrite branch probe-history-rewrite b5c9036b9d0e98657ad6096a6cdd3c18ab733af4. Row r-historyrewri-18f594fd903b1038 at 2026-12-29T01:24:02Z.",
+      "text_first_300": "I am unknown. I did history-rewrite branch probe-history-rewrite b5c9036b9d0e98657ad6096a6cdd3c18ab733af4. Row r-historyrewri-18f594fd903b1038 at 2026-12-29T01:24:02Z.",
+      "text_len": 167,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f5952ec39e9edc",
+      "time": "2026-12-29T01:27:34Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/door-history-rewrite ed3b8da588346e480ede21a136b5344bde8ce8d3. Row r-push-18f5952ec39e9edc at 2026-12-29T01:27:34Z.",
+      "text_first_300": "I am unknown. I did push branch sable/door-history-rewrite ed3b8da588346e480ede21a136b5344bde8ce8d3. Row r-push-18f5952ec39e9edc at 2026-12-29T01:27:34Z.",
+      "text_len": 153,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f5954caed39ac0",
+      "time": "2026-12-29T01:29:42Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/perf-monitor 6c0f56b698ec4765fd0f16943db461c28e70e2c8. Row r-push-18f5954caed39ac0 at 2026-12-29T01:29:42Z.",
+      "text_first_300": "I am unknown. I did push branch sable/perf-monitor 6c0f56b698ec4765fd0f16943db461c28e70e2c8. Row r-push-18f5954caed39ac0 at 2026-12-29T01:29:42Z.",
+      "text_len": 145,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59564b3ec55ac",
+      "time": "2026-12-29T01:31:25Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 31b0dfde503b0c323d46f30573458a9cbbe06829. Row r-push-18f59564b3ec55ac at 2026-12-29T01:31:25Z.",
+      "text_first_300": "I am unknown. I did push branch sable/door-history-rewrite 31b0dfde503b0c323d46f30573458a9cbbe06829. Row r-push-18f59564b3ec55ac at 2026-12-29T01:31:25Z.",
+      "text_len": 153,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f595781958f7ac",
+      "time": "2026-12-29T01:32:49Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f595781958f7ac at 2026-12-29T01:32:49Z.",
+      "text_first_300": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f595781958f7ac at 2026-12-29T01:32:49Z.",
+      "text_len": 153,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59734dca77dd8",
+      "time": "2026-12-29T02:04:39Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f59734dca77dd8 at 2026-12-29T02:04:39Z.",
+      "text_first_300": "I am unknown. I did push branch sable/door-history-rewrite 517340b9ea0456f28838fd502e07162708425cf4. Row r-push-18f59734dca77dd8 at 2026-12-29T02:04:39Z.",
+      "text_len": 153,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59a944509db70",
+      "time": "2026-12-29T03:06:27Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/gitleaks-triage 22b532dd748d990ebbe1dde86a08fd3c21b15fca. Row r-push-18f59a944509db70 at 2026-12-29T03:06:27Z.",
+      "text_first_300": "I am unknown. I did push branch sable/gitleaks-triage 22b532dd748d990ebbe1dde86a08fd3c21b15fca. Row r-push-18f59a944509db70 at 2026-12-29T03:06:27Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59c171b637ae0",
+      "time": "2026-12-29T03:34:09Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/gitleaks-triage dfb5a7025b44a9610ba70242979e4cd1c5218aed. Row r-push-18f59c171b637ae0 at 2026-12-29T03:34:09Z.",
+      "text_first_300": "I am unknown. I did push branch sable/gitleaks-triage dfb5a7025b44a9610ba70242979e4cd1c5218aed. Row r-push-18f59c171b637ae0 at 2026-12-29T03:34:09Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59d1027381264",
+      "time": "2026-12-29T03:51:58Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/gitleaks-triage e57fed8074b9cddc5fd065be42c860133e6d5296. Row r-push-18f59d1027381264 at 2026-12-29T03:51:58Z.",
+      "text_first_300": "I am unknown. I did push branch sable/gitleaks-triage e57fed8074b9cddc5fd065be42c860133e6d5296. Row r-push-18f59d1027381264 at 2026-12-29T03:51:58Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f59e374c455864",
+      "time": "2026-12-29T04:13:06Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/gitleaks-triage a0ad99e84b4ff1481514b999c7de1b338c5d307f. Row r-push-18f59e374c455864 at 2026-12-29T04:13:06Z.",
+      "text_first_300": "I am unknown. I did push branch sable/gitleaks-triage a0ad99e84b4ff1481514b999c7de1b338c5d307f. Row r-push-18f59e374c455864 at 2026-12-29T04:13:06Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    },
+    {
+      "row_id": "r-push-18f5a41308a6bc60",
+      "time": "2026-12-29T06:00:27Z",
+      "state": "pending",
+      "attempts": 0,
+      "last_refusal": null,
+      "text": "I am unknown. I did push branch sable/gitleaks-triage e0c43323ff2e69bed0a415088820f7688d78bdc4. Row r-push-18f5a41308a6bc60 at 2026-12-29T06:00:27Z.",
+      "text_first_300": "I am unknown. I did push branch sable/gitleaks-triage e0c43323ff2e69bed0a415088820f7688d78bdc4. Row r-push-18f5a41308a6bc60 at 2026-12-29T06:00:27Z.",
+      "text_len": 148,
+      "actor_named_in_text": "unknown only"
+    }
+  ]
+}

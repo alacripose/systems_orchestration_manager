@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-invite add invite-wrapper-check|T-BUFFY-0042@debian",
+  "digest": "dce34efd14c1fdf18be0037ceab8d0bd0b1776d72495b3bf7faf1d60908a0cf0",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "81765d0668797bd33dd8b4bc1994f538c3ae18da233cdb9b80f6d417c111483f801428a976505de9d0b975742b66cbc410d2b5258d1275c3e47cef5acbbad30a",
+    "569e032825a640b0301736afa770d058ee107f18ef02c37f12ded36a5e8c37d8e0ec265b2050b941cdf428939ea306a790e63a1720323111baf619a15f9ecc05"
+  ]
+}

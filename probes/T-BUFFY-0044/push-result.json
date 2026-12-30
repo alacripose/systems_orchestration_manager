@@ -1,0 +1,17 @@
+{
+  "branch": "wick/buffy-som-public-cleanup",
+  "head": "73eac94921ba338cf310e19374a5871755b9ca14",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refspec": "wick/buffy-som-public-cleanup:wick/buffy-som-public-cleanup",
+  "refusal": null,
+  "remote": "origin",
+  "returned_bytes": 0,
+  "stderr": "remote: \nremote: Create a pull request for 'wick/buffy-som-public-cleanup' on GitHub by visiting:        \nremote:      https://github.com/alacripose/systems_orchestration_manager/pull/new/wick/buffy-som-public-cleanup        \nremote: \nTo https://github.com/alacripose/systems_orchestration_manager.git\n * [new branch]        wick/buffy-som-public-cleanup -> wick/buffy-som-public-cleanup\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0044",
+  "total_bytes": 0,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager"
+}

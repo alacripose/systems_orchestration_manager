@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/basement-chat/data/chat.db",
+    "PRAGMA busy_timeout=1000; SELECT 'TURN',id,state,attempts,error,code,substr(reply,1,80),substr(partial,1,80) FROM turns WHERE id='r-write-18f56db70f04c9e0'; SELECT 'MSGS',id,at,role,request_id,substr(content,1,100) FROM messages WHERE request_id='r-write-18f56db70f04c9e0'; SELECT 'MSGCOUNT',COUNT(*) FROM messages WHERE request_id='r-write-18f56db70f04c9e0';"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/basement-chat/data/chat.db PRAGMA busy_timeout=1000; SELECT 'TURN',id,state,attempts,error,code,substr(reply,1,80),substr(partial,1,80) FROM turns WHERE id='r-write-18f56db70f04c9e0'; SELECT 'MSGS',id,at,role,request_id,substr(content,1,100) FROM messages WHERE request_id='r-write-18f56db70f04c9e0'; SELECT 'MSGCOUNT',COUNT(*) FROM messages WHERE request_id='r-write-18f56db70f04c9e0';|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 5440,
+  "refusal": null,
+  "returned_bytes": 223,
+  "stderr": "",
+  "stdout": "1000\nTURN|r-write-18f56db70f04c9e0|running|0||||\nMSGS|42684|2026-12-29T09:57:41Z|user|r-write-18f56db70f04c9e0|I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-\nMSGCOUNT|1\n",
+  "stdout_digest": "blake3:4349fb498bf1a295f1ba5ae317fc8582f3f3701e47ca26ac8b3a76c341875a38",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 223,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "f4a2a9768dc0db1b3293722dd83395ccb9e959314cc43cd53c9e60ee404ea166 signed by 2 distinct keys"
+}

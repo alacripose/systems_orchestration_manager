@@ -1,0 +1,11 @@
+{
+  "action": "drain-when-quiet",
+  "detail": "--one is not allowed with --drain-when-quiet; each batch flushes at most 20 rows",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "outbox-drain-one-refused",
+  "returned_bytes": 80,
+  "route": "outbox",
+  "total_bytes": 80,
+  "truncated": false
+}

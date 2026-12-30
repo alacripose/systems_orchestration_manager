@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/bin/cat",
+    "/proc/pressure/io"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /proc/pressure/io|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1438,
+  "refusal": null,
+  "returned_bytes": 120,
+  "stderr": "",
+  "stdout": "some avg10=66.00 avg60=67.49 avg300=69.61 total=24532991445\nfull avg10=64.32 avg60=65.82 avg300=68.01 total=23764032146\n",
+  "stdout_digest": "blake3:3a103bb64e50dbd6a6d075a00036fb8ea35391cc32d7542e08ead94869a26a88",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 120,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "562c3e46205e42cc6ba304d5f7c5c84e31305b6945ef54e1394d97f70d56288a signed by 2 distinct keys"
+}

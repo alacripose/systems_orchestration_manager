@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db UPDATE invites SET expires_at='2020-01-01T00:00:00Z' WHERE name='invite-expired'; SELECT name,length(token_hash),used_at='' AS unused,expires_at FROM invites ORDER BY name;|T-BUFFY-0041@debian",
+  "digest": "3b6a26eecabfca501de1e1ea49d054607a9465d9ea620e541a8ec99df1c47903",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8da6f5e06e1f7d5b446918f0c96dae668a129d91b6348fac3af737f3eb53e2c07ebca8d7d8bb453f3c9abcc0fb1481f585415b5560f701ec607a80d8d9d43e09",
+    "f97c4199d69f2c7c1acc3a715a299cc666d53a952016b3174d56c518bed0ccda0eb55865319b244eb304a812d4b4677c7522c542cbb10eaf13b2a00691f85009"
+  ]
+}

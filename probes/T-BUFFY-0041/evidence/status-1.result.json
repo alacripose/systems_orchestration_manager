@@ -1,0 +1,26 @@
+AT=2026-12-27T22:58:40Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "is-active",
+    "hearth-sandbox.service",
+    "hearth-sandbox-tunnel.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl is-active hearth-sandbox.service hearth-sandbox-tunnel.service|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 223,
+  "refusal": null,
+  "returned_bytes": 14,
+  "stderr": "",
+  "stdout": "active\nactive\n",
+  "stdout_digest": "blake3:e423d29dc81350f571faa5728b41f0fb0adb64ef21a8e5a278fe96be18d9b4c3",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 14,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "466d9e15e2664320e3e3eae710fb90ef46d40c50244a12b9b13161c078ced3a8 signed by 2 distinct keys"
+}

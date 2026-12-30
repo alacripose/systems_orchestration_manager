@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/systemctl show popit-basement-chat-tunnel.service --property=ActiveState,SubState,UnitFileState,MainPID,ExecMainStartTimestamp,ExecMainExitTimestamp,Result,NRestarts,ExecMainStatus|T-BUFFY-0038@debian",
+  "digest": "183802f1225a0798cb3d57616d3a04049d2ba3fc76ec222e73334fbf2c852d01",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8f2ccb1ee8eb547f5e9510647beadce6044b81a27a15519866634e8d2347cd1b0c530d501ac4914f6b0754f0320d5a23ae1073456c04217897c9042e7a804404",
+    "bf0e2923b2de0909695572a870bf2976255a62d1cd09664929037b476569086e7256b398d182700a3a4fbf602d76393b9775b7267ed416751670f6ae646a940c"
+  ]
+}

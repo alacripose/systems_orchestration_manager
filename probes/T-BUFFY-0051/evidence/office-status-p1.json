@@ -1,0 +1,721 @@
+{
+  "entries": [
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": ".github/workflows/ci.yml",
+      "short": ".M .github/workflows/ci.yml",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "AGENTS.md",
+      "short": ".M AGENTS.md",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/AWSO_BSPT-main.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/AWSO_BSPT-main.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Community_SDK_11.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Community_SDK_11.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Deadlock_Compiler_Assistant.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Deadlock_Compiler_Assistant.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Project8_Staging.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Project8_Staging.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_10_D.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_10_D.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_10_F.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_10_F.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_10_Staging.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_10_Staging.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_12_D.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_12_D.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_12_Downloads.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_12_Downloads.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/Reduced_CSDK_13.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/Reduced_CSDK_13.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/agent_god_build.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/agent_god_build.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/agent_god_files.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/agent_god_files.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/ala_civ_bots_prototype.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/ala_civ_bots_prototype.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/alacripose-landing.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/alacripose-landing.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/brass-meridian.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/brass-meridian.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/bspt.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/bspt.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/citadel_compiler.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/citadel_compiler.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/citadel_lua.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/citadel_lua.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/civ_target.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/civ_target.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/deadlock-classic.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/deadlock-classic.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/deadlock-model-forge.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/deadlock-model-forge.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/goose-work.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/goose-work.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/gpui-probe.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/gpui-probe.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/income-engine.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/income-engine.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/laya-cua-agent.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/laya-cua-agent.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/minidoc.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/minidoc.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/mods.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/mods.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/open_deadlock_core_10_D.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/open_deadlock_core_10_D.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/open_deadlock_core_11_D.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/open_deadlock_core_11_D.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/openlock.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/openlock.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/openlock_modern.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/openlock_modern.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/popit-blender.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/popit-blender.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/popit-shell.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/popit-shell.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/portal_shell.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/portal_shell.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/secure-shell.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/secure-shell.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/secure_shell_v2.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/secure_shell_v2.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/shploingus-mod-sources.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/shploingus-mod-sources.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/soul-lens.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/soul-lens.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/stripe.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/stripe.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/summary.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/summary.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "evidence/2026-12-11-register-loss/wayfinder-hand.missing.tsv",
+      "short": ".M evidence/2026-12-11-register-loss/wayfinder-hand.missing.tsv",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "gater-state.json",
+      "short": ".M gater-state.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/PINNED.json",
+      "short": ".D legacy-devkit/PINNED.json",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/README.md",
+      "short": ".D legacy-devkit/README.md",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/__init__.py",
+      "short": ".D legacy-devkit/__init__.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/context.py",
+      "short": ".D legacy-devkit/context.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/debian.py",
+      "short": ".D legacy-devkit/debian.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/dispatch.py",
+      "short": ".D legacy-devkit/dispatch.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/fixtures/envelope-log.txt",
+      "short": ".D legacy-devkit/fixtures/envelope-log.txt",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/fixtures/inline-probe.txt",
+      "short": ".D legacy-devkit/fixtures/inline-probe.txt",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/fixtures/leaked-json.txt",
+      "short": ".D legacy-devkit/fixtures/leaked-json.txt",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/fixtures/malformed-json.txt",
+      "short": ".D legacy-devkit/fixtures/malformed-json.txt",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/fixtures/reasoning-bleed.txt",
+      "short": ".D legacy-devkit/fixtures/reasoning-bleed.txt",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/harness.py",
+      "short": ".D legacy-devkit/harness.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/ledger.py",
+      "short": ".D legacy-devkit/ledger.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/pin.py",
+      "short": ".D legacy-devkit/pin.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/prose.py",
+      "short": ".D legacy-devkit/prose.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/reproduce.py",
+      "short": ".D legacy-devkit/reproduce.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/setup_baseline.py",
+      "short": ".D legacy-devkit/setup_baseline.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/surface.py",
+      "short": ".D legacy-devkit/surface.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "legacy-devkit/toolcalls.py",
+      "short": ".D legacy-devkit/toolcalls.py",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/.cargo/config.toml",
+      "short": ".M orchestration-devkit/.cargo/config.toml",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/Cargo.lock",
+      "short": ".M orchestration-devkit/Cargo.lock",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/Cargo.toml",
+      "short": ".M orchestration-devkit/Cargo.toml",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/README.md",
+      "short": ".M orchestration-devkit/README.md",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/build-family.cmd",
+      "short": ".M orchestration-devkit/build-family.cmd",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/devkit-marker.json",
+      "short": ".M orchestration-devkit/devkit-marker.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/evidence/act-receipts.jsonl",
+      "short": ".M orchestration-devkit/evidence/act-receipts.jsonl",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/evidence/patterns.txt",
+      "short": ".M orchestration-devkit/evidence/patterns.txt",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/runlogs/stream-8742.log",
+      "short": ".M orchestration-devkit/runlogs/stream-8742.log",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/scope/programs.json",
+      "short": ".M orchestration-devkit/scope/programs.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/scope/projects.json",
+      "short": ".M orchestration-devkit/scope/projects.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/act.rs",
+      "short": ".M orchestration-devkit/src/act.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/collab.rs",
+      "short": ".D orchestration-devkit/src/collab.rs",
+      "xy": ".D"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/debian.rs",
+      "short": ".M orchestration-devkit/src/debian.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/gate.rs",
+      "short": ".M orchestration-devkit/src/gate.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/life.rs",
+      "short": ".M orchestration-devkit/src/life.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/life_more.rs",
+      "short": ".M orchestration-devkit/src/life_more.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/life_open.rs",
+      "short": ".M orchestration-devkit/src/life_open.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/main.rs",
+      "short": ".M orchestration-devkit/src/main.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/marker.rs",
+      "short": ".M orchestration-devkit/src/marker.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/mcp.rs",
+      "short": ".M orchestration-devkit/src/mcp.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/page.rs",
+      "short": ".M orchestration-devkit/src/page.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/src/stream.rs",
+      "short": ".M orchestration-devkit/src/stream.rs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "orchestration-devkit/workspace.transcript.jsonl",
+      "short": ".M orchestration-devkit/workspace.transcript.jsonl",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/2026-12-11-owner-source.py",
+      "short": ".M probes/2026-12-11-owner-source.py",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/2026-12-12-marlowe-desk/commit.out",
+      "short": ".M probes/2026-12-12-marlowe-desk/commit.out",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/2026-12-12-marlowe-desk/proof.json",
+      "short": ".M probes/2026-12-12-marlowe-desk/proof.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/T-BUFFY-0038/evidence/chat-show.proof.json",
+      "short": ".M probes/T-BUFFY-0038/evidence/chat-show.proof.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/T-BUFFY-0038/evidence/chat-show.result.json",
+      "short": ".M probes/T-BUFFY-0038/evidence/chat-show.result.json",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/patches/2026-12-11-probe-nolock.mjs",
+      "short": ".M probes/patches/2026-12-11-probe-nolock.mjs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "probes/ratchet/cases.jsonl",
+      "short": ".M probes/ratchet/cases.jsonl",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/handoff/steer-2026-12-12/basement-chat-posix",
+      "short": ".M projects/basement-chat/handoff/steer-2026-12-12/basement-chat-posix",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/probes/2026-12-10-harness-drop.md",
+      "short": ".M projects/basement-chat/probes/2026-12-10-harness-drop.md",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/probes/2026-12-12-steer/step1-send.mjs",
+      "short": ".M projects/basement-chat/probes/2026-12-12-steer/step1-send.mjs",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/server/posix/basement_chat_posix.cpp",
+      "short": ".M projects/basement-chat/server/posix/basement_chat_posix.cpp",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/web/contour-audit.js",
+      "short": ".M projects/basement-chat/web/contour-audit.js",
+      "xy": ".M"
+    },
+    {
+      "kind": "1",
+      "orig_path": null,
+      "path": "projects/basement-chat/web/index.html",
+      "short": ".M projects/basement-chat/web/index.html",
+      "xy": ".M"
+    }
+  ],
+  "entry_count": 5167,
+  "held": true,
+  "hint": "status cut at page 1 of 52: returned 100 of 5167 entries (4935 of 259061 bytes); status has no byte offset input, so call status again with --page 2 to read the next page.",
+  "human": ".M .github/workflows/ci.yml\n.M AGENTS.md\n.M evidence/2026-12-11-register-loss/AWSO_BSPT-main.missing.tsv\n.M evidence/2026-12-11-register-loss/Community_SDK_11.missing.tsv\n.M evidence/2026-12-11-register-loss/Deadlock_Compiler_Assistant.missing.tsv\n.M evidence/2026-12-11-register-loss/Project8_Staging.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_10_D.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_10_F.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_10_Staging.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_12_D.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_12_Downloads.missing.tsv\n.M evidence/2026-12-11-register-loss/Reduced_CSDK_13.missing.tsv\n.M evidence/2026-12-11-register-loss/agent_god_build.missing.tsv\n.M evidence/2026-12-11-register-loss/agent_god_files.missing.tsv\n.M evidence/2026-12-11-register-loss/ala_civ_bots_prototype.missing.tsv\n.M evidence/2026-12-11-register-loss/alacripose-landing.missing.tsv\n.M evidence/2026-12-11-register-loss/brass-meridian.missing.tsv\n.M evidence/2026-12-11-register-loss/bspt.missing.tsv\n.M evidence/2026-12-11-register-loss/citadel_compiler.missing.tsv\n.M evidence/2026-12-11-register-loss/citadel_lua.missing.tsv\n.M evidence/2026-12-11-register-loss/civ_target.missing.tsv\n.M evidence/2026-12-11-register-loss/deadlock-classic.missing.tsv\n.M evidence/2026-12-11-register-loss/deadlock-model-forge.missing.tsv\n.M evidence/2026-12-11-register-loss/goose-work.missing.tsv\n.M evidence/2026-12-11-register-loss/gpui-probe.missing.tsv\n.M evidence/2026-12-11-register-loss/income-engine.missing.tsv\n.M evidence/2026-12-11-register-loss/laya-cua-agent.missing.tsv\n.M evidence/2026-12-11-register-loss/minidoc.missing.tsv\n.M evidence/2026-12-11-register-loss/mods.missing.tsv\n.M evidence/2026-12-11-register-loss/open_deadlock_core_10_D.missing.tsv\n.M evidence/2026-12-11-register-loss/open_deadlock_core_11_D.missing.tsv\n.M evidence/2026-12-11-register-loss/openlock.missing.tsv\n.M evidence/2026-12-11-register-loss/openlock_modern.missing.tsv\n.M evidence/2026-12-11-register-loss/popit-blender.missing.tsv\n.M evidence/2026-12-11-register-loss/popit-shell.missing.tsv\n.M evidence/2026-12-11-register-loss/portal_shell.missing.tsv\n.M evidence/2026-12-11-register-loss/secure-shell.missing.tsv\n.M evidence/2026-12-11-register-loss/secure_shell_v2.missing.tsv\n.M evidence/2026-12-11-register-loss/shploingus-mod-sources.missing.tsv\n.M evidence/2026-12-11-register-loss/soul-lens.missing.tsv\n.M evidence/2026-12-11-register-loss/stripe.missing.tsv\n.M evidence/2026-12-11-register-loss/summary.tsv\n.M evidence/2026-12-11-register-loss/wayfinder-hand.missing.tsv\n.M gater-state.json\n.D legacy-devkit/PINNED.json\n.D legacy-devkit/README.md\n.D legacy-devkit/__init__.py\n.D legacy-devkit/context.py\n.D legacy-devkit/debian.py\n.D legacy-devkit/dispatch.py\n.D legacy-devkit/fixtures/envelope-log.txt\n.D legacy-devkit/fixtures/inline-probe.txt\n.D legacy-devkit/fixtures/leaked-json.txt\n.D legacy-devkit/fixtures/malformed-json.txt\n.D legacy-devkit/fixtures/reasoning-bleed.txt\n.D legacy-devkit/harness.py\n.D legacy-devkit/ledger.py\n.D legacy-devkit/pin.py\n.D legacy-devkit/prose.py\n.D legacy-devkit/reproduce.py\n.D legacy-devkit/setup_baseline.py\n.D legacy-devkit/surface.py\n.D legacy-devkit/toolcalls.py\n.M orchestration-devkit/.cargo/config.toml\n.M orchestration-devkit/Cargo.lock\n.M orchestration-devkit/Cargo.toml\n.M orchestration-devkit/README.md\n.M orchestration-devkit/build-family.cmd\n.M orchestration-devkit/devkit-marker.json\n.M orchestration-devkit/evidence/act-receipts.jsonl\n.M orchestration-devkit/evidence/patterns.txt\n.M orchestration-devkit/runlogs/stream-8742.log\n.M orchestration-devkit/scope/programs.json\n.M orchestration-devkit/scope/projects.json\n.M orchestration-devkit/src/act.rs\n.D orchestration-devkit/src/collab.rs\n.M orchestration-devkit/src/debian.rs\n.M orchestration-devkit/src/gate.rs\n.M orchestration-devkit/src/life.rs\n.M orchestration-devkit/src/life_more.rs\n.M orchestration-devkit/src/life_open.rs\n.M orchestration-devkit/src/main.rs\n.M orchestration-devkit/src/marker.rs\n.M orchestration-devkit/src/mcp.rs\n.M orchestration-devkit/src/page.rs\n.M orchestration-devkit/src/stream.rs\n.M orchestration-devkit/workspace.transcript.jsonl\n.M probes/2026-12-11-owner-source.py\n.M probes/2026-12-12-marlowe-desk/commit.out\n.M probes/2026-12-12-marlowe-desk/proof.json\n.M probes/T-BUFFY-0038/evidence/chat-show.proof.json\n.M probes/T-BUFFY-0038/evidence/chat-show.result.json\n.M probes/patches/2026-12-11-probe-nolock.mjs\n.M probes/ratchet/cases.jsonl\n.M projects/basement-chat/handoff/steer-2026-12-12/basement-chat-posix\n.M projects/basement-chat/probes/2026-12-10-harness-drop.md\n.M projects/basement-chat/probes/2026-12-12-steer/step1-send.mjs\n.M projects/basement-chat/server/posix/basement_chat_posix.cpp\n.M projects/basement-chat/web/contour-audit.js\n.M projects/basement-chat/web/index.html",
+  "page": 1,
+  "page_size": 100,
+  "pages": 52,
+  "path": "F:\\Documents\\systems_orchestration_manager",
+  "raw_bytes": 344693,
+  "raw_digest": "blake3:c39a7c8a0ec2de7d7bfdad99556772c442df9a82dbadf6abb3e75f88a72807a6",
+  "refusal": null,
+  "returned": 100,
+  "returned_bytes": 4935,
+  "tail": "md\n?? tickets/T-RUAN-0111.md\n?? tickets/T-RUAN-0112.md\n?? tickets/T-RUAN-0113.md\n?? tickets/T-RUAN-0114.md\n?? tickets/T-RUAN-0115.md\n?? tickets/T-RUAN-0116.md\n?? tickets/T-RUAN-0117.md\n?? tickets/T-SABLE-0001.md\n?? tickets/T-SABLE-0002.md\n?? tickets/T-SABLE-0003.md\n?? tickets/T-SABLE-0004.md\n?? tickets/T-SABLE-0005.md\n?? tickets/T-SABLE-0006.md\n?? tickets/T-SABLE-0007.md\n?? tickets/T-SABLE-0035.md\n?? tickets/T-SABLE-0039.md\n?? tickets/T-SABLE-0040.md\n?? tickets/T-SABLE-0041.md\n?? tickets/T-SABLE-0042.md\n?? tickets/T-SABLE-0043.md\n?? tickets/T-SABLE-0044.md\n?? tickets/T-SABLE-0045.md\n?? tickets/T-SABLE-0046.md\n?? tickets/T-SABLE-0047.md\n?? tickets/T-SABLE-0048.md\n?? tickets/T-SABLE-0049.md\n?? tickets/T-SABLE-0050.md\n?? tickets/T-SABLE-0051.md\n?? tickets/T-SABLE-0052.md\n?? tickets/T-SABLE-0053.md\n?? tickets/T-SABLE-0054.md\n?? tickets/T-SABLE-0055.md\n?? tickets/T-SABLE-0056.md\n?? tickets/T-SABLE-0057.md\n?? tickets/T-SABLE-0058.md\n?? tickets/T-SABLE-0059.md\n?? tickets/T-SABLE-0060.md\n?? tickets/T-SABLE-0061.md\n?? tickets/T-SABLE-0062.md\n?? tickets/T-SABLE-0063.md\n?? tickets/T-SABLE-0064.md\n?? tickets/T-SABLE-0065.md\n?? tickets/T-SABLE-0066.md\n?? tickets/T-SABLE-0067.md\n?? tickets/T-SABLE-0068.md\n?? tickets/T-SABLE-0069.md\n?? tickets/T-SABLE-0070.md\n?? tickets/T-SABLE-0071.md\n?? tickets/T-SABLE-0072.md\n?? tickets/T-SABLE-0073.md\n?? tickets/T-SABLE-0074.md\n?? tickets/T-SABLE-0075.md\n?? tickets/T-SABLE-0076.md\n?? tickets/T-SABLE-0077.md\n?? tickets/T-SOM-TMPLOCK.md\n?? tickets/T-TAMSIN-0002.md\n?? tickets/T-TAMSIN-0003.md\n?? tickets/T-TAMSIN-0004.md\n?? tickets/T-TAMSIN-0005.md\n?? tickets/T-TAMSIN-0006.md\n?? tickets/T-TAMSIN-0007.md\n?? tickets/T-TAMSIN-0008.md\n?? tickets/T-TAMSIN-0009.md\n?? tickets/T-TAMSIN-0010.md\n?? tickets/T-TAMSIN-0011.md\n?? tickets/T-VERITY-0001.md\n?? tickets/T-VERITY-0002.md\n?? tickets/T-VERITY-0003-collab-lifestream-routes.md\n?? tickets/T-WORKBENCH-0001.md\n?? tickets/T-WORKBENCH-0002.md\n?? tickets/T-WORKBENCH-0003.md\n?? tickets/T-WREN-0001.md\n?? upload/",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 259061,
+  "truncated": true
+}

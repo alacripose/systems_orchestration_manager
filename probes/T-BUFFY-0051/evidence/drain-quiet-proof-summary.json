@@ -1,0 +1,234 @@
+{
+  "at": "2026-12-29T14:31:32.299Z",
+  "candidate_door_sha256": "0a5a7d3855e454fda8387a7bbb9ce3a60b320330f7283fc69150a65312bd3b82",
+  "cases": {
+    "send": {
+      "simulated": "gate passes; 25 work rows plus 1 old stop notice; --max-batches 1",
+      "before": {
+        "waiting": 26,
+        "sent": 0,
+        "waiting_sha256": "68febc42fdf3738897e4b26b471c4980799c7e5be75f2ffcd4a48c0a50b700b1",
+        "sent_sha256": null,
+        "quiet_state_sha256": null,
+        "quiet_state": null
+      },
+      "after": {
+        "waiting": 7,
+        "sent": 20,
+        "waiting_sha256": "b0a65d26580fa90ac955f63147a5c61491ae98c64695636af38e23f346b876ff",
+        "sent_sha256": "c7fa0f1d74cc345209d2099299b7b411e3ca86a840ecc81388cb6115ffc29033",
+        "quiet_state_sha256": "80acf625ee7540aad9aeadd10d5a1574c8dedbfd1a91b2cf3452967114f17418",
+        "quiet_state": {
+          "last_notice_at": "2026-12-29T14:28:49Z",
+          "last_notice_reason": "sent",
+          "last_notice_row_id": "r-outboxdrain-18f5bfd0a77d4308",
+          "schema": "outbox.drain-quiet/1"
+        }
+      },
+      "held": true,
+      "batches": 1,
+      "sent": 20,
+      "waiting_after": 7,
+      "stop_reason": "outbox-drain-batch-limit",
+      "notice_written": true,
+      "notice_kind": "sent",
+      "notice_row_id": "r-outboxdrain-18f5bfd0a77d4308",
+      "old_notice_still_pending": true,
+      "row_ids_count": 20,
+      "row_ids": [
+        "r-quietproof-0001",
+        "r-quietproof-0002",
+        "r-quietproof-0003",
+        "r-quietproof-0004",
+        "r-quietproof-0005",
+        "r-quietproof-0006",
+        "r-quietproof-0007",
+        "r-quietproof-0008",
+        "r-quietproof-0009",
+        "r-quietproof-0010",
+        "r-quietproof-0011",
+        "r-quietproof-0012",
+        "r-quietproof-0013",
+        "r-quietproof-0014",
+        "r-quietproof-0015",
+        "r-quietproof-0016",
+        "r-quietproof-0017",
+        "r-quietproof-0018",
+        "r-quietproof-0019",
+        "r-quietproof-0020"
+      ],
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 20
+      }
+    },
+    "gate_refuse": {
+      "simulated": "gate refuses every check; deadline 31s (one real 30s gate check), wait 1s for proof",
+      "before": {
+        "waiting": 25,
+        "sent": 0,
+        "waiting_sha256": "9518eabb0b1b5cdc78440bf4c66420c8c9cf96e0c8130584d84e535a57bd8379",
+        "sent_sha256": null,
+        "quiet_state_sha256": null,
+        "quiet_state": null
+      },
+      "after": {
+        "waiting": 25,
+        "sent": 0,
+        "waiting_sha256": "9518eabb0b1b5cdc78440bf4c66420c8c9cf96e0c8130584d84e535a57bd8379",
+        "sent_sha256": null,
+        "quiet_state_sha256": "19615ec8fe4b532a14657973314aa7480baf95711a40ef8abb20425956a4110d",
+        "quiet_state": {
+          "last_notice_at": "2026-12-29T14:29:20Z",
+          "last_notice_reason": "baseline",
+          "last_notice_row_id": null,
+          "schema": "outbox.drain-quiet/1"
+        }
+      },
+      "held": true,
+      "batches": 0,
+      "sent": 0,
+      "waiting_after": 25,
+      "stop_reason": "outbox-drain-time-limit",
+      "gate_checks": 1,
+      "gate_refusals": 1,
+      "notice_written": false,
+      "notice": null,
+      "queue_unchanged": true,
+      "quiet_state_baseline": true,
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 0
+      }
+    },
+    "kill_mid_batch": {
+      "simulated": "gate passes; fake chat accepts 3 rows, holds the 4th; process killed with SIGKILL while 4th is open",
+      "before": {
+        "waiting": 25,
+        "sent": 0,
+        "waiting_sha256": "9518eabb0b1b5cdc78440bf4c66420c8c9cf96e0c8130584d84e535a57bd8379",
+        "sent_sha256": null,
+        "quiet_state_sha256": null,
+        "quiet_state": null
+      },
+      "after": {
+        "waiting": 25,
+        "sent": 3,
+        "waiting_sha256": "9518eabb0b1b5cdc78440bf4c66420c8c9cf96e0c8130584d84e535a57bd8379",
+        "sent_sha256": "02b14bf75cf93467f6b69eef68fa7cb3deb92b4e0a018572463325eca8d6e45b",
+        "quiet_state_sha256": null,
+        "quiet_state": null
+      },
+      "killed_at_chat_calls": 4,
+      "hung_requests": 1,
+      "queue_unchanged": true,
+      "sent_receipt_row_ids": [
+        "r-quietproof-0001",
+        "r-quietproof-0002",
+        "r-quietproof-0003"
+      ],
+      "notice_written": false,
+      "quiet_state_absent": true
+    },
+    "quiet_once": {
+      "simulated": "25 work rows; quiet state seeded 6h+2m old; gate refuses both runs; deadline 31s each, wait 1s",
+      "stale_last_notice_at": "2026-12-29T08:27:51Z",
+      "before": {
+        "waiting": 25,
+        "sent": 0,
+        "waiting_sha256": "9518eabb0b1b5cdc78440bf4c66420c8c9cf96e0c8130584d84e535a57bd8379",
+        "sent_sha256": null,
+        "quiet_state_sha256": "c5c4f1e6b8d2ebec5d1cb1d64a791ce8746a70d960b6a3f7877584a31dc6bc7d",
+        "quiet_state": {
+          "schema": "outbox.drain-quiet/1",
+          "last_notice_at": "2026-12-29T08:27:51Z",
+          "last_notice_row_id": "r-old-quiet",
+          "last_notice_reason": "quiet"
+        }
+      },
+      "after_first_run": {
+        "waiting": 26,
+        "sent": 0,
+        "waiting_sha256": "28f089833afe196121e644e9c4d42e0cc6232f43efd983ac8ed5627707250fb1",
+        "sent_sha256": null,
+        "quiet_state_sha256": "504cc52fbdc3c0fa3711a02566461970000108467fbeb968f7239b1eac56f0a0",
+        "quiet_state": {
+          "last_notice_at": "2026-12-29T14:30:23Z",
+          "last_notice_reason": "quiet",
+          "last_notice_row_id": "r-outboxdrain-18f5bfe698e73a18",
+          "schema": "outbox.drain-quiet/1"
+        }
+      },
+      "after_second_run": {
+        "waiting": 26,
+        "sent": 0,
+        "waiting_sha256": "28f089833afe196121e644e9c4d42e0cc6232f43efd983ac8ed5627707250fb1",
+        "sent_sha256": null,
+        "quiet_state_sha256": "504cc52fbdc3c0fa3711a02566461970000108467fbeb968f7239b1eac56f0a0",
+        "quiet_state": {
+          "last_notice_at": "2026-12-29T14:30:23Z",
+          "last_notice_reason": "quiet",
+          "last_notice_row_id": "r-outboxdrain-18f5bfe698e73a18",
+          "schema": "outbox.drain-quiet/1"
+        }
+      },
+      "run1": {
+        "notice_written": true,
+        "notice_kind": "quiet",
+        "notice_row_id": "r-outboxdrain-18f5bfe698e73a18",
+        "notice_act": "outbox drain-when-quiet quiet: 0 batch(es), 0 row(s) sent, row ids none, waiting 25, reason outbox-drain-time-limit (stopped after 31 second(s) of the 31 second budget; 1 gate refusal(s); last gate: load gate refused: io some avg10 reading 1 99.00 and reading 2 99.00 (limit 40 on two readings 30 seconds apart); /health 200 in 0.002203s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+        "waiting_before_notice": 25,
+        "waiting_after": 26,
+        "quiet_seconds_remaining": 21600,
+        "gate_checks": 1,
+        "gate_refusals": 1
+      },
+      "run2": {
+        "notice_written": false,
+        "notice": null,
+        "waiting_after": 26,
+        "quiet_seconds_remaining": 21569,
+        "gate_checks": 1,
+        "gate_refusals": 1
+      },
+      "quiet_notice_count": 1,
+      "second_run_changed_files": false
+    },
+    "under_20": {
+      "simulated": "20 work rows; quiet state seeded 6h+2m old; gate refuses; queue is not over 20",
+      "before": {
+        "waiting": 20,
+        "sent": 0,
+        "waiting_sha256": "83ae5bf10f72a4712173f6a41072502ce5033fd2a7243e5a0f8cd2232d409a7d",
+        "sent_sha256": null,
+        "quiet_state_sha256": "dfe8178de77a00557cebd63a359b8cb843a44a2d7eed53cb59f59dc3d8757c08",
+        "quiet_state": {
+          "schema": "outbox.drain-quiet/1",
+          "last_notice_at": "2026-12-29T08:28:54Z",
+          "last_notice_row_id": "r-old-quiet",
+          "last_notice_reason": "quiet"
+        }
+      },
+      "after": {
+        "waiting": 20,
+        "sent": 0,
+        "waiting_sha256": "83ae5bf10f72a4712173f6a41072502ce5033fd2a7243e5a0f8cd2232d409a7d",
+        "sent_sha256": null,
+        "quiet_state_sha256": "dfe8178de77a00557cebd63a359b8cb843a44a2d7eed53cb59f59dc3d8757c08",
+        "quiet_state": {
+          "schema": "outbox.drain-quiet/1",
+          "last_notice_at": "2026-12-29T08:28:54Z",
+          "last_notice_row_id": "r-old-quiet",
+          "last_notice_reason": "quiet"
+        }
+      },
+      "notice_written": false,
+      "notice": null,
+      "waiting_after": 20,
+      "stop_reason": "outbox-drain-time-limit",
+      "gate_checks": 1,
+      "gate_refusals": 1,
+      "queue_unchanged": true
+    }
+  }
+}

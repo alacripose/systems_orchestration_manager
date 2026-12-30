@@ -1,0 +1,27 @@
+AT=2026-12-27T22:18:25Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "status",
+    "hearth-sandbox.service",
+    "--no-pager",
+    "-l"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl status hearth-sandbox.service --no-pager -l|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 25785,
+  "refusal": null,
+  "returned_bytes": 910,
+  "stderr": "",
+  "stdout": "● hearth-sandbox.service - Hearth sandbox chat server on port 8444\n     Loaded: loaded (/etc/systemd/system/hearth-sandbox.service; disabled; preset: enabled)\n     Active: active (running) since Sun 2026-12-27 15:17:59 MST; 26s ago\n Invocation: 20e4f426c2b8416dbdbd6cfc76d8b8f5\n       Docs: file:///srv/external-family-chat-sandbox/app/hearth_posix.cpp\n   Main PID: 1624077 (hearth-posix)\n      Tasks: 2 (limit: 6893)\n     Memory: 3M (peak: 3.2M)\n        CPU: 58ms\n     CGroup: /system.slice/hearth-sandbox.service\n             └─1624077 /srv/external-family-chat-sandbox/app/hearth-posix --host 127.0.0.1 --port 8444 --web /srv/external-family-chat-sandbox/web --data /srv/external-family-chat-sandbox/data --secret /srv/external-family-chat-sandbox/secret --origin https://127.0.0.1:8444\n\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\n",
+  "stdout_digest": "blake3:94235420299fcc0e74d925d7863e937914a18c4e92e81fbd564d39318e57c60b",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 910,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "6e0d5bac24e4cc76ce421246f6d0a38ebc6b0aef3867eba012fc2d5c0fe781ff signed by 2 distinct keys"
+}

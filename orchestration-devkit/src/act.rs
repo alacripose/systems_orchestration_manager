@@ -2448,50 +2448,6 @@ fn run_output_answer(
     })
 }
 
-/// Refuse the non-read verbs of the declared Windows read-only programs by name, before a program starts.
-/// Each refusal carries its own name and no body. The read verbs are the only verbs that pass this guard.
-fn windows_read_only_refusal(base: &str, args: &[String]) -> Option<String> {
-    let first_positional = |args: &[String]| -> String {
-        args.iter()
-            .find(|argument| !argument.starts_with('/') && !argument.starts_with('-'))
-            .map(|argument| argument.to_ascii_lowercase())
-            .unwrap_or_default()
-    };
-    match base {
-        "wevtutil" | "wevtutil.exe" => {
-            let verb = first_positional(args);
-            if ["qe", "gl", "gli", "el", "ep", "gp"].contains(&verb.as_str()) || verb.is_empty() {
-                return None;
-            }
-            Some(format!("wevtutil-{verb}-refused"))
-        }
-        "reg" | "reg.exe" => {
-            let verb = first_positional(args);
-            if ["query", "compare"].contains(&verb.as_str()) || verb.is_empty() {
-                return None;
-            }
-            Some(format!("reg-{verb}-refused"))
-        }
-        "powercfg" | "powercfg.exe" => {
-            let Some(first) = args.first() else { return None; };
-            let verb = first.trim_start_matches(|c| c == '/' || c == '-').to_ascii_lowercase();
-            if ["query", "q", "list", "l", "getactivescheme"].contains(&verb.as_str()) || verb.is_empty() {
-                return None;
-            }
-            Some(format!("powercfg-{verb}-refused"))
-        }
-        "auditpol" | "auditpol.exe" => {
-            let Some(first) = args.first() else { return None; };
-            let verb = first.trim_start_matches(|c| c == '/' || c == '-').to_ascii_lowercase();
-            if ["get", "list", "help", "?"].contains(&verb.as_str()) || verb.is_empty() {
-                return None;
-            }
-            Some(format!("auditpol-{verb}-refused"))
-        }
-        _ => None,
-    }
-}
-
 pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>) -> Value {
     run_with_timeout_page(program, args, ticket, timeout_ms, 0, RUN_STDOUT_PAGE_BYTES)
 }
@@ -2525,9 +2481,6 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
         .and_then(|name| name.to_str())
         .unwrap_or(program)
         .to_lowercase();
-    if let Some(refusal) = windows_read_only_refusal(&base, args) {
-        return json!({ "held": false, "refusal": refusal });
-    }
     // The build driver is on this list because a kit that can write a project but not build it cannot tell a
     // working project from a plausible one, and the alternative measured on 2026-12-14 was a build run by the
     // shell with a loose .cargo/config.toml steering it. The declared-digest guard below still applies to every
@@ -2672,18 +2625,8 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
                 }
             }
         }
-        let auditpol_category = matches!(base.as_str(), "auditpol" | "auditpol.exe")
-            && argument.starts_with("/category:")
-            && !argument.contains("..")
-            && !argument.contains('\\');
-        let windows_style_flag = (matches!(base.as_str(),
-            "wevtutil" | "wevtutil.exe" | "reg" | "reg.exe" | "powercfg" | "powercfg.exe" | "auditpol" | "auditpol.exe")
-            && argument.starts_with('/')
-            && !argument[1..].contains('/')
-            && !argument[1..].contains('\\'))
-            || auditpol_category;
-        if !windows_style_flag && (argument.contains('/') || argument.contains('\\')
-            || argument.starts_with('.') || Path::new(argument).is_absolute()) {
+        if argument.contains('/') || argument.contains('\\')
+            || argument.starts_with('.') || Path::new(argument).is_absolute() {
             fragments.push(argument);
         }
         for fragment in fragments {

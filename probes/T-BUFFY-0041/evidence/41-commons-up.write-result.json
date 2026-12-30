@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 2238,
+  "digest": "blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\hearth-commons-up.mjs",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\hearth-commons-up.mjs|blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0041\\evidence\\41-commons-up.write-proof.json",
+    "signers": 2,
+    "verified": "9b98d75b6a1bd2c970715830975203046c75fb4d465fdac733d2e3e3ce8523f1 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

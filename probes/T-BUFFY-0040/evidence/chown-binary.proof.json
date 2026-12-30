@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/app/hearth-posix|T-BUFFY-0040@debian",
+  "digest": "0b0b298fe6b362b5af6c535bf5710758d2e3314dcac5aff8086b1ce01daced21",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "319b83a0c6a65ce3bae6fdbbb6c66eb143fb98dae84653ebc8ab79cf6bef3acc856623e483ec1a6d71580822e73a1b018c8217526683ce47b73cbab9fb95b608",
+    "154c5d306c1eba5e11bcafe1f03a643141c891cb52a6a3dd01dfcaec070343eea9c9d7d4ca674805858430c53c7304fa1a73504b77e0a9a5a03307342ebaa804"
+  ]
+}

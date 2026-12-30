@@ -1,0 +1,24 @@
+AT=2026-12-27T22:49:17Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/srv/external-family-chat-sandbox/data/invites.txt"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /srv/external-family-chat-sandbox/data/invites.txt|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 237,
+  "refusal": null,
+  "returned_bytes": 13,
+  "stderr": "",
+  "stdout": "hearth-probe\n",
+  "stdout_digest": "blake3:b8d58fe77799c8860a47fd0db58d627c4cf19bacc65ee579db922152a148dfda",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 13,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "331ae345ffdc13c689ab869504416399d14e50581d318a59926a8c95e7db7cff signed by 2 distinct keys"
+}

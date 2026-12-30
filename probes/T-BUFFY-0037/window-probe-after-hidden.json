@@ -1,0 +1,17 @@
+﻿{
+    "started_at":  "2026-12-27T18:56:56.994Z",
+    "duration_ms":  7000,
+    "samples":  297,
+    "hit_count":  1,
+    "visible_window_hits":  [
+                                {
+                                    "at":  "2026-12-27T18:56:57.057Z",
+                                    "pid":  19096,
+                                    "name":  "WindowsTerminal",
+                                    "title":  "Windows PowerShell",
+                                    "hwnd":  27724064,
+                                    "start_time":  "2026-12-27T17:15:04.160Z"
+                                }
+                            ],
+    "own_pid":  240
+}

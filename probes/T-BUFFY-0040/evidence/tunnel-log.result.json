@@ -1,0 +1,26 @@
+AT=2026-12-27T22:15:52Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "20",
+    "/srv/external-family-chat-sandbox/logs/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 20 /srv/external-family-chat-sandbox/logs/tunnel.log|T-BUFFY-0040@debian",
+  "exit": 1,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 207,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "tail: cannot open '/srv/external-family-chat-sandbox/logs/tunnel.log' for reading: No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "01d70e8e9f65dc4df62e6b77cf1ee17c0f2761e37b5949447395a08f6681a846 signed by 2 distinct keys"
+}
