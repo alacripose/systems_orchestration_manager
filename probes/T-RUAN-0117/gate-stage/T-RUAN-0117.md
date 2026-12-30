@@ -2,7 +2,7 @@
 
 Buffy opened this ticket for Ruan before any branch or commit. The repository is public. Ala named the gate's purpose on 27 December.
 
-This ticket replaces the wide scope with a narrow rule and proves that rule by hand.
+This ticket replaces the wide scope with a narrow rule and proves that rule by hand. Buffy answered four questions on 30 December. These answers sit below and replace any earlier scope.
 
 | Field | Value |
 | --- | --- |
@@ -31,17 +31,41 @@ It refuses images from that same project's SWF extraction. The image rule keys o
 
 `.vpk`, `.dll`, `.exe` and every other game file the family ships stay allowed. The rule drops the earlier 91-entry image allowlist and the earlier game-file family category completely.
 
+## Answers from Buffy
+
+| Topic | Answer |
+| --- | --- |
+| Covered input tree | The gate covers the named tree `projects/swf-cell-runtime/input/`. No fuzzy copy hunt runs. |
+| Copy by hash elsewhere | A copy whose own files match the extraction by hash refuses as `swf-extraction-input-copy` plus its path. |
+| Unclear copy | When files do not settle a match, the path stays and Ruan reports it for a ticket. |
+| Extraction image | The image rule keeps refusing by extraction source path wherever the image sits. |
+| Game files | No real `.vpk` or `.dll` files enter the tree. Two synthetic fixtures serve the allow proof. |
+| Pull request | PR `#176` carries this branch and stays open for Buffy to merge. |
+
+The copy-hash answer names a rule for a copy outside the named tree. The gate script stays as it was this turn. No copy appears in the tracked tree audit.
+
 ## Gate files
 
 | File | State | Bytes | Digest |
 | --- | --- | --- | --- |
-| `tools/asset_gate.sh` | new narrow gate | `1453` | `blake3:22fa39ee381c2920ba7e1695daf4479a3f7db891dfad56b78de55b51abff3763` |
+| `tools/asset_gate.sh` | narrow gate | `1453` | `blake3:22fa39ee381c2920ba7e1695daf4479a3f7db891dfad56b78de55b51abff3763` |
 | `tools/asset_allowlist.tsv` | removed | `0` | absent |
 | `.github/workflows/ci.yml` | adds the `asset-gate` job beside `secrets-gate` and `path-rule` | `12612` | `blake3:e8fb889ad683df3856be08275fa708cbb5c59afa25a19ce5facad5bbdc4a2173` |
 
 The existing `secrets-gate` job checks the full history for keys, tokens and private keys. It also checks that the two key files stay untracked and greps for PEM keys. The existing `path-rule` job greps scripts and configs and prints its refusal line.
 
-The new `asset-gate` job checks paths changed from the pull request base or push base. It checks all tracked files when it has no base. The job calls `bash tools/asset_gate.sh` on that path list.
+The `asset-gate` job checks paths changed from the pull request base or push base. It checks all tracked files when it has no base. The job calls `bash tools/asset_gate.sh` on that path list.
+
+## Fixtures
+
+These two files are synthetic fixtures, not game content.
+
+| Path | Bytes | Digest | State |
+| --- | --- | --- | --- |
+| `evidence/fixtures/example.vpk` | `40` | `blake3:f3a619cd1ea288d57b10d3ca5161b37fa786e16148897c8c3eb5f8315baccd99` | tracked on branch |
+| `evidence/fixtures/example.dll` | `40` | `blake3:c03f08d66da29ed3118c330560541d2a034e7a698be491707c0bda66853e5352` | tracked on branch |
+
+The allow proof runs on both tracked fixtures through the door. The tree still holds no real game file of either family.
 
 ## Gate rule
 
@@ -59,20 +83,21 @@ A clean run prints `asset-gate-held: true` and exits `0`. Every other path passe
 
 ## Hand proof through the door
 
-All proof commands ran through the named door binary under this ticket. The proof receipts live in Ruan's lane.
+All proof commands ran through the named door binary under this ticket. The proof receipts live in Ruan's lane. The two allow cases now run on tracked fixture files.
 
 | Case | Named path | Exit | Gate output | Target hit |
 | --- | --- | --- | --- | --- |
-| good `.vpk` | `evidence/example.vpk` | `0` | `asset-gate-held: true checked=1 refused=0` | none |
-| good `.dll` | `evidence/example.dll` | `0` | `asset-gate-held: true checked=1 refused=0` | none |
+| good `.vpk` fixture | `evidence/fixtures/example.vpk` | `0` | `asset-gate-held: true checked=1 refused=0` | none |
+| good `.dll` fixture | `evidence/fixtures/example.dll` | `0` | `asset-gate-held: true checked=1 refused=0` | none |
 | named `.swf` | `projects/swf-cell-runtime/input/swf1.swf` | `1` | `asset-gate-refused: swf-file projects/swf-cell-runtime/input/swf1.swf` and `asset-gate-refused: swf-extraction-input projects/swf-cell-runtime/input/swf1.swf` and `asset-gate-held: false checked=1 refused=1` | Target 1 and Target 2 |
 | named input path | `projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml` | `1` | `asset-gate-refused: swf-extraction-input projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml` and `asset-gate-held: false checked=1 refused=1` | Target 2 |
 | named image from extraction | `projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg` | `1` | `asset-gate-refused: swf-extraction-image projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg` and `asset-gate-held: false checked=1 refused=1` | Target 3 |
-| full tracked tree | all tracked paths | `1` | `asset-gate-held: false checked=8424 refused=113` | Target 1, Target 2 and Target 3 |
 
-The tree holds no tracked `.vpk` file. The tracked `.dll` files all sit inside the extraction `input` tree.
+Origin branch head `97ff0936` sits on an older base without the extraction input tree. The audit counts above come from the office tree. The named refusal paths still refuse by path.
 
-This proof passes named `.vpk` and `.dll` paths outside that tree. The gate does not match either file family.
+Before this turn the tree held no tracked `.vpk` file. The two fixtures now add one tracked `.vpk` file and one tracked `.dll` file outside the extraction tree. The five original tracked `.dll` files all sit inside the extraction `input` tree.
+
+The allow proof passes on those two tracked fixture paths. The gate does not match either file family.
 
 ## What the tree carries now
 
@@ -84,7 +109,9 @@ The audit counts and sums bytes only. It lists no file contents.
 | `projects/swf-cell-runtime/` | `41` files, `245971708` bytes | `113` files, `333316210` bytes | `41` files, `37727418` bytes |
 | Other projects under `projects/` | `0` files, `0` bytes | `0` files, `0` bytes | `0` files, `0` bytes |
 
-The extraction `input` tree holds all `41` `.swf` files and all `41` images. Those sets overlap the input paths. The audit also counted `5` `.dll` files tracked in the whole tree, all inside the extraction `input` tree.
+The extraction `input` tree holds all `41` `.swf` files and all `41` images. Those sets overlap the input paths.
+
+The audit counted `5` `.dll` files under the extraction `input` tree. The branch adds two synthetic fixtures under `evidence/fixtures/`: one `.vpk` file and one `.dll` file.
 
 ## History sweep reading only
 
@@ -120,16 +147,24 @@ The current `main` tree still holds the extraction input tree. A rewrite must re
 
 ## Proof limits and receipts
 
-The hand proof covers the gate script, the three reasons and the full tracked tree. It also covers the counts and bytes and the history reading.
+The hand proof covers the gate script, the three reasons and the tracked fixtures. It also covers the counts and bytes and the history reading.
 
-It does not cover a GitHub Actions run. The repository CI cannot run while the account billing block stands, so CI is not proof. No history rewrite ran and no pull request merge ran.
+It does not cover a GitHub Actions run. The repository CI cannot run while the account billing block stands, so CI is not proof.
+
+The gate script did not change this turn. The copy-hash answer stays a ruling for a later piece. No history rewrite ran and no pull request merge ran.
 
 | Receipt | Path |
 | --- | --- |
+| reset | `probes/T-RUAN-0117/evidence/reset-t117.json` |
+| fixtures | `probes/T-RUAN-0117/evidence/fixture-files-t117.json` |
+| fixture proof | `probes/T-RUAN-0117/evidence/gate-proof-fixtures-t117.json` |
 | gate build | `probes/T-RUAN-0117/evidence/gate-build-v3-t117.json` |
 | gate proof | `probes/T-RUAN-0117/evidence/gate-proof-v3-t117.json` |
 | audit | `probes/T-RUAN-0117/evidence/asset-audit-v3-t117.json` |
 | history | `probes/T-RUAN-0117/evidence/history-game-images-t117.json` |
 | pull requests | `probes/T-RUAN-0117/evidence/check-more-t117.json` |
+| ticket digest | `probes/T-RUAN-0117/evidence/ticket-digest-t117.json` |
+| prose gate | `probes/T-RUAN-0117/evidence/gate-prose-t117.json` |
+| commons row | `probes/T-RUAN-0117/evidence/commons-row-t117.json` |
 | check-in Marlowe | `probes/T-RUAN-0117/evidence/checkin-marlowe-t117.json` |
 | check-in Oriel | `probes/T-RUAN-0117/evidence/checkin-oriel-t117.json` |
