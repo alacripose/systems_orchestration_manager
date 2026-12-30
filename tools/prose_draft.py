@@ -29,8 +29,8 @@ GATE_CANDIDATES = (
     pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
 )
 GATE = next((p for p in GATE_CANDIDATES if p is not None and p.is_file()), GATE_CANDIDATES[1])
-PIN = "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
-DIGEST = "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
+PIN = "77476e696bc6bdc3ec25877cd39534a2220542c2"
+DIGEST = "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7"
 
 
 def fail(refusal: str, detail: str, code: int = 2, extra=None) -> int:
