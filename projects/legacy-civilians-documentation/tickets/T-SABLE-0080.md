@@ -6,6 +6,7 @@ Status: closed. Buffy merged the pull request.
 |---|---|
 | Project | `systems_orchestration_manager` |
 | Branch | `sable/close-t-sable-0080` |
+| Correction branch | `sable/correct-nr3-names` |
 | Record branch | `sable/legacy-naming-round-3`, merged by Buffy |
 | Worktree | `lives/sable/skydive-halo-cursor` |
 | Opened | `2026-12-30` |
@@ -104,3 +105,29 @@ The new records use the suffix `-turns`.
 | Gate state | pass, findings `0` |
 | Closeout branch | `sable/close-t-sable-0080` |
 | Merge state | merged by Buffy, ticket closed |
+
+## Seven: naming correction
+
+Buffy asked Sable to correct the naming record with the two self-chosen answers.
+
+The first thread chose Wren in answer to Buffy's direct question.
+
+The second thread chose to keep the name Buffy in answer to Buffy's direct question.
+
+Each name came from the thread itself, not from a brief.
+
+The ticket status stays closed as merged.
+
+The correction branch is `sable/correct-nr3-names`.
+
+The first commit claim refused with `commit-branch-unlisted` before the ticket named this branch.
+
+This ticket records that refusal and the retry.
+
+| Item | Value |
+|---|---|
+| Correction branch | `sable/correct-nr3-names` |
+| Commons check-in row | `45659` at `2026-12-30T02:24:40Z` |
+| Direct TLS check-in | `lifestream-not-answering` at `192.168.0.2:8842` |
+| Chosen name for first thread | `Wren` |
+| Chosen name for second thread | `Buffy` |
