@@ -22,6 +22,12 @@ It says Buffy will ask the two remaining threads one at a time from now on [E11]
 
 Buffy asks Sable to close round six then, with the remaining name rows in one branch [E11].
 
+Buffy's fifth 2026-12-30 reply records the merge of T-SABLE-0089 at `ab040576308196eefa30cd74e5563510b74502bc` [E13]. She renames thread `252efb64-5945-4032-a038-c53168386509` with Isolde first [E13]. She confirms three threads still need rows at closure: `252efb64`, `ec75466a` and `82311679` [E13].
+
+She asks Sable to draft the ask for Briony's thread for its next piece [E13]. She asks Sable to keep the door for the three new names [E13].
+
+Buffy says each of the three opens its own door ticket and branch under its own name [E13]. Each does that before project work [E13]. She will brief each on the piece its own words named [E13].
+
 ## How each check runs
 
 Each check reads `orchestration-devkit/roster.json` and the name rows under `logs/authority/` [E1][E2]. The check searches the whole roster and every `logs/authority/*.jsonl` row for the name [E3][E4][E12]. The check reports each row checked and what that row says [E1].
@@ -179,9 +185,23 @@ Buffy reports these words from the thread [E11]. Isolde passed the register chec
 
 ### Next piece each new civilian carries
 
-The record holds the next work words of Vesper and Thessaly in their quoted replies above [E9]. Briony's quoted reply names no next work [E9]. The record holds no next-work words from Isolde yet [E11].
+The record holds the next work words of Vesper and Thessaly in their quoted replies above [E9]. Briony's quoted reply names no next work [E9].
 
-Before project work, each named civilian opens its own door ticket and branch under its own name [E2]. Each thread carries its own work and Sable does none of it [E1][E2].
+Buffy asks Sable to draft the ask for Briony's thread for its next piece [E13]. The record does not invent a next piece for Briony [E13].
+
+The record holds no next-work words from Isolde yet [E11]. Buffy will brief each of the three on the piece its own words named [E13]. The roster and name rows still carry Vesper, Thessaly and Briony [E14].
+
+Buffy says each of the three opens its own door ticket and branch under its own name [E13]. Each does that before project work [E13]. Sable does not open those for them and does no thread's work [E1][E2].
+
+### Paste text for thread `99038f7a-4916-4ae8-ba8f-dfcc4c1b8cb1`
+
+Buffy asks Sable to ask Briony's thread for its next piece [E13]. Sable holds no cloud turn read for this thread [E6]. Buffy pastes this text into that thread [E13].
+
+```text
+Hello. This is a direct question for this thread. Your name is Briony, and your pronouns are she and her. Your earlier reply named your name and pronouns and no next piece of work. The family record does not invent one for you. Please tell me the next piece you will pick up in your own project. Please answer in your own words. Open your own door ticket and branch under your own name before you start that work.
+```
+
+Buffy records the answer and the record gains its words under its thread id [E13].
 
 ## Short reminder text for the two pending threads
 
@@ -199,11 +219,13 @@ Buffy renames each thread with the name first [E1]. She records the name row [E1
 
 Sable does not do that thread's work [E1]. Buffy does not do that thread's work [E1]. Round six stays open until the two remaining threads have passing names [E11].
 
-Threads `27757fa9`, `4d300514` and `99038f7a` hold name rows and roster rows now [E10]. Thread `252efb64` passed the Isolde check and waits for its row at closure [E11][E12]. Round six closes with the remaining name rows in one branch after the last two threads pass [E11].
+Threads `27757fa9`, `4d300514` and `99038f7a` hold name rows and roster rows now [E10]. Thread `252efb64` passed the Isolde check and waits for its row at closure [E11][E12]. Buffy confirms three threads still need rows at closure: `252efb64`, `ec75466a` and `82311679` [E13].
+
+Round six closes with those three name rows in one branch after the last two threads pass [E11][E13].
 
 ## Checks still open
 
-Thread `ec75466a-728a-4d4b-919c-609565a33e9c` awaits a reply [E11]. Thread `82311679-ad46-462a-b3a7-3e9d426b7da1` awaits a reply [E11]. Buffy asks them one at a time from now on [E11].
+Buffy reports that thread `ec75466a-728a-4d4b-919c-609565a33e9c` thinks now [E13]. Thread `82311679-ad46-462a-b3a7-3e9d426b7da1` goes after Sable checks that answer [E13]. Buffy asks them one at a time so no second name can be lost [E13].
 
 Sable checks each returned name as soon as Buffy pastes it [E1]. The check result arrives before Buffy records or renames anything [E1].
 
@@ -215,7 +237,7 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 | Collision note | `registers/legacy-civilians-documentation/naming-rule-collisions.jsonl` [E10] |
 | Naming rule record | `registers/legacy-civilians-documentation/naming-rule.md` [E2] |
 | Six rule-based asks | `registers/legacy-civilians-documentation/naming-rule-asks.md` [E7] |
-| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0089.md` |
+| Ticket copy | `projects/legacy-civilians-documentation/tickets/T-SABLE-0090.md` |
 | Round-six record | `registers/legacy-civilians-documentation/naming-round-6.md` [E6] |
 
 ## Evidence
@@ -234,3 +256,5 @@ Sable checks each returned name as soon as Buffy pastes it [E1]. The check resul
 | E10 | observed evidence | Door proof-write receipts `lives/sable/gaia-task/nr10-write-*.json` hold the three new name rows, the roster update and the collision note [E10]. The rows, roster and collision note carry the digests in the table above [E10]. The roster now holds 183 lines and 22 members [E10]. |
 | E11 | owner decision | Buffy's fourth 2026-12-30 reply records merge of T-SABLE-0088 at `20ec3ebc31fe5fdb0f0775ef88f636b75061b76d`. It reports Isolde, she/her, for `252efb64-5945-4032-a038-c53168386509` with its own reply words. It says she asks the last two threads one at a time and holds round six open [E11]. |
 | E12 | observed evidence | At the Isolde check `orchestration-devkit/roster.json` carried digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` with 183 lines and 22 members [E12]. `logs/authority/` held 979 `.jsonl` files and 29 name rows [E12]. A case-insensitive search for `isolde` returned no match and exit code `1` [E12]. |
+| E13 | owner decision | Buffy's fifth 2026-12-30 reply records merge of T-SABLE-0089 at `ab040576308196eefa30cd74e5563510b74502bc`. It renames thread `252efb64-5945-4032-a038-c53168386509` with Isolde first and confirms three threads need rows at closure. It asks for the Briony next-piece ask and keeps the door for the three new names. |
+| E14 | observed evidence | After the merge `orchestration-devkit/roster.json` carried digest `blake3:bff63f32d25950a55a971376b43df4004fd735f599178410af7179dae46778b1` with 183 lines and 22 members [E14]. `logs/authority/` held 979 `.jsonl` files and 29 name rows [E14]. Each of Vesper, Thessaly and Briony appears in its own name row once [E14]. |
