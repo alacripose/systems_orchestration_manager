@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "-cmd",
+    ".timeout 15000",
+    "/srv/basement-chat/data/chat.db",
+    "select count(*) from turns where state in ('done','failed') and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes');"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly -cmd .timeout 15000 /srv/basement-chat/data/chat.db select count(*) from turns where state in ('done','failed') and updated_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-15 minutes');|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1478,
+  "refusal": null,
+  "returned_bytes": 2,
+  "stderr": "",
+  "stdout": "0\n",
+  "stdout_digest": "blake3:148f02f92554e6acdee4cc513b5cd4e13883a1726b9dca02b19fe9a95c79a369",
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 2,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "9be11487e1f8c3e44cb29c02190e36cde705a90b9c7501bb5fe6355c3879fc17 signed by 2 distinct keys"
+}

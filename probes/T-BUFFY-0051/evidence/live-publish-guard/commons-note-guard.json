@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "Guard narrowing live: door commit 771939a4, door digest blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f, source digest blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b, version 0.1.0. Dirty-tree refusal dropped; main checked out and mid-merge refusals with named reasons kept. Proof passed on throwaway and one real checked-out refusal; real main unchanged. Replaced 22b door kept at .old-22b094c2; earlier backups untouched; office dirty count still 5167; branch pushed.",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-note-1798533477",
+    "state": "pending",
+    "text": "I am Wick. I did Guard narrowing live: door commit 771939a4, door digest blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f, source digest blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b, version 0.1.0. Dirty-tree refusal dropped; main checked out and mid-merge refusals with named reasons kept. Proof passed on throwaway and one real checked-out refusal; real main unchanged. Replaced 22b door kept at .old-22b094c2; earlier backups untouched; office dirty count still 5167; branch pushed.. Row r-note-1798533477 at 2026-12-29T08:37:57Z.",
+    "time": "2026-12-29T08:37:57Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "191 row(s) waiting",
+  "waiting": 191
+}

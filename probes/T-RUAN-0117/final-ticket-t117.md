@@ -41,6 +41,9 @@ It refuses images from that same project's SWF extraction. The image rule keys o
 | Extraction image | The image rule keeps refusing by extraction source path wherever the image sits. |
 | Game files | No real `.vpk` or `.dll` files enter the tree. Two synthetic fixtures serve the allow proof. |
 | Pull request | PR `#176` carries this branch and stays open for Buffy to merge. |
+| Main merge | Ruan merges current `main` and takes main's version outside gate scope. |
+| Commons row | The row stays queued as pending. |
+| Drift marker | The drift marker stays skipped while `agents-stale` holds. |
 
 The copy-hash answer names a rule for a copy outside the named tree. The gate script stays as it was this turn. No copy appears in the tracked tree audit.
 
@@ -50,7 +53,7 @@ The copy-hash answer names a rule for a copy outside the named tree. The gate sc
 | --- | --- | --- | --- |
 | `tools/asset_gate.sh` | narrow gate | `1453` | `blake3:22fa39ee381c2920ba7e1695daf4479a3f7db891dfad56b78de55b51abff3763` |
 | `tools/asset_allowlist.tsv` | removed | `0` | absent |
-| `.github/workflows/ci.yml` | adds the `asset-gate` job beside `secrets-gate` and `path-rule` | `12612` | `blake3:e8fb889ad683df3856be08275fa708cbb5c59afa25a19ce5facad5bbdc4a2173` |
+| `.github/workflows/ci.yml` | adds the `asset-gate` job beside `secrets-gate` and `path-rule` | `12664` | `blake3:52e1c9b01246551a2e6358857cfbb277dbb3c0549419efc483b5ed82ae22cadb` |
 
 The existing `secrets-gate` job checks the full history for keys, tokens and private keys. It also checks that the two key files stay untracked and greps for PEM keys. The existing `path-rule` job greps scripts and configs and prints its refusal line.
 
@@ -93,7 +96,7 @@ All proof commands ran through the named door binary under this ticket. The proo
 | named input path | `projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml` | `1` | `asset-gate-refused: swf-extraction-input projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/META-INF/AIR/application.xml` and `asset-gate-held: false checked=1 refused=1` | Target 2 |
 | named image from extraction | `projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg` | `1` | `asset-gate-refused: swf-extraction-image projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/More Awesomeness/Wallpapers/Tech Tree Wallpaper/Tech Tree Wallpaper 1920x1080.jpg` and `asset-gate-held: false checked=1 refused=1` | Target 3 |
 
-Origin branch head `97ff0936` sits on an older base without the extraction input tree. The audit counts above come from the office tree. The named refusal paths still refuse by path.
+After the main merge the branch holds the extraction input tree. The branch now tracks the three named refusal paths.
 
 Before this turn the tree held no tracked `.vpk` file. The two fixtures now add one tracked `.vpk` file and one tracked `.dll` file outside the extraction tree. The five original tracked `.dll` files all sit inside the extraction `input` tree.
 
@@ -151,11 +154,12 @@ The hand proof covers the gate script, the three reasons and the tracked fixture
 
 It does not cover a GitHub Actions run. The repository CI cannot run while the account billing block stands, so CI is not proof.
 
-The gate script did not change this turn. The copy-hash answer stays a ruling for a later piece. No history rewrite ran and no pull request merge ran.
+The gate script did not change this turn. The main merge kept the `asset-gate` job and took main's workflow changes. No history rewrite ran and no pull request merge ran.
 
 | Receipt | Path |
 | --- | --- |
 | reset | `probes/T-RUAN-0117/evidence/reset-t117.json` |
+| merge main | `probes/T-RUAN-0117/evidence/merge-main-t117.json` |
 | fixtures | `probes/T-RUAN-0117/evidence/fixture-files-t117.json` |
 | fixture proof | `probes/T-RUAN-0117/evidence/gate-proof-fixtures-t117.json` |
 | gate build | `probes/T-RUAN-0117/evidence/gate-build-v3-t117.json` |

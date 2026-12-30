@@ -1,0 +1,8 @@
+{
+  "held": true,
+  "refusal": null,
+  "exit": 0,
+  "stdout": "some avg10=55.66 avg60=55.90 avg300=48.28 total=23372510131\nfull avg10=54.92 avg60=55.03 avg300=47.40 total=22633478303\n",
+  "stderr": "",
+  "claim": "debian-run|192.168.0.15|/bin/cat /proc/pressure/io|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager"
+}

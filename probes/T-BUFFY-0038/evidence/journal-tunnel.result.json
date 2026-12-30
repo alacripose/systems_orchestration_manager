@@ -1,0 +1,28 @@
+AT=2026-12-27T19:22:03Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/journalctl",
+    "-u",
+    "popit-basement-chat-tunnel.service",
+    "-n",
+    "25",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u popit-basement-chat-tunnel.service -n 25 --no-pager|T-BUFFY-0038@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 11562,
+  "refusal": null,
+  "returned_bytes": 1550,
+  "stderr": "",
+  "stdout": "Dec 26 23:17:45 cua-driver systemd[1]: Started popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443).\nDec 26 23:19:45 cua-driver systemd[1]: Stopping popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)...\nDec 26 23:19:46 cua-driver systemd[1]: popit-basement-chat-tunnel.service: Deactivated successfully.\nDec 26 23:19:46 cua-driver systemd[1]: Stopped popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443).\nDec 26 23:19:46 cua-driver systemd[1]: popit-basement-chat-tunnel.service: Consumed 571ms CPU time, 66.2M memory peak.\nDec 26 23:19:46 cua-driver systemd[1]: Started popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443).\nDec 27 12:16:19 cua-driver systemd[1]: Stopping popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)...\nDec 27 12:16:20 cua-driver systemd[1]: popit-basement-chat-tunnel.service: Deactivated successfully.\nDec 27 12:16:20 cua-driver systemd[1]: Stopped popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443).\nDec 27 12:16:20 cua-driver systemd[1]: popit-basement-chat-tunnel.service: Consumed 38.336s CPU time, 47.8M memory peak, 10.9M memory swap peak.\nDec 27 12:16:20 cua-driver systemd[1]: Started popit-basement-chat-tunnel.service - Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443).\n",
+  "stdout_digest": "blake3:5db522fdfedcf22a80864869914f378dce4889720006df27f03ba531eef6ac6b",
+  "ticket": "T-BUFFY-0038@debian",
+  "total_bytes": 1550,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "90c700203863a549a24c6c195618ad23708018323e74169896c91eae91c0b1b1 signed by 2 distinct keys"
+}

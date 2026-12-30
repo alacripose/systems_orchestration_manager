@@ -1,0 +1,23 @@
+AT=2026-12-27T23:03:35Z EXIT=0
+{
+  "argv": [
+    "/srv/external-family-chat-sandbox/app/hearth-fleex-install.sh"
+  ],
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-fleex-install.sh|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 319,
+  "refusal": null,
+  "returned_bytes": 1747,
+  "stderr": "",
+  "stdout": "DRY path /srv/external-family-chat mode 0750 owner hearth\nDRY path /srv/external-family-chat/app mode 0750 owner hearth\nDRY path /srv/external-family-chat/web mode 0750 owner hearth\nDRY path /srv/external-family-chat/web/pages mode 0750 owner hearth\nDRY path /srv/external-family-chat/data mode 0750 owner hearth\nDRY path /srv/external-family-chat/logs mode 0750 owner hearth\nDRY path /srv/external-family-chat/secret mode 0700 owner hearth\nDRY user hearth\nDRY copy /srv/external-family-chat-sandbox/app/hearth-posix -> /srv/external-family-chat/app/hearth-posix mode 0755\nDRY copy /srv/external-family-chat-sandbox/app/hearth_posix.cpp -> /srv/external-family-chat/app/hearth_posix.cpp mode 0644\nDRY copy /srv/external-family-chat-sandbox/app/hearth-commons-up.mjs -> /srv/external-family-chat/app/hearth-commons-up.mjs mode 0644\nDRY copy /srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh -> /srv/external-family-chat/app/hearth-tunnel-start.sh mode 0755\nDRY copy /srv/external-family-chat-sandbox/web/index.html -> /srv/external-family-chat/web/index.html mode 0644\nDRY copy /srv/external-family-chat-sandbox/web/pages/sign-up.html -> /srv/external-family-chat/web/pages/sign-up.html mode 0644\nDRY copy /srv/external-family-chat-sandbox/web/pages/sign-in.html -> /srv/external-family-chat/web/pages/sign-in.html mode 0644\nDRY copy /srv/external-family-chat-sandbox/web/pages/reset.html -> /srv/external-family-chat/web/pages/reset.html mode 0644\nDRY unit /etc/systemd/system/hearth.service\nDRY unit /etc/systemd/system/hearth-tunnel.service\nDRY file /srv/external-family-chat/data/public-address.txt owner hearth mode 0644\nTokenRouter key: absent (/srv/external-family-chat/secret/tokenrouter.key)\nDRY complete: no changes made\n",
+  "stdout_digest": "blake3:07a1c4e4cd5e2b1472d9bbcbb9495b70b44dd9fb217b0b2a763eee91a4407118",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 1747,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "36e4dc1153c2bb3ea4b34fc554d6c802f2b2fef2447efd455f7d2341fdc538f9 signed by 2 distinct keys"
+}

@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 1554355,
+  "digest": "blake3:658b1ef2ffb88549eed4f0f1e99389f272fb66f741d8457eacbf3e6853e97505",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-scan-hits.tsv",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-scan-hits.tsv|blake3:658b1ef2ffb88549eed4f0f1e99389f272fb66f741d8457eacbf3e6853e97505|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0043\\evidence\\43-hits.write-proof.json",
+    "signers": 2,
+    "verified": "2da5eb181a07762759cd9f15cf099f693c14b1bd4028a2f7825a2907e4ca81af signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

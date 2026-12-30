@@ -1,0 +1,24 @@
+AT=2026-12-27T16:55:02Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/etc/systemd/system/basement-partner.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/basement-partner.service|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 421,
+  "refusal": null,
+  "returned_bytes": 430,
+  "stderr": "",
+  "stdout": "[Unit]\nDescription=Basement Chat partner runner on Debian (own account, model, memory and voice)\nAfter=network-online.target popit-basement-chat.service\nWants=popit-basement-chat.service\n\n[Service]\nType=simple\nUser=root\nWorkingDirectory=/srv/basement-chat/partner\nEnvironment=PYTHONUNBUFFERED=1\nExecStart=/usr/bin/node /srv/basement-chat/partner/runner.mjs --run\nRestart=always\nRestartSec=10\n\n[Install]\nWantedBy=multi-user.target\n",
+  "stdout_digest": "blake3:a74e36573a000df6ecdff88498fafc734fd45a7b61384fd4b935959214c265fd",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 430,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c5f8296f64dd4507ab0746b1da226af1524671dafe0bcc3f4313cce5dff83638 signed by 2 distinct keys"
+}

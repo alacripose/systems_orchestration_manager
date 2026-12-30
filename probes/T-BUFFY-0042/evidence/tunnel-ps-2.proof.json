@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/pgrep -a cloudflared|T-BUFFY-0042@debian",
+  "digest": "a1059f9297ab9887296540307d00fc2bad3d00142f801118f994aaf663e4e5cc",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d5ea24caa779c57143f6568ad2220970b8ea4b7ecdcf111707a9e0df197224bbc3c4bfd1db77ff6a94b0384a549243133247772b1bf4e52ba8ddf723bf350700",
+    "c082cf6070e830476f620ac97ff25fee171084a28b0cceef0272f880e2dc0aac5f13f9530f1f79caf9aba9a8dd20c04f2250deb09f8a5e8a7a4d276d852dc40c"
+  ]
+}

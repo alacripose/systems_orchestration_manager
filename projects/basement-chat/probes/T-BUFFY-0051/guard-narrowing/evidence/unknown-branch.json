@@ -1,0 +1,38 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "no-such-branch-guard",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "8 row(s) waiting",
+        "waiting": 8
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac4b0b8664f4",
+      "row_time": "2026-12-29T08:31:04Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/unchanged-guards has no branch no-such-branch-guard: ",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "1ba4c497b2c757c67cdca6b62ff721c7e5ae700c",
+    "old_main": "1ba4c497b2c757c67cdca6b62ff721c7e5ae700c",
+    "refusal": "main-merge-branch-absent",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/unchanged-guards",
+    "returned_bytes": 160,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 160,
+    "truncated": false
+  },
+  "main_before": "1ba4c497b2c757c67cdca6b62ff721c7e5ae700c",
+  "main_after": "1ba4c497b2c757c67cdca6b62ff721c7e5ae700c"
+}

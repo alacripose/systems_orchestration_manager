@@ -1,0 +1,14 @@
+{
+  "bytes": 1069,
+  "content": "const fs = require('fs');\nconst path = require('path');\n\n// Lane path guard. Resolves both the lane root and each target to real paths and\n// checks the target sits inside the lane on a path-segment boundary. Fails closed.\nconst lane = fs.realpathSync('F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036');\nconst args = process.argv.slice(2);\nif (args.length === 0) {\n  console.log('REFUSE no path given: pass the lane path as an argument');\n  process.exit(1);\n}\nlet failed = false;\nfor (const arg of args) {\n  let real;\n  try {\n    real = fs.realpathSync(path.resolve(arg));\n  } catch (e) {\n    console.log('REFUSE ' + arg + ': cannot resolve path');\n    failed = true;\n    continue;\n  }\n  const rel = path.relative(lane, real);\n  const inside = rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));\n  if (inside) {\n    console.log('ALLOW ' + real + ' inside lane ' + lane);\n  } else {\n    console.log('REFUSE ' + arg + ' -> ' + real + ': outside lane ' + lane);\n    failed = true;\n  }\n}\nprocess.exit(failed ? 1 : 0);\n",
+  "digest": "blake3:51256f795e6f9786fc808c6ebd17895837bc20f7eac6a7ac7005b96cd9521347",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 31,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0036\\path-guard.js",
+  "refusal": null,
+  "returned_bytes": 1069,
+  "ticket": "T-BUFFY-0040@systems_orchestration_manager",
+  "total_bytes": 1069,
+  "truncated": false
+}

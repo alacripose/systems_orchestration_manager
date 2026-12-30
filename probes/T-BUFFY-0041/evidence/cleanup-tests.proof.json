@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db BEGIN IMMEDIATE; DELETE FROM desk_sessions WHERE account_id IN (SELECT id FROM accounts WHERE username IN ('invite-probe','invite-race')); DELETE FROM accounts WHERE username IN ('invite-probe','invite-race'); DELETE FROM invites WHERE name IN ('invite-probe','invite-race','invite-expired'); COMMIT; SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions UNION ALL SELECT 'invites',COUNT(*) FROM invites;|T-BUFFY-0041@debian",
+  "digest": "ff877bbfbeb5fbf52cb9f269e69ebcbe680e51adfcdbca6a83bf5434941b001d",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b935157c8e15b7741f3a530a96fb513b841d768bf60ce0e2747ec72c51e9b3039d0fab8c1e7b1808c5d271b661cfa0e8cfa82465e33c3d9a8165f4a12398bd07",
+    "f80feda76f909fae04a34aaf61e15e0c73bb9b01fb7aa96a9c68f4a208ecfe91699de8b362043cf0e05cc0faada6f8031f03ed637e0891a3f38ed4bdc610ef0f"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /home/alacrity/buffy-duty|T-BUFFY-0035@debian",
+  "digest": "fabf952fe71e8bcebb9cafa9d93b08e24cfd21d3c478598bdca2417ec3d5dcaa",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "a6ec74fbdc5619ff2d5b135da275f8291a166edcbef74adb838e56d7e59be7cc4ac520f15cef78b423f2723cc1cc5a4ae934f498afa9e7d17c6ccb215ad7000e",
+    "651d8f93dace236b0b126f7fd41759590a2c6c7ab71027ddc20db6b58132fbdbe3e0ec729396ff72dabfa51db8524affddad51bd109c595de9aec6a3038d3300"
+  ]
+}

@@ -1,0 +1,28 @@
+AT=2026-12-27T17:03:50Z EXIT=0
+{
+  "argv": [
+    "/bin/journalctl",
+    "-u",
+    "popit-desktop-link",
+    "-n",
+    "10",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/journalctl -u popit-desktop-link -n 10 --no-pager|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 55496,
+  "refusal": null,
+  "returned_bytes": 1209,
+  "stderr": "",
+  "stdout": "Dec 13 18:32:45 cua-driver popit-desktop-link[9642]: desktop link up (loopback 2222)\n-- Boot 9a163b9f75424e0d833591ca64f1aa68 --\nDec 14 12:19:01 cua-driver systemd[1]: Started popit-desktop-link.service - Desktop link watch (loopback reverse tunnel from the owner's Windows machine).\nDec 15 19:05:02 cua-driver popit-desktop-link[187887]: desktop link down (loopback 2222)\n-- Boot 3ef8f31798e0424196382461e610cf91 --\nDec 15 23:28:26 cua-driver systemd[1]: Started popit-desktop-link.service - Desktop link watch (loopback reverse tunnel from the owner's Windows machine).\nDec 15 23:28:26 cua-driver popit-desktop-link[1254]: desktop link up (loopback 2222)\nDec 18 13:28:56 cua-driver popit-desktop-link[1489787]: desktop link down (loopback 2222)\nDec 19 09:49:08 cua-driver popit-desktop-link[1677772]: desktop link up (loopback 2222)\nDec 24 00:27:16 cua-driver popit-desktop-link[3032044]: desktop link down (loopback 2222)\n-- Boot 29307a885d91407c8bd4957bd1e5598f --\nDec 26 19:37:51 cua-driver systemd[1]: Started popit-desktop-link.service - Desktop link watch (loopback reverse tunnel from the owner's Windows machine).\nDec 26 19:37:52 cua-driver popit-desktop-link[1272]: desktop link up (loopback 2222)\n",
+  "stdout_digest": "blake3:e5ab1df09c661d9be91c7a5318c42dae12cb7970272d69bb9625f5473459e08f",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 1209,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "93812f3f30ec9b57bf3f7aedf60cdb509c2cbb1ff80558988279414677716ed6 signed by 2 distinct keys"
+}

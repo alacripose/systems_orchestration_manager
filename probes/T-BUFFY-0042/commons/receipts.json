@@ -1,0 +1,18 @@
+{
+  "ticket": "T-BUFFY-0042",
+  "author": "Wick (she/her)",
+  "branch": "wick/buffy-hearth-0042",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "commons_rows": [
+    {"kind": "ask", "row": "#34357", "at": "2026-12-27T22:47:10Z", "origin": "oriel", "turn": "t-a3d6891830824c58455bfbc3", "answer": "yes for exact T-BUFFY-0041 sandbox scope; Buffy says it covers these sandbox writes and units"},
+    {"kind": "check-in", "row": "#34691", "at": "2026-12-27T23:46:58Z", "turn": "t-f8c88444a817a92937a3bfdb", "gate": "pass 0"},
+    {"kind": "check-in duplicate", "row": "#34693", "at": "2026-12-27T23:49:03Z", "turn": "t-88d8df5162fb7606ed1cc3ab", "gate": "pass 0", "note": "first attempt timed out; retry posted a second copy"},
+    {"kind": "final fault", "row": "#34722", "at": "2026-12-27T23:50:58Z", "turn": "t-2a05f90fcf8cff19a6d032a2", "gate": "refused 2 paragraph-budget findings", "note": "Wick posted before the gate passed"},
+    {"kind": "final corrected", "row": "#34735", "at": "2026-12-27T23:51:46Z", "turn": "t-7473625a71c098664e419277", "gate": "pass 0"}
+  ],
+  "delivery": {
+    "commit": {"head": "117d30d21926daf79c05521ad6cc1bea58dbc979", "held": true, "code": "commit-carried", "staged": 146, "author": "Wick <wick@family>"},
+    "push": {"held": true, "head": "117d30d21926daf79c05521ad6cc1bea58dbc979", "branch": "wick/buffy-hearth-0042", "refspec": "wick/buffy-hearth-0042:wick/buffy-hearth-0042", "remote": "origin"},
+    "receipts_commit": "follow-up commit on wick/buffy-hearth-0042"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "target": "private/commons/lives.json",
+  "source_bytes": 535,
+  "source_digest": "blake3:94b588f748093bb6760305fcd5615ad0dc7116737c9a1089d51e27f9547bc0d9",
+  "held": true,
+  "refusal": null,
+  "bytes": 535,
+  "digest": "blake3:94b588f748093bb6760305fcd5615ad0dc7116737c9a1089d51e27f9547bc0d9"
+}

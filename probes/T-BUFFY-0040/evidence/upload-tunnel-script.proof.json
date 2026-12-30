@@ -1,0 +1,12 @@
+{
+  "claim": "debian-write|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh|blake3:7a9237395b7c85831e3702762eb9c61fcc8e8ed6610806e8686e314af2340e46|597|T-BUFFY-0040@debian",
+  "digest": "b0954625a69388ed6066ba36a65be4ddfdfc04ef8d0ec68a1e7f05593d647a27",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c6e36a80a7cf6c878fa81f492791cb3d80120dc9723afb079c30f0679ccdef55c5f547bbbaf4de99d3e5fad1b49df2c5748531b6970632f4106c6e65d463e50a",
+    "70b8d33ed9eaa6d1a2ad790a74ba89608bf0341bf7bf4fa2570171dff58ee1fd840a47aa30a759382942d6c4004e6f34c9acaa65ef32dc05d5ec7b91a5aae208"
+  ]
+}

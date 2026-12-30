@@ -1,0 +1,37 @@
+AT=2026-12-27T21:28:25Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/getent",
+    "hosts",
+    "api.tokenrouter.com"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/getent hosts api.tokenrouter.com|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 507,
+  "refusal": null,
+  "returned_bytes": 72,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "104.18.5.234    api.tokenrouter.com\n104.18.4.234    api.tokenrouter.com\n",
+  "stdout_digest": "blake3:e7f5f73b168527e312f76cc2477872fb972db409bc866bca4c6f3d546f40bc17",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 72,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ff95c787b3fc18c4ebd0c14e81851b196fabcee7b5ae0ac079210a6b7c34e91d signed by 2 distinct keys"
+}

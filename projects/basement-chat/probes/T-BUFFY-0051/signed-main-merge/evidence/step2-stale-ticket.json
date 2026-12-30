@@ -1,0 +1,43 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798530607",
+    "x-buffy-nonce": "ca4a48b47cb01a6bbde1938229ee0f09",
+    "x-buffy-signature": "twTpwszisIfRexKv1dF2RfGNc7x1BUjEXNgWT8r3dRRv6r+7tGUJ5lHjXLh6pROi2fR7G1ye05ONOMZCihJ9BQ=="
+  },
+  "status": 200,
+  "text": "{\"branch\":\"wick/buffy-main-merge\",\"commons\":{\"actor\":\"Buffy\",\"flush\":{\"action\":\"flush\",\"detail\":\"no address in orchestration-devkit/outbox-address.txt; the rows stay queued\",\"held\":false,\"refusal\":\"outbox-address-absent\",\"route\":\"outbox\",\"sent\":0,\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\",\"summary\":\"8 row(s) waiting\",\"waiting\":8},\"held\":true,\"row_id\":\"r-mainmerge-18f5aa0ef8ea04ec\",\"row_time\":\"2026-12-29T07:50:07Z\",\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\"},\"detail\":\"ticket T-BUFFY-9999 has no file at tickets/T-BUFFY-9999.md or tickets/archive/T-BUFFY-9999.md; a main merge needs its ticket file\",\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"identity\":\"buffy\",\"new_main\":\"0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f\",\"old_main\":\"0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f\",\"refusal\":\"main-merge-ticket-absent\",\"returned_bytes\":129,\"ticket\":\"T-BUFFY-9999\",\"total_bytes\":129,\"truncated\":false}",
+  "json": {
+    "branch": "wick/buffy-main-merge",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl",
+        "summary": "8 row(s) waiting",
+        "waiting": 8
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5aa0ef8ea04ec",
+      "row_time": "2026-12-29T07:50:07Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl"
+    },
+    "detail": "ticket T-BUFFY-9999 has no file at tickets/T-BUFFY-9999.md or tickets/archive/T-BUFFY-9999.md; a main merge needs its ticket file",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "refusal": "main-merge-ticket-absent",
+    "returned_bytes": 129,
+    "ticket": "T-BUFFY-9999",
+    "total_bytes": 129,
+    "truncated": false
+  }
+}

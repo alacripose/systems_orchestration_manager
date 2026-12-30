@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl is-active hearth-sandbox.service hearth-sandbox-tunnel.service|T-BUFFY-0042@debian",
+  "digest": "604d16436fb1f29f4acfbcd15b2ed650ba975ec5cea8efbc35415c4cc2110b13",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cfbd3d0a9dabb2569359410a018e63f07d2728d37a7e716d48422aa8476aa3d011c53fdfe2efac73efa7349a5d85c0f8eb8a1dea8c512ba50d69aa7064cb600e",
+    "6c5023a08293f4db2b53b59e22253c179b599d45a3d4f8cbf44dbb7adb7089b580cd25d819ee23b7b83ee85f99c674a4622165627eadffc016340c51373e430d"
+  ]
+}

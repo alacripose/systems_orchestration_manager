@@ -1,0 +1,24 @@
+AT=2026-12-27T22:57:55Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "daemon-reload"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl daemon-reload|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 20271,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a1d884d6f7824cd17c70be5349096f601c3b4f6b5aa699ef3ea7d6b5df694abe signed by 2 distinct keys"
+}

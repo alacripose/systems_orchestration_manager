@@ -1,0 +1,12 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge|blake3:98bf02ca62ea607662aa4d71272b42f5e97a77329463c33639ac283544775cba|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "digest": "e8b71f6e4995a19407589ec0c3f0d419b4081e1d3880f3fd0df4ac408838d5e0",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "de9bd0ade20c8d3e7ec8417e715f219997379e0332cf781bce0aefa2d5db18b37202429c4303f7a7f72736ae036f1c7bf1792a57553946cca2076cdbad34d80a",
+    "93a1cd7c97dc5c58c75dc047f1e44d1b33c74dcdf165e1a97dccd9aedffb3771a12d420981ad7c0bd6d934f1b5d62ca0b43ca263e01df1c6973da594c12aef0e"
+  ]
+}

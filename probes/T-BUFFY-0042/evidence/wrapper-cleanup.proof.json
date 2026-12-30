@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db DELETE FROM invites WHERE name='invite-wrapper-check'; SELECT 'invites',COUNT(*) FROM invites;|T-BUFFY-0042@debian",
+  "digest": "a702e1585f32a75a886d4afcb284b0ed9bd7a9ec9b30bd9788860a21b31f05b9",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9931c64b5e34ebb3f05517ac6a4e41a30a4cf915092065a6fe3015b7032596df9ebde6c595f41d922a2d8e999aa68a7f67e40b54c8413afbc10b936912cf2e0d",
+    "21e2353153374717ed46fcd44e9390ae412d75051fa3f3125c4b031bc50b209d0b71a53076735453dbeb7383d9566d562d95fd39735eae6078ebcfbddd60810d"
+  ]
+}

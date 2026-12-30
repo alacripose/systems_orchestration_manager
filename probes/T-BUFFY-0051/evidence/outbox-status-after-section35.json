@@ -1,0 +1,29 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 1794,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "outbox drain-when-quiet stopped: 1 batch(es), 17 row(s) sent, row ids r-note-1a2c114a250,r-note-1a2c114bed7,r-note-1a2c12d34dd,r-mainpush-18f5b02f4a3ccd68,r-accountfile-18f5b6a06788a58c,r-accountfile-18f5b6a854730110,r-accountfile-18f5b8d40765fed0,r-outboxpark-18f5baee6fcc63a8,r-outboxdrain-18f5bc562ef48b44,r-outboxdrain-18f5bcdc495cb0ac,r-outboxdrain-18f5bd054a5d710c,r-outboxdrain-18f5bd15c432607c,r-outboxdrain-18f5bd35db22ba78,r-outboxdrain-18f5bd74d88b9890,r-outboxdrain-18f5bd87ac9da788,r-outboxdrain-18f5bd9be6f294c0,r-outboxdrain-18f5bec66056e318, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-outboxdrain-18f5bee04fd7ed60",
+      "state": "pending",
+      "text": "I am Wick. I did outbox drain-when-quiet stopped: 1 batch(es), 17 row(s) sent, row ids r-note-1a2c114a250,r-note-1a2c114bed7,r-note-1a2c12d34dd,r-mainpush-18f5b02f4a3ccd68,r-accountfile-18f5b6a06788a58c,r-accountfile-18f5b6a854730110,r-accountfile-18f5b8d40765fed0,r-outboxpark-18f5baee6fcc63a8,r-outboxdrain-18f5bc562ef48b44,r-outboxdrain-18f5bcdc495cb0ac,r-outboxdrain-18f5bd054a5d710c,r-outboxdrain-18f5bd15c432607c,r-outboxdrain-18f5bd35db22ba78,r-outboxdrain-18f5bd74d88b9890,r-outboxdrain-18f5bd87ac9da788,r-outboxdrain-18f5bd9be6f294c0,r-outboxdrain-18f5bec66056e318, reason outbox-drain-batch-limit (stopped after 1 batches of at most 20 rows (batch cap 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager. Row r-outboxdrain-18f5bee04fd7ed60 at 2026-12-29T14:11:36Z.",
+      "time": "2026-12-29T14:11:36Z"
+    }
+  ],
+  "sent": 198,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "1 row(s) waiting",
+  "total": 199,
+  "total_bytes": 1794,
+  "truncated": false,
+  "waiting": 1,
+  "warnings": []
+}

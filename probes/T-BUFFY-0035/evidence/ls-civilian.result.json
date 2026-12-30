@@ -1,0 +1,26 @@
+AT=2026-12-27T16:55:22Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/home/alacrity/civilian-restore",
+    "/home/alacrity/cua-devkit"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /home/alacrity/civilian-restore /home/alacrity/cua-devkit|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 566,
+  "refusal": null,
+  "returned_bytes": 2175,
+  "stderr": "",
+  "stdout": "/home/alacrity/civilian-restore:\ntotal 252\ndrwxrwxrwx 13 alacrity alacrity  4096 Dec 11 04:40 .\ndrwx------ 35 alacrity alacrity  4096 Dec 26 19:37 ..\n-rwxrwxrwx  1 alacrity alacrity   273 Nov 28 20:10 .civilian-check.json\n-rw-rw-r--  1 alacrity alacrity  1439 Nov 30 13:58 .civilian-roots.json\ndrwxrwxrwx  2 alacrity alacrity 12288 Nov 30 02:27 .cloud-attachments\ndrwxrwxrwx  2 alacrity alacrity  4096 Nov 27 20:50 .freebuff\ndrwxrwxrwx  2 alacrity alacrity  4096 Nov 27 21:59 .githooks\n-rwxrwxrwx  1 alacrity alacrity    42 Nov 30 03:37 .gitignore\n-rw-r--r--  1 alacrity alacrity 27968 Dec 11 05:18 AGENTS.md\n-rw-r--r--  1 root     root     28605 Dec 11 04:40 AGENTS.md.stub-20261211T111730\n-rwxrwxrwx  1 alacrity alacrity  1414 Nov 27 21:29 BOOTSTRAP.md\n-rwxrwxrwx  1 alacrity alacrity  5647 Nov 27 21:33 CAMPAIGN.md\n-rwxrwxrwx  1 alacrity alacrity 12215 Nov 28 20:11 README.md\ndrwxrwxrwx  6 alacrity alacrity  4096 Nov 29 23:37 artifacts\n-rwxrwxrwx  1 alacrity alacrity 56481 Nov 27 21:29 audit-threads.md\ndrwxrwxrwx  5 alacrity alacrity  4096 Nov 30 14:02 docs\n-rwxrwxrwx  1 alacrity alacrity 34686 Nov 27 21:27 httpsgithub.comalacriposepopit-shellissues1.txt\ndrwxrwxrwx  4 alacrity alacrity  4096 Nov 28 19:00 logs\ndrwxrwxrwx  3 alacrity alacrity  4096 Nov 29 00:14 native\ndrwxrwxrwx  5 alacrity alacrity  4096 Nov 30 14:09 probes\n-rwxrwxrwx  1 alacrity alacrity   334 Nov 29 20:38 prose-baseline.json\n-rwxrwxrwx  1 alacrity alacrity  3601 Nov 27 21:26 restore-manifest.json\ndrwxrwxrwx  4 alacrity alacrity  4096 Nov 30 15:13 runlogs\ndrwxrwxrwx  2 alacrity alacrity  4096 Nov 27 20:49 tickets\ndrwxrwxrwx  4 alacrity alacrity  4096 Nov 29 21:20 tools\n\n/home/alacrity/cua-devkit:\ntotal 80\ndrwxr-xr-x  6 alacrity alacrity  4096 Dec 11 04:40 .\ndrwx------ 35 alacrity alacrity  4096 Dec 26 19:37 ..\ndrwx------  2 alacrity alacrity  4096 Nov 30 03:20 .freebuff\ndrwxr-xr-x  5 alacrity alacrity  4096 Nov 30 03:15 .venv\n-rw-r--r--  1 alacrity alacrity 27967 Dec 11 05:18 AGENTS.md\n-rw-r--r--  1 root     root     28604 Dec 11 04:40 AGENTS.md.stub-20261211T111730\ndrwxr-xr-x  3 alacrity alacrity  4096 Dec 12 19:32 runlogs\ndrwxr-xr-x  3 alacrity alacrity  4096 Nov 30 23:26 tools\n",
+  "stdout_digest": "blake3:101514aee3e1b7843b27d9f8b9674bb36049b02ceb845581e3e83ae3946c64b8",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 2175,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c859b065c3a97b62ac934c783db38116550c2bc278021cb67a4b74412e88478c signed by 2 distinct keys"
+}

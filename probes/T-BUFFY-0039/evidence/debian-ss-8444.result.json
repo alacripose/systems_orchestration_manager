@@ -1,0 +1,27 @@
+AT=2026-12-27T21:28:49Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ss",
+    "-ltn",
+    "sport",
+    "=",
+    ":8444"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ss -ltn sport = :8444|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 229,
+  "refusal": null,
+  "returned_bytes": 57,
+  "stderr": "",
+  "stdout": "State Recv-Q Send-Q Local Address:Port Peer Address:Port\n",
+  "stdout_digest": "blake3:6b7d5f665634c01b9228eae48a4da5fa71a47739a2cb39b1ca3007cf12cb6ec7",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 57,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3bcd8238c80de36d80454ede007508424191c4a57454f8dfafc6c77c977d3dd7 signed by 2 distinct keys"
+}

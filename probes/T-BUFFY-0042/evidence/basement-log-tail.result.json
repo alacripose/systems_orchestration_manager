@@ -1,0 +1,26 @@
+AT=2026-12-27T23:31:16Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "30",
+    "/srv/basement-chat/data/service.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 30 /srv/basement-chat/data/service.log|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 387,
+  "refusal": null,
+  "returned_bytes": 2609,
+  "stderr": "",
+  "stdout": "turn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\nturn t-2f511b335f64e2e2daddbfff write failed declined (row is closed): database is locked\nturn t-ff2bd1032f58aeb327004be2 write failed declined (row is closed): database is locked\ncheckpoint: busy=1 log=466 checkpointed=183 (a reader held the WAL)\ncheckpoint: busy=1 log=55 checkpointed=55 (a reader held the WAL)\nturn t-17e6c8185c279cc27785bd53 write failed declined (row is closed): database is locked\nturn t-17e6c8185c279cc27785bd53 write failed declined (row is closed): database is locked\ncheckpoint: busy=1 log=333 checkpointed=333 (a reader held the WAL)\ncheckpoint: busy=1 log=190 checkpointed=92 (a reader held the WAL)\n",
+  "stdout_digest": "blake3:8cc9ee104d69c13d6f2add41efaa2095b39d8764578ed1d2541240b400efe4bd",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 2609,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "1042c736d475073d508f1118197384dc2fdc90ac6b84060d5f737abaa1e2f532 signed by 2 distinct keys"
+}

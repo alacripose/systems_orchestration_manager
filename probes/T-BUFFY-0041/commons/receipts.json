@@ -1,0 +1,18 @@
+{
+  "ticket": "T-BUFFY-0041",
+  "author": "Wick (she/her)",
+  "branch": "wick/buffy-hearth-0041",
+  "commit": "a0017eb1e61f65d22bf1c77ce5adc7b182eb0862",
+  "push": {"remote": "origin", "branch": "wick/buffy-hearth-0041", "held": true, "refspec": "wick/buffy-hearth-0041:wick/buffy-hearth-0041"},
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "commons_rows": [
+    {"kind": "ask", "row": "#34285", "at": "2026-12-27T22:41:29Z", "turn": "t-26f3d1a1b97035a7804dc9ab", "gate": "ungated fault; corrected by the next ask row"},
+    {"kind": "ask", "row": "#34303", "at": "2026-12-27T22:42:45Z", "turn": "t-0a9221c7c01f2d1907187796", "gate": "pass 0"},
+    {"kind": "owner", "origin": "assistant", "row": "#34327", "at": "2026-12-27T22:44:39Z", "answer": "yes for the listed sandbox scope only"},
+    {"kind": "owner", "origin": "oriel", "row": "#34348", "at": "2026-12-27T22:46:21Z", "answer": "checked units stopped before answering"},
+    {"kind": "owner", "origin": "oriel", "row": "#34352", "at": "2026-12-27T22:46:44Z", "answer": "both Hearth units inactive/dead; no listener on 8444"},
+    {"kind": "owner", "origin": "buffy", "row": "#34367", "at": "2026-12-27T22:48:03Z", "answer": "reported Oriel yes for the named scope and confirmed Wick inside the rules"},
+    {"kind": "status", "row": "#34530", "at": "2026-12-27T23:16:55Z", "turn": "t-698532078d9c296c1084d0db", "gate": "pass 0", "note": "first attempt at 23:12:29Z returned nonce-store-busy and Wick retried"},
+    {"kind": "final", "row": "#34578", "at": "2026-12-27T23:22:40Z", "turn": "t-a921ca1d44463a8045a128ca", "gate": "pass 0", "note": "first two attempts returned nonce-store-busy; third attempt succeeded"}
+  ]
+}

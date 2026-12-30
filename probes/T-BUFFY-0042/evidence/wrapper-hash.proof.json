@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT name,token_hash FROM invites WHERE name='invite-wrapper-check';|T-BUFFY-0042@debian",
+  "digest": "d40ce37346ebcd9ea116fce9169d451d0f40f698d045b2d9b094a9072112222b",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3149c6a774870ef125e841a326392102faf9acf379fdd77e2a315705c9ac5923f5d2a08c8eeb4ecd324da64930ac14b32227453c54c939e0967a687486bd5f08",
+    "d62ec5cc703836bbdf8999c45dc9a209817ebf76d8fcad6100a60edcf38cdb661ca5e64c47459aa1db7bec36c6e8e35b8ae8818860774d136c981061a4416c02"
+  ]
+}

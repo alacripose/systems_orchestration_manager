@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0755 /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh|T-BUFFY-0040@debian",
+  "digest": "460ca53729d574e6c85f954356a1766045433b2a04895bc1143a6deb0c3c7e24",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4925319f5d3103c44bf9459deef337bd5e72ba30aa00ae3499fa7c1f28f1ef40c02b963f40edaee669eddb93b803e0899fd7ad78fad3b23f0988d71bb041510b",
+    "d60cad215b7b4b863e1ac567e019a02e345c6c2908fbb96654a54746055ee72b4f43edab25c710d744daebfc65065065278ccfd07e7922db3b455f44b9e4ae05"
+  ]
+}

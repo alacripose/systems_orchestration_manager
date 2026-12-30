@@ -1,0 +1,219 @@
+{
+  "at": "2026-12-29T10:33:26.797Z",
+  "db": "/srv/basement-chat/data/chat.db",
+  "row_count": 20,
+  "turns_found": 20,
+  "turn_states": {
+    "running": 20
+  },
+  "user_messages_found": 20,
+  "total_user_messages_for_rows": 20,
+  "missing_turns": [],
+  "missing_user_messages": [],
+  "duplicate_user_messages": [],
+  "held": true,
+  "turn_rows": [
+    {
+      "id": "r-commit-18f56db7c2ecb328",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:29Z"
+    },
+    {
+      "id": "r-commit-18f56e0ff0a1a208",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:40Z"
+    },
+    {
+      "id": "r-commit-18f56e7adc2dc034",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:49Z"
+    },
+    {
+      "id": "r-commit-18f570ff58639058",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:10Z"
+    },
+    {
+      "id": "r-issue-18f570a802b84600",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:57Z"
+    },
+    {
+      "id": "r-issue-18f570a83340fb00",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:59Z"
+    },
+    {
+      "id": "r-issue-18f571a9964d5d18",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:14Z"
+    },
+    {
+      "id": "r-issue-18f571a9cbbbc0ac",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:15Z"
+    },
+    {
+      "id": "r-issue-18f571a9ffe52760",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:17Z"
+    },
+    {
+      "id": "r-push-18f56db9c0a6246c",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:33Z"
+    },
+    {
+      "id": "r-push-18f56e11eb99054c",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:43Z"
+    },
+    {
+      "id": "r-push-18f56e7c97984a14",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:52Z"
+    },
+    {
+      "id": "r-push-18f571036aa5dac4",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:12Z"
+    },
+    {
+      "id": "r-ticket-18f570b3dab31a84",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:03Z"
+    },
+    {
+      "id": "r-ticket-18f570b3e6381594",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:05Z"
+    },
+    {
+      "id": "r-ticket-18f571baf368f898",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:20Z"
+    },
+    {
+      "id": "r-ticket-18f571bb01f2ce0c",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:23Z"
+    },
+    {
+      "id": "r-write-18f56e0f60f8b3e4",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:37Z"
+    },
+    {
+      "id": "r-write-18f56e7a6fba6da8",
+      "state": "running",
+      "created_at": "2026-12-29T10:30:46Z"
+    },
+    {
+      "id": "r-write-18f570bbf8152344",
+      "state": "running",
+      "created_at": "2026-12-29T10:31:07Z"
+    }
+  ],
+  "message_rows": [
+    {
+      "request_id": "r-commit-18f56db7c2ecb328",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-commit-18f56e0ff0a1a208",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-commit-18f56e7adc2dc034",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-commit-18f570ff58639058",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-issue-18f570a802b84600",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-issue-18f570a83340fb00",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-issue-18f571a9964d5d18",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-issue-18f571a9cbbbc0ac",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-issue-18f571a9ffe52760",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-push-18f56db9c0a6246c",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-push-18f56e11eb99054c",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-push-18f56e7c97984a14",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-push-18f571036aa5dac4",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-ticket-18f570b3dab31a84",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-ticket-18f570b3e6381594",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-ticket-18f571baf368f898",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-ticket-18f571bb01f2ce0c",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-write-18f56e0f60f8b3e4",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-write-18f56e7a6fba6da8",
+      "role": "user",
+      "n": 1
+    },
+    {
+      "request_id": "r-write-18f570bbf8152344",
+      "role": "user",
+      "n": 1
+    }
+  ]
+}

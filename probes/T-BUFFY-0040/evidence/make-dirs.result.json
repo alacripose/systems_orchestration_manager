@@ -1,0 +1,36 @@
+AT=2026-12-27T22:09:47Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/install",
+    "-d",
+    "-o",
+    "hearth",
+    "-g",
+    "hearth",
+    "-m",
+    "0750",
+    "/srv/external-family-chat-sandbox",
+    "/srv/external-family-chat-sandbox/app",
+    "/srv/external-family-chat-sandbox/web",
+    "/srv/external-family-chat-sandbox/web/pages",
+    "/srv/external-family-chat-sandbox/data",
+    "/srv/external-family-chat-sandbox/logs"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/install -d -o hearth -g hearth -m 0750 /srv/external-family-chat-sandbox /srv/external-family-chat-sandbox/app /srv/external-family-chat-sandbox/web /srv/external-family-chat-sandbox/web/pages /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/logs|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1245,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "25e27912163823d3c2ed0822eb1d865ffcbfea5837a8ca6b1e345824d4ae7864 signed by 2 distinct keys"
+}

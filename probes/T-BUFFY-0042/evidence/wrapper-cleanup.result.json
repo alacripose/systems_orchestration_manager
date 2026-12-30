@@ -1,0 +1,25 @@
+AT=2026-12-27T23:36:38Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "DELETE FROM invites WHERE name='invite-wrapper-check'; SELECT 'invites',COUNT(*) FROM invites;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db DELETE FROM invites WHERE name='invite-wrapper-check'; SELECT 'invites',COUNT(*) FROM invites;|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 624,
+  "refusal": null,
+  "returned_bytes": 10,
+  "stderr": "",
+  "stdout": "invites|0\n",
+  "stdout_digest": "blake3:7662cf15da2caa2597dccd210ae43454034d637b37ab5a4c4bb61ffe8c7d3e07",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 10,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a702e1585f32a75a886d4afcb284b0ed9bd7a9ec9b30bd9788860a21b31f05b9 signed by 2 distinct keys"
+}

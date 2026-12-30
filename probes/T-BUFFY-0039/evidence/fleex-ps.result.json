@@ -1,0 +1,37 @@
+AT=2026-12-27T21:27:44Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/ps",
+    "-eo",
+    "pid,user,comm"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ps -eo pid,user,comm|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 427,
+  "refusal": null,
+  "returned_bytes": 4814,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "    PID USER     COMMAND\n      1 root     systemd\n      2 root     kthreadd\n      3 root     pool_workqueue_release\n      4 root     kworker/R-kvfree_rcu_reclaim\n      5 root     kworker/R-rcu_gp\n      6 root     kworker/R-sync_wq\n      7 root     kworker/R-slub_flushwq\n      8 root     kworker/R-netns\n      9 root     kworker/R-quota_events_unbound\n     14 root     kworker/R-mm_percpu_wq\n     15 root     rcu_tasks_kthread\n     16 root     rcu_tasks_rude_kthread\n     17 root     rcu_tasks_trace_kthread\n     18 root     ksoftirqd/0\n     19 root     rcu_preempt\n     20 root     rcu_exp_par_gp_kthread_worker/0\n     21 root     rcu_exp_gp_kthread_worker\n     22 root     migration/0\n     23 root     idle_inject/0\n     24 root     cpuhp/0\n     25 root     cpuhp/1\n     26 root     idle_inject/1\n     27 root     migration/1\n     28 root     ksoftirqd/1\n     33 root     kdevtmpfs\n     34 root     kworker/R-inet_frag_wq\n     35 root     kauditd\n     36 root     khungtaskd\n     37 root     oom_reaper\n     39 root     kworker/R-writeback\n     40 root     kcompactd0\n     41 root     ksmd\n     43 root     khugepaged\n     44 root     kworker/R-kintegrityd\n     45 root     kworker/R-kblockd\n     46 root     kworker/R-blkcg_punt_bio\n     47 root     irq/9-acpi\n     48 root     kworker/R-tpm_dev_wq\n     49 root     kworker/R-edac-poller\n     50 root     kworker/R-devfreq_wq\n     53 root     kswapd0\n     60 root     kworker/R-kthrotld\n     64 root     kworker/R-acpi_thermal_pm\n     66 root     kworker/R-mld\n     67 root     kworker/R-ipv6_addrconf\n     72 root     kworker/R-kstrp\n    190 root     watchdogd\n    191 root     kworker/R-sdhci\n    192 root     irq/39-mmc0\n    194 root     kworker/R-cros_usbpd_log\n    198 root     spi0\n    199 root     spi1\n    200 root     kworker/R-mmc_complete\n    202 root     kworker/R-ttm\n    203 root     card0-crtc0\n    204 root     card0-crtc1\n    205 root     card0-crtc2\n    243 root     jbd2/mmcblk0p2-8\n    244 root     kworker/R-ext4-rsv-conversion\n    298 root     systemd-journal\n    338 systemd+ systemd-timesyn\n    346 root     systemd-udevd\n    352 root     psimon\n    389 root     hwrng\n    391 root     irq/94-ELAN0000:00\n    403 root     irq/122-mei_me\n    524 root     kworker/R-cryptd\n    578 avahi    avahi-daemon\n    582 root     cron\n    584 message+ dbus-daemon\n    622 polkitd  polkitd\n    626 root     udisksd\n    666 avahi    avahi-daemon\n    688 root     NetworkManager\n    691 root     wpa_supplicant\n    692 root     kworker/R-cfg80211\n    702 root     kworker/1:2H-events_highpri\n    707 root     irq/123-iwlwifi\n    719 root     ModemManager\n    744 root     bluetoothd\n    788 root     irq/124-AudioDSP\n    789 root     sddm\n    793 root     sshd\n    795 root     kworker/R-da7219-aad\n    796 root     irq/96-da7219-aad\n    799 root     Xorg\n    800 root     apache2\n    898 root     krfcommd\n    931 rtkit    rtkit-daemon\n    965 root     sddm-helper\n    985 ala      systemd\n    988 ala      (sd-pam)\n   1008 ala      mpris-proxy\n   1009 ala      pulseaudio\n   1011 ala      gnome-keyring-d\n   1012 ala      dbus-daemon\n   1018 ala      lxqt-session\n   1053 ala      ssh-agent\n   1058 ala      xdg-desktop-por\n   1066 ala      xdg-permission-\n   1069 ala      xfwm4\n   1074 ala      xdg-document-po\n   1080 root     fusermount3\n   1084 ala      xdg-desktop-por\n   1087 ala      at-spi-bus-laun\n   1096 ala      dbus-daemon\n   1102 ala      at-spi2-registr\n   1110 ala      gvfsd\n   1116 ala      gvfsd-fuse\n   1129 ala      sh\n   1130 ala      xdg-desktop-por\n   1153 ala      pcmanfm-qt\n   1154 ala      lxqt-globalkeys\n   1155 ala      lxqt-notificati\n   1156 ala      lxqt-panel\n   1157 ala      lxqt-policykit-\n   1158 ala      lxqt-runner\n   1162 ala      applet.py\n   1189 ala      gvfsd-trash\n   1201 ala      gvfs-udisks2-vo\n   1214 ala      gvfs-afc-volume\n   1222 ala      gvfs-mtp-volume\n   1228 ala      gvfs-gphoto2-vo\n   1235 ala      gvfs-goa-volume\n   1249 root     upowerd\n   1267 ala      qlipper\n   1269 ala      nm-tray\n   3526 root     psimon\n   3543 root     systemd-logind\n  18703 ala      lxqt-powermanag\n  25315 root     kworker/u9:1-i915_flip\n  29189 root     kworker/0:2H\n  31441 root     kworker/1:0H\n  31916 root     kworker/0:1H-kblockd\n  32695 www-data apache2\n  32734 root     cupsd\n  32735 root     cups-browsed\n  32742 www-data apache2\n  33364 root     kworker/u9:2\n  33450 root     kworker/u8:1-events_unbound\n  33487 root     kworker/0:2-events\n  33526 root     kworker/u8:2-flush-179:0\n  33566 root     kworker/u8:0-flush-179:0\n  33594 root     kworker/1:1-events\n  33610 root     kworker/1:2-events\n  33611 root     kworker/0:1-mm_percpu_wq\n  33613 root     kworker/1:0-events\n  33614 root     kworker/0:0-cgroup_free\n  33751 root     sshd-session\n  33758 ala      sshd-session\n  33759 ala      ps\n",
+  "stdout_digest": "blake3:cd6ae7714c7a27613f442eae6e20e7a15537515a3603f51e3b993fe5f6eb5a60",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 4814,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3bfbefc80b7023bb342c60cbb780844f98198dbfc9eb6f99423ec13c8f0997c2 signed by 2 distinct keys"
+}

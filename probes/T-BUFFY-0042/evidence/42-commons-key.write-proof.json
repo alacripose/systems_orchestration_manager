@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\make-commons-key.mjs|blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02|T-BUFFY-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "82af74db1ed0e842ec15ef59fcf5a7218f50ea08758ac221f011f7eff795f86a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c60f11e299b2a964da510b23e5d46ebecc4991af5fb2b1484b31d11926d56e7b35f5f2a3c0f30a8ae1e6fe328d1a12cd0dae55085742a4154a45badb9653fd0c",
+    "6c09f7e1c0736a2a22e83207250312bfaca45a08950726d4630d953157c4d40fcaad01f20df288d44d6f630ffb9832fcf9d394b364de9c605159a14b4f05290c"
+  ]
+}

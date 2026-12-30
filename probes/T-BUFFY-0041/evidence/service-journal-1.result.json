@@ -1,0 +1,28 @@
+AT=2026-12-27T22:58:50Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/journalctl",
+    "-u",
+    "hearth-sandbox.service",
+    "-n",
+    "25",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u hearth-sandbox.service -n 25 --no-pager|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 42938,
+  "refusal": null,
+  "returned_bytes": 2710,
+  "stderr": "",
+  "stdout": "Dec 27 15:14:37 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:14:37 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:14:42 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 19.\nDec 27 15:14:42 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:42 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:14:42 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:14:47 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 20.\nDec 27 15:14:47 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:47 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:14:47 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:14:52 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 1.\nDec 27 15:14:52 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:52 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:14:52 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:14:52 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:52 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:17:58 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:17:59 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:17:59 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:19:16 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:19:16 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:19:16 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:58:17 cua-driver systemd[1]: Starting hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:58:37 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\n",
+  "stdout_digest": "blake3:c78723b981edc6b1773ad6d44b94c5102001b83b52f9c1d53fccaf626cd3a2d1",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 2710,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "6f25531fdf9594c99c3a656d684bb434f6f75534ca138df37a14c58421b68a72 signed by 2 distinct keys"
+}

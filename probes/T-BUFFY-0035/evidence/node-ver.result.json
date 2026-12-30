@@ -1,0 +1,24 @@
+AT=2026-12-27T17:10:40Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/node",
+    "--version"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/node --version|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 17161,
+  "refusal": null,
+  "returned_bytes": 9,
+  "stderr": "",
+  "stdout": "v20.19.2\n",
+  "stdout_digest": "blake3:f61181507fb7c23ff023ad8d938d924ef00c18b57b92fd7445fc38e7527e8950",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 9,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4e86da439369bdaa5ffb977adb43ce7a9e5d97ae67b27a8b4c172bd698415a25 signed by 2 distinct keys"
+}

@@ -1,0 +1,120 @@
+{
+  "abort": {
+    "exit": null,
+    "stderr": "",
+    "stdout": ""
+  },
+  "ci_bytes": 12664,
+  "ci_digest": "blake3:52e1c9b01246551a2e6358857cfbb277dbb3c0549419efc483b5ed82ae22cadb",
+  "clean": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "Removing .gitleaksignore\nRemoving orchestration-devkit/src/account_file.rs\nRemoving orchestration-devkit/src/main_merge.rs\nRemoving orchestration-devkit/src/main_push.rs\nRemoving orchestration-devkit/src/outbox.rs\nRemoving orchestration-devkit/src/signed_route.rs\nRemoving probes/T-BUFFY-0035/\nRemoving probes/T-BUFFY-0036/\nRemoving probes/T-BUFFY-0037/\nRemoving probes/T-BUFFY-0038/\nRemoving probes/T-BUFFY-0039/\nRemoving probes/T-BUFFY-0040/\nRemoving probes/T-BUFFY-0041/\nRemoving probes/T-BUFFY-0042/\nRemoving probes/T-BUFFY-0043/\nRemoving probes/T-BUFFY-0044/\nRemoving probes/T-BUFFY-0051/\nRemoving projects/basement-chat/captures/2026-12-29-skydive-halo-sable.png\nRemoving projects/basement-chat/docs/2026-12-29-door-main-merge.md\nRemoving projects/basement-chat/probes/T-BUFFY-0051/\nRemoving projects/basement-chat/probes/T-SABLE-0078/\nRemoving projects/basement-chat/reports/\nRemoving projects/basement-chat/tickets/T-BUFFY-0051.md\nRemoving projects/basement-chat/tickets/T-SABLE-0077.md\nRemoving projects/basement-chat/tickets/T-SABLE-0078.md\nRemoving projects/external-family-chat/\nRemoving projects/legacy-civilians-documentation/\nRemoving projects/swf-cell-runtime/input/\n"
+  },
+  "conflicted": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "orchestration-devkit/Cargo.lock",
+    "orchestration-devkit/Cargo.toml",
+    "orchestration-devkit/README.md",
+    "orchestration-devkit/scope/programs.json",
+    "orchestration-devkit/src/act.rs",
+    "orchestration-devkit/src/main.rs",
+    "projects/basement-chat/contract/references/gist-llm-ui-smells.html",
+    "projects/basement-chat/web/app.js",
+    "projects/basement-chat/web/sw.js",
+    "tools/prose_check.py"
+  ],
+  "head_before": "9275f29880dd3d18896ae83cd9a715fd03d10b3c",
+  "held": true,
+  "main": "b5602f1cc15d7a7fd600dfc4407dffe96115b070",
+  "merge": {
+    "exit": 1,
+    "stderr": "",
+    "stdout": "Auto-merging .github/workflows/ci.yml\nCONFLICT (add/add): Merge conflict in .github/workflows/ci.yml\nAuto-merging .gitignore\nCONFLICT (content): Merge conflict in .gitignore\nAuto-merging orchestration-devkit/Cargo.lock\nCONFLICT (add/add): Merge conflict in orchestration-devkit/Cargo.lock\nAuto-merging orchestration-devkit/Cargo.toml\nCONFLICT (content): Merge conflict in orchestration-devkit/Cargo.toml\nAuto-merging orchestration-devkit/README.md\nCONFLICT (content): Merge conflict in orchestration-devkit/README.md\nAuto-merging orchestration-devkit/scope/programs.json\nCONFLICT (add/add): Merge conflict in orchestration-devkit/scope/programs.json\nAuto-merging orchestration-devkit/src/act.rs\nCONFLICT (content): Merge conflict in orchestration-devkit/src/act.rs\nAuto-merging orchestration-devkit/src/main.rs\nCONFLICT (content): Merge conflict in orchestration-devkit/src/main.rs\nAuto-merging projects/basement-chat/contract/references/gist-llm-ui-smells.html\nCONFLICT (add/add): Merge conflict in projects/basement-chat/contract/references/gist-llm-ui-smells.html\nAuto-merging projects/basement-chat/web/app.js\nCONFLICT (add/add): Merge conflict in projects/basement-chat/web/app.js\nAuto-merging projects/basement-chat/web/sw.js\nCONFLICT (add/add): Merge conflict in projects/basement-chat/web/sw.js\nAuto-merging tools/prose_check.py\nCONFLICT (add/add): Merge conflict in tools/prose_check.py\nAutomatic merge failed; fix conflicts and then commit the result.\n"
+  },
+  "reset": {
+    "exit": 0,
+    "stderr": "Updating files:   2% (175/8348)\nUpdating files:   3% (251/8348)\nUpdating files:   3% (333/8348)\nUpdating files:   4% (334/8348)\nUpdating files:   5% (418/8348)\nUpdating files:   5% (461/8348)\nUpdating files:   6% (501/8348)\nUpdating files:   6% (551/8348)\nUpdating files:   6% (559/8348)\nUpdating files:   6% (567/8348)\nUpdating files:   7% (585/8348)\nUpdating files:   8% (668/8348)\nUpdating files:   8% (684/8348)\nUpdating files:   8% (685/8348)\nUpdating files:   8% (705/8348)\nUpdating files:   9% (752/8348)\nUpdating files:   9% (819/8348)\nUpdating files:  10% (835/8348)\nUpdating files:  11% (919/8348)\nUpdating files:  12% (1002/8348)\nUpdating files:  12% (1022/8348)\nUpdating files:  13% (1086/8348)\nUpdating files:  14% (1169/8348)\nUpdating files:  14% (1191/8348)\nUpdating files:  15% (1253/8348)\nUpdating files:  16% (1336/8348)\nUpdating files:  16% (1343/8348)\nUpdating files:  17% (1420/8348)\nUpdating files:  17% (1452/8348)\nUpdating files:  18% (1503/8348)\nUpdating files:  19% (1587/8348)\nUpdating files:  19% (1596/8348)\nUpdating files:  20% (1670/8348)\nUpdating files:  20% (1735/8348)\nUpdating files:  21% (1754/8348)\nUpdating files:  21% (1786/8348)\nUpdating files:  21% (1814/8348)\nUpdating files:  22% (1837/8348)\nUpdating files:  23% (1921/8348)\nUpdating files:  23% (1935/8348)\nUpdating files:  24% (2004/8348)\nUpdating files:  24% (2061/8348)\nUpdating files:  25% (2087/8348)\nUpdating files:  26% (2171/8348)\nUpdating files:  26% (2181/8348)\nUpdating files:  27% (2254/8348)\nUpdating files:  27% (2312/8348)\nUpdating files:  28% (2338/8348)\nUpdating files:  29% (2421/8348)\nUpdating files:  29% (2447/8348)\nUpdating files:  30% (2505/8348)\nUpdating files:  30% (2575/8348)\nUpdating files:  31% (2588/8348)\nUpdating files:  32% (2672/8348)\nUpdating files:  32% (2684/8348)\nUpdating files:  33% (2755/8348)\nUpdating files:  33% (2811/8348)\nUpdating files:  34% (2839/8348)\nUpdating files:  35% (2922/8348)\nUpdating files:  35% (2939/8348)\nUpdating files:  36% (3006/8348)\nUpdating files:  36% (3069/8348)\nUpdating files:  37% (3089/8348)\nUpdating files:  38% (3173/8348)\nUpdating files:  38% (3187/8348)\nUpdating files:  39% (3256/8348)\nUpdating files:  39% (3319/8348)\nUpdating files:  40% (3340/8348)\nUpdating files:  41% (3423/8348)\nUpdating files:  41% (3443/8348)\nUpdating files:  42% (3507/8348)\nUpdating files:  42% (3569/8348)\nUpdating files:  43% (3590/8348)\nUpdating files:  44% (3674/8348)\nUpdating files:  44% (3714/8348)\nUpdating files:  45% (3757/8348)\nUpdating files:  46% (3841/8348)\nUpdating files:  46% (3904/8348)\nUpdating files:  47% (3924/8348)\nUpdating files:  48% (4008/8348)\nUpdating files:  49% (4091/8348)\nUpdating files:  49% (4101/8348)\nUpdating files:  50% (4174/8348)\nUpdating files:  50% (4234/8348)\nUpdating files:  51% (4258/8348)\nUpdating files:  52% (4341/8348)\nUpdating files:  52% (4394/8348)\nUpdating files:  53% (4425/8348)\nUpdating files:  54% (4508/8348)\nUpdating files:  54% (4554/8348)\nUpdating files:  55% (4592/8348)\nUpdating files:  56% (4675/8348)\nUpdating files:  57% (4759/8348)\nUpdating files:  57% (4772/8348)\nUpdating files:  58% (4842/8348)\nUpdating files:  59% (4926/8348)\nUpdating files:  59% (4953/8348)\nUpdating files:  59% (4973/8348)\nUpdating files:  59% (4994/8348)\nUpdating files:  60% (5009/8348)\nUpdating files:  61% (5093/8348)\nUpdating files:  61% (5098/8348)\nUpdating files:  62% (5176/8348)\nUpdating files:  62% (5254/8348)\nUpdating files:  63% (5260/8348)\nUpdating files:  63% (5327/8348)\nUpdating files:  64% (5343/8348)\nUpdating files:  65% (5427/8348)\nUpdating files:  65% (5443/8348)\nUpdating files:  66% (5510/8348)\nUpdating files:  66% (5552/8348)\nUpdating files:  67% (5594/8348)\nUpdating files:  68% (5677/8348)\nUpdating files:  68% (5707/8348)\nUpdating files:  68% (5751/8348)\nUpdating files:  69% (5761/8348)\nUpdating files:  70% (5844/8348)\nUpdating files:  71% (5928/8348)\nUpdating files:  71% (6001/8348)\nUpdating files:  72% (6011/8348)\nUpdating files:  73% (6095/8348)\nUpdating files:  73% (6144/8348)\nUpdating files:  74% (6178/8348)\nUpdating files:  74% (6197/8348)\nUpdating files:  75% (6261/8348)\nUpdating files:  75% (6269/8348)\nUpdating files:  75% (6338/8348)\nUpdating files:  76% (6345/8348)\nUpdating files:  76% (6397/8348)\nUpdating files:  76% (6413/8348)\nUpdating files:  77% (6428/8348)\nUpdating files:  77% (6433/8348)\nUpdating files:  77% (6495/8348)\nUpdating files:  78% (6512/8348)\nUpdating files:  78% (6569/8348)\nUpdating files:  79% (6595/8348)\nUpdating files:  79% (6669/8348)\nUpdating files:  80% (6679/8348)\nUpdating files:  80% (6727/8348)\nUpdating files:  81% (6762/8348)\nUpdating files:  81% (6805/8348)\nUpdating files:  82% (6846/8348)\nUpdating files:  83% (6929/8348)\nUpdating files:  83% (7000/8348)\nUpdating files:  84% (7013/8348)\nUpdating files:  85% (7096/8348)\nUpdating files:  86% (7180/8348)\nUpdating files:  86% (7206/8348)\nUpdating files:  87% (7263/8348)\nUpdating files:  88% (7347/8348)\nUpdating files:  88% (7407/8348)\nUpdating files:  89% (7430/8348)\nUpdating files:  90% (7514/8348)\nUpdating files:  91% (7597/8348)\nUpdating files:  91% (7609/8348)\nUpdating files:  92% (7681/8348)\nUpdating files:  93% (7764/8348)\nUpdating files:  93% (7811/8348)\nUpdating files:  94% (7848/8348)\nUpdating files:  94% (7908/8348)\nUpdating files:  95% (7931/8348)\nUpdating files:  95% (7939/8348)\nUpdating files:  96% (8015/8348)\nUpdating files:  97% (8098/8348)\nUpdating files:  97% (8136/8348)\nUpdating files:  98% (8182/8348)\nUpdating files:  99% (8265/8348)\nUpdating files:  99% (8330/8348)\nUpdating files: 100% (8348/8348)\nUpdating files: 100% (8348/8348), done.\n",
+    "stdout": "HEAD is now at 9275f298 T-RUAN-0117 record fixture proof, Buffy answers and ticket digest\n"
+  },
+  "resolved": [
+    {
+      "detail": "",
+      "exit": 0,
+      "path": ".github/workflows/ci.yml",
+      "resolution": "main plus asset-gate job"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": ".gitignore",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/Cargo.lock",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/Cargo.toml",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/README.md",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/scope/programs.json",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/src/act.rs",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "orchestration-devkit/src/main.rs",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "projects/basement-chat/contract/references/gist-llm-ui-smells.html",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "projects/basement-chat/web/app.js",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "projects/basement-chat/web/sw.js",
+      "resolution": "main version"
+    },
+    {
+      "detail": "",
+      "exit": 0,
+      "path": "tools/prose_check.py",
+      "resolution": "main version"
+    }
+  ],
+  "status_before_lines": [],
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-30T02:10:50Z",
+  "unexpected": [],
+  "unmerged_after": []
+}

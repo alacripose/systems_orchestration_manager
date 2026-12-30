@@ -1,0 +1,25 @@
+AT=2026-12-27T21:25:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/home"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /home|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 362,
+  "refusal": null,
+  "returned_bytes": 173,
+  "stderr": "",
+  "stdout": "total 12\ndrwxr-xr-x  3 root     root     4096 Nov  6 16:06 .\ndrwxr-xr-x 18 root     root     4096 Dec 17 18:05 ..\ndrwx------ 35 alacrity alacrity 4096 Dec 26 19:37 alacrity\n",
+  "stdout_digest": "blake3:1b32d93aa87b9ca540d28f0892f97daea7768b04d3ebde6d4690122f2b643e98",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 173,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "2a0c687c3a80d1e92299a7957a0d429a160cc494d125695f66a18d61186540a3 signed by 2 distinct keys"
+}

@@ -1,0 +1,244 @@
+{
+  "at": "2026-12-29T13:18:42.275Z",
+  "ticket": "T-BUFFY-0051",
+  "candidate_door_sha256": "deb08af6c7909e66a39361618cef223006c79abed361281d25ff0495ab481ae6",
+  "candidate_marker_sha256": "c1fa9794bb1f4502169fd0d2ec0918f7097b4759c71374e15750d565bcbee005",
+  "candidate_marker": {
+    "door_digest": "blake3:1436ecc04b6a8ed185d26d975713b44dc48cdbc66345592f6ac3848404a9531a",
+    "emitted_at": "2026-12-29T13:15:42Z",
+    "parent_commit": "1d265eb484ac7478f28c9290f0f7463aa4bc51f1",
+    "schema": "popit.door-drift/1",
+    "signatures": [
+      "c1db7b1524e01977fc3c86ddee2e2d2caeb6a84cfff6cc350746371b3981527a7c94e34642d32b61d7712420a79c95085470a296b95789d5a83fd12c912e640a",
+      "45a8c85b28b78bccf3552b86b967e30bdea9d4f12e8def5a5b645a7bc737d7849f723cda576dfe7e7d312926fd9b00876a39843f39d215577fc6998cb70de100"
+    ],
+    "signed_claim_digest": "50532d025e6bbb733b4a1e8bbe4c65e942337234e9f24b5b1eb6d335874b856c",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:62799fb198bf56eeab5382789c8f4b542986589bbf374d6ec9b8afff4ba2821c"
+  },
+  "live_untouched": {
+    "queue_sha256": "88f37995c6216f813d5fb0cefbb49f6b1ad771c0f6bfc58cc1b2ae0148e3f398",
+    "sent_sha256": "3c5780cbfd7ba8bda889e83b4b204dfccff36f1c6953537b69aa04cd2140f987",
+    "parked_sha256": "378db9bfc73bfa66c5dc8f018c3e023f977905ffd303347a8c36e948f0a5c69d"
+  },
+  "cases": {
+    "pass2refuse3": {
+      "held": true,
+      "simulated_gate": "passes checks 1 and 2; refuses check 3 (io some avg10=99)",
+      "before": {
+        "waiting_count": 65,
+        "waiting_rows": 65,
+        "sent_count": 0,
+        "waiting_sha256": "bfe328935ee77c025a303bdcce37acd70f13a93e43b99c7abddcfc3e8dfb4222",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 26,
+        "waiting_rows": 26,
+        "sent_count": 40,
+        "waiting_sha256": "7397ebcc137f47f40d6a9d720aacd6a8ea6a61aa015fb225a4445b3978f12d80",
+        "sent_sha256": "03e323fa38eb0496763e04b2af456472f0c4a83dce7c541e44cf16feea455315",
+        "lock_present": false
+      },
+      "elapsed_seconds": 94,
+      "batches": 2,
+      "sent": 40,
+      "waiting_after": 26,
+      "row_ids_count": 40,
+      "first_row_id": "r-drainproof-0001",
+      "last_row_id": "r-drainproof-0040",
+      "stop_reason": "outbox-drain-gate-refused",
+      "stop_refusal": "outbox-load-gate-refused",
+      "fake_gate": {
+        "io_calls": 6,
+        "chat_calls": 40,
+        "received_unique_turns": 40
+      },
+      "notice": {
+        "row_id": "r-outboxdrain-18f5bbea7e5dcbd0",
+        "actor": "Wick",
+        "state": "pending",
+        "act_has_all_row_ids": true,
+        "act_bytes": 1166
+      },
+      "remaining_rows_match_original_ids": true,
+      "sent_after": 40,
+      "waiting_after_rows_include_notice": 26
+    },
+    "neverpasses": {
+      "held": true,
+      "simulated_gate": "never passes (io some avg10=99 and finished turns 0)",
+      "before": {
+        "waiting_count": 25,
+        "waiting_rows": 25,
+        "sent_count": 0,
+        "waiting_sha256": "cddce6ca34305b8e641fe8ca04fd08e953e1ede004f443900ad2345cd4ef0299",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 26,
+        "waiting_rows": 26,
+        "sent_count": 0,
+        "waiting_sha256": "a6c23d00415e52c1739e134222bce0d7caa99c0cdfc8d982fb6134d6ce990fc6",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "elapsed_seconds": 30,
+      "elapsed_ms": 30167,
+      "batches": 0,
+      "sent": 0,
+      "waiting_after": 26,
+      "stop_reason": "outbox-drain-gate-refused",
+      "stop_refusal": "outbox-load-gate-refused",
+      "original_25_rows_unchanged": true,
+      "notice": {
+        "row_id": "r-outboxdrain-18f5bbf18d51f8d0",
+        "actor": "Wick",
+        "act": "outbox drain-when-quiet stopped: 0 batch(es), 0 row(s) sent, row ids none, reason outbox-drain-gate-refused (load gate refused: io some avg10 reading 1 99.00 and reading 2 99.00 (limit 40 on two readings 30 seconds apart); /health 200 in 0.002234s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)); ticket T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager"
+      },
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 0
+      },
+      "queue_file_note": "waiting sha changes only by the one appended notice row; the 25 original rows are byte-identical"
+    },
+    "killed": {
+      "held": true,
+      "simulated_gate": "always passes; process killed (SIGKILL) in the wait after batch 1",
+      "before": {
+        "waiting_count": 65,
+        "waiting_rows": 65,
+        "sent_count": 0,
+        "waiting_sha256": "bfe328935ee77c025a303bdcce37acd70f13a93e43b99c7abddcfc3e8dfb4222",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 45,
+        "waiting_rows": 45,
+        "sent_count": 20,
+        "waiting_sha256": "5e11c2ec06cf6524bee13fbb4385725fec44c1e04749d5b106e74c638e1bf0e5",
+        "sent_sha256": "7bb0e4328084896ce81042259890f17b9edf117a106f7233ef919ac855ee1e67",
+        "lock_present": false
+      },
+      "killed": true,
+      "stdout_after_kill": "",
+      "sent": 20,
+      "waiting_after": 45,
+      "notice_present": false,
+      "lock_present_after_kill": false,
+      "all_65_ids_accounted_once": true,
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 20
+      }
+    },
+    "batchfail": {
+      "held": true,
+      "simulated_gate": "always passes; /api/chat returns 500",
+      "before": {
+        "waiting_count": 5,
+        "waiting_rows": 5,
+        "sent_count": 0,
+        "waiting_sha256": "31ed5a15ca5462e4e7b5cbdb4dbdcff8d8b2d97f89ad28005953b2432bce3e47",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 6,
+        "waiting_rows": 6,
+        "sent_count": 0,
+        "waiting_sha256": "8cea0254c857f28749bc517887c448baff5222e1bf086dd8fb22208b47cd29c0",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "elapsed_seconds": 30,
+      "batches": 0,
+      "sent": 0,
+      "waiting_after": 6,
+      "stop_reason": "outbox-drain-batch-refused",
+      "stop_refusal": "outbox-send-failed",
+      "original_5_rows_byte_identical": true,
+      "sent_file_absent": true,
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 5,
+        "received": 5
+      },
+      "queue_file_note": "failed batch left the queue untouched; only the one stop notice row was appended"
+    },
+    "batchlimit": {
+      "held": true,
+      "simulated_gate": "always passes",
+      "before": {
+        "waiting_count": 65,
+        "waiting_rows": 65,
+        "sent_count": 0,
+        "waiting_sha256": "bfe328935ee77c025a303bdcce37acd70f13a93e43b99c7abddcfc3e8dfb4222",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 6,
+        "waiting_rows": 6,
+        "sent_count": 60,
+        "waiting_sha256": "fc759c892e6e418dc5f81a255b6e453fb923b4df7e0edb48b1e46a4e17bb27b3",
+        "sent_sha256": "55bc336c654adbf5e7a624f19811f2145bc2709bc9956bed89b25050d75f20fd",
+        "lock_present": false
+      },
+      "elapsed_seconds": 94,
+      "batches": 3,
+      "sent": 60,
+      "waiting_after": 6,
+      "row_ids_count": 60,
+      "stop_reason": "outbox-drain-batch-limit",
+      "stop_refusal": null,
+      "notice": {
+        "row_id": "r-outboxdrain-18f5bc1a4335b9c0",
+        "actor": "Wick",
+        "act_has_all_row_ids": true
+      },
+      "fake_gate": {
+        "io_calls": 6,
+        "chat_calls": 60
+      }
+    },
+    "timelimit": {
+      "held": true,
+      "simulated_gate": "always passes; deadline shortened to 5 seconds for the proof (production default 5400 seconds)",
+      "before": {
+        "waiting_count": 25,
+        "waiting_rows": 25,
+        "sent_count": 0,
+        "waiting_sha256": "cddce6ca34305b8e641fe8ca04fd08e953e1ede004f443900ad2345cd4ef0299",
+        "sent_sha256": null,
+        "lock_present": false
+      },
+      "after": {
+        "waiting_count": 6,
+        "waiting_rows": 6,
+        "sent_count": 20,
+        "waiting_sha256": "43a772277e47a4382aaaa161ee00deca799a21317d7db3d9f30e41dd93689740",
+        "sent_sha256": "cda4d4289446c65e3d07f92417cf8a48fd65fa3cc38b7c4a96789e080e80cd66",
+        "lock_present": false
+      },
+      "elapsed_seconds": 31,
+      "batches": 1,
+      "sent": 20,
+      "waiting_after": 6,
+      "row_ids_count": 20,
+      "stop_reason": "outbox-drain-time-limit",
+      "stop_refusal": null,
+      "fake_gate": {
+        "io_calls": 2,
+        "chat_calls": 20
+      }
+    }
+  },
+  "held": true
+}

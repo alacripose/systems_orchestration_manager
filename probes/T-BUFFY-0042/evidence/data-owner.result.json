@@ -1,0 +1,26 @@
+AT=2026-12-27T23:35:11Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/stat",
+    "-c",
+    "%n %U:%G %a",
+    "/srv/external-family-chat-sandbox/data/chat.db"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %n %U:%G %a /srv/external-family-chat-sandbox/data/chat.db|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 265,
+  "refusal": null,
+  "returned_bytes": 65,
+  "stderr": "",
+  "stdout": "/srv/external-family-chat-sandbox/data/chat.db hearth:hearth 644\n",
+  "stdout_digest": "blake3:22f40d4763928899897dfdfe918cf723fd2762da25c07d76f9cabbfc9b9b1f4d",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 65,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "85caadddc098922a6e976f30cf874fe6a7bc4310e692063cfe8f87f988aac693 signed by 2 distinct keys"
+}

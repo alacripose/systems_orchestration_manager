@@ -1,0 +1,24 @@
+AT=2026-12-27T23:01:52Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/srv/external-family-chat-sandbox/data/public-address.txt"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /srv/external-family-chat-sandbox/data/public-address.txt|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3327,
+  "refusal": null,
+  "returned_bytes": 50,
+  "stderr": "",
+  "stdout": "https://ltd-pathology-villa-qld.trycloudflare.com\n",
+  "stdout_digest": "blake3:eeef7326d7091d5782d9972bd364c02d96fca51fe99d583c883a8c70fb762d65",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 50,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "893fc4894fcda2626d7ca9cc33a4faee878c831a4e243c7d021090aa9ba52020 signed by 2 distinct keys"
+}

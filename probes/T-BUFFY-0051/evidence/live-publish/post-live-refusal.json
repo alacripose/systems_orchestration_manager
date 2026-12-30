@@ -1,0 +1,32 @@
+{
+  "branch": "wick/buffy-main-merge",
+  "commons": {
+    "actor": "Wick",
+    "flush": {
+      "action": "flush",
+      "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+      "held": false,
+      "refusal": "outbox-address-absent",
+      "route": "outbox",
+      "sent": 0,
+      "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+      "summary": "179 row(s) waiting",
+      "waiting": 179
+    },
+    "held": true,
+    "row_id": "r-mainmerge-18f5a798365950b8",
+    "row_time": "2026-12-29T07:04:58Z",
+    "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl"
+  },
+  "detail": "main is merged by Buffy, never by an agent",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "identity": "wick",
+  "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "refusal": "merge-would-touch-main",
+  "returned_bytes": 42,
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 42,
+  "truncated": false
+}

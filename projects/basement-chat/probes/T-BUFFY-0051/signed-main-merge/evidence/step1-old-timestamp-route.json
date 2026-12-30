@@ -1,0 +1,18 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798530303",
+    "x-buffy-nonce": "e38f12244239ad53192df5b04600ce29",
+    "x-buffy-signature": "vrOrH0luSaj5jpEAO8q8BQ3g0BcADVvCbXQ1eJ+XwovmUDU2yygbTYKJ3YHLDtb+34/RmT0JCI5wNbLVfS0KDA=="
+  },
+  "status": 401,
+  "text": "{\"detail\":\"X-Buffy-Time is outside the five minute window\",\"held\":false,\"now\":1798530604,\"refusal\":\"route-request-stale\",\"sent\":1798530303}",
+  "json": {
+    "detail": "X-Buffy-Time is outside the five minute window",
+    "held": false,
+    "now": 1798530604,
+    "refusal": "route-request-stale",
+    "sent": 1798530303
+  }
+}

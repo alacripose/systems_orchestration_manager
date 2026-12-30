@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db .tables|T-BUFFY-0041@debian",
+  "digest": "efee4310bcc5dff2e2f1fad09c8349ebea12704624356ff5a3deab280592ce78",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "6b31fa095f14bb60bafe72c136c62366e2f87816c145d7071c07c5f36303252d17c5d1ae25567ba18f1728ed33b6f66cc9d9789de98b19f8f39622d81f993c07",
+    "ba7b53dd2d63c199e3eae5317339e63066f56bd4597e4f858fb4272253003869a1f1078e4225afea1d967726df93a8c25d1c25db9033d2aa6a776b51c4a4af06"
+  ]
+}

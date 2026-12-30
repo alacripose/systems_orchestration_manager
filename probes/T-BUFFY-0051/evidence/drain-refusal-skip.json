@@ -1,0 +1,11 @@
+{
+  "action": "drain-when-quiet",
+  "detail": "--skip-load-gate is not allowed with --drain-when-quiet; every batch uses the load gate",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "outbox-drain-skip-refused",
+  "returned_bytes": 87,
+  "route": "outbox",
+  "total_bytes": 87,
+  "truncated": false
+}

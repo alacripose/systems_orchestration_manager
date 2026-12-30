@@ -1,0 +1,12 @@
+{
+  "claim": "debian-write|192.168.0.15|/srv/external-family-chat-sandbox/app/make-commons-key.mjs|blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02|1215|T-BUFFY-0042@debian",
+  "digest": "c0ae1be77141f02fd2c22f8fa71448b25753cc4e835f897c176a0dd0fce70189",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "24ddad0eb04d3884484354edd54cbc0f08558e56f7e05a3b15e16388144b228af9bf2c8d35600a044e8e4a350746a9751a94c15f15b9ab814646d7465f51d909",
+    "1fe9919282f6c14f932026a28c25460e7c25de4050e0da1b11d3e5d4496b82b76a3cca3a510de621753e95f14b81363a1dbed6ca72bd6c1b6acdaaac305cbb03"
+  ]
+}

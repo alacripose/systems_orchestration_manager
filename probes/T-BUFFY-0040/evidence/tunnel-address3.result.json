@@ -1,0 +1,24 @@
+AT=2026-12-27T22:18:23Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/srv/external-family-chat-sandbox/data/public-address.txt"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /srv/external-family-chat-sandbox/data/public-address.txt|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1080,
+  "refusal": null,
+  "returned_bytes": 68,
+  "stderr": "",
+  "stdout": "https://meanwhile-telephony-acknowledged-declared.trycloudflare.com\n",
+  "stdout_digest": "blake3:d400e46badaea4b0be845e333cfc5fa5449486b53620cce9143e211d6b131d10",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 68,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "b1658fb4c6263a2aa6205797a1b39ed18481b8abd0b0a8c66af9b47053206166 signed by 2 distinct keys"
+}

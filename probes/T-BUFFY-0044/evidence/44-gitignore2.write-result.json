@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 3423,
+  "digest": "blake3:a9f73c425db131b1f2dbfb954bda6a1da09c1ae0a879274812e6894867a991ee",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\.gitignore",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\.gitignore|blake3:a9f73c425db131b1f2dbfb954bda6a1da09c1ae0a879274812e6894867a991ee|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0044\\evidence\\44-gitignore2.write-proof.json",
+    "signers": 2,
+    "verified": "04b51fd4afc1dfb53624cc7e23ced688afd0cb7f75997807982ee3a5212b5225 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

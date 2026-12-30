@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/which cloudflared|T-BUFFY-0035@debian",
+  "digest": "b92c50285de473e60636a5d3a05c08ff1bc932b27ff364842da8f4d1612769ee",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "82a16d52f71f749ebecda71abeb4de9500584f4e151ff82964aa3cbce5ed462522620dd594248d3ca4abc77356a43b5ca5cbfabb13f8a30ad8a9e5691a71e40a",
+    "e58ede66fb58e1ae0811619164ce69562808bb06f1c476b15b827edbb878f049f765956974e22666125b8539134e4bdac4a81a7f6857a2e8fb7e7ab3bcf88f0e"
+  ]
+}

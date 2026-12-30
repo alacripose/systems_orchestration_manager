@@ -1,0 +1,11 @@
+{
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate": "/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py",
+  "sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "prose_files": 1,
+  "prose_strings": 234,
+  "unreadable": [],
+  "findings": 0,
+  "state": "pass",
+  "sample": []
+}

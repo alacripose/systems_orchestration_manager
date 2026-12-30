@@ -1,0 +1,29 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Wick",
+  "author_email": "wick@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge|blake3:5c45e45034780895ca0303f4724da1cd69ff69e7e318a33136719c50ba58d324|T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[wick/buffy-main-merge 3647cc6] T-BUFFY-0051: add Buffy main-merge door route\n 5 files changed, 1856 insertions(+), 4 deletions(-)\n create mode 100644 orchestration-devkit/src/main_merge.rs\n create mode 100644 orchestration-devkit/src/outbox.rs\n create mode 100644 projects/basement-chat/docs/2026-12-29-door-main-merge.md\n create mode 100644 projects/basement-chat/tickets/T-BUFFY-0051.md",
+    "stdout_digest": "blake3:c884549b08b5bd089ba035a21cfbb1e4502e82b478b0a6843816e506c3c8d310"
+  },
+  "head": "3647cc64216170dd717ccc5e1072291069395d92",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:5c45e45034780895ca0303f4724da1cd69ff69e7e318a33136719c50ba58d324",
+  "refusal": null,
+  "returned_bytes": 271,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge",
+  "signers": 2,
+  "staged": 5,
+  "ticket": "T-BUFFY-0051 agents=blake3:0210e42ce21c6458ccc72cbefa5363e1d062f8fb44a751d1509b18a791632f71@systems_orchestration_manager",
+  "total_bytes": 271,
+  "truncated": false,
+  "verified": "2e2e4d6d52b204926ca7e0cc87099da8372863602738a7138e6c91a4fdf8f1f7 signed by 2 distinct keys"
+}

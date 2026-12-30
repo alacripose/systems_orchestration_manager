@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 644 /srv/external-family-chat-sandbox/secret/hearth-commons-public.pem|T-BUFFY-0042@debian",
+  "digest": "08f86a8f5ae68afec93edb9b2572ebeae205b1eed58b143c3332f052a253bb49",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b4cb244b62dfc194f84a4e9cbfa20c77e1bba57a660151b6f4d65e0226c3413ad864502a234ee9e1ea7ea07a4cacec8a5fd6a2b777fcfe8333d6cba6a734a101",
+    "8a8d82224e0a4287ac2e0c3b6141f7da4126dde5644dea25aef08f864892d3d7944015485fe953e6b3fd281c265ae7bcd84a36d3589f194fa918071424187e0a"
+  ]
+}

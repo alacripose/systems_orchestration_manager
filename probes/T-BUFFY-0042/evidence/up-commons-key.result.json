@@ -1,0 +1,12 @@
+AT=2026-12-27T23:33:18Z REMOTE=/srv/external-family-chat-sandbox/app/make-commons-key.mjs DIGEST=blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02 BYTES=1215 EXIT=0
+{
+  "after": "blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02",
+  "before": "absent",
+  "bytes": 1215,
+  "digest": "blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/make-commons-key.mjs",
+  "refusal": null,
+  "ticket": "T-BUFFY-0042@debian"
+}

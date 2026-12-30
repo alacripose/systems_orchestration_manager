@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/du -sh /srv/basement-chat/web /srv/basement-chat/contract /srv/basement-chat/data /srv/basement-chat/basement-chat-posix|T-BUFFY-0039@debian",
+  "digest": "7edd8f61a03fb103318c9fe68f40dff7fe44f43ba9cb90a0b226d3c100b10ce1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3969982f00cf07019b9b86e8b514e2ce3c1b0c94e893220ab84c14ecb91f096c90f4cf08183890ac8a7dbde9792eed0a6c404e42cff65bf5aa73cf026684180c",
+    "69bfd6abc83c9613fce747d6e95a3193ff51c467c1f14f1ada9317cdcb9f7f11eb6a1303005c5b8ae079947750f4ab10db2f2589490b5ef4a88398ddb3aaa40a"
+  ]
+}

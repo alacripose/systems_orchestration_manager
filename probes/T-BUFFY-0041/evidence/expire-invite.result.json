@@ -1,0 +1,25 @@
+AT=2026-12-27T23:02:39Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "UPDATE invites SET expires_at='2020-01-01T00:00:00Z' WHERE name='invite-expired'; SELECT name,length(token_hash),used_at='' AS unused,expires_at FROM invites ORDER BY name;"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 /srv/external-family-chat-sandbox/data/chat.db UPDATE invites SET expires_at='2020-01-01T00:00:00Z' WHERE name='invite-expired'; SELECT name,length(token_hash),used_at='' AS unused,expires_at FROM invites ORDER BY name;|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1183,
+  "refusal": null,
+  "returned_bytes": 118,
+  "stderr": "",
+  "stdout": "invite-expired|64|1|2020-01-01T00:00:00Z\ninvite-probe|64|0|2026-12-30T22:57:44Z\ninvite-race|64|1|2026-12-30T23:02:38Z\n",
+  "stdout_digest": "blake3:f5dc1502755b802a7186dd6b8d9f9fff8e9d8cb235bffe7b6facf54d72f549ac",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 118,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3b6a26eecabfca501de1e1ea49d054607a9465d9ea620e541a8ec99df1c47903 signed by 2 distinct keys"
+}

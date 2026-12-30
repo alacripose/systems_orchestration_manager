@@ -1,0 +1,13 @@
+{
+  "bytes": 1147,
+  "digest": "blake3:d066abb3d5b05025aaf56c592b919c3bd9419b295d1dc7a846a5968bf6a8d50a",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\build\\cert.pem",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\build\\cert.pem|blake3:d066abb3d5b05025aaf56c592b919c3bd9419b295d1dc7a846a5968bf6a8d50a|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "a28e9960895cbc7856376cdad6fb609dbd83cb609e67a6d67df7e6372fe01fe3 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

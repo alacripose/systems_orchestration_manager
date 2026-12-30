@@ -1,0 +1,13 @@
+{
+  "bytes": 547,
+  "digest": "blake3:85b341f7fa915e04460eac8677ef0c39570d1b02fd6c102fef4f434eb456e4b7",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\commit-message.txt",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\commit-message.txt|blake3:85b341f7fa915e04460eac8677ef0c39570d1b02fd6c102fef4f434eb456e4b7|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "76bf6d676c5a3b7a88227350b5cab884c7434909e5dcb1032b9e2119b45fc99a signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

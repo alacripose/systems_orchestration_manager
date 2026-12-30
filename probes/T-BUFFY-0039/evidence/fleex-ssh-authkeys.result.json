@@ -1,0 +1,36 @@
+AT=2026-12-27T21:27:17Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/cat",
+    "/home/ala/.ssh/authorized_keys"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/cat /home/ala/.ssh/authorized_keys|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 471,
+  "refusal": null,
+  "returned_bytes": 97,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMVv91OCb/bC2cxem2yR89UQpnNu5bXKobJXRupCsr2S root@cua-driver\n",
+  "stdout_digest": "blake3:91c9d30a7def0d258fc8009f38e82a24c5dee15c01c627cc8b2472ec95a98049",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 97,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3c0c5dcad5473898e548309ac03afd465695c9282a9c0b9460bde9d11ce23a95 signed by 2 distinct keys"
+}

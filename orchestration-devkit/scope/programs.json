@@ -49,7 +49,7 @@
       "project": "deadlock-classic"
     },
     {
-      "digest": "blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e",
+      "digest": "blake3:c63bdf7f415160182fbb69b54169424f463ace8eddfdd55e1924dd76dd399e99",
       "name": "build-family",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
       "project": "systems_orchestration_manager"
@@ -60,38 +60,6 @@
       "path": "C:/Program Files/GitHub CLI/gh.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads the pull request the gate judges"
-    },
-    {
-      "bytes": 299008,
-      "digest": "blake3:0962a12b1b09930c4235be9fd9c59b8073e3e250a90117d1c859c5611660bf62",
-      "name": "wevtutil.exe",
-      "path": "C:/Windows/System32/wevtutil.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "reads event logs for ticket T-RUAN-0116"
-    },
-    {
-      "bytes": 110592,
-      "digest": "blake3:0147fd7554ef9ce113fd6baa6e1fe7e4c1f3cafd09d0fccc1035baea1a1cf248",
-      "name": "reg.exe",
-      "path": "C:/Windows/System32/reg.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "reads desktop values and policy for ticket T-RUAN-0116"
-    },
-    {
-      "bytes": 131072,
-      "digest": "blake3:ec4a7bd45e9b98834737bb78c98e4b3499b28f2f6b1473bf37771c27e2ee9261",
-      "name": "powercfg.exe",
-      "path": "C:/Windows/System32/powercfg.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "reads power schemes and timeouts for ticket T-RUAN-0116"
-    },
-    {
-      "bytes": 61440,
-      "digest": "blake3:f72e32ce0498ec61f53a89e2566d2f594cf218447f4f38311f4cbd9145110308",
-      "name": "auditpol.exe",
-      "path": "C:/Windows/System32/auditpol.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "reads audit policy for ticket T-RUAN-0116"
     }
   ],
   "schema": "popit.devkit-programs/1"

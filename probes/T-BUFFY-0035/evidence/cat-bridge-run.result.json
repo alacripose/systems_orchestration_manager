@@ -1,0 +1,25 @@
+AT=2026-12-27T16:59:24Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/srv/basement-chat/bridge/run"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /srv/basement-chat/bridge/run|T-BUFFY-0035@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 246,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "ls: cannot access '/srv/basement-chat/bridge/run': No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "e7125faf3262bf196bb5e7c2b63d2dcef871497ae62ae2a84724c6d4160fb585 signed by 2 distinct keys"
+}
