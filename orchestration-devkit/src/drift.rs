@@ -62,18 +62,48 @@ pub fn repo_root(start: &Path) -> Option<PathBuf> {
 /// ref is packed, `packed-refs` is read, because that is where a cloned or a fetched branch lives and
 /// a marker that answered "unknown" for a normal checkout would be a marker nobody could check.
 pub fn head_commit(repo: &Path) -> Result<String, String> {
-    let head = std::fs::read_to_string(repo.join(".git/HEAD"))
+    // Ask git itself first: a linked worktree gitfile can be relative or stale, and a marker that
+    // cannot state its parent is not a drift gate. The file reads below remain the fallback.
+    if let Ok(output) = std::process::Command::new("git")
+        .arg("-C").arg(repo).args(["rev-parse", "HEAD"])
+        .env("GIT_TERMINAL_PROMPT", "0").output()
+    {
+        if output.status.success() {
+            let sha = String::from_utf8_lossy(&output.stdout).trim().to_string();
+            if sha.len() >= 40 { return Ok(sha); }
+        }
+    }
+    // A linked worktree keeps `.git` as a file that names its git directory, and that directory names
+    // the common one in `commondir`. Both are read here, because a door built inside a worktree has to
+    // measure its own head like any other door.
+    let dot_git = repo.join(".git");
+    let git_dir = if dot_git.is_file() {
+        let text = std::fs::read_to_string(&dot_git)
+            .map_err(|error| format!("drift-git-unreadable: {error}"))?;
+        let line = text
+            .lines()
+            .find(|line| line.trim_start().starts_with("gitdir:"))
+            .ok_or_else(|| "drift-git-unreadable: the .git file carries no gitdir line".to_string())?;
+        std::path::PathBuf::from(line.trim_start().trim_start_matches("gitdir:").trim().to_string())
+    } else {
+        dot_git
+    };
+    let common = match std::fs::read_to_string(git_dir.join("commondir")) {
+        Ok(text) => git_dir.join(text.trim()),
+        Err(_) => git_dir.clone(),
+    };
+    let head = std::fs::read_to_string(git_dir.join("HEAD"))
         .map_err(|error| format!("drift-git-unreadable: {error}"))?;
     let head = head.trim();
     if let Some(reference) = head.strip_prefix("ref: ") {
-        let loose = repo.join(".git").join(reference.trim());
+        let loose = common.join(reference.trim());
         if let Ok(text) = std::fs::read_to_string(&loose) {
             let sha = text.trim().to_string();
             if sha.len() >= 40 {
                 return Ok(sha);
             }
         }
-        let packed = std::fs::read_to_string(repo.join(".git/packed-refs")).unwrap_or_default();
+        let packed = std::fs::read_to_string(common.join("packed-refs")).unwrap_or_default();
         for line in packed.lines() {
             let line = line.trim();
             if line.starts_with('#') || line.starts_with('^') {

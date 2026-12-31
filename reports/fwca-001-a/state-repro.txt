@@ -1,0 +1,39 @@
+Exact output of the reproduction, 2026-12-09, UTC.
+
+== Real turn t-1796778864-8443, one real call ==
+turn=t-1796778864-8443
+{"turn":"t-1796778864-8443","state":"running","at":"2026-12-09T01:14:24Z"}
+t-1796778864-8443|running|tool|2026-12-09T01:14:24Z|2026-12-09T01:14:39Z
+92|running|sh|2026-12-09T01:14:39Z|2026-12-09T01:14:39Z
+Wed Dec  9 01:14:45 UTC 2026
+
+== Page boot while that call is open, 01:15:05Z ==
+"step": "boot_state",
+"value": "executing a tool"
+
+== Page boot after the turn is done, 01:19:50Z ==
+"step": "boot_state",
+"value": "state unknown — no activity for 5511s"
+
+The row that page read was not the turn above:
+t-968d4c0a8ae9f101b9|running|model|2026-12-08T23:41:56Z|2026-12-08T23:48:02Z
+Its last event:
+68|failed|desktop|2026-12-08T23:48:02Z|2026-12-08T23:48:02Z
+Its attempt count: 3.
+The newest turn at that moment:
+t-1796779000-8443|done|2026-12-09T01:18:16Z
+
+The 5511 s is 01:19:50Z minus 23:48:02Z: the page followed the only row still marked running, not the live
+turn. `GET /api/turn` returns that row because it keeps state = 'running' (src line 2196).
+
+== Second real call, sleep 300, 01:16:40Z ==
+turn=t-1796779000-8443
+t-1796779000-8443|running|model|2026-12-09T01:16:40Z|2026-12-09T01:18:16Z
+93|failed|sh|2026-12-09T01:17:05Z|2026-12-09T01:18:16Z
+The sh tool refuses a command after 60 s (exit 124), so a call cannot stay open past that to reach 150 s.
+
+== Two restarts of popit-basement-chat (01:24:43Z, 01:25:5xZ) ==
+t-968d4c0a8ae9f101b9|running|3|
+The restart recovery rule at src line 2257 (attempts >= 3 -> failed, code turn-interrupted) did not close it.
+The installed binary contains the string "the harness restarted three times" (strings count 1).
+This is recorded as an open defect, not corrected by a direct database write.

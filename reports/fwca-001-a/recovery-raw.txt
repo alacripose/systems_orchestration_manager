@@ -1,0 +1,35 @@
+Raw rows and lines, 2026-12-09 UTC.
+
+== Before, live row (queried 01:42Z) ==
+t-968d4c0a8ae9f101b9|running|model|3|||2026-12-08T23:41:56Z|2026-12-08T23:48:02Z
+
+== Binaries ==
+before (kept as probes/basement-chat-posix-before-recovery)
+5156dcb15ddf31979c8f200561baaaa1a4bbae3374bfce39b8e9056fd7ad4145
+build 1 (checked close, still writing beside the open read) a5d0f899bd1c9ff51db1295ad3a393c2f3453d016cb9dd4e72591ef66304694c
+build 2 (reader closed before the write) e3f96a67c9bf368052ea46453966b37d65a74da0b14e607c76c8bd11fa786dfe
+
+== Build 1 restart, 01:44:00Z (the failing operands) ==
+recovery: running turn t-968d4c0a8ae9f101b9 attempts=3
+recovery: turn t-968d4c0a8ae9f101b9 attempts=3 close=NOT-closed rc=5 changes=0 err=database is locked
+recovery: 0 turn(s) to re-run
+t-968d4c0a8ae9f101b9|running|3|||2026-12-08T23:48:02Z
+
+== Build 2 restart, 01:44:41Z ==
+recovery: running turn t-968d4c0a8ae9f101b9 attempts=3
+recovery: turn t-968d4c0a8ae9f101b9 attempts=3 close=closed rc=101 changes=1 err=no more rows available
+recovery: 1 turn(s) to close, 0 to re-run
+t-968d4c0a8ae9f101b9|failed|3|turn-interrupted|the harness restarted three times while this turn was running, so it is not retried again; the words and the acts are still in the store|2026-12-09T01:44:41Z
+
+== Restart-with-orphan check, old and new binary ==
+old_exit=1
+new_exit=0
+old row: running|||3
+new row: failed|turn-interrupted|the harness restarted three times while this turn was running, so it is not retried again; the words and the acts are still in the store|3
+
+== Extended state check, 01:51Z ==
+old_exit=1
+new_exit=0
+old problems: ["the orphan turn is still running", "the orphan code is ", "the closed row has no reason"]
+installed row: failed|turn-interrupted|<reason>|3|probe|2026-12-09T01:51:49.965Z
+installed problems: []

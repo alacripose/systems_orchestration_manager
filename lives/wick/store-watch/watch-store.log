@@ -1,0 +1,202 @@
+2026-12-31T05:59:46Z watch-start
+2026-12-31T06:00:06Z poll=1 code=000 healthy=false
+2026-12-31T06:01:23Z poll=2 code=000 healthy=false
+2026-12-31T06:02:43Z poll=3 code=000 healthy=false
+2026-12-31T06:03:55Z poll=4 code=000 healthy=false
+2026-12-31T06:05:13Z poll=5 code=000 healthy=false
+2026-12-31T06:06:41Z poll=6 code=000 healthy=false
+2026-12-31T06:08:00Z poll=7 code=000 healthy=false
+2026-12-31T06:09:14Z poll=8 code=000 healthy=false
+2026-12-31T06:10:35Z poll=9 code=000 healthy=false
+2026-12-31T06:11:50Z poll=10 code=000 healthy=false
+2026-12-31T06:13:07Z poll=11 code=000 healthy=false
+2026-12-31T06:14:23Z poll=12 code=000 healthy=false
+2026-12-31T06:15:49Z poll=13 code=000 healthy=false
+2026-12-31T06:17:19Z poll=14 code=000 healthy=false
+2026-12-31T06:18:38Z poll=15 code=000 healthy=false
+2026-12-31T06:20:08Z poll=16 code=000 healthy=false
+2026-12-31T06:21:25Z poll=17 code=000 healthy=false
+2026-12-31T06:22:37Z poll=18 code=000 healthy=false
+2026-12-31T06:23:50Z poll=19 code=000 healthy=false
+2026-12-31T06:25:09Z poll=20 code=000 healthy=false
+2026-12-31T06:26:23Z poll=21 code=000 healthy=false
+2026-12-31T06:27:42Z poll=22 code=000 healthy=false
+2026-12-31T06:28:58Z poll=23 code=000 healthy=false
+2026-12-31T06:30:16Z poll=24 code=000 healthy=false
+2026-12-31T06:31:30Z poll=25 code=000 healthy=false
+2026-12-31T06:32:47Z poll=26 code=000 healthy=false
+2026-12-31T06:34:02Z poll=27 code=000 healthy=false
+2026-12-31T06:35:17Z poll=28 code=000 healthy=false
+2026-12-31T06:36:32Z poll=29 code=000 healthy=false
+2026-12-31T06:37:45Z poll=30 code=000 healthy=false
+2026-12-31T06:39:00Z poll=31 code=000 healthy=false
+2026-12-31T06:40:15Z poll=32 code=000 healthy=false
+2026-12-31T06:41:37Z poll=33 code=000 healthy=false
+2026-12-31T06:42:55Z poll=34 code=000 healthy=false
+2026-12-31T06:44:15Z poll=35 code=000 healthy=false
+2026-12-31T06:45:29Z poll=36 code=000 healthy=false
+2026-12-31T06:46:41Z poll=37 code=000 healthy=false
+2026-12-31T06:48:01Z poll=38 code=000 healthy=false
+2026-12-31T06:49:21Z poll=39 code=000 healthy=false
+2026-12-31T06:50:41Z poll=40 code=000 healthy=false
+2026-12-31T06:51:57Z poll=41 code=000 healthy=false
+2026-12-31T06:53:14Z poll=42 code=000 healthy=false
+2026-12-31T06:54:34Z poll=43 code=000 healthy=false
+2026-12-31T06:55:53Z poll=44 code=000 healthy=false
+2026-12-31T06:57:10Z poll=45 code=000 healthy=false
+2026-12-31T06:58:36Z poll=46 code=000 healthy=false
+2026-12-31T06:59:51Z poll=47 code=000 healthy=false
+2026-12-31T07:01:09Z poll=48 code=000 healthy=false
+2026-12-31T07:02:32Z poll=49 code=000 healthy=false
+2026-12-31T07:03:54Z poll=50 code=000 healthy=false
+2026-12-31T07:05:14Z poll=51 code=000 healthy=false
+2026-12-31T07:06:35Z poll=52 code=000 healthy=false
+2026-12-31T07:07:51Z poll=53 code=000 healthy=false
+2026-12-31T07:09:04Z poll=54 code=000 healthy=false
+2026-12-31T07:10:23Z poll=55 code=000 healthy=false
+2026-12-31T07:11:40Z poll=56 code=000 healthy=false
+2026-12-31T07:12:58Z poll=57 code=000 healthy=false
+2026-12-31T07:14:16Z poll=58 code=000 healthy=false
+2026-12-31T07:15:36Z poll=59 code=000 healthy=false
+2026-12-31T07:16:52Z poll=60 code=000 healthy=false
+2026-12-31T07:18:11Z poll=61 code=000 healthy=false
+2026-12-31T07:19:31Z poll=62 code=000 healthy=false
+2026-12-31T07:20:46Z poll=63 code=000 healthy=false
+2026-12-31T07:22:14Z poll=64 code=000 healthy=false
+2026-12-31T07:23:25Z poll=65 code=000 healthy=false
+2026-12-31T07:24:52Z poll=66 code=000 healthy=false
+2026-12-31T07:26:17Z poll=67 code=000 healthy=false
+2026-12-31T07:27:43Z poll=68 code=000 healthy=false
+2026-12-31T07:28:59Z poll=69 code=000 healthy=false
+2026-12-31T07:30:16Z poll=70 code=000 healthy=false
+2026-12-31T07:31:34Z poll=71 code=000 healthy=false
+2026-12-31T07:32:47Z poll=72 code=000 healthy=false
+2026-12-31T07:34:09Z poll=73 code=000 healthy=false
+2026-12-31T07:35:31Z poll=74 code=000 healthy=false
+2026-12-31T07:36:47Z poll=75 code=000 healthy=false
+2026-12-31T07:38:02Z poll=76 code=000 healthy=false
+2026-12-31T07:39:32Z poll=77 code=000 healthy=false
+2026-12-31T07:40:45Z poll=78 code=000 healthy=false
+2026-12-31T07:42:10Z poll=79 code=000 healthy=false
+2026-12-31T07:43:29Z poll=80 code=000 healthy=false
+2026-12-31T07:44:55Z poll=81 code=000 healthy=false
+2026-12-31T07:46:12Z poll=82 code=000 healthy=false
+2026-12-31T07:47:34Z poll=83 code=000 healthy=false
+2026-12-31T07:48:52Z poll=84 code=000 healthy=false
+2026-12-31T07:50:08Z poll=85 code=000 healthy=false
+2026-12-31T07:51:27Z poll=86 code=000 healthy=false
+2026-12-31T07:52:46Z poll=87 code=000 healthy=false
+2026-12-31T07:54:04Z poll=88 code=000 healthy=false
+2026-12-31T07:55:28Z poll=89 code=000 healthy=false
+2026-12-31T07:56:48Z poll=90 code=000 healthy=false
+2026-12-31T07:58:12Z poll=91 code=000 healthy=false
+2026-12-31T07:59:25Z poll=92 code=000 healthy=false
+2026-12-31T08:00:25Z store-still-locked-after-2h
+2026-12-31T09:39:48Z watch-start trigger=signed-history-read poll=120s
+2026-12-31T09:40:13Z poll=1 read_code=000 rows=null ms=25008 ok=false error=timeout-25s
+2026-12-31T09:42:39Z poll=2 read_code=000 rows=null ms=25016 ok=false error=timeout-25s
+2026-12-31T09:45:04Z poll=3 read_code=000 rows=null ms=25003 ok=false error=timeout-25s
+2026-12-31T09:46:44Z watch-start trigger=signed-history-read poll=120s
+2026-12-31T09:47:29Z poll=1 read_code=000 rows=null ms=45018 ok=false error=timeout-45s
+2026-12-31T09:49:32Z poll=2 read_code=200 rows=124 ms=2985 ok=true
+2026-12-31T09:49:35Z enabled state=Ready rc=0
+2026-12-31T10:19:35Z drain rc=null
+2026-12-31T10:19:35Z landed=null new_sent=0
+2026-12-31T10:19:37Z ask rc=0 ok=true row=r-doortunnelask-0002 code=200
+2026-12-31T10:19:39Z watch-stop {"landed":null,"ask":"r-doortunnelask-0002","ask_code":200,"waiting":186}
+2026-12-31T10:39:10Z watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s
+2026-12-31T10:40:34Z poll=1 read_code=200 rows=112 ms=1119 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 77.88 and reading 2 70.83 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002646s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)
+2026-12-31T10:43:19Z poll=2 read_code=000 rows=null ms=45014 ok=false error=timeout-45s
+2026-12-31T10:44:52Z watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s checkin=15m
+2026-12-31T10:45:49Z poll=1 read_code=200 rows=112 ms=2853 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 73.37 and reading 2 74.32 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002441s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)
+2026-12-31T10:49:22Z poll=2 read_code=200 rows=112 ms=20365 ok=true row_try=2 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 66.66 and reading 2 79.03 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002159s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)
+2026-12-31T10:50:49Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T10:51:34Z poll=1 read_code=000 rows=null ms=45016 ok=false error=timeout-45s
+2026-12-31T10:55:38Z poll=2 read_code=200 rows=113 ms=6789 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 90.04 and reading 2 87.05 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002285s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T10:56:12Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T10:56:57Z poll=1 read_code=000 rows=null ms=45018 ok=false error=timeout-45s
+2026-12-31T10:59:42Z poll=2 read_code=000 rows=null ms=45010 ok=false error=timeout-45s
+2026-12-31T11:02:24Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:04:36Z poll=1 read_code=200 rows=118 ms=2355 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 85.90 and reading 2 83.78 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002166s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:06:50Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:08:51Z poll=1 read_code=200 rows=117 ms=3146 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 86.37 and reading 2 82.73 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002273s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:11:36Z poll=2 read_code=000 rows=null ms=45016 ok=false error=timeout-45s
+2026-12-31T11:12:26Z checkin row=r-watchcheckin-20261231T111136Z code=null ok=false
+2026-12-31T11:13:38Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:16:11Z poll=1 read_code=200 rows=116 ms=2349 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 86.45 and reading 2 72.94 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002057s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:16:41Z checkin row=r-watchcheckin-20261231T111611Z code=503 ok=false
+2026-12-31T11:19:25Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:21:20Z poll=1 read_code=200 rows=113 ms=3030 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 81.71 and reading 2 55.56 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002432s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:21:24Z checkin row=r-watchcheckin-20261231T112120Z code=200 ok=true
+2026-12-31T11:23:43Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:28:19Z poll=1 read_code=200 rows=116 ms=524 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 74.21 and reading 2 79.69 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002618s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:28:56Z checkin row=r-watchcheckin-20261231T112819Z code=503 ok=false
+2026-12-31T11:30:54Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:32:02Z poll=1 read_code=200 rows=114 ms=762 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 86.23 and reading 2 unavailable (exit Some(255): Connection timed out during banner exchange
+Connection to 192.168.0.15 port 22 timed out) (limit 40 on two readings 30 seconds apart); /health 000 in unavailable (need 200 under 2 seconds); finished turns last 15m unavailable (exit Some(255): Connection timed out during banner exchange
+Connection to 192.168.0.15 port 22 timed out) (need at least 1)
+2026-12-31T11:33:32Z checkin row=r-watchcheckin-20261231T113202Z code=null ok=false
+2026-12-31T11:35:44Z poll=2 read_code=000 rows=null ms=10597 ok=false error=fetch failed
+2026-12-31T11:35:55Z checkin row=r-watchcheckin-20261231T113544Z code=null ok=false
+2026-12-31T11:38:41Z poll=3 read_code=000 rows=null ms=45014 ok=false error=timeout-45s
+2026-12-31T11:38:51Z checkin row=r-watchcheckin-20261231T113841Z code=null ok=false
+2026-12-31T11:41:38Z poll=4 read_code=000 rows=null ms=45009 ok=false error=timeout-45s
+2026-12-31T11:43:40Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:44:25Z poll=1 read_code=000 rows=null ms=45004 ok=false error=timeout-45s
+2026-12-31T11:44:50Z reminder row=r-reminder-io-deploy-20261231T114425Z code=200 ok=true
+2026-12-31T11:44:59Z checkin row=r-watchcheckin-20261231T114450Z code=200 ok=true
+2026-12-31T11:50:10Z poll=2 read_code=000 rows=null ms=10627 ok=false error=fetch failed
+2026-12-31T11:55:49Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:56:34Z poll=1 read_code=000 rows=null ms=45011 ok=false error=timeout-45s
+2026-12-31T11:58:52Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json
+2026-12-31T11:59:38Z poll=2 read_code=000 rows=null ms=45011 ok=false error=timeout-45s
+2026-12-31T12:05:14Z checkin row=r-watchcheckin-20261231T120438Z code=200 ok=true
+2026-12-31T12:07:11Z poll=3 read_code=200 rows=112 ms=9788 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 75.28 and reading 2 77.46 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002912s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T12:12:22Z poll=4 read_code=000 rows=null ms=10607 ok=false error=fetch failed
+2026-12-31T12:17:32Z poll=5 read_code=000 rows=null ms=10621 ok=false error=fetch failed
+2026-12-31T12:22:52Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json
+2026-12-31T12:23:03Z checkin row=r-watchcheckin-20261231T122252Z code=null ok=false
+2026-12-31T12:23:15Z poll=6 read_code=000 rows=null ms=10624 ok=false error=fetch failed
+2026-12-31T12:28:19Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 door-url=https://gnome-layers-arms-involves.trycloudflare.com
+2026-12-31T12:28:30Z checkin row=r-watchcheckin-20261231T122819Z code=null ok=false
+2026-12-31T12:28:42Z poll=7 read_code=000 rows=null ms=10607 ok=false error=fetch failed
+2026-12-31T12:33:52Z checkin row=r-watchcheckin-20261231T123342Z code=null ok=false
+2026-12-31T12:34:04Z poll=8 read_code=000 rows=null ms=10591 ok=false error=fetch failed
+2026-12-31T12:36:53Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://gnome-layers-arms-involves.trycloudflare.com
+2026-12-31T12:37:04Z poll=9 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10603 ok=false error=fetch failed
+2026-12-31T12:42:14Z checkin row=r-watchcheckin-20261231T124204Z code=null ok=false route=lan-fallback
+2026-12-31T12:42:25Z poll=10 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10600 ok=false error=fetch failed
+2026-12-31T12:47:36Z poll=11 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10628 ok=false error=fetch failed
+2026-12-31T12:52:47Z checkin row=r-watchcheckin-20261231T125236Z code=null ok=false route=lan-fallback
+2026-12-31T12:52:58Z poll=12 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10614 ok=false error=fetch failed
+2026-12-31T12:58:09Z poll=13 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10583 ok=false error=fetch failed
+2026-12-31T13:01:50Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://gnome-layers-arms-involves.trycloudflare.com
+2026-12-31T13:02:00Z checkin row=r-watchcheckin-20261231T130150Z code=null ok=false route=lan-fallback
+2026-12-31T13:02:12Z poll=14 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10624 ok=false error=fetch failed
+2026-12-31T13:07:24Z poll=15 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10594 ok=false error=fetch failed
+2026-12-31T13:12:36Z checkin row=r-watchcheckin-20261231T131225Z code=null ok=false route=lan-fallback
+2026-12-31T13:12:47Z poll=16 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10613 ok=false error=fetch failed
+2026-12-31T13:17:59Z poll=17 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10596 ok=false error=fetch failed
+2026-12-31T13:23:11Z checkin row=r-watchcheckin-20261231T132300Z code=null ok=false route=lan-fallback
+2026-12-31T13:23:22Z poll=18 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10619 ok=false error=fetch failed
+2026-12-31T13:28:34Z poll=19 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10634 ok=false error=fetch failed
+2026-12-31T13:33:46Z checkin row=r-watchcheckin-20261231T133335Z code=null ok=false route=lan-fallback
+2026-12-31T13:33:57Z poll=20 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10609 ok=false error=fetch failed
+2026-12-31T13:39:09Z poll=21 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10600 ok=false error=fetch failed
+2026-12-31T13:44:21Z checkin row=r-watchcheckin-20261231T134410Z code=null ok=false route=lan-fallback
+2026-12-31T13:44:32Z poll=22 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10633 ok=false error=fetch failed
+2026-12-31T13:49:44Z poll=23 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10623 ok=false error=fetch failed
+2026-12-31T13:54:45Z address-change chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T13:54:56Z checkin row=r-watchcheckin-20261231T135445Z code=null ok=false route=lan-fallback
+2026-12-31T13:55:08Z poll=24 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10615 ok=false error=fetch failed
+2026-12-31T14:00:20Z poll=25 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10599 ok=false error=fetch failed
+2026-12-31T14:05:32Z checkin row=r-watchcheckin-20261231T140521Z code=null ok=false route=lan-fallback
+2026-12-31T14:05:44Z poll=26 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10636 ok=false error=fetch failed
+2026-12-31T14:10:56Z poll=27 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10599 ok=false error=fetch failed
+2026-12-31T14:16:08Z checkin row=r-watchcheckin-20261231T141557Z code=null ok=false route=lan-fallback
+2026-12-31T14:16:24Z poll=28 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10631 ok=false error=fetch failed
+2026-12-31T14:21:36Z poll=29 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10613 ok=false error=fetch failed
+2026-12-31T14:24:18Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T14:24:18Z box-silent box-ping=down/timeout at=2026-12-31T14:24:02Z chat-route=lan-fallback -> polls paused; waiting for box-ping state up
+2026-12-31T14:27:00Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T14:27:00Z box-silent box-ping=down/timeout at=2026-12-31T14:26:48Z chat-route=lan-fallback -> polls paused; waiting for box-ping state up

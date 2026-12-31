@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T11:44:25Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-reminder-io-deploy-20261231T114425Z",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "r-reminder-io-deploy-20261231T114425Z",
+    "state": "running",
+    "at": "2026-12-31T11:44:50Z"
+  },
+  "ms": 25613
+}

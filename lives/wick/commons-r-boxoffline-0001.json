@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-31T14:00:46Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-boxoffline-0001",
+  "actor": "Wick",
+  "http_code": null,
+  "error": "timeout-10s",
+  "body": null,
+  "ms": 10013
+}

@@ -1,0 +1,10 @@
+  PASS  kit chain unbroken                           1012 rows, head blake3:a7d6076e724a23f1ba9
+  PASS  the office's acts are in the chain           act=468 call=524
+  FAIL  every project file has a kit receipt         256 accounted, 3247 unaccounted: ['projects/baseme
+  FAIL  each project holds kit-written files         5 project(s), no receipts: ['basement-chat', 'swf-
+  PASS  the out-of-kit pass is recorded as a collision 18 collision row(s)
+
+  state: refused (3/5)
+  refused: ['act-outside-kit', 'project-without-kit-receipts']
+  digest: blake3:bd1521dcd81c59bf4781f3fd16ca80402cd470eaf8d42bcdb7337413aa308ac0
+  receipt: F:\Documents\systems_orchestration_manager\probes\office-kit-audit.json

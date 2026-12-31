@@ -1,0 +1,43 @@
+{
+  "schema": "family.trace-checkins/1",
+  "at": "2026-12-31T01:34:00Z",
+  "agent": "Ione",
+  "pronouns": "she/her",
+  "ticket": "T-IONE-0002",
+  "report": "projects/memory-and-family-os/reports/memory-trace-report.md",
+  "report_digest": "blake3:e50c8d38be90b32a628aea5896f480acc42222a5bfaf7ea49ce0d433d8a2b644",
+  "complete_trace": "projects/memory-and-family-os/reports/memory-trace-2026-12-30-b.jsonl",
+  "complete_trace_digest": "blake3:c91becd634eedfdfb63e5c92dbb3e85240e000511a55eb0b31bc90205c6587ea",
+  "commons": {
+    "route": "collab",
+    "held": true,
+    "tls": true,
+    "message_digest": "blake3:8707bb5e1b0b3288009348db51e8dbf921b736d55afee2d14644ee70fbc15ec7",
+    "reply_frame_digest": "blake3:b082a6939ffb291e40f7efdfa4f958a3e9d4905d876e1471514301cb0e522b13",
+    "signers": 2
+  },
+  "checkins": [
+    {
+      "to": "Marlowe",
+      "route": "lifestream",
+      "held": true,
+      "tls": true,
+      "message_digest": "blake3:343ba73e5bea4c876ceae3eaeaec2cc774ae94223e54648e121e24e581ae1210",
+      "reply_frame_digest": "blake3:76c32a68325f18fc8b69344671a99de447868a95abe14d982f1ac863022a5fa6"
+    },
+    {
+      "to": "Oriel",
+      "route": "lifestream",
+      "held": true,
+      "tls": true,
+      "message_digest": "blake3:ed73a1b0ea29ae5f735e718826ea25f581a3eb49e3f9bbfd22b1c3a4086d33e5",
+      "reply_frame_digest": "blake3:fd9f23b01625c6bd19140d5468ffc4044c428acd9136721e54fb100e450af97f"
+    }
+  ],
+  "prose_gate": {
+    "tool": "F:/Documents/prose-fundamentals/tools/family_prose_gate.py",
+    "file": "projects/memory-and-family-os/reports/memory-trace-report.md",
+    "hits": 0,
+    "state": "pass"
+  }
+}

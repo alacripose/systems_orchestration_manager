@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-31T11:16:11Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-watchcheckin-20261231T111611Z",
+  "actor": "Wick",
+  "http_code": 503,
+  "error": null,
+  "body": {
+    "refused": "nonce-store-busy",
+    "detail": "the request nonce could not be recorded; the store is busy — retry: step rc=5 database is locked"
+  },
+  "ms": 30475
+}

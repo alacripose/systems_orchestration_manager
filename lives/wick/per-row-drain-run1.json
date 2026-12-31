@@ -1,0 +1,47 @@
+{
+  "action": "flush",
+  "detail": "load gate refused: io some avg10 reading 1 80.59 and reading 2 71.95 (limit 40 on two readings 30 seconds apart); /health 200 in 1.304368s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "load_gate": {
+    "checks": {
+      "finished": false,
+      "health": true,
+      "io": false
+    },
+    "detail": "load gate refused: io some avg10 reading 1 80.59 and reading 2 71.95 (limit 40 on two readings 30 seconds apart); /health 200 in 1.304368s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+    "failed_checks": [
+      "io_some_avg10",
+      "finished_turns_15m"
+    ],
+    "passed": false,
+    "readings": {
+      "finished_error": null,
+      "finished_minimum": 1,
+      "finished_turns_last_15m": 0,
+      "finished_window_minutes": 15,
+      "health_error": null,
+      "health_http_code": "200",
+      "health_limit_seconds": 2.0,
+      "health_seconds": 1.304368,
+      "io_gap_seconds": 30,
+      "io_limit": 40.0,
+      "io_reading_1_error": null,
+      "io_reading_2_error": null,
+      "io_some_avg10_reading_1": 80.59,
+      "io_some_avg10_reading_2": 71.95
+    },
+    "skipped": false
+  },
+  "refusal": "outbox-load-gate-refused",
+  "returned_bytes": 210,
+  "route": "outbox",
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "1 row(s) waiting; load gate refused",
+  "total_bytes": 210,
+  "truncated": false,
+  "url": "https://192.168.0.15:8443/api/chat",
+  "waiting": 1
+}
