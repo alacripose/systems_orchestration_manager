@@ -40,8 +40,8 @@ function gitCommit(message) {
 
 function checkStore() {
   try { fs.unlinkSync(LAST); } catch { /* first poll */ }
-  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '25000' });
-  const r = run('node', [READER, CHAT_URL, LAST], 40000, env);
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '45000' });
+  const r = run('node', [READER, CHAT_URL, LAST], 60000, env);
   let res = {};
   try { res = JSON.parse(fs.readFileSync(LAST, 'utf8')); } catch { /* no result file */ }
   const ok = res.http_code === 200 && res.body && Array.isArray(res.body.messages);
