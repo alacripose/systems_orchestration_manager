@@ -149,3 +149,11 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T11:55:49Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
 2026-12-31T11:56:34Z poll=1 read_code=000 rows=null ms=45011 ok=false error=timeout-45s
 2026-12-31T11:58:52Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json
+2026-12-31T11:59:38Z poll=2 read_code=000 rows=null ms=45011 ok=false error=timeout-45s
+2026-12-31T12:05:14Z checkin row=r-watchcheckin-20261231T120438Z code=200 ok=true
+2026-12-31T12:07:11Z poll=3 read_code=200 rows=112 ms=9788 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 75.28 and reading 2 77.46 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002912s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T12:12:22Z poll=4 read_code=000 rows=null ms=10607 ok=false error=fetch failed
+2026-12-31T12:17:32Z poll=5 read_code=000 rows=null ms=10621 ok=false error=fetch failed
+2026-12-31T12:22:52Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json
+2026-12-31T12:23:03Z checkin row=r-watchcheckin-20261231T122252Z code=null ok=false
+2026-12-31T12:23:15Z poll=6 read_code=000 rows=null ms=10624 ok=false error=fetch failed
