@@ -157,3 +157,6 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T12:22:52Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json
 2026-12-31T12:23:03Z checkin row=r-watchcheckin-20261231T122252Z code=null ok=false
 2026-12-31T12:23:15Z poll=6 read_code=000 rows=null ms=10624 ok=false error=fetch failed
+2026-12-31T12:28:19Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 door-url=https://gnome-layers-arms-involves.trycloudflare.com
+2026-12-31T12:28:30Z checkin row=r-watchcheckin-20261231T122819Z code=null ok=false
+2026-12-31T12:28:42Z poll=7 read_code=000 rows=null ms=10607 ok=false error=fetch failed
