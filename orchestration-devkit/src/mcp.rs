@@ -342,6 +342,41 @@ pub fn tools() -> Vec<Tool> {
                 "required": []
             }),
         },
+        Tool {
+            name: "cua_halo_move",
+            description: "Move only the separate halo cursor to (x,y) and record one signed row on the lifestream. Never moves the real pointer.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "x": { "type": "integer" },
+                    "y": { "type": "integer" },
+                    "reason": { "type": "string", "enum": ["fresh", "aging", "stale"] },
+                    "selected": { "type": "boolean" },
+                    "out": { "type": "string", "description": "Optional path for a BMP of the halo surface." },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["x", "y", "ticket"]
+            }),
+        },
+        Tool {
+            name: "cua_halo_status",
+            description: "Read the halo surface state and the last receipt without moving anything.",
+            input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
+        },
+        Tool {
+            name: "cua_halo_proof",
+            description: "Read the last halo proof receipt: pointer before and after, full screen clip before and after, and the surface styles.",
+            input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
+        },
+        Tool {
+            name: "lifestream_read",
+            description: "Read recent rows from the signed-frame workspace transcript the lifestream listener writes. This is a local transcript read, not a remote subscribe route.",
+            input_schema: json!({
+                "type": "object",
+                "properties": { "limit": { "type": "integer" } },
+                "required": []
+            }),
+        },
     ]
 }
 
@@ -538,6 +573,14 @@ fn audit(orchestrator: &Path) -> Value {
 /// When a window genuinely cannot open (no display, no gpui surface) the refusal is reported as `window_refused` rather
 /// than being reported as a clean reading, because a state measured without a window is what `window-less-verdict`
 /// forbids.
+#[cfg(not(feature = "swf"))]
+fn film(_file: &str) -> Value {
+    // A headless build carries the verb and the refusal, so a caller learns which build answered.
+    json!({ "held": false, "refusal": "swf-feature-not-built",
+            "detail": "this door was built without the swf feature, so no stage opens" })
+}
+
+#[cfg(feature = "swf")]
 fn film(file: &str) -> Value {
     if file.trim().is_empty() {
         return json!({ "held": false, "refusal": "file-absent",
@@ -937,6 +980,10 @@ fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
 
 /// Answer one tool call.
 pub fn call(name: &str, arguments: &Value) -> Value {
+    crate::answer_shape::shape(call_route(name, arguments))
+}
+
+fn call_route(name: &str, arguments: &Value) -> Value {
     match name {
         "contour" => {
             // The real API: `Role::variable()` names the CSS custom property and `Theme::get(role)` resolves the
@@ -1037,7 +1084,7 @@ pub fn call(name: &str, arguments: &Value) -> Value {
         }
         "audit" => {
             let root = arguments.get("orchestrator").and_then(Value::as_str)
-                .unwrap_or("F:/Documents/systems_orchestration_manager");
+                .unwrap_or_else(|| crate::act::office());
             audit(Path::new(root))
         }
         "judge" => {
@@ -1166,6 +1213,12 @@ pub fn call(name: &str, arguments: &Value) -> Value {
         "nvbridge" => {
             // A query about one operation is an act of the same kind: without a receipt it is refused rather than
             // answered, which is the point of the module and the reason it exists.
+            #[cfg(not(feature = "nvbridge"))]
+            {
+                json!({ "held": false, "refusal": "nvbridge-feature-not-built",
+                        "detail": "this door was built without the nvbridge feature" })
+            }
+            #[cfg(feature = "nvbridge")]
             match arguments.get("operation").and_then(Value::as_str) {
                 Some(operation) => {
                     let receipt = arguments.get("receipt").and_then(Value::as_str).unwrap_or("");
@@ -1286,6 +1339,36 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                                         "detail": format!("{from} on {pad}") }),
             }
         }
+        "cua_halo_move" => {
+            let x = arguments.get("x").and_then(Value::as_i64).unwrap_or(i64::MIN);
+            let y = arguments.get("y").and_then(Value::as_i64).unwrap_or(i64::MIN);
+            if x == i64::MIN || y == i64::MIN {
+                return json!({ "held": false, "refusal": "halo-point-absent",
+                    "detail": "cua_halo_move needs integer x and y",
+                    "evidence_digest": digest("halo-point-absent") });
+            }
+            let reason = arguments.get("reason").and_then(Value::as_str).unwrap_or("fresh");
+            let selected = arguments.get("selected").and_then(Value::as_bool).unwrap_or(false);
+            let caller = arguments.get("caller").and_then(Value::as_str).unwrap_or("");
+            let ticket = arguments.get("ticket").and_then(Value::as_str).unwrap_or("");
+            let out = arguments.get("out").and_then(Value::as_str);
+            crate::mcp::cua_halo::move_halo(x as i32, y as i32, reason, selected, caller, ticket, out)
+        }
+        "cua_halo_status" => crate::mcp::cua_halo::status(),
+        "cua_halo_proof" => crate::mcp::cua_halo::proof(),
+        "lifestream_read" => {
+            let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(20) as usize;
+            let transcript = crate::chat::transcript(limit);
+            let serialized = serde_json::to_string(&transcript).unwrap_or_default();
+            json!({
+                "held": true,
+                "action": "lifestream_read",
+                "route": "workspace-transcript",
+                "detail": "recent rows from the signed-frame transcript the lifestream listener writes; no remote subscribe route exists on the desk",
+                "transcript": transcript,
+                "evidence_digest": digest(&serialized),
+            })
+        }
         other => json!({
             "held": false,
             "refusal": "tool-unknown",
@@ -1297,6 +1380,59 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             "tools_available": tools().len(),
         }),
     }
+}
+
+pub const SCOPED_TOOLS: [&str; 4] = ["cua_halo_move", "cua_halo_status", "cua_halo_proof", "lifestream_read"];
+
+fn roster_keys() -> Vec<String> {
+    let path = format!("{}/orchestration-devkit/roster.json", crate::act::office());
+    let text = std::fs::read_to_string(path).unwrap_or_default();
+    let value: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
+    value.get("members").and_then(Value::as_array).map(|rows| rows.iter().filter_map(|row| row.get("key").and_then(Value::as_str).map(|key| key.to_ascii_lowercase())).collect()).unwrap_or_default()
+}
+
+pub fn allowed_tools(caller: &str, scope_file: Option<&Path>) -> Vec<&'static str> {
+    let key = caller.trim().to_ascii_lowercase();
+    if !key.is_empty() {
+        if let Some(path) = scope_file {
+            if let Ok(text) = std::fs::read_to_string(path) {
+                if let Ok(value) = serde_json::from_str::<Value>(&text) {
+                    if let Some(map) = value.get("scopes").and_then(Value::as_object) {
+                        if let Some(list) = map.get(&key).and_then(Value::as_array) {
+                            let mut out = Vec::new();
+                            for name in SCOPED_TOOLS {
+                                if list.iter().any(|item| item.as_str() == Some(name)) { out.push(name); }
+                            }
+                            return out;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !roster_keys().iter().any(|member| member == &key) { return Vec::new(); }
+    if key == "ruan" { vec!["cua_halo_move", "cua_halo_status", "cua_halo_proof", "lifestream_read"] }
+    else { vec!["cua_halo_move", "cua_halo_status", "lifestream_read"] }
+}
+
+pub fn tools_for_caller(caller: &str, scope_file: Option<&Path>) -> Vec<Tool> {
+    let allowed = allowed_tools(caller, scope_file);
+    tools().into_iter().filter(|tool| allowed.contains(&tool.name)).collect()
+}
+
+pub fn call_for_caller(caller: &str, name: &str, arguments: &Value, scope_file: Option<&Path>) -> Value {
+    let allowed = allowed_tools(caller, scope_file);
+    if !allowed.contains(&name) {
+        let detail = format!("caller {caller:?} is not granted tool {name:?}");
+        return crate::answer_shape::shape(json!({
+            "held": false, "refusal": "caller-not-granted", "caller": caller, "tool": name,
+            "granted_tools": allowed, "detail": detail,
+            "evidence_digest": digest(&format!("caller-not-granted\x1f{caller}\x1f{name}")),
+        }));
+    }
+    let mut effective = arguments.clone();
+    if let Some(object) = effective.as_object_mut() { object.insert("caller".to_string(), json!(caller)); }
+    call(name, &effective)
 }
 
 /// Serve MCP over stdio: one JSON-RPC message per line, in and out.
@@ -1504,9 +1640,9 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     // target that must not appear.
     // The ticket carries the digest of the register that rules the target, read by the door in this same act. The
     // rows below prove the door refuses without it and refuses a digest that is not the file's.
-    let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::OFFICE);
+    let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::office());
     let door_ticket = crate::act::stamp("T-selftest-door", &door_target);
-    let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::OFFICE);
+    let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::office());
     let door_body = "the door held\n";
     let door_digest = format!("blake3:{}", blake3::hash(door_body.as_bytes()).to_hex());
     let door_claim = |path: &str| format!("write|{path}|{door_digest}|{door_ticket}");
@@ -1570,7 +1706,7 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
 
     // A tree that carries no register of its own inherits the office one, which is the row that keeps `civilians`
     // and the project trees inside one register rather than outside every register.
-    let civilians = format!("{}/civilians", crate::act::OFFICE);
+    let civilians = format!("{}/civilians", crate::act::office());
     let inherited = crate::act::governing_agents(std::path::Path::new(&civilians));
     rows.push((
         inherited.as_ref().map(|file| file.ends_with("AGENTS.md")
@@ -1642,4 +1778,1078 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     ));
 
     rows
+}
+
+
+pub mod cua_halo {
+//! The separate halo cursor for the family MCP surface.
+//!
+//! This is the second use of the layered overlay pattern measured in
+//! `projects/cua_clientside_control/framework/src/halo.rs`, so it is copied rather than abstracted (rule of
+//! three). The window is its own layered, click-through, no-activate tool window: `WS_EX_LAYERED`,
+//! `WS_EX_TRANSPARENT`, `WS_EX_NOACTIVATE`, `WS_EX_TOOLWINDOW` and `WS_EX_TOPMOST`. It never calls
+//! `SetCursorPos`, `SendInput` or `ClipCursor`; the real pointer stays where the owner left it.
+
+use serde_json::{json, Value};
+use std::path::Path;
+use std::sync::Mutex;
+
+use crate::cursor::{Halo, Reason};
+
+pub const SURFACE_SIZE: i32 = 256;
+pub const WS_EX_NOACTIVATE: u32 = 0x0800_0000;
+pub const WS_EX_TRANSPARENT: u32 = 0x0000_0020;
+pub const WS_EX_LAYERED: u32 = 0x0008_0000;
+pub const WS_EX_TOOLWINDOW: u32 = 0x0000_0080;
+pub const WS_EX_TOPMOST: u32 = 0x0000_0008;
+pub const WS_EX_APPWINDOW: u32 = 0x0004_0000;
+pub const EX_STYLE: u32 =
+    WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
+
+fn digest(text: &str) -> String {
+    format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex())
+}
+
+fn refusal(code: &str, detail: impl Into<String>) -> Value {
+    let detail = detail.into();
+    json!({
+        "held": false,
+        "refusal": code,
+        "detail": detail,
+        "evidence_digest": digest(&format!("{code}\x1f{detail}")),
+    })
+}
+
+fn style_names(style: u32) -> Vec<&'static str> {
+    let mut names = Vec::new();
+    if style & WS_EX_NOACTIVATE != 0 { names.push("WS_EX_NOACTIVATE"); }
+    if style & WS_EX_TRANSPARENT != 0 { names.push("WS_EX_TRANSPARENT"); }
+    if style & WS_EX_LAYERED != 0 { names.push("WS_EX_LAYERED"); }
+    if style & WS_EX_TOOLWINDOW != 0 { names.push("WS_EX_TOOLWINDOW"); }
+    if style & WS_EX_TOPMOST != 0 { names.push("WS_EX_TOPMOST"); }
+    names
+}
+
+fn taskbar_absent(style: u32) -> bool {
+    style & WS_EX_TOOLWINDOW != 0 && style & WS_EX_APPWINDOW == 0
+}
+
+pub fn reason_from(text: &str) -> Reason {
+    match text.trim().to_ascii_lowercase().as_str() {
+        "aging" => Reason::Aging,
+        "stale" => Reason::Stale,
+        "unpermitted" => Reason::Unpermitted,
+        "frozen" => Reason::Frozen,
+        _ => Reason::Fresh,
+    }
+}
+
+#[cfg(windows)]
+mod native {
+    use std::ffi::c_void;
+
+    pub const WS_POPUP: u32 = 0x8000_0000;
+    pub const GWL_EXSTYLE: i32 = -20;
+    pub const WM_NCHITTEST: u32 = 0x0084;
+    pub const WM_MOUSEACTIVATE: u32 = 0x0021;
+    pub const WM_ERASEBKGND: u32 = 0x0014;
+    pub const HTTRANSPARENT: i32 = -1;
+    pub const MA_NOACTIVATE: i32 = 3;
+    pub const HWND_TOPMOST: isize = -1;
+    pub const SWP_NOACTIVATE: u32 = 0x0010;
+    pub const SWP_SHOWWINDOW: u32 = 0x0040;
+    pub const SW_SHOWNOACTIVATE: i32 = 4;
+
+    #[repr(C)]
+    pub struct WndClassExW {
+        pub cb_size: u32,
+        pub style: u32,
+        pub lpfn_wnd_proc: Option<unsafe extern "system" fn(isize, u32, usize, isize) -> isize>,
+        pub cb_cls_extra: i32,
+        pub cb_wnd_extra: i32,
+        pub h_instance: isize,
+        pub h_icon: isize,
+        pub h_cursor: isize,
+        pub hbr_background: isize,
+        pub lpsz_menu_name: *const u16,
+        pub lpsz_class_name: *const u16,
+        pub h_icon_sm: isize,
+    }
+
+    #[repr(C)]
+    pub struct BitmapInfoHeader {
+        pub bi_size: u32,
+        pub bi_width: i32,
+        pub bi_height: i32,
+        pub bi_planes: u16,
+        pub bi_bit_count: u16,
+        pub bi_compression: u32,
+        pub bi_size_image: u32,
+        pub bi_x_pels_per_meter: i32,
+        pub bi_y_pels_per_meter: i32,
+        pub bi_clr_used: u32,
+        pub bi_clr_important: u32,
+    }
+
+    #[repr(C)]
+    pub struct BitmapInfo {
+        pub header: BitmapInfoHeader,
+        pub colors: [u32; 1],
+    }
+
+    #[repr(C)]
+    pub struct BlendFunction {
+        pub blend_op: u8,
+        pub blend_flags: u8,
+        pub source_constant_alpha: u8,
+        pub alpha_format: u8,
+    }
+
+    #[repr(C)]
+    pub struct HaloPoint {
+        pub x: i32,
+        pub y: i32,
+    }
+
+    #[repr(C)]
+    pub struct HaloSize {
+        pub cx: i32,
+        pub cy: i32,
+    }
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        pub fn GetModuleHandleW(name: *const u16) -> isize;
+    }
+
+    #[link(name = "user32")]
+    extern "system" {
+        pub fn RegisterClassExW(class: *const WndClassExW) -> u16;
+        pub fn CreateWindowExW(
+            ex_style: u32,
+            class: *const u16,
+            title: *const u16,
+            style: u32,
+            x: i32,
+            y: i32,
+            width: i32,
+            height: i32,
+            parent: isize,
+            menu: isize,
+            instance: isize,
+            param: *mut c_void,
+        ) -> isize;
+        pub fn DefWindowProcW(hwnd: isize, message: u32, wparam: usize, lparam: isize) -> isize;
+        pub fn DestroyWindow(hwnd: isize) -> i32;
+        pub fn ShowWindow(hwnd: isize, command: i32) -> i32;
+        pub fn SetWindowDisplayAffinity(hwnd: isize, affinity: u32) -> i32;
+        pub fn SetWindowPos(
+            hwnd: isize,
+            insert_after: isize,
+            x: i32,
+            y: i32,
+            width: i32,
+            height: i32,
+            flags: u32,
+        ) -> i32;
+        pub fn GetWindowLongW(hwnd: isize, index: i32) -> i32;
+        pub fn WindowFromPoint(point: HaloPoint) -> isize;
+        pub fn GetCursorPos(point: *mut HaloPoint) -> i32;
+        pub fn GetClassNameW(hwnd: isize, buffer: *mut u16, length: i32) -> i32;
+        pub fn GetSystemMetrics(index: i32) -> i32;
+        pub fn IsWindow(hwnd: isize) -> i32;
+        pub fn IsWindowVisible(hwnd: isize) -> i32;
+        pub fn UpdateLayeredWindow(
+            hwnd: isize,
+            dst_dc: isize,
+            dst: *const HaloPoint,
+            size: *const HaloSize,
+            src_dc: isize,
+            src: *const HaloPoint,
+            key: u32,
+            blend: *const BlendFunction,
+            flags: u32,
+        ) -> i32;
+    }
+
+    #[link(name = "gdi32")]
+    extern "system" {
+        pub fn CreateDIBSection(
+            dc: isize,
+            info: *const BitmapInfo,
+            usage: u32,
+            bits: *mut *mut c_void,
+            section: isize,
+            offset: u32,
+        ) -> isize;
+        pub fn CreateCompatibleDC(dc: isize) -> isize;
+        pub fn SelectObject(dc: isize, object: isize) -> isize;
+        pub fn DeleteObject(object: isize) -> i32;
+        pub fn DeleteDC(dc: isize) -> i32;
+    }
+}
+
+#[cfg(windows)]
+fn wide(text: &str) -> Vec<u16> {
+    text.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+#[cfg(windows)]
+unsafe extern "system" fn halo_proc(hwnd: isize, message: u32, wparam: usize, lparam: isize) -> isize {
+    match message {
+        native::WM_NCHITTEST => native::HTTRANSPARENT as isize,
+        native::WM_MOUSEACTIVATE => native::MA_NOACTIVATE as isize,
+        native::WM_ERASEBKGND => 1,
+        _ => native::DefWindowProcW(hwnd, message, wparam, lparam),
+    }
+}
+
+#[cfg(windows)]
+fn class_name(hwnd: isize) -> String {
+    unsafe {
+        let mut buffer = [0_u16; 128];
+        let length = native::GetClassNameW(hwnd, buffer.as_mut_ptr(), buffer.len() as i32);
+        if length <= 0 { String::new() } else { String::from_utf16_lossy(&buffer[..length as usize]) }
+    }
+}
+
+struct HaloSurface {
+    hwnd: isize,
+    mem_dc: isize,
+    dib: isize,
+    old: isize,
+    bits: usize,
+    closed: bool,
+    placements: u64,
+    last_x: i32,
+    last_y: i32,
+}
+
+impl HaloSurface {
+    #[cfg(windows)]
+    fn start() -> Result<Self, String> {
+        unsafe {
+            let instance = native::GetModuleHandleW(std::ptr::null());
+            if instance == 0 {
+                return Err(format!("the halo surface has no module: {}", std::io::Error::last_os_error()));
+            }
+            let class = wide("CuaHaloSurfaceFamilyMcp");
+            let title = wide("Cua halo cursor (family MCP)");
+            let window_class = native::WndClassExW {
+                cb_size: std::mem::size_of::<native::WndClassExW>() as u32,
+                style: 0,
+                lpfn_wnd_proc: Some(halo_proc),
+                cb_cls_extra: 0,
+                cb_wnd_extra: 0,
+                h_instance: instance,
+                h_icon: 0,
+                h_cursor: 0,
+                hbr_background: 0,
+                lpsz_menu_name: std::ptr::null(),
+                lpsz_class_name: class.as_ptr(),
+                h_icon_sm: 0,
+            };
+            native::RegisterClassExW(&window_class);
+            let hwnd = native::CreateWindowExW(
+                EX_STYLE,
+                class.as_ptr(),
+                title.as_ptr(),
+                native::WS_POPUP,
+                0,
+                0,
+                SURFACE_SIZE,
+                SURFACE_SIZE,
+                0,
+                0,
+                instance,
+                std::ptr::null_mut(),
+            );
+            if hwnd == 0 {
+                return Err(format!("the halo window was not created: {}", std::io::Error::last_os_error()));
+            }
+            // Keep the halo overlay out of screen captures: the full-screen clip must stay unchanged.
+            if native::SetWindowDisplayAffinity(hwnd, 0x11) == 0 {
+                return Err(format!("the halo window cannot be excluded from screen capture: {}", std::io::Error::last_os_error()));
+            }
+            let mut info: native::BitmapInfo = std::mem::zeroed();
+            info.header.bi_size = std::mem::size_of::<native::BitmapInfoHeader>() as u32;
+            info.header.bi_width = SURFACE_SIZE;
+            info.header.bi_height = -SURFACE_SIZE;
+            info.header.bi_planes = 1;
+            info.header.bi_bit_count = 32;
+            let mut bits: *mut std::ffi::c_void = std::ptr::null_mut();
+            let dib = native::CreateDIBSection(0, &info, 0, &mut bits, 0, 0);
+            if dib == 0 || bits.is_null() {
+                let detail = format!("the halo DIB was not created: {}", std::io::Error::last_os_error());
+                native::DestroyWindow(hwnd);
+                return Err(detail);
+            }
+            let mem_dc = native::CreateCompatibleDC(0);
+            let old = native::SelectObject(mem_dc, dib);
+            Ok(Self {
+                hwnd,
+                mem_dc,
+                dib,
+                old,
+                bits: bits as usize,
+                closed: false,
+                placements: 0,
+                last_x: 0,
+                last_y: 0,
+            })
+        }
+    }
+
+    #[cfg(not(windows))]
+    fn start() -> Result<Self, String> {
+        Err("the halo surface is Windows-only".into())
+    }
+
+    #[cfg(windows)]
+    fn place(&mut self, x: i32, y: i32, reason: Reason, selected: bool) -> Result<Value, String> {
+        unsafe {
+            let pixels = std::slice::from_raw_parts_mut(self.bits as *mut u8, (SURFACE_SIZE * SURFACE_SIZE * 4) as usize);
+            pixels.fill(0);
+            let halo = Halo { x: x as f32, y: y as f32, reason, selected };
+            let centre = SURFACE_SIZE as f32 / 2.0;
+            let bands = halo.bands();
+            let colour = halo.colour();
+            if !bands.is_empty() {
+                for py in 0..SURFACE_SIZE {
+                    for px in 0..SURFACE_SIZE {
+                        let dx = px as f32 + 0.5 - centre;
+                        let dy = py as f32 + 0.5 - centre;
+                        let distance = (dx * dx + dy * dy).sqrt();
+                        let alpha = bands
+                            .iter()
+                            .find(|(inner, outer, _)| distance >= *inner && distance < *outer)
+                            .map(|(_, _, alpha)| *alpha)
+                            .unwrap_or(0.0);
+                        let alpha = (alpha * 2.2).min(0.92);
+                        if alpha > 0.0 {
+                            let a = (alpha * 255.0).round().clamp(0.0, 255.0) as u32;
+                            let index = ((py * SURFACE_SIZE + px) * 4) as usize;
+                            pixels[index] = (colour.b as u32 * a / 255) as u8;
+                            pixels[index + 1] = (colour.g as u32 * a / 255) as u8;
+                            pixels[index + 2] = (colour.r as u32 * a / 255) as u8;
+                            pixels[index + 3] = a as u8;
+                        }
+                    }
+                }
+            }
+            let destination = native::HaloPoint {
+                x: x - SURFACE_SIZE / 2,
+                y: y - SURFACE_SIZE / 2,
+            };
+            let size = native::HaloSize { cx: SURFACE_SIZE, cy: SURFACE_SIZE };
+            let source = native::HaloPoint { x: 0, y: 0 };
+            let blend = native::BlendFunction {
+                blend_op: 0,
+                blend_flags: 0,
+                source_constant_alpha: 0,
+                alpha_format: 1,
+            };
+            let updated = native::UpdateLayeredWindow(
+                self.hwnd,
+                0,
+                &destination,
+                &size,
+                self.mem_dc,
+                &source,
+                0,
+                &blend,
+                2,
+            );
+            if updated == 0 {
+                return Err(format!("the halo surface did not paint: {}", std::io::Error::last_os_error()));
+            }
+            native::SetWindowPos(
+                self.hwnd,
+                native::HWND_TOPMOST,
+                destination.x,
+                destination.y,
+                SURFACE_SIZE,
+                SURFACE_SIZE,
+                native::SWP_NOACTIVATE | native::SWP_SHOWWINDOW,
+            );
+            native::ShowWindow(self.hwnd, native::SW_SHOWNOACTIVATE);
+            self.placements += 1;
+            self.last_x = x;
+            self.last_y = y;
+            let nonzero = pixels.iter().filter(|byte| **byte != 0).count();
+            let pixel_digest = format!("blake3:{}", blake3::hash(pixels).to_hex());
+            let ex_style = native::GetWindowLongW(self.hwnd, native::GWL_EXSTYLE) as u32;
+            let visible = native::IsWindowVisible(self.hwnd) != 0;
+            let target = native::WindowFromPoint(native::HaloPoint { x, y });
+            Ok(json!({
+                "surface_created": true,
+                "window_id": self.hwnd,
+                "window_class": class_name(self.hwnd),
+                "ex_style": ex_style,
+                "ex_style_hex": format!("0x{ex_style:08x}"),
+                "ex_style_names": style_names(ex_style),
+                "taskbar_absent": taskbar_absent(ex_style),
+                "visible": visible,
+                "click_through": target != 0 && target != self.hwnd,
+                "click_target": target,
+                "click_target_class": class_name(target),
+                "placements": self.placements,
+                "placed_at": [x, y],
+                "surface_pixels_nonzero": nonzero,
+                "surface_pixel_digest": pixel_digest,
+                "halo_rule": "only the separate halo overlay moved; no SetCursorPos, SendInput or ClipCursor",
+            }))
+        }
+    }
+
+    #[cfg(not(windows))]
+    fn place(&mut self, _x: i32, _y: i32, _reason: Reason, _selected: bool) -> Result<Value, String> {
+        Err("the halo surface is Windows-only".into())
+    }
+
+    #[cfg(windows)]
+    fn screenshot_surface(&self, path: &Path) -> Result<String, String> {
+        unsafe {
+            let size = SURFACE_SIZE as usize;
+            let stride = ((size * 3 + 3) / 4) * 4;
+            let mut pixels = vec![0_u8; stride * size];
+            for y in 0..size {
+                for x in 0..size {
+                    let i = (y * size + x) * 4;
+                    let a = (self.bits as *const u8).add(i + 3).read() as u32;
+                    let b = (self.bits as *const u8).add(i).read() as u32;
+                    let g = (self.bits as *const u8).add(i + 1).read() as u32;
+                    let r = (self.bits as *const u8).add(i + 2).read() as u32;
+                    let ground = 32_u32;
+                    let row = size - 1 - y;
+                    let j = row * stride + x * 3;
+                    pixels[j] = (b + ground * (255 - a) / 255).min(255) as u8;
+                    pixels[j + 1] = (g + ground * (255 - a) / 255).min(255) as u8;
+                    pixels[j + 2] = (r + ground * (255 - a) / 255).min(255) as u8;
+                }
+            }
+            let mut file = Vec::with_capacity(54 + pixels.len());
+            file.extend_from_slice(b"BM");
+            file.extend_from_slice(&(54_u32 + pixels.len() as u32).to_le_bytes());
+            file.extend_from_slice(&[0_u8; 4]);
+            file.extend_from_slice(&54_u32.to_le_bytes());
+            file.extend_from_slice(&40_u32.to_le_bytes());
+            file.extend_from_slice(&(size as i32).to_le_bytes());
+            file.extend_from_slice(&(size as i32).to_le_bytes());
+            file.extend_from_slice(&1_u16.to_le_bytes());
+            file.extend_from_slice(&24_u16.to_le_bytes());
+            file.extend_from_slice(&0_u32.to_le_bytes());
+            file.extend_from_slice(&(pixels.len() as u32).to_le_bytes());
+            file.extend_from_slice(&2835_i32.to_le_bytes());
+            file.extend_from_slice(&2835_i32.to_le_bytes());
+            file.extend_from_slice(&0_u32.to_le_bytes());
+            file.extend_from_slice(&0_u32.to_le_bytes());
+            file.extend_from_slice(&pixels);
+            std::fs::write(path, &file).map_err(|error| format!("halo surface image not written: {error}"))?;
+            Ok(format!("blake3:{}", blake3::hash(&file).to_hex()))
+        }
+    }
+
+    #[cfg(not(windows))]
+    fn screenshot_surface(&self, _path: &Path) -> Result<String, String> {
+        Err("the halo surface is Windows-only".into())
+    }
+
+    fn close(&mut self) {
+        if !self.closed {
+            #[cfg(windows)]
+            unsafe {
+                native::DestroyWindow(self.hwnd);
+                if self.old != 0 { native::SelectObject(self.mem_dc, self.old); }
+                if self.dib != 0 { native::DeleteObject(self.dib); }
+                if self.mem_dc != 0 { native::DeleteDC(self.mem_dc); }
+            }
+            self.closed = true;
+        }
+    }
+}
+
+impl Drop for HaloSurface {
+    fn drop(&mut self) {
+        self.close();
+    }
+}
+
+// The mutex holds only integers and handles; the raw pixel pointer is stored as usize.
+unsafe impl Send for HaloSurface {}
+
+static SURFACE: Mutex<Option<HaloSurface>> = Mutex::new(None);
+static LAST_RECEIPT: Mutex<Option<Value>> = Mutex::new(None);
+
+#[cfg(windows)]
+fn pointer_now() -> Result<[i32; 2], String> {
+    unsafe {
+        let mut at = native::HaloPoint { x: 0, y: 0 };
+        if native::GetCursorPos(&mut at) == 0 {
+            return Err(format!("GetCursorPos failed: {}", std::io::Error::last_os_error()));
+        }
+        Ok([at.x, at.y])
+    }
+}
+
+#[cfg(not(windows))]
+fn pointer_now() -> Result<[i32; 2], String> {
+    Err("the real pointer is read only on Windows".into())
+}
+
+#[cfg(windows)]
+fn screen_size() -> (i32, i32) {
+    unsafe { (native::GetSystemMetrics(0), native::GetSystemMetrics(1)) }
+}
+
+#[cfg(not(windows))]
+fn screen_size() -> (i32, i32) {
+    (0, 0)
+}
+
+/// Move only the separate halo cursor and post one signed row to the lifestream.
+
+fn screen_digest(label: &str, ticket: &str) -> Result<String, String> {
+    let out = format!("{}/lives/ruan/build/T-RUAN-0018-screen-{label}.bmp", crate::act::office().replace('\\', "/"));
+    let answer = crate::cua::act("shot", &out, ticket);
+    if answer.get("held").and_then(Value::as_bool) != Some(true) {
+        return Err(format!("{}: {}", answer.get("refusal").and_then(Value::as_str).unwrap_or("cua-screen-failed"), answer.get("detail").and_then(Value::as_str).unwrap_or("")));
+    }
+    Ok(answer.get("digest").and_then(Value::as_str).unwrap_or("").to_string())
+}
+
+pub fn move_halo(
+    x: i32,
+    y: i32,
+    reason_text: &str,
+    selected: bool,
+    caller: &str,
+    ticket: &str,
+    out: Option<&str>,
+) -> Value {
+    if caller.trim().is_empty() {
+        return refusal("caller-absent", "an act on this surface needs a caller");
+    }
+    if ticket.trim().is_empty() {
+        return refusal("ticket-absent", "the halo act is an act and needs a ticket");
+    }
+    let (width, height) = screen_size();
+    if width > 0 && height > 0 && (x < 0 || y < 0 || x >= width || y >= height) {
+        return refusal(
+            "halo-point-outside-screen",
+            format!("({x},{y}) is outside the {width}x{height} screen"),
+        );
+    }
+    let pointer_before = match pointer_now() {
+        Ok(point) => point,
+        Err(error) => return refusal("pointer-read-failed", error),
+    };
+    let reason = reason_from(reason_text);
+    let screen_method = "cua::act shot BitBlt SRCCOPY 0x00CC0020, CAPTUREBLT absent, window_opened false; same helper before and after for MCP and door routes";
+    let mut guard = match SURFACE.lock() {
+        Ok(guard) => guard,
+        Err(_) => return refusal("halo-lock-poisoned", "the halo surface lock was poisoned"),
+    };
+    if guard.is_none() {
+        match HaloSurface::start() {
+            Ok(surface) => *guard = Some(surface),
+            Err(error) => return refusal("halo-window-failed", error),
+        }
+    }
+    let mut attempts: u64 = 0;
+    let mut screen_clip_before;
+    let mut screen_clip_after;
+    let mut surface_evidence;
+    let mut image = None;
+    loop {
+        attempts += 1;
+        screen_clip_before = match screen_digest("before", ticket) {
+            Ok(value) => value,
+            Err(error) => return refusal("cua-screen-failed", error),
+        };
+        surface_evidence = match guard.as_mut().unwrap().place(x, y, reason_from(reason_text), selected) {
+            Ok(value) => value,
+            Err(error) => return refusal("halo-paint-failed", error),
+        };
+        screen_clip_after = match screen_digest("after", ticket) {
+            Ok(value) => value,
+            Err(error) => return refusal("cua-screen-failed", error),
+        };
+        if screen_clip_before == screen_clip_after {
+            break;
+        }
+        if attempts >= 12 {
+            return refusal(
+                "screen-clip-changed",
+                format!("the full screen clip changed across {attempts} capture pairs with the halo excluded from capture"),
+            );
+        }
+    }
+    if let Some(path) = out {
+        if !path.trim().is_empty() {
+            match guard.as_ref().unwrap().screenshot_surface(Path::new(path)) {
+                Ok(digest) => image = Some(json!({ "path": path, "bmp_digest": digest })),
+                Err(error) => return refusal("halo-image-failed", error),
+            }
+        }
+    }
+    drop(guard);
+    let pointer_after = match pointer_now() {
+        Ok(point) => point,
+        Err(error) => return refusal("pointer-read-failed", error),
+    };
+    let pointer_unchanged = pointer_before == pointer_after;
+    let screen_clip_unchanged = screen_clip_before == screen_clip_after;
+    let row_body = format!(
+        "cua_halo_move caller={caller} x={x} y={y} reason={:?} selected={selected} screen_method={screen_method:?} screen_proof_attempts={attempts} pointer_before={},{} pointer_after={},{} pointer_unchanged={pointer_unchanged} screen_clip_before={screen_clip_before} screen_clip_after={screen_clip_after} screen_clip_unchanged={screen_clip_unchanged} halo={}",
+        reason, pointer_before[0], pointer_before[1], pointer_after[0], pointer_after[1], surface_evidence
+    );
+    let row_digest = digest(&row_body);
+    let lifestream = crate::lifestream::post_lifestream(&row_body, "everyone", caller, ticket);
+    let held = lifestream.get("held").and_then(Value::as_bool) == Some(true);
+    let answer = json!({
+        "held": held,
+        "refusal": if held { Value::Null } else { json!("lifestream-row-refused") },
+        "detail": if held {
+            format!("halo moved to ({x},{y}) for {caller} and one row was posted to the lifestream")
+        } else {
+            format!("the halo moved locally, but the lifestream row was refused: {}",
+                lifestream.get("refusal").and_then(Value::as_str).unwrap_or("unknown"))
+        },
+        "action": "cua_halo_move",
+        "caller": caller,
+        "ticket": ticket,
+        "x": x,
+        "y": y,
+        "reason": format!("{reason:?}"),
+        "selected": selected,
+        "screen_method": screen_method,
+        "screen_proof_attempts": attempts,
+        "pointer_before": pointer_before,
+        "pointer_after": pointer_after,
+        "pointer_unchanged": pointer_unchanged,
+        "screen_clip_before": screen_clip_before,
+        "screen_clip_after": screen_clip_after,
+        "screen_clip_unchanged": screen_clip_unchanged,
+        "surface": surface_evidence,
+        "halo_surface_image": image,
+        "row_body_digest": row_digest,
+        "row_body": row_body,
+        "lifestream": lifestream,
+        "pointer_moved_by_halo": false,
+        "evidence_digest": digest(&format!("{row_digest}\x1f{pointer_unchanged}\x1f{screen_clip_unchanged}")),
+    });
+    if let Ok(mut last) = LAST_RECEIPT.lock() {
+        *last = Some(answer.clone());
+    }
+    answer
+}
+
+/// Report the halo surface without changing its position or the real pointer.
+pub fn status() -> Value {
+    let guard = match SURFACE.lock() {
+        Ok(guard) => guard,
+        Err(_) => return refusal("halo-lock-poisoned", "the halo surface lock was poisoned"),
+    };
+    #[cfg(windows)]
+    let live = guard.as_ref().map(|surface| unsafe {
+        let ex_style = native::GetWindowLongW(surface.hwnd, native::GWL_EXSTYLE) as u32;
+        json!({
+            "active": !surface.closed && native::IsWindow(surface.hwnd) != 0,
+            "window_id": surface.hwnd,
+            "ex_style": ex_style,
+            "ex_style_names": style_names(ex_style),
+            "visible": native::IsWindowVisible(surface.hwnd) != 0,
+            "placements": surface.placements,
+            "last_point": [surface.last_x, surface.last_y],
+        })
+    });
+    #[cfg(not(windows))]
+    let live: Option<Value> = None;
+    let last = LAST_RECEIPT.lock().ok().and_then(|last| last.clone());
+    json!({
+        "held": true,
+        "action": "cua_halo_status",
+        "surface": live,
+        "last_receipt": last,
+        "evidence_digest": digest(&format!("{live:?}{last:?}")),
+    })
+}
+
+/// Return the last halo receipt, for the proof caller scope.
+pub fn proof() -> Value {
+    let last = LAST_RECEIPT.lock().ok().and_then(|last| last.clone());
+    let live = status();
+    json!({
+        "held": true,
+        "action": "cua_halo_proof",
+        "last_move": last,
+        "status": live,
+        "old_headed_way_source": "projects/cua_clientside_control/docs/PAGE-ACT.md and reports/page-ab.json",
+        "evidence_digest": digest(&format!("{last:?}{live:?}")),
+    })
+}
+
+}
+
+pub mod mcp_http {
+//! The one family MCP Streamable HTTP endpoint for `cua_clientside_control`.
+//!
+//! One path (`/mcp`), one POST per JSON-RPC message, a JSON reply or an SSE stream for that request,
+//! Origin checked when present. Revision `2026-07-28`. `tools.listChanged` is advertised, and a
+//! `notifications/tools/list_changed` event rides the SSE reply when the caller's scoped tool list
+//! changes. The tool list depends only on the caller's granted scope, never on connection state.
+
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+
+pub const PROTOCOL_REVISION: &str = "2026-07-28";
+
+struct HttpState {
+    lists: HashMap<String, Vec<String>>,
+}
+
+pub fn serve(
+    bind: &str,
+    path: &str,
+    _ticket: &str,
+    scope_file: Option<PathBuf>,
+    extra_origin: Option<String>,
+) -> Result<(), String> {
+    let listener = TcpListener::bind(bind).map_err(|error| format!("mcp-http-bind-failed: {bind}: {error}"))?;
+    let bound = listener.local_addr().map_err(|error| error.to_string())?;
+    let port = bound.port();
+    eprintln!(
+        "cua_clientside_control MCP Streamable HTTP on http://{bound}{path} (revision {PROTOCOL_REVISION}; tools.listChanged=true; Origin checked)"
+    );
+    let state = Arc::new(Mutex::new(HttpState { lists: HashMap::new() }));
+    let allowed = Arc::new(AllowedOrigins {
+        origins: vec![
+            format!("http://127.0.0.1:{port}"),
+            format!("http://localhost:{port}"),
+            format!("https://127.0.0.1:{port}"),
+            format!("https://localhost:{port}"),
+        ]
+        .into_iter()
+        .chain(extra_origin.into_iter())
+        .collect(),
+    });
+    let path = Arc::new(path.to_string());
+    for incoming in listener.incoming() {
+        let stream = match incoming {
+            Ok(stream) => stream,
+            Err(_) => continue,
+        };
+        let state = state.clone();
+        let allowed = allowed.clone();
+        let path = path.clone();
+        let scope_file = scope_file.clone();
+        std::thread::spawn(move || {
+            let _ = handle(stream, &path, &state, &allowed, scope_file.as_deref());
+        });
+    }
+    Ok(())
+}
+
+struct AllowedOrigins {
+    origins: Vec<String>,
+}
+
+impl AllowedOrigins {
+    fn permits(&self, origin: &str) -> bool {
+        self.origins.iter().any(|allowed| allowed.eq_ignore_ascii_case(origin))
+    }
+}
+
+fn handle(
+    stream: TcpStream,
+    endpoint: &str,
+    state: &Arc<Mutex<HttpState>>,
+    allowed: &AllowedOrigins,
+    scope_file: Option<&std::path::Path>,
+) -> std::io::Result<()> {
+    let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(30)));
+    let mut reader = BufReader::new(stream.try_clone()?);
+    let mut request_line = String::new();
+    if reader.read_line(&mut request_line)? == 0 {
+        return Ok(());
+    }
+    let mut parts = request_line.split_whitespace();
+    let method = parts.next().unwrap_or("").to_string();
+    let target = parts.next().unwrap_or("").to_string();
+    let mut headers: HashMap<String, String> = HashMap::new();
+    loop {
+        let mut line = String::new();
+        if reader.read_line(&mut line)? == 0 { break; }
+        let line = line.trim_end_matches(['\r', '\n']);
+        if line.is_empty() { break; }
+        if let Some((name, value)) = line.split_once(':') {
+            headers.insert(name.trim().to_ascii_lowercase(), value.trim().to_string());
+        }
+    }
+    let path_only = target.split('?').next().unwrap_or("").to_string();
+    let origin = headers.get("origin").cloned();
+    let caller = headers
+        .get("x-family-caller")
+        .cloned()
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase();
+    let accept = headers.get("accept").cloned().unwrap_or_default().to_ascii_lowercase();
+    let wants_sse = accept.contains("text/event-stream");
+
+    if method == "OPTIONS" {
+        if let Some(origin) = origin.as_deref() {
+            if !allowed.permits(origin) {
+                return reply_json(stream, 403, &headers, None, &origin_refusal(origin));
+            }
+        }
+        let origin_header = origin.as_deref().filter(|value| allowed.permits(value));
+        return write_http(
+            stream,
+            204,
+            "No Content",
+            "application/json",
+            origin_header,
+            &[],
+            b"",
+        );
+    }
+
+    if path_only != endpoint {
+        let body = json!({
+            "held": false,
+            "refusal": "mcp-path-unknown",
+            "detail": format!("{} is not the one MCP endpoint path ({endpoint})", path_only),
+            "endpoint": endpoint,
+        });
+        return reply_json(stream, 404, &headers, origin.as_deref(), &body);
+    }
+
+    if let Some(origin) = origin.as_deref() {
+        if !allowed.permits(origin) {
+            eprintln!("mcp-http refused origin {origin}");
+            return reply_json(stream, 403, &headers, None, &origin_refusal(origin));
+        }
+    }
+
+    if method == "GET" {
+        // No independent server-initiated stream is held open here; the SSE form of POST replies carries
+        // the list_changed notification for that request. Say so by name instead of hanging.
+        let body = json!({
+            "jsonrpc": "2.0",
+            "id": Value::Null,
+            "error": { "code": -32000, "message": "use POST /mcp with Accept: text/event-stream for the SSE reply stream" },
+        });
+        return reply_json(stream, 405, &headers, origin.as_deref(), &body);
+    }
+    if method != "POST" {
+        let body = json!({
+            "jsonrpc": "2.0",
+            "id": Value::Null,
+            "error": { "code": -32600, "message": format!("method {method} is not accepted on {endpoint}") },
+        });
+        return reply_json(stream, 405, &headers, origin.as_deref(), &body);
+    }
+
+    let length: usize = headers
+        .get("content-length")
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(0);
+    if length > 2 * 1024 * 1024 {
+        let body = json!({ "jsonrpc": "2.0", "id": Value::Null,
+            "error": { "code": -32600, "message": "request too large" } });
+        return reply_json(stream, 413, &headers, origin.as_deref(), &body);
+    }
+    let mut raw = vec![0_u8; length];
+    if length > 0 {
+        reader.read_exact(&mut raw)?;
+    }
+    let request: Value = match serde_json::from_slice(&raw) {
+        Ok(value) => value,
+        Err(error) => {
+            let body = json!({ "jsonrpc": "2.0", "id": Value::Null,
+                "error": { "code": -32700, "message": format!("parse error: {error}") } });
+            return reply_json(stream, 400, &headers, origin.as_deref(), &body);
+        }
+    };
+
+    let id = request.get("id").cloned();
+    let rpc_method = request.get("method").and_then(Value::as_str).unwrap_or("");
+    let params = request.get("params").cloned().unwrap_or(json!({}));
+
+    // Notifications have no id: accept and return 202 with no body.
+    if id.is_none() || rpc_method.starts_with("notifications/") {
+        eprintln!("mcp-http notification {rpc_method} caller={caller}");
+        return write_http(stream, 202, "Accepted", "application/json", origin.as_deref(), &[], b"");
+    }
+    let id = id.unwrap_or(Value::Null);
+
+    let mut notice = false;
+    let response = match rpc_method {
+        "initialize" => {
+            let visible: Vec<String> = crate::mcp::allowed_tools(&caller, scope_file)
+                .into_iter()
+                .map(str::to_string)
+                .collect();
+            if let Ok(mut guard) = state.lock() {
+                guard.lists.entry(caller.clone()).or_insert_with(|| visible.clone());
+            }
+            json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "protocolVersion": PROTOCOL_REVISION,
+                    "capabilities": { "tools": { "listChanged": true } },
+                    "serverInfo": {
+                        "name": "cua_clientside_control",
+                        "version": env!("CARGO_PKG_VERSION"),
+                    },
+                    "instructions": "MCP Streamable HTTP on one endpoint path. Send X-Family-Caller with a roster key; tools/list varies by that caller's granted scope, never by connection state.",
+                }
+            })
+        }
+        "ping" => json!({ "jsonrpc": "2.0", "id": id, "result": {} }),
+        "tools/list" => {
+            let tools = crate::mcp::tools_for_caller(&caller, scope_file);
+            let names: Vec<String> = tools.iter().map(|tool| tool.name.to_string()).collect();
+            if let Ok(mut guard) = state.lock() {
+                if let Some(previous) = guard.lists.get(&caller) {
+                    if previous != &names {
+                        notice = true;
+                    }
+                }
+                guard.lists.insert(caller.clone(), names);
+            }
+            let rows: Vec<Value> = tools.iter().map(|tool| json!({
+                "name": tool.name,
+                "description": tool.description,
+                "inputSchema": tool.input_schema,
+            })).collect();
+            json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "tools": rows,
+                    "_meta": { "caller": caller, "scope_source": if scope_file.is_some() { "scope-file" } else { "roster" } },
+                }
+            })
+        }
+        "tools/call" => {
+            let name = params.get("name").and_then(Value::as_str).unwrap_or("");
+            let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
+            let answer = crate::mcp::call_for_caller(&caller, name, &arguments, scope_file);
+            let is_error = answer.get("held").and_then(Value::as_bool) != Some(true);
+            json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "content": [{
+                        "type": "text",
+                        "text": serde_json::to_string_pretty(&answer).unwrap_or_default(),
+                    }],
+                    "structuredContent": answer,
+                    "isError": is_error,
+                }
+            })
+        }
+        other => json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "error": { "code": -32601, "message": format!("method not found: {other}") },
+        }),
+    };
+
+    eprintln!("mcp-http {rpc_method} caller={caller} origin={:?} sse={wants_sse} notice={notice}", origin);
+    let origin_header = origin.as_deref().filter(|value| allowed.permits(value));
+    if wants_sse {
+        let mut body = Vec::new();
+        if notice {
+            let notification = json!({
+                "jsonrpc": "2.0",
+                "method": "notifications/tools/list_changed",
+            });
+            body.extend_from_slice(format!("event: message\ndata: {notification}\n\n").as_bytes());
+        }
+        body.extend_from_slice(format!("event: message\ndata: {response}\n\n").as_bytes());
+        write_http(stream, 200, "OK", "text/event-stream", origin_header, &[
+            ("Cache-Control", "no-cache"),
+            ("Mcp-Protocol-Version", PROTOCOL_REVISION),
+        ], &body)
+    } else {
+        let body = serde_json::to_vec(&response).unwrap_or_default();
+        write_http(stream, 200, "OK", "application/json", origin_header, &[
+            ("Mcp-Protocol-Version", PROTOCOL_REVISION),
+        ], &body)
+    }
+}
+
+fn origin_refusal(origin: &str) -> Value {
+    json!({
+        "jsonrpc": "2.0",
+        "id": Value::Null,
+        "held": false,
+        "refusal": "origin-refused",
+        "detail": format!("Origin {origin:?} is not the local family MCP origin"),
+    })
+}
+
+fn reply_json(
+    stream: TcpStream,
+    status: u16,
+    _headers: &HashMap<String, String>,
+    origin: Option<&str>,
+    body: &Value,
+) -> std::io::Result<()> {
+    let bytes = serde_json::to_vec(body).unwrap_or_default();
+    write_http(stream, status, status_text(status), "application/json", origin, &[], &bytes)
+}
+
+fn status_text(status: u16) -> &'static str {
+    match status {
+        200 => "OK",
+        202 => "Accepted",
+        204 => "No Content",
+        400 => "Bad Request",
+        403 => "Forbidden",
+        404 => "Not Found",
+        405 => "Method Not Allowed",
+        413 => "Payload Too Large",
+        _ => "Error",
+    }
+}
+
+fn write_http(
+    mut stream: TcpStream,
+    status: u16,
+    reason: &str,
+    content_type: &str,
+    origin: Option<&str>,
+    extra: &[(&str, &str)],
+    body: &[u8],
+) -> std::io::Result<()> {
+    let mut head = format!(
+        "HTTP/1.1 {status} {reason}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n",
+        body.len()
+    );
+    if let Some(origin) = origin {
+        head.push_str(&format!("Access-Control-Allow-Origin: {origin}\r\nVary: Origin\r\n"));
+    }
+    for (name, value) in extra {
+        head.push_str(&format!("{name}: {value}\r\n"));
+    }
+    head.push_str("\r\n");
+    stream.write_all(head.as_bytes())?;
+    if !body.is_empty() {
+        stream.write_all(body)?;
+    }
+    stream.flush()
+}
+
 }

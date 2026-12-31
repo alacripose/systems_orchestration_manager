@@ -1,0 +1,23 @@
+{
+  "schema": "popit.door-receipts/1",
+  "at": "2026-12-31T23:10:00Z",
+  "ticket": "T-PAGES-0001",
+  "door": "devkit-example page (the page writer)",
+  "outputs": [
+    "projects/pages/writer-pin.json",
+    "projects/pages/proof/pages.pins.json",
+    "projects/pages/proof/serve.mjs",
+    "projects/pages/proof/site/index.html",
+    "projects/pages/proof/site/build.html",
+    "projects/pages/proof/site/status.html",
+    "projects/pages/proof/site/faq.html",
+    "projects/pages/proof/site/readme.html",
+    "projects/pages/proof/site/controls.css",
+    "projects/pages/proof/site/contour-theme.css",
+    "projects/pages/proof/site/pages.css",
+    "projects/pages/proof/site/contour-boot.js",
+    "projects/pages/proof/site/contour.js",
+    "projects/pages/proof/site/contour.json",
+    "projects/pages/proof/site/contour-audit.js"
+  ]
+}
