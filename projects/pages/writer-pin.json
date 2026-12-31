@@ -1,0 +1,12 @@
+{
+  "schema": "pages.writer-pin/1",
+  "ticket": "T-PAGES-0001",
+  "writer": {
+    "source": "orchestration-devkit/src/page.rs",
+    "source_digest": "blake3:15810b06b7b0cce24fbfd10d5b577b1be29b1d9911b6d8d7ab089ef57db3393b"
+  },
+  "pins": {
+    "path": "projects/pages/proof/pages.pins.json",
+    "digest": "blake3:6bc880ec800ffa2b406886f2fa74a646c9b5a5a89a8ec3bd41e0980a324e2fa9"
+  }
+}

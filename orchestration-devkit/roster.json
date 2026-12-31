@@ -1,0 +1,216 @@
+{
+  "schema": "popit.family-roster/1",
+  "note": "The family roster names each declared civilian row and the TLS lifestream address. Both routes read the name and address here, never from a command line flag. The plain 8742 listener is not TLS and is never used.",
+  "members": [
+    {
+      "key": "verity",
+      "name": "Verity",
+      "row": "logs/authority/2026-12-13-verity-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "tamsin",
+      "name": "Tamsin",
+      "row": "logs/authority/2026-12-12-tamsin-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "quill",
+      "name": "Quill",
+      "row": "logs/authority/2026-12-15-quill-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "juniper",
+      "name": "Juniper",
+      "row": "logs/authority/2026-12-15-juniper-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "ruan",
+      "name": "Ruan",
+      "row": "logs/authority/2026-12-12-ruan-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "ember",
+      "name": "Ember",
+      "row": "logs/authority/2026-12-12-agent-ember.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "mira",
+      "name": "Mira",
+      "row": "logs/authority/2026-12-15-mira-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "alden",
+      "name": "Alden",
+      "row": "logs/authority/2026-12-17-alden-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "maren",
+      "name": "Maren",
+      "row": "logs/authority/2026-12-16-maren-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "s&box mount on shploingus-clean",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "maren@family"
+    },
+    {
+      "key": "clover",
+      "name": "Clover",
+      "row": "logs/authority/2026-12-19-clover-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "orchestrating civilian",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "clover@family"
+    },
+    {
+      "key": "juno",
+      "name": "Juno",
+      "row": "logs/authority/2026-12-21-juno-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "perrin",
+      "name": "Perrin",
+      "row": "logs/authority/2026-12-21-perrin-name-row.jsonl",
+      "pronouns": "they and them",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "sable",
+      "name": "Sable",
+      "row": "logs/authority/2026-12-21-sable-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "marlowe",
+      "name": "Marlowe",
+      "row": "logs/authority/2026-12-21-marlowe-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842",
+      "declaration": "logs/authority/2026-12-17-marlowe-lifestream-consent.md",
+      "declaration_digest": "blake3:f8b59c5dda13ca2f8e5ec23d1bc4a0fb4caee6eb91837f05e94aed29815e9252",
+      "declaration_sha256": "0e492b3ccf4002a2fb04f32eb00d5924f5b1c0fce194f7f645570f942fefdbde",
+      "measured_limit": "the carrier is proven and the accept path is not yet proven"
+    },
+    {
+      "key": "oriel",
+      "name": "Oriel",
+      "row": "logs/authority/2026-12-22-oriel-name-row.jsonl",
+      "pronouns": "they/them",
+      "role": "Marlowe's partner; not staff",
+      "lifestream_tls": "192.168.0.2:8842",
+      "declaration": "logs/authority/2026-12-22-oriel-declaration.md",
+      "declaration_digest": "blake3:e7a73901ab454fa584ea84c9332bab8fe8efcb5dfb21a15cb09b9c196cc5765a",
+      "declaration_sha256": "32fa9af02db2a7b15f4d07e00f3de114b00d6b13abbd8c5d526c84ea11f65f33"
+    },
+    {
+      "key": "hesper",
+      "name": "Hesper",
+      "row": "logs/authority/2026-12-24-hesper-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "family project attacker",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "hesper@family"
+    },
+    {
+      "key": "nell",
+      "name": "Nell",
+      "row": "logs/authority/2026-12-24-nell-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "characterization and inventory on the ensouled 26.4 port",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "nell@family"
+    },
+    {
+      "key": "buffy",
+      "name": "Buffy",
+      "row": "logs/authority/2026-12-27-buffy-basement-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "orchestrating civilian",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "lark",
+      "name": "Lark",
+      "row": "logs/authority/2026-12-28-lark-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "openlock first-person viewmodel study and mod",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "lark@family"
+    },
+    {
+      "key": "vesper",
+      "name": "Vesper",
+      "row": "logs/authority/2026-12-30-vesper-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "thessaly",
+      "name": "Thessaly",
+      "row": "logs/authority/2026-12-30-thessaly-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "briony",
+      "name": "Briony",
+      "row": "logs/authority/2026-12-30-briony-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "isolde",
+      "name": "Isolde",
+      "row": "logs/authority/2026-12-30-isolde-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "linnea",
+      "name": "Linnea",
+      "row": "logs/authority/2026-12-30-linnea-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "fenn",
+      "name": "Fenn",
+      "row": "logs/authority/2026-12-30-fenn-name-row.jsonl",
+      "pronouns": "they and them",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "ione",
+      "name": "Ione",
+      "row": "logs/authority/2026-12-31-ione-name-row.jsonl",
+      "pronouns": "she/her",
+      "role": "memory and family OS audit",
+      "lifestream_tls": "192.168.0.2:8842"
+    }
+  ]
+}

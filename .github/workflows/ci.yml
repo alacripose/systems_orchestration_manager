@@ -13,10 +13,16 @@ name: family gates
 on:
   push:
     branches:
+      - main
       - fbdh-002-desk-session-collab-origin
+      - wick/buffy-som-public-cleanup
+      - buffy/one-page-writer
   pull_request:
     branches:
+      - main
       - fbdh-002-desk-session-collab-origin
+      - wick/buffy-som-public-cleanup
+      - buffy/one-page-writer
 
 permissions:
   contents: read

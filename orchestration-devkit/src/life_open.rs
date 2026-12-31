@@ -20,6 +20,57 @@ pub fn sparse_gaps(root: &Path) -> Vec<&'static str> {
         .collect()
 }
 
+/// Run git with bytes on stdin, so a list of paths never has to pass through a command line.
+fn git_stdin(dir: &Path, args: &[&str], input: &[u8]) -> Result<(), String> {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let mut child = Command::new("git")
+        .arg("-C").arg(dir).args(args)
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped())
+        .spawn().map_err(|error| format!("git {}: {error}", args.first().copied().unwrap_or("")))?;
+    if let Some(stdin) = child.stdin.as_mut() {
+        stdin.write_all(input).map_err(|error| format!("git stdin: {error}"))?;
+    }
+    let out = child.wait_with_output().map_err(|error| format!("git wait: {error}"))?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        let text = String::from_utf8_lossy(&out.stderr).to_string();
+        Err(text.lines().rev().take(2).collect::<Vec<_>>().join(" "))
+    }
+}
+
+/// Mark every tracked path that the sparse set left off the disk `skip-worktree`, then prove the index
+/// holds no deletion. A path reads as deleted when it is absent from the disk and not skipped.
+pub fn mark_skip_worktree(root: &Path) -> Result<usize, String> {
+    let listing = git(root, &["ls-files", "-z"]).1;
+    let mut payload: Vec<u8> = Vec::new();
+    let mut marked = 0usize;
+    for path in listing.split('\0') {
+        if path.is_empty() {
+            continue;
+        }
+        if !root.join(path).exists() {
+            payload.extend_from_slice(path.as_bytes());
+            payload.push(0);
+            marked += 1;
+        }
+    }
+    if marked > 0 {
+        git_stdin(root, &["update-index", "--skip-worktree", "-z", "--stdin"], &payload)?;
+    }
+    // The proof reads the index, not the disk: `ls-files -t` is index-only and fast, while a porcelain
+    // status in a lane of 4,596 entries stats every path and costs more than the open itself.
+    let tagged = git(root, &["ls-files", "-t"]).1;
+    let skipped = tagged.lines().filter(|line| line.starts_with("S ")).count();
+    if skipped < marked {
+        return Err(format!(
+            "{marked} tracked paths were marked skip-worktree but the index reports {skipped}; the lane index is not whole"
+        ));
+    }
+    Ok(marked)
+}
+
 fn count_files(dir: &Path) -> usize {
     let mut n = 0; let mut s = vec![dir.to_path_buf()];
     while let Some(p) = s.pop() {
@@ -99,6 +150,16 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
         return refused("life-worktree-failed", &format!("read-tree: {}", ue.lines().rev().take(2).collect::<Vec<_>>().join(" ")));
     }
     let checkout_ms = t.elapsed().as_millis() as u64;
+    // **A lane's index stays whole.** A no-cone sparse set leaves every path outside it deleted in the
+    // index unless the door marks those paths `skip-worktree`. Marking them here is what keeps a life
+    // commit from carrying a deletion of a file the civilian never touched.
+    let skipped = match mark_skip_worktree(&tree(name)) {
+        Ok(count) => count,
+        Err(detail) => {
+            let _ = clear_half_open(name);
+            return refused("life-index-not-whole", &detail);
+        }
+    };
     // **A life whose sparse set cannot build the door is refused here, by name, before any work.**
     // The third civilian to meet this fault found it at compile time; this is the one rule instead.
     let gaps = sparse_gaps(&tree(name));
