@@ -19,3 +19,16 @@
 2026-12-31T12:49:12Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
 2026-12-31T12:49:12Z cap-reached attempts_last_hour=3 max=3 ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box when you can; the runner does not touch it
 2026-12-31T12:49:12Z pass action=cap-reached
+2026-12-31T12:51:28Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T12:51:28Z pass action=cap-reached
+2026-12-31T12:53:44Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T12:53:44Z pass action=cap-reached
+2026-12-31T12:56:01Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T12:56:01Z pass action=cap-reached
+2026-12-31T12:58:17Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T12:58:17Z pass action=cap-reached
+2026-12-31T13:00:33Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:00:33Z pass action=cap-reached
+2026-12-31T13:01:50Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=2304
+2026-12-31T13:02:06Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:02:06Z pass action=cap-reached

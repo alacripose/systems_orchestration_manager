@@ -1,10 +1,10 @@
 {
-  "started_at": "2026-12-31T12:36:53Z",
+  "started_at": "2026-12-31T13:01:50Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
-  "polls": 9,
+  "polls": 14,
   "row_attempts": 0,
   "last_rows": null,
   "last_refusal": {
@@ -14,10 +14,24 @@
   },
   "answer": null,
   "reminded_at": "2026-12-31T11:44:50Z",
-  "checkins": [],
+  "checkins": [
+    {
+      "row_id": "r-watchcheckin-20261231T130150Z",
+      "at": "2026-12-31T13:02:00Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    }
+  ],
   "landed_row": null,
   "commons_landed_row": null,
   "stopped_at": null,
   "stop_reason": null,
-  "poll_interval_ms": 300000
+  "poll_interval_ms": 300000,
+  "last_checkin_commit": {
+    "add": 0,
+    "commit": 0,
+    "out": "[life/buffy 3edc5b01] Record failed check-in in lane note\n 1 file changed, 2 insertions(+)\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\n"
+  }
 }

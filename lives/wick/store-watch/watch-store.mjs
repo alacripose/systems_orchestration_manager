@@ -379,5 +379,12 @@ for (;;) {
   log(line);
   saveState();
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
-  await new Promise((resolve) => setTimeout(resolve, result.poll_interval_ms));
+  // Sleep to the next poll, but wake early when the chat address or route changes (status up).
+  const wakeAt = Date.now() + result.poll_interval_ms;
+  const sleepTarget = chatTarget();
+  while (Date.now() < wakeAt) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    const next = chatTarget();
+    if (next.url !== sleepTarget.url || next.route !== sleepTarget.route) break;
+  }
 }

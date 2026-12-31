@@ -75,7 +75,7 @@ function validateHealth(r) {
   try { body = JSON.parse(r.body); } catch { return { ok: false, status: 200, error: 'not-json' }; }
   if (!body || body.schema !== CHAT_SCHEMA) return { ok: false, status: 200, error: 'not-chat-app' };
   if (body.held !== true) return { ok: false, status: 200, error: 'held-false' };
-  if (body.transport !== 'schannel-tls') return { ok: false, status: 200, error: 'transport-mismatch' };
+  if (body.transport !== 'schannel-tls' && body.transport !== 'openssl-tls') return { ok: false, status: 200, error: 'transport-mismatch' };
   return { ok: true, status: 200, schema: body.schema, ms: r.ms };
 }
 
@@ -227,7 +227,7 @@ async function attemptRefresh(reason) {
     saveState();
     log(`attempt=${n} ok url=${url} check_route=${v.route} ms=${v.ms}${v.rows ? ' rows=' + v.rows : ''} status=up pid=${started.pid}`);
     postCommonsNotice(url, checkProofText(v));
-    return { action: 'refreshed', url };
+    return { action: 'refreshed', url, check_route: v.route };
   }
   killOwned();
   state.last_result = 'failed';
@@ -318,7 +318,7 @@ async function pass() {
     state.last_error = null;
     state.last_check_at = nowIso();
     saveState();
-    return { action: 'idle', url: urlUp, health_ms: upHealth.ms };
+    return { action: 'idle', url: urlUp, health_ms: upHealth.ms, check_route: upHealth.route };
   }
   const err = health.error || 'unhealthy';
   await markDown(current, err);
@@ -330,7 +330,7 @@ const once = process.argv.includes('--once');
 log(`refresh-start check_ms=${CHECK_MS} max_per_hour=${MAX_PER_HOUR} origin=${ORIGIN_LABEL} pid=${process.pid}`);
 for (;;) {
   const outcome = await pass();
-  log(`pass action=${outcome.action}${outcome.url ? ' url=' + outcome.url : ''}${outcome.error ? ' error=' + outcome.error : ''}`);
+  log(`pass action=${outcome.action}${outcome.url ? ' url=' + outcome.url : ''}${outcome.check_route ? ' check_route=' + outcome.check_route : ''}${outcome.error ? ' error=' + outcome.error : ''}`);
   if (once) break;
   await sleep(CHECK_MS);
 }

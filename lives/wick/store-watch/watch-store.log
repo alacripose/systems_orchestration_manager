@@ -167,3 +167,9 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T12:42:14Z checkin row=r-watchcheckin-20261231T124204Z code=null ok=false route=lan-fallback
 2026-12-31T12:42:25Z poll=10 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10600 ok=false error=fetch failed
 2026-12-31T12:47:36Z poll=11 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10628 ok=false error=fetch failed
+2026-12-31T12:52:47Z checkin row=r-watchcheckin-20261231T125236Z code=null ok=false route=lan-fallback
+2026-12-31T12:52:58Z poll=12 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10614 ok=false error=fetch failed
+2026-12-31T12:58:09Z poll=13 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10583 ok=false error=fetch failed
+2026-12-31T13:01:50Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://gnome-layers-arms-involves.trycloudflare.com
+2026-12-31T13:02:00Z checkin row=r-watchcheckin-20261231T130150Z code=null ok=false route=lan-fallback
+2026-12-31T13:02:12Z poll=14 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10624 ok=false error=fetch failed
