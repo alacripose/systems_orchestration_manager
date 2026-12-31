@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T11:21:20Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-watchcheckin-20261231T112120Z",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "r-watchcheckin-20261231T112120Z",
+    "state": "running",
+    "at": "2026-12-31T11:21:23Z"
+  },
+  "ms": 3520
+}

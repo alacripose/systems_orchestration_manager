@@ -1,25 +1,25 @@
 {
-  "started_at": "2026-12-31T11:13:38Z",
+  "started_at": "2026-12-31T11:19:25Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
   "polls": 1,
   "row_attempts": 1,
-  "last_rows": 116,
+  "last_rows": 113,
   "last_refusal": {
     "refusal": "outbox-load-gate-refused",
-    "detail": "load gate refused: io some avg10 reading 1 86.45 and reading 2 72.94 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002057s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+    "detail": "load gate refused: io some avg10 reading 1 81.71 and reading 2 55.56 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002432s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
     "rc": 1
   },
   "answer": null,
   "reminded_at": null,
   "checkins": [
     {
-      "row_id": "r-watchcheckin-20261231T111611Z",
-      "at": "2026-12-31T11:16:41Z",
-      "http_code": 503,
-      "ok": false,
+      "row_id": "r-watchcheckin-20261231T112120Z",
+      "at": "2026-12-31T11:21:24Z",
+      "http_code": 200,
+      "ok": true,
       "error": null
     }
   ],
