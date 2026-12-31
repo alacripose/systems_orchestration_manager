@@ -1,15 +1,15 @@
 {
-  "started_at": "2026-12-31T10:50:49Z",
+  "started_at": "2026-12-31T11:02:24Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
-  "polls": 2,
+  "polls": 1,
   "row_attempts": 1,
-  "last_rows": 113,
+  "last_rows": 118,
   "last_refusal": {
     "refusal": "outbox-load-gate-refused",
-    "detail": "load gate refused: io some avg10 reading 1 90.04 and reading 2 87.05 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002285s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+    "detail": "load gate refused: io some avg10 reading 1 85.90 and reading 2 83.78 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002166s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
     "rc": 1
   },
   "answer": null,
