@@ -198,3 +198,5 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T14:21:36Z poll=29 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10613 ok=false error=fetch failed
 2026-12-31T14:24:18Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
 2026-12-31T14:24:18Z box-silent box-ping=down/timeout at=2026-12-31T14:24:02Z chat-route=lan-fallback -> polls paused; waiting for box-ping state up
+2026-12-31T14:27:00Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T14:27:00Z box-silent box-ping=down/timeout at=2026-12-31T14:26:48Z chat-route=lan-fallback -> polls paused; waiting for box-ping state up

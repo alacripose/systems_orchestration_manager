@@ -258,7 +258,11 @@ for (;;) {
   if (!boxState || boxState.state !== 'up') {
     if (!boxWasSilent) {
       boxWasSilent = true;
-      log(`box-silent box-ping=${boxState ? boxState.state + '/' + boxState.detail + ' at=' + boxState.at : 'no-state'} chat-route=${nowChatTarget.route} -> polls paused; waiting for box-ping state up`);
+      const pingText = boxState ? boxState.state + '/' + boxState.detail + ' at=' + boxState.at : 'no-state';
+      log(`box-silent box-ping=${pingText} chat-route=${nowChatTarget.route} -> polls paused; waiting for box-ping state up`);
+      const pauseLine = `- Box-silent pause at ${nowIso()}: box-ping ${pingText}; chat-route=${nowChatTarget.route}; polls paused until the box answers ping.`;
+      fs.appendFileSync(NOTE, '\n' + pauseLine + '\n');
+      result.box_pause_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record box-silent pause in lane note');
     }
     await new Promise((resolve) => setTimeout(resolve, 5000));
     continue;
@@ -266,6 +270,9 @@ for (;;) {
   if (boxWasSilent) {
     boxWasSilent = false;
     log(`box-up box-ping=up at=${boxState.at} chat-route=${nowChatTarget.route} -> polls resume`);
+    const resumeLine = `- Box-up resume at ${nowIso()}: box-ping up at ${boxState.at}; chat-route=${nowChatTarget.route}; polls resume.`;
+    fs.appendFileSync(NOTE, '\n' + resumeLine + '\n');
+    result.box_resume_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record box-up resume in lane note');
   }
   result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
 

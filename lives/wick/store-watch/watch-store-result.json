@@ -4,7 +4,7 @@
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
-  "polls": 14,
+  "polls": 29,
   "row_attempts": 0,
   "last_rows": null,
   "last_refusal": {
@@ -22,6 +22,62 @@
       "ok": false,
       "error": "fetch failed",
       "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T131225Z",
+      "at": "2026-12-31T13:12:36Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T132300Z",
+      "at": "2026-12-31T13:23:11Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T133335Z",
+      "at": "2026-12-31T13:33:46Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T134410Z",
+      "at": "2026-12-31T13:44:21Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T135445Z",
+      "at": "2026-12-31T13:54:56Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T140521Z",
+      "at": "2026-12-31T14:05:32Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
+    },
+    {
+      "row_id": "r-watchcheckin-20261231T141557Z",
+      "at": "2026-12-31T14:16:08Z",
+      "http_code": null,
+      "ok": false,
+      "error": "fetch failed",
+      "route": "lan-fallback"
     }
   ],
   "landed_row": null,
@@ -32,6 +88,6 @@
   "last_checkin_commit": {
     "add": 0,
     "commit": 0,
-    "out": "[life/buffy 3edc5b01] Record failed check-in in lane note\n 1 file changed, 2 insertions(+)\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\n"
+    "out": "[life/buffy b9828d4e] Record failed check-in in lane note\n 1 file changed, 2 insertions(+)\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\n"
   }
 }

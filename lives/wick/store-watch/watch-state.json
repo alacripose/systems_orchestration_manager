@@ -1,7 +1,7 @@
 {
   "last_checkin_at": "2026-12-31T12:05:14Z",
-  "consecutive_checkin_failures": 6,
-  "last_checkin_attempt_poll": 13,
+  "consecutive_checkin_failures": 13,
+  "last_checkin_attempt_poll": 27,
   "reminded": true,
   "reminded_at": "2026-12-31T11:44:50Z",
   "answer": null,
@@ -11,5 +11,5 @@
     "rc": 1
   },
   "events_max_seq": 22262,
-  "polls": 14
+  "polls": 29
 }
