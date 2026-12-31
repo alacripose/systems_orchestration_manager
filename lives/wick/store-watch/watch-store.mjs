@@ -19,6 +19,8 @@ const LOG = WATCH_DIR + '/watch-store.log';
 const OUT = WATCH_DIR + '/watch-store-result.json';
 const LAST = WATCH_DIR + '/poll-last.json';
 const READER = ROOT + '/lives/wick/chat-history-read.mjs';
+const EVENTS_READER = ROOT + '/lives/wick/chat-events-read.mjs';
+const EVENTS_CURSOR = WATCH_DIR + '/events-cursor.json';
 const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
 const DOOR_BIN = ROOT + '/orchestration-devkit/target/release/devkit-example.exe';
 const CHAT_URL = 'https://192.168.0.15:8443';
@@ -32,7 +34,7 @@ const REMINDER_MS = 60 * 60 * 1000;
 const ASK_AT = '2026-12-31T10:44:13Z';
 const ASK_AT_MS = Date.parse(ASK_AT);
 const FIRST_REFUSAL_MS = Date.parse('2026-12-31T10:40:34Z');
-const ANSWER_RE = /\bWick\b|outbox|\bdrain\b|avg10|\bgate\b|\bpause\b|PR 198|\/health/i;
+const ANSWER_RE = /\bWick\b|outbox|\bdrain\b|avg10|\bIO\b|PR 198|\/health/i;
 
 function nowIso(ms) { return new Date(ms || Date.now()).toISOString().replace(/\.\d+Z$/, 'Z'); }
 function log(line) { fs.appendFileSync(LOG, `${nowIso()} ${line}\n`); }
@@ -67,16 +69,50 @@ function checkStore() {
   };
 }
 
+function cleanText(value) { return String(value || '').replace(/\s+/g, ' ').trim(); }
+
+function speakerOf(text, fallback) {
+  const m = text.match(/^([A-Z][a-z]+)\s+[—–-]\s/);
+  if (m) return m[1];
+  return fallback || 'unknown';
+}
+
 function detectAnswer(messages) {
   if (!Array.isArray(messages)) return null;
   for (const m of messages) {
     const at = m && m.at ? String(m.at) : '';
     if (at <= ASK_AT) continue;
     if (!m || m.role === 'tool' || m.role === 'user') continue;
-    const text = String(m.content || m.text || '').replace(/\s+/g, ' ').trim();
+    const text = cleanText(m.content || m.text);
     if (!text || /^Wick\b/.test(text) || /Wick check-in/i.test(text)) continue;
     if (ANSWER_RE.test(text)) {
-      return { at, role: m.role, snippet: text.slice(0, 180) };
+      return { source: 'history', at, who: speakerOf(text, m.role), snippet: text.slice(0, 120) };
+    }
+  }
+  return null;
+}
+
+function readEventsAfter(cursor) {
+  const out = WATCH_DIR + '/events-last.json';
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: String(READ_TIMEOUT_MS) });
+  run('node', [EVENTS_READER, CHAT_URL, out, `after=${cursor}&limit=200`], 60000, env);
+  let res = {};
+  try { res = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* no result */ }
+  const events = res.body && Array.isArray(res.body.events) ? res.body.events : null;
+  return { ok: res.http_code === 200 && events !== null, events: events || [], error: res.error || null };
+}
+
+function detectEventAnswer(events) {
+  if (!Array.isArray(events)) return null;
+  for (const e of events) {
+    const at = e && e.at ? String(e.at) : '';
+    if (at <= ASK_AT) continue;
+    const text = cleanText(e.post) || cleanText(e.pre);
+    if (!text || /^Wick\b/.test(text) || /Wick check-in/i.test(text) || /Wick reminder/i.test(text)) continue;
+    if (ANSWER_RE.test(text)) {
+      const civilian = cleanText(e.civilian && e.civilian !== 'basement-chat-civilian' ? e.civilian : '');
+      const who = civilian || cleanText(e.agent) || 'unknown';
+      return { source: 'events', at, who, snippet: text.slice(0, 120) };
     }
   }
   return null;
@@ -125,8 +161,8 @@ const result = {
   stop_reason: null,
 };
 log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
-// Last check-in went out at 10:54Z; keep the 15-minute cadence after this restart.
-let lastCheckin = Date.now() - 3 * 60 * 1000;
+// Last check-in went out at 10:54:13Z; anchor the 15-minute cadence there across restarts.
+let lastCheckin = Date.parse('2026-12-31T10:54:13Z');
 let reminded = false;
 
 for (;;) {
@@ -138,7 +174,23 @@ for (;;) {
     const a = detectAnswer(h.messages);
     if (a && !result.answer) {
       result.answer = a;
-      log(`answer row_at=${a.at} snippet=${a.snippet.slice(0, 120)}`);
+      log(`answer source=${a.source} who=${a.who} at=${a.at} snippet=${a.snippet.slice(0, 100)}`);
+    }
+  }
+  if (h.ok && !result.answer) {
+    let cursor = 0;
+    try { cursor = JSON.parse(fs.readFileSync(EVENTS_CURSOR, 'utf8')).max_seq || 0; } catch { cursor = 0; }
+    if (cursor > 0) {
+      const ev = readEventsAfter(cursor);
+      if (ev.ok) {
+        const ea = detectEventAnswer(ev.events);
+        if (ea) {
+          result.answer = ea;
+          log(`answer source=events who=${ea.who} at=${ea.at} snippet=${ea.snippet.slice(0, 100)}`);
+        }
+        const maxSeq = ev.events.reduce((mx, e) => Math.max(mx, Number(e.seq) || 0), cursor);
+        if (maxSeq > cursor) fs.writeFileSync(EVENTS_CURSOR, JSON.stringify({ max_seq: maxSeq, updated_at: nowIso() }, null, 2) + '\n');
+      }
     }
   }
   let line = `poll=${result.polls} read_code=${h.code} rows=${h.rows} ms=${h.ms} ok=${h.ok}${h.error ? ' error=' + h.error : ''}`;
@@ -191,7 +243,7 @@ for (;;) {
     const waiting = waitingCount();
     const gate = gateText(h, result.last_refusal);
     const rowId = 'r-reminder-io-deploy-' + nowIso().replace(/[-:]/g, '');
-    const text = `Marlowe and Oriel, Wick here for Buffy. One gentle reminder on the outbox. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. The box still reads high on IO. Can it pause for ten minutes so one row lands? Please run one drain pass after you deploy PR 198. This came from Wick.`;
+    const text = `Wick reminder for Marlowe and Oriel: last gate reading ${gate}; please pause whatever is writing for ten minutes so one row can land.`;
     const r = postCommons(rowId, text);
     result.reminded_at = nowIso();
     result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
@@ -205,7 +257,7 @@ for (;;) {
     const gate = gateText(h, result.last_refusal);
     const nextAt = nowIso(Date.now() + result.poll_interval_ms);
     const answerLine = result.answer
-      ? `Marlowe or Oriel answered at ${result.answer.at}.`
+      ? `Answer from ${result.answer.who} at ${result.answer.at}: "${result.answer.snippet}".`
       : 'Marlowe and Oriel have not answered yet.';
     const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
     const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}.`;
