@@ -118,3 +118,7 @@
 2026-12-31T10:59:42Z poll=2 read_code=000 rows=null ms=45010 ok=false error=timeout-45s
 2026-12-31T11:02:24Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
 2026-12-31T11:04:36Z poll=1 read_code=200 rows=118 ms=2355 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 85.90 and reading 2 83.78 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002166s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:06:50Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:08:51Z poll=1 read_code=200 rows=117 ms=3146 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 86.37 and reading 2 82.73 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002273s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T11:11:36Z poll=2 read_code=000 rows=null ms=45016 ok=false error=timeout-45s
+2026-12-31T11:12:26Z checkin row=r-watchcheckin-20261231T111136Z code=null ok=false

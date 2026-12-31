@@ -129,8 +129,8 @@ function waitingCount() {
 
 function postCommons(rowId, text) {
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
-  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '50000' });
-  const r = run('node', [POSTER, CHAT_URL, rowId, text, out], 75000, env);
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
+  const r = run('node', [POSTER, CHAT_URL, rowId, text, out], 120000, env);
   let info = {};
   try { info = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { info = { error: (r.stdout + r.stderr).slice(0, 200) }; }
   return { row_id: rowId, http_code: info.http_code || null, error: info.error || null, ok: info.http_code >= 200 && info.http_code < 300 };
@@ -247,7 +247,7 @@ for (;;) {
     const r = postCommons(rowId, text);
     result.reminded_at = nowIso();
     result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
-    reminded = true;
+    if (r.ok) reminded = true;
     log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
   }
 
@@ -265,7 +265,7 @@ for (;;) {
     const c = postCommons(rowId, text);
     result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
     log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
-    lastCheckin = Date.now();
+    if (c.ok) lastCheckin = Date.now();
   }
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
   await new Promise((resolve) => setTimeout(resolve, result.poll_interval_ms));
