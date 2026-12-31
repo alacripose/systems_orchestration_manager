@@ -141,3 +141,4 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T11:38:41Z poll=3 read_code=000 rows=null ms=45014 ok=false error=timeout-45s
 2026-12-31T11:38:51Z checkin row=r-watchcheckin-20261231T113841Z code=null ok=false
 2026-12-31T11:41:38Z poll=4 read_code=000 rows=null ms=45009 ok=false error=timeout-45s
+2026-12-31T11:43:40Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
