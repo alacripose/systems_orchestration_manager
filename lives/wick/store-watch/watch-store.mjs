@@ -242,7 +242,13 @@ for (;;) {
       log('watch-stop ' + JSON.stringify({ landed: result.landed_row, waiting: result.waiting, commons: result.commons_landed_row.row_id, commons_code: result.commons_landed_row.http_code }));
       fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
       const mainCommit = gitCommitMain(['lives/wick/store-watch/watch-store.log', 'lives/wick/store-watch/watch-store-result.json'], 'Record per-row drain landing and watcher stop');
-      process.exit(mainCommit.commit === 0 ? 0 : 3);
+      if (mainCommit.commit !== 0) {
+        const failLine = `- Stop commit failed at ${nowIso()} with exit code ${mainCommit.commit} (add=${mainCommit.add}); row landed, watcher stays stopped and leaves the commit for the next piece.`;
+        fs.appendFileSync(NOTE, '\n' + failLine + '\n');
+        gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed stop commit in lane note');
+        process.exit(3);
+      }
+      process.exit(0);
     }
   }
   log(line);
