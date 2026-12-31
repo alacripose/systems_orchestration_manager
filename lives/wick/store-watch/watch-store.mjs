@@ -1,10 +1,13 @@
 // Wick: background watcher for the Basement Chat store and the outbox.
-// Poll every 120 s with a signed GET /api/history read under Wick's own account (HTTP 200 with a
-// messages array). /health is not the trigger. When the read succeeds, run ONE per-row drain pass
+// Poll with a signed GET /api/history read under Wick's own account (HTTP 200 with a messages
+// array). /health is not the trigger. When the read succeeds, run ONE per-row drain pass
 // (`outbox --flush --one`) with a 5-minute process cap, so a hang costs five minutes and leaves the
-// rest of the queue alone. Log the refusal text if it refuses. Repeat until one new row lands in the
-// sent file; then record its id and time, post a commons row, update Buffy's note, commit the lane,
-// and stop.
+// rest of the queue alone. Log the refusal text. Poll stays at 120 s, then slows to 300 s after an
+// hour of gate refusals. No stop time. Every 15 minutes post a short commons check-in with the
+// outbox count, the last gate reading, whether Marlowe or Oriel have answered, and the next retry
+// time. Post one gentle reminder to Marlowe and Oriel after an hour if they have not answered.
+// Stop when one new row lands in the sent file; post its id and time to commons, update Buffy's
+// note, commit the lane, and exit.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
@@ -21,11 +24,17 @@ const DOOR_BIN = ROOT + '/orchestration-devkit/target/release/devkit-example.exe
 const CHAT_URL = 'https://192.168.0.15:8443';
 const DOOR_URL = 'https://enclosure-pierre-reproduction-ons.trycloudflare.com';
 const POLL_MS = 120 * 1000;
+const SLOW_POLL_MS = 300 * 1000;
 const ROW_CAP_MS = 5 * 60 * 1000;
 const READ_TIMEOUT_MS = 45000;
 const CHECKIN_MS = 15 * 60 * 1000;
+const REMINDER_MS = 60 * 60 * 1000;
+const ASK_AT = '2026-12-31T10:44:13Z';
+const ASK_AT_MS = Date.parse(ASK_AT);
+const FIRST_REFUSAL_MS = Date.parse('2026-12-31T10:40:34Z');
+const ANSWER_RE = /\bWick\b|outbox|\bdrain\b|avg10|\bgate\b|\bpause\b|PR 198|\/health/i;
 
-function nowIso() { return new Date().toISOString().replace(/\.\d+Z$/, 'Z'); }
+function nowIso(ms) { return new Date(ms || Date.now()).toISOString().replace(/\.\d+Z$/, 'Z'); }
 function log(line) { fs.appendFileSync(LOG, `${nowIso()} ${line}\n`); }
 
 function run(bin, args, timeoutMs, env) {
@@ -45,7 +54,8 @@ function checkStore() {
   run('node', [READER, CHAT_URL, LAST], 60000, env);
   let res = {};
   try { res = JSON.parse(fs.readFileSync(LAST, 'utf8')); } catch { /* no result file */ }
-  const ok = res.http_code === 200 && res.body && Array.isArray(res.body.messages);
+  const msgs = res.body && Array.isArray(res.body.messages) ? res.body.messages : null;
+  const ok = res.http_code === 200 && msgs !== null;
   return {
     code: res.http_code ? String(res.http_code) : '000',
     ok,
@@ -53,12 +63,32 @@ function checkStore() {
     ms: typeof res.ms === 'number' ? res.ms : null,
     at: res.at || nowIso(),
     error: res.error || null,
+    messages: msgs,
   };
+}
+
+function detectAnswer(messages) {
+  if (!Array.isArray(messages)) return null;
+  for (const m of messages) {
+    const at = m && m.at ? String(m.at) : '';
+    if (at <= ASK_AT) continue;
+    if (!m || m.role === 'tool' || m.role === 'user') continue;
+    const text = String(m.content || m.text || '').replace(/\s+/g, ' ').trim();
+    if (!text || /^Wick\b/.test(text) || /Wick check-in/i.test(text)) continue;
+    if (ANSWER_RE.test(text)) {
+      return { at, role: m.role, snippet: text.slice(0, 180) };
+    }
+  }
+  return null;
 }
 
 function sentLineCount() {
   const p = ROOT + '/logs/records/commons-outbox.sent.jsonl';
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).length : 0;
+}
+
+function waitingCount() {
+  return fs.readFileSync(ROOT + '/logs/records/commons-outbox.jsonl', 'utf8').split('\n').filter(Boolean).length;
 }
 
 function postCommons(rowId, text) {
@@ -70,29 +100,46 @@ function postCommons(rowId, text) {
   return { row_id: rowId, http_code: info.http_code || null, error: info.error || null, ok: info.http_code >= 200 && info.http_code < 300 };
 }
 
+function gateText(h, lastRefusal) {
+  if (lastRefusal && lastRefusal.detail) return lastRefusal.detail;
+  if (!h.ok) return `signed read failed: ${h.error || h.code}`;
+  return 'no per-row pass since the last poll';
+}
+
 const result = {
   started_at: nowIso(),
   trigger: 'signed GET /api/history 200 with messages array',
   poll_ms: POLL_MS,
+  slow_poll_ms: SLOW_POLL_MS,
   row_cap_ms: ROW_CAP_MS,
   polls: 0,
   row_attempts: 0,
   last_rows: null,
   last_refusal: null,
+  answer: null,
+  reminded_at: null,
   checkins: [],
   landed_row: null,
   commons_landed_row: null,
   stopped_at: null,
   stop_reason: null,
 };
-log('watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s checkin=15m');
+log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
 let lastCheckin = Date.now();
-const lastLandingRow = 'r-doortunnelask-0002';
+let reminded = false;
 
 for (;;) {
   const h = checkStore();
   result.polls += 1;
   result.last_rows = h.rows;
+  result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
+  if (h.ok) {
+    const a = detectAnswer(h.messages);
+    if (a && !result.answer) {
+      result.answer = a;
+      log(`answer row_at=${a.at} snippet=${a.snippet.slice(0, 120)}`);
+    }
+  }
   let line = `poll=${result.polls} read_code=${h.code} rows=${h.rows} ms=${h.ms} ok=${h.ok}${h.error ? ' error=' + h.error : ''}`;
   if (h.ok) {
     result.row_attempts += 1;
@@ -117,8 +164,8 @@ for (;;) {
     result.last_refusal = refusal ? { refusal, detail, rc: d.status } : null;
     line += ` row_try=${result.row_attempts} rc=${d.status} refusal=${refusal || 'none'} new_sent=${newLines.length}${detail ? ' detail=' + detail.slice(0, 500) : ''}`;
     if (result.landed_row) {
-      result.waiting = fs.readFileSync(ROOT + '/logs/records/commons-outbox.jsonl', 'utf8').split('\n').filter(Boolean).length;
-      const rowText = `Wick here for Buffy. The outbox drain landed one row. First new sent row: ${result.landed_row.row_id} at ${result.landed_row.sent_at}. Outbox rows waiting: ${result.waiting}. The dry run was one row at a time with a five-minute cap, not a long pass. Earlier refusal text from the load gate: outbox-load-gate-refused — io some avg10 80.59 and 71.95 (limit 40 on two readings 30 seconds apart); finished turns last 15m 0 (need at least 1); /health 200 in 1.304 s.`;
+      result.waiting = waitingCount();
+      const rowText = `Wick here for Buffy. The outbox drain landed one row. First new sent row: ${result.landed_row.row_id} at ${result.landed_row.sent_at}. Outbox rows waiting: ${result.waiting}. The dry run was one row at a time with a five-minute cap, not a long pass.`;
       result.commons_landed_row = postCommons('r-drainrow-' + nowIso().replace(/[-:]/g, ''), rowText);
       result.stopped_at = nowIso();
       result.stop_reason = 'row-landed';
@@ -130,25 +177,42 @@ for (;;) {
         `- Commons row ${result.commons_landed_row.row_id}: ${result.commons_landed_row.ok ? 'posted, HTTP ' + result.commons_landed_row.http_code : 'not posted; ' + (result.commons_landed_row.error || 'see file')}.`,
       ];
       fs.appendFileSync(NOTE, '\n' + noteLines.join('\n') + '\n');
-      result.commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md', 'route/buffy-inbox/fault-2026-12-31-drain-silent-hang.md', 'route/buffy-inbox/fault-2026-12-31-health-timeout.md', 'route/buffy-inbox/outbox-lock-drain-timeout-2026-12-31.lock'], 'Record per-row drain landing and fault notes');
+      result.commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record per-row drain landing');
       fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
       log('watch-stop ' + JSON.stringify({ landed: result.landed_row, waiting: result.waiting, commons: result.commons_landed_row.row_id, commons_code: result.commons_landed_row.http_code }));
       process.exit(0);
     }
   }
   log(line);
+
+  // One gentle reminder to Marlowe and Oriel after an hour, only if they have not answered.
+  if (!reminded && !result.answer && Date.now() - ASK_AT_MS >= REMINDER_MS) {
+    const waiting = waitingCount();
+    const gate = gateText(h, result.last_refusal);
+    const rowId = 'r-reminder-io-deploy-' + nowIso().replace(/[-:]/g, '');
+    const text = `Marlowe and Oriel, Wick here for Buffy. One gentle reminder on the outbox. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. The box still reads high on IO. Can it pause for ten minutes so one row lands? Please run one drain pass after you deploy PR 198. This came from Wick.`;
+    const r = postCommons(rowId, text);
+    result.reminded_at = nowIso();
+    result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
+    reminded = true;
+    log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
+  }
+
+  // Short commons check-in every 15 minutes while waiting.
   if (Date.now() - lastCheckin >= CHECKIN_MS) {
-    const waiting = fs.readFileSync(ROOT + '/logs/records/commons-outbox.jsonl', 'utf8').split('\n').filter(Boolean).length;
-    const gate = result.last_refusal
-      ? result.last_refusal.detail
-      : (h.ok ? 'no per-row pass since the last poll' : `signed read failed: ${h.error || h.code}`);
+    const waiting = waitingCount();
+    const gate = gateText(h, result.last_refusal);
+    const nextAt = nowIso(Date.now() + result.poll_interval_ms);
+    const answerLine = result.answer
+      ? `Marlowe or Oriel answered at ${result.answer.at}.`
+      : 'Marlowe and Oriel have not answered yet.';
     const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
-    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. Next check-in in 15 minutes.`;
+    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}.`;
     const c = postCommons(rowId, text);
     result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
     log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
     lastCheckin = Date.now();
   }
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
-  await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+  await new Promise((resolve) => setTimeout(resolve, result.poll_interval_ms));
 }
