@@ -132,3 +132,12 @@
 2026-12-31T11:28:19Z poll=1 read_code=200 rows=116 ms=524 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 74.21 and reading 2 79.69 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002618s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
 2026-12-31T11:28:56Z checkin row=r-watchcheckin-20261231T112819Z code=503 ok=false
 2026-12-31T11:30:54Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T11:32:02Z poll=1 read_code=200 rows=114 ms=762 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 86.23 and reading 2 unavailable (exit Some(255): Connection timed out during banner exchange
+Connection to 192.168.0.15 port 22 timed out) (limit 40 on two readings 30 seconds apart); /health 000 in unavailable (need 200 under 2 seconds); finished turns last 15m unavailable (exit Some(255): Connection timed out during banner exchange
+Connection to 192.168.0.15 port 22 timed out) (need at least 1)
+2026-12-31T11:33:32Z checkin row=r-watchcheckin-20261231T113202Z code=null ok=false
+2026-12-31T11:35:44Z poll=2 read_code=000 rows=null ms=10597 ok=false error=fetch failed
+2026-12-31T11:35:55Z checkin row=r-watchcheckin-20261231T113544Z code=null ok=false
+2026-12-31T11:38:41Z poll=3 read_code=000 rows=null ms=45014 ok=false error=timeout-45s
+2026-12-31T11:38:51Z checkin row=r-watchcheckin-20261231T113841Z code=null ok=false
+2026-12-31T11:41:38Z poll=4 read_code=000 rows=null ms=45009 ok=false error=timeout-45s
