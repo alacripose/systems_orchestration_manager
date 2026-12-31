@@ -227,6 +227,7 @@ async function attemptRefresh(reason) {
     saveState();
     log(`attempt=${n} ok url=${url} check_route=${v.route} ms=${v.ms}${v.rows ? ' rows=' + v.rows : ''} status=up pid=${started.pid}`);
     postCommonsNotice(url, checkProofText(v));
+    postPr198Reminder(url);
     return { action: 'refreshed', url, check_route: v.route };
   }
   killOwned();
@@ -267,6 +268,22 @@ function postCommonsNotice(url, proof) {
   log(`commons-notice row=${rowId} code=${info.http_code || null} ok=${info.http_code >= 200 && info.http_code < 300}${info.error ? ' error=' + info.error : ''}`);
 }
 
+// One fresh reminder about PR 198 when the chat first answers, once only (flag in state file).
+function postPr198Reminder(url) {
+  if (state.pr198_reminder_sent_at) return;
+  const when = nowIso();
+  const rowId = 'r-pr198reminder-' + when.replace(/[-:]/g, '');
+  const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
+  const text = `Wick reminder from Buffy for Marlowe and Oriel: the chat route is back. Please review and deploy PR 198 (https://github.com/alacripose/systems_orchestration_manager/pull/198) so /health stops hanging on the single locked store. Deploy note: lives/buffy/tree/route/buffy-inbox/pr198-deploy-note-2026-12-31.md.`;
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
+  const r = spawnSync('node', [POSTER, url, rowId, text, out], { cwd: ROOT, encoding: 'utf8', timeout: 120000, env });
+  let info = {};
+  try { info = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { info = { error: (r.stderr || '').slice(0, 120) }; }
+  const ok = info.http_code >= 200 && info.http_code < 300;
+  log(`pr198-reminder row=${rowId} code=${info.http_code || null} ok=${ok}${info.error ? ' error=' + info.error : ''}`);
+  if (ok) { state.pr198_reminder_sent_at = when; saveState(); }
+}
+
 async function checkBoxPublished(current) {
   // The box service publishes its own current address at /tunnel-url.json when someone restarts it.
   const r = await checkHealth(BOX_PUBLISHED, HEALTH_TIMEOUT_MS);
@@ -277,7 +294,7 @@ async function checkBoxPublished(current) {
   if (!url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) return { ok: false, error: 'no-url' };
   if (url === current) return { ok: false, error: 'same-as-current' };
   const h = await checkChatApp(url, HEALTH_TIMEOUT_MS);
-  return { ok: h.ok, url, error: h.ok ? null : h.error, health_ms: h.ms, route: h.route };
+  return { ok: h.ok, url, error: h.ok ? null : h.error, health_ms: h.ms, route: h.route, rows: h.rows };
 }
 
 async function pass() {
@@ -290,7 +307,7 @@ async function pass() {
   if (!urlUp) {
     // Before opening a tunnel of our own, take the address the box publishes when its service restarts.
     const box = await checkBoxPublished(current);
-    if (box.ok) { urlUp = box.url; upHealth = { ok: true, ms: box.health_ms, route: box.route, rows: box.rows }; sourceNote = 'box-published ' + BOX_PUBLISHED; log(`box-address url=${box.url} check_route=${box.route} ms=${box.health_ms}`); }
+    if (box.ok) { urlUp = box.url; upHealth = { ok: true, ms: box.health_ms, route: box.route, rows: box.rows }; sourceNote = 'box-published ' + BOX_PUBLISHED; log(`box-address url=${box.url} check_route=${box.route} ms=${box.health_ms} rows=${box.rows || 'n/a'}`); }
   }
   if (urlUp) {
     if (!doc || doc.status !== 'up' || current !== urlUp) {
@@ -318,6 +335,7 @@ async function pass() {
     state.last_error = null;
     state.last_check_at = nowIso();
     saveState();
+    postPr198Reminder(urlUp);
     return { action: 'idle', url: urlUp, health_ms: upHealth.ms, check_route: upHealth.route };
   }
   const err = health.error || 'unhealthy';
