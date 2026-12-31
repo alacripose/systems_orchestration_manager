@@ -167,11 +167,11 @@ const result = {
   stop_reason: null,
 };
 log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
-// Last successful check-in went out at 11:21:24Z; carry the 15-minute cadence and the
-// three failed check-ins since (11:28:56Z, 11:35:55Z, 11:38:51Z) across this restart.
-let lastCheckin = Date.parse('2026-12-31T11:21:24Z');
-let reminded = false;
-let consecutiveCheckinFailures = 3;
+// Last successful check-in went out at 11:44:59Z (after 3 failed check-ins); the one reminder
+// went out at 11:44:50Z (HTTP 200). Carry both across this restart.
+let lastCheckin = Date.parse('2026-12-31T11:44:59Z');
+let reminded = true;
+let consecutiveCheckinFailures = 0;
 let lastCheckinAttemptPoll = -10;
 
 for (;;) {
@@ -292,6 +292,11 @@ for (;;) {
     result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
     log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
     if (c.ok) {
+      if (consecutiveCheckinFailures > 0) {
+        const recLine = `- Check-in recovery at ${nowIso()}: ${rowId} posted HTTP ${c.http_code} after ${consecutiveCheckinFailures} failed check-ins (attempt ${consecutiveCheckinFailures + 1}).`;
+        fs.appendFileSync(NOTE, '\n' + recLine + '\n');
+        result.recovery_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record check-in recovery in lane note');
+      }
       consecutiveCheckinFailures = 0;
       lastCheckin = Date.now();
     } else {
