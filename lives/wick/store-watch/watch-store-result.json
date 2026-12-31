@@ -1,33 +1,19 @@
 {
-  "started_at": "2026-12-31T11:43:40Z",
+  "started_at": "2026-12-31T11:55:49Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
-  "polls": 2,
+  "polls": 1,
   "row_attempts": 0,
   "last_rows": null,
   "last_refusal": null,
   "answer": null,
-  "reminded_at": "2026-12-31T11:44:50Z",
-  "checkins": [
-    {
-      "row_id": "r-watchcheckin-20261231T114450Z",
-      "at": "2026-12-31T11:44:59Z",
-      "http_code": 200,
-      "ok": true,
-      "error": null
-    }
-  ],
+  "reminded_at": null,
+  "checkins": [],
   "landed_row": null,
   "commons_landed_row": null,
   "stopped_at": null,
   "stop_reason": null,
-  "poll_interval_ms": 300000,
-  "reminder_row": {
-    "row_id": "r-reminder-io-deploy-20261231T114425Z",
-    "http_code": 200,
-    "ok": true,
-    "error": null
-  }
+  "poll_interval_ms": 300000
 }
