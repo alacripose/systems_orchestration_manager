@@ -1,40 +1,22 @@
 {
-  "started_at": "2026-12-31T11:30:54Z",
+  "started_at": "2026-12-31T11:43:40Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
-  "polls": 4,
-  "row_attempts": 1,
+  "polls": 2,
+  "row_attempts": 0,
   "last_rows": null,
-  "last_refusal": {
-    "refusal": "outbox-load-gate-refused",
-    "detail": "load gate refused: io some avg10 reading 1 86.23 and reading 2 unavailable (exit Some(255): Connection timed out during banner exchange\r\nConnection to 192.168.0.15 port 22 timed out) (limit 40 on two readings 30 seconds apart); /health 000 in unavailable (need 200 under 2 seconds); finished turns last 15m unavailable (exit Some(255): Connection timed out during banner exchange\r\nConnection to 192.168.0.15 port 22 timed out) (need at least 1)",
-    "rc": 1
-  },
+  "last_refusal": null,
   "answer": null,
-  "reminded_at": null,
+  "reminded_at": "2026-12-31T11:44:50Z",
   "checkins": [
     {
-      "row_id": "r-watchcheckin-20261231T113202Z",
-      "at": "2026-12-31T11:33:32Z",
-      "http_code": null,
-      "ok": false,
-      "error": "timeout-90s"
-    },
-    {
-      "row_id": "r-watchcheckin-20261231T113544Z",
-      "at": "2026-12-31T11:35:55Z",
-      "http_code": null,
-      "ok": false,
-      "error": "fetch failed"
-    },
-    {
-      "row_id": "r-watchcheckin-20261231T113841Z",
-      "at": "2026-12-31T11:38:51Z",
-      "http_code": null,
-      "ok": false,
-      "error": "fetch failed"
+      "row_id": "r-watchcheckin-20261231T114450Z",
+      "at": "2026-12-31T11:44:59Z",
+      "http_code": 200,
+      "ok": true,
+      "error": null
     }
   ],
   "landed_row": null,
@@ -42,9 +24,10 @@
   "stopped_at": null,
   "stop_reason": null,
   "poll_interval_ms": 300000,
-  "last_checkin_commit": {
-    "add": 0,
-    "commit": 0,
-    "out": "[life/buffy 08f5c245] Record failed check-in in lane note\n 1 file changed, 2 insertions(+)\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\n"
+  "reminder_row": {
+    "row_id": "r-reminder-io-deploy-20261231T114425Z",
+    "http_code": 200,
+    "ok": true,
+    "error": null
   }
 }
