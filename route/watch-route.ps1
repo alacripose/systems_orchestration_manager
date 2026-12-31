@@ -138,14 +138,33 @@ try {
   }
   if (-not $url) { $url = Find-TunnelUrl (Join-Path $state 'tunnel.log') }
   $tpid = Get-TunnelPid
-  $healthy = ($tpid -ne $null) -and (Test-PublicHealth $url)
+  $logUrl = Find-TunnelUrl (Join-Path $state 'tunnel.log')
+  $healthy = ($tpid -ne $null) -and (Test-PublicHealth $logUrl)
+  if (-not $healthy -and $tpid -ne $null) {
+    Start-Sleep -Seconds 4
+    $healthy = Test-PublicHealth $logUrl
+  }
   if ($healthy) {
-    Publish-Address $url | Out-Null
-    Say "ok url=$url pid=$tpid"
+    Publish-Address $logUrl | Out-Null
+    Say "ok url=$logUrl pid=$tpid"
     exit 0
   }
+  # A live tunnel with a URL is kept while Cloudflare publishes its quick-tunnel DNS name.
+  # New trycloudflare.com names can take minutes (cloudflared issue 1835); killing them restarts the wait.
+  if ($tpid -ne $null) {
+    $proc = Get-Process -Id $tpid -ErrorAction SilentlyContinue
+    $age = if ($proc) { ((Get-Date) - $proc.StartTime).TotalSeconds } else { 9999 }
+    if ($logUrl -and $age -lt 1800) {
+      Say "tunnel-waiting-dns url=$logUrl pid=$tpid age=$([int]$age)s"
+      exit 0
+    }
+    if (-not $logUrl -and $age -lt 300) {
+      Say "tunnel-awaiting-url pid=$tpid age=$([int]$age)s"
+      exit 0
+    }
+  }
 
-  Say "tunnel-drop old_url=$url old_pid=$tpid"
+  Say "tunnel-drop old_url=$logUrl old_pid=$tpid"
   if ($tpid) {
     try { Stop-Process -Id $tpid -Force -ErrorAction SilentlyContinue } catch { }
   }
@@ -162,25 +181,29 @@ try {
   $tunnelOut = Join-Path $state 'tunnel.out'
   Remove-Item -Path $tunnelLog -Force -ErrorAction SilentlyContinue
   Remove-Item -Path $tunnelOut -Force -ErrorAction SilentlyContinue
-  $p = Start-Process -FilePath $cfExe -ArgumentList 'tunnel', '--no-autoupdate', '--url', "http://127.0.0.1:$Port" -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError $tunnelLog -RedirectStandardOutput $tunnelOut -PassThru
+  $p = Start-Process -FilePath $cfExe -ArgumentList 'tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--url', "http://127.0.0.1:$Port" -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError $tunnelLog -RedirectStandardOutput $tunnelOut -PassThru
   Set-Content -Path (Join-Path $state 'tunnel.pid') -Value $p.Id -Encoding ascii
   Say "tunnel-start pid=$($p.Id)"
   $newUrl = $null
   Start-Sleep -Seconds 3
-  for ($i = 0; $i -lt 100; $i++) {
+  for ($i = 0; $i -lt 120; $i++) {
     Start-Sleep -Milliseconds 1000
     $candidate = Find-TunnelUrl $tunnelLog
     if ($candidate) { $newUrl = $candidate }
-    if ($newUrl -and (Test-PublicHealth $newUrl)) {
-      if (Publish-Address $newUrl) {
-        Say "tunnel-recovered url=$newUrl seconds=$($i + 1)"
+    if ($newUrl) {
+      if (Test-PublicHealth $newUrl) {
+        if (Publish-Address $newUrl) {
+          Say "tunnel-recovered url=$newUrl seconds=$($i + 1)"
+          exit 0
+        }
+        Say "tunnel-up-publish-pending url=$newUrl"
         exit 0
       }
-      Say "tunnel-up-publish-pending url=$newUrl"
+      Say "tunnel-created url=$newUrl pid=$($p.Id) seconds=$($i + 1)"
       exit 0
     }
   }
-  Say "tunnel-recovery-pending url=$newUrl"
+  Say "tunnel-url-pending pid=$($p.Id)"
   exit 0
 } finally {
   if ($owned) { try { $mutex.ReleaseMutex() } catch { } }
