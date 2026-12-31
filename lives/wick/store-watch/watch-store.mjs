@@ -45,8 +45,14 @@ function run(bin, args, timeoutMs, env) {
 }
 
 function gitCommit(paths, message) {
-  const add = run('git', ['-C', LANE, 'add', '--sparse', ...paths], 30000);
-  const commit = run('git', ['-C', LANE, '-c', 'user.name=Wick', '-c', 'user.email=wick@family', 'commit', '-m', message], 30000);
+  const add = run('git', ['-C', LANE, 'add', '--sparse', '--', ...paths], 30000);
+  const commit = run('git', ['-C', LANE, '-c', 'user.name=Wick', '-c', 'user.email=wick@family', 'commit', '-m', message, '--', ...paths], 30000);
+  return { add: add.status, commit: commit.status, out: (commit.stdout + commit.stderr).slice(0, 400) };
+}
+
+function gitCommitMain(paths, message) {
+  const add = run('git', ['-C', ROOT, 'add', '--', ...paths], 30000);
+  const commit = run('git', ['-C', ROOT, '-c', 'user.name=Wick', '-c', 'user.email=wick@family', 'commit', '-m', message, '--', ...paths], 30000);
   return { add: add.status, commit: commit.status, out: (commit.stdout + commit.stderr).slice(0, 400) };
 }
 
@@ -233,9 +239,10 @@ for (;;) {
       ];
       fs.appendFileSync(NOTE, '\n' + noteLines.join('\n') + '\n');
       result.commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record per-row drain landing');
-      fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
       log('watch-stop ' + JSON.stringify({ landed: result.landed_row, waiting: result.waiting, commons: result.commons_landed_row.row_id, commons_code: result.commons_landed_row.http_code }));
-      process.exit(0);
+      fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
+      const mainCommit = gitCommitMain(['lives/wick/store-watch/watch-store.log', 'lives/wick/store-watch/watch-store-result.json'], 'Record per-row drain landing and watcher stop');
+      process.exit(mainCommit.commit === 0 ? 0 : 3);
     }
   }
   log(line);
