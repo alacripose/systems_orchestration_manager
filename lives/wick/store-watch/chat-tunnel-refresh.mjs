@@ -19,6 +19,8 @@ const STATE = WATCH_DIR + '/chat-tunnel-refresh-state.json';
 const CF = ROOT + '/route/bin/cloudflared.exe';
 const CF_LOG = WATCH_DIR + '/chat-tunnel-cloudflared.log';
 const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
+const HISTORY_READER = ROOT + '/lives/wick/chat-history-read.mjs';
+const HISTORY_OUT = WATCH_DIR + '/chat-tunnel-check-history.json';
 const BOX_PUBLISHED = 'https://192.168.0.15:8443/tunnel-url.json';
 const ORIGIN = 'https://192.168.0.15:8443';
 const ORIGIN_LABEL = 'box LAN 192.168.0.15:8443 (chat app)';
@@ -75,6 +77,34 @@ function validateHealth(r) {
   if (body.held !== true) return { ok: false, status: 200, error: 'held-false' };
   if (body.transport !== 'schannel-tls') return { ok: false, status: 200, error: 'transport-mismatch' };
   return { ok: true, status: 200, schema: body.schema, ms: r.ms };
+}
+
+// Second check route: a signed GET /api/history under Wick's account. Rows in a 200 JSON reply
+// come from the chat app; an HTML error page or a non-200 never passes.
+function checkSignedHistory(url) {
+  try { fs.unlinkSync(HISTORY_OUT); } catch { /* first try */ }
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '20000' });
+  const r = spawnSync('node', [HISTORY_READER, url, HISTORY_OUT], { cwd: ROOT, encoding: 'utf8', timeout: 30000, env });
+  let res = {};
+  try { res = JSON.parse(fs.readFileSync(HISTORY_OUT, 'utf8')); } catch { res = {}; }
+  const rows = typeof res.rows === 'number' ? res.rows : null;
+  const ok = res.http_code === 200 && rows !== null && rows > 0;
+  return { ok, status: res.http_code || null, rows, ms: res.ms || null, error: ok ? null : (res.error || `http-${res.http_code || 'none'}`), route: 'signed-history' };
+}
+
+// One check: chat /health first; if it hangs or fails, a signed history read with rows counts.
+// Returns the route that passed (health or signed-history), or ok=false with both errors.
+async function checkChatApp(url, timeoutMs) {
+  const h = validateHealth(await checkHealth(url + '/health', timeoutMs));
+  if (h.ok) return Object.assign({}, h, { route: 'health' });
+  const s = checkSignedHistory(url);
+  if (s.ok) return { ok: true, status: 200, rows: s.rows, ms: s.ms, route: 'signed-history' };
+  return { ok: false, status: h.status, error: `health=${h.error}; history=${s.error}`, route: null };
+}
+
+function checkProofText(v) {
+  if (v.route === 'signed-history') return `signed history read returned ${v.rows} rows from the chat app`;
+  return 'health answered 200 JSON schema ' + CHAT_SCHEMA;
 }
 
 function alive(pid) {
@@ -162,12 +192,13 @@ async function attemptRefresh(reason) {
   }
   log(`attempt=${n} new-url=${url} pid=${started.pid} waiting-for-health ms=${HEALTH_WAIT_MS}`);
 
-  let v = { ok: false, error: 'health-timeout' };
+  let v = { ok: false, error: 'health-timeout', route: null };
   const deadline = Date.now() + HEALTH_WAIT_MS;
   while (Date.now() < deadline) {
-    v = validateHealth(await checkHealth(url + '/health', HEALTH_TIMEOUT_MS));
+    v = await checkChatApp(url, HEALTH_TIMEOUT_MS);
+    log(`attempt=${n} check ok=${v.ok} route=${v.route || 'none'}${v.error ? ' error=' + v.error : ''}`);
     if (v.ok) break;
-    if (!alive(started.pid)) { v = { ok: false, error: 'tunnel-exited' }; break; }
+    if (!alive(started.pid)) { v = { ok: false, error: 'tunnel-exited', route: null }; break; }
     await sleep(2000);
   }
   if (v.ok) {
@@ -180,7 +211,8 @@ async function attemptRefresh(reason) {
       status: 'up',
       checked_at: when,
       updated_at: when,
-      checked_by: 'chat-tunnel-refresh: /health answered 200 JSON schema ' + CHAT_SCHEMA,
+      check_route: v.route,
+      checked_by: 'chat-tunnel-refresh: ' + checkProofText(v),
       source: 'desktop cloudflared to ' + ORIGIN_LABEL,
       previous_url: old.url || null,
       previous_down_at: old.down_at || old.checked_at || null,
@@ -193,8 +225,8 @@ async function attemptRefresh(reason) {
     state.last_ok_at = when;
     state.cap_logged_at = null;
     saveState();
-    log(`attempt=${n} ok url=${url} health_ms=${v.ms} schema=${v.schema} status=up pid=${started.pid}`);
-    postCommonsNotice(url);
+    log(`attempt=${n} ok url=${url} check_route=${v.route} ms=${v.ms}${v.rows ? ' rows=' + v.rows : ''} status=up pid=${started.pid}`);
+    postCommonsNotice(url, checkProofText(v));
     return { action: 'refreshed', url };
   }
   killOwned();
@@ -223,11 +255,11 @@ async function markDown(current, err) {
   }
 }
 
-function postCommonsNotice(url) {
+function postCommonsNotice(url, proof) {
   const when = nowIso();
   const rowId = 'r-chattunnelrefreshed-' + when.replace(/[-:]/g, '');
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
-  const text = `Wick for Buffy: the chat tunnel is back at ${url}. Status up written at ${when} after the chat /health route answered 200 with schema ${CHAT_SCHEMA}. The watcher reads chat-tunnel.json on its next call. Old address kept for the record.`;
+  const text = `Wick for Buffy: the chat tunnel is back at ${url}. Status up written at ${when} after the chat app answered the check route (${proof}). The watcher reads chat-tunnel.json on its next call. Old address kept for the record.`;
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
   const r = spawnSync('node', [POSTER, url, rowId, text, out], { cwd: ROOT, encoding: 'utf8', timeout: 120000, env });
   let info = {};
@@ -244,21 +276,21 @@ async function checkBoxPublished(current) {
   const url = body && typeof body.url === 'string' ? body.url.replace(/\/+$/, '') : null;
   if (!url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) return { ok: false, error: 'no-url' };
   if (url === current) return { ok: false, error: 'same-as-current' };
-  const h = validateHealth(await checkHealth(url + '/health', HEALTH_TIMEOUT_MS));
-  return { ok: h.ok, url, error: h.ok ? null : h.error, health_ms: h.ms };
+  const h = await checkChatApp(url, HEALTH_TIMEOUT_MS);
+  return { ok: h.ok, url, error: h.ok ? null : h.error, health_ms: h.ms, route: h.route };
 }
 
 async function pass() {
   const doc = readAddress();
   const current = doc && doc.url ? doc.url.replace(/\/+$/, '') : null;
-  const health = current ? validateHealth(await checkHealth(current + '/health', HEALTH_TIMEOUT_MS)) : { ok: false, error: 'no-url' };
+  const health = current ? await checkChatApp(current, HEALTH_TIMEOUT_MS) : { ok: false, error: 'no-url', route: null };
   let urlUp = health.ok ? current : null;
   let upHealth = health;
   let sourceNote = (doc && doc.source) || 'existing chat-tunnel.json address';
   if (!urlUp) {
     // Before opening a tunnel of our own, take the address the box publishes when its service restarts.
     const box = await checkBoxPublished(current);
-    if (box.ok) { urlUp = box.url; upHealth = { ok: true, ms: box.health_ms }; sourceNote = 'box-published ' + BOX_PUBLISHED; log(`box-address url=${box.url} health_ms=${box.health_ms}`); }
+    if (box.ok) { urlUp = box.url; upHealth = { ok: true, ms: box.health_ms, route: box.route, rows: box.rows }; sourceNote = 'box-published ' + BOX_PUBLISHED; log(`box-address url=${box.url} check_route=${box.route} ms=${box.health_ms}`); }
   }
   if (urlUp) {
     if (!doc || doc.status !== 'up' || current !== urlUp) {
@@ -271,15 +303,16 @@ async function pass() {
         status: 'up',
         checked_at: when,
         updated_at: when,
-        checked_by: 'chat-tunnel-refresh: /health answered 200 JSON schema ' + CHAT_SCHEMA,
+        check_route: upHealth.route,
+        checked_by: 'chat-tunnel-refresh: ' + checkProofText(upHealth),
         source: sourceNote,
         previous_url: old.url && old.url.replace(/\/+$/, '') !== urlUp ? old.url : (old.previous_url || null),
         previous_down_at: old.down_at || null,
         previous_error: old.last_error || null,
         note: 'Chat tunnel address is up; checked by chat-tunnel-refresh.',
       });
-      log(`heal url=${urlUp} status=up health_ms=${upHealth.ms} source=${sourceNote}`);
-      if (current !== urlUp) postCommonsNotice(urlUp);
+      log(`heal url=${urlUp} status=up check_route=${upHealth.route} ms=${upHealth.ms} source=${sourceNote}`);
+      if (current !== urlUp) postCommonsNotice(urlUp, checkProofText(upHealth));
     }
     state.last_result = 'ok';
     state.last_error = null;

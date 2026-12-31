@@ -8,3 +8,14 @@
 2026-12-31T12:41:13Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com -> refresh
 2026-12-31T12:41:13Z attempt=2/3 per-hour start reason="current address not healthy: getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com" origin=box LAN 192.168.0.15:8443 (chat app)
 2026-12-31T12:41:17Z attempt=2 new-url=https://novelty-extension-bargains-dual.trycloudflare.com pid=15988 waiting-for-health ms=120000
+2026-12-31T12:43:18Z attempt=2 failed url=https://novelty-extension-bargains-dual.trycloudflare.com error=timeout-8s ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it
+2026-12-31T12:43:18Z pass action=failed error=timeout-8s
+2026-12-31T12:45:34Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com -> refresh
+2026-12-31T12:45:34Z attempt=3/3 per-hour start reason="current address not healthy: getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T12:45:38Z attempt=3 new-url=https://favorites-whereas-cape-businesses.trycloudflare.com pid=18328 waiting-for-health ms=120000
+2026-12-31T12:47:39Z attempt=3 failed url=https://favorites-whereas-cape-businesses.trycloudflare.com error=timeout-8s ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it
+2026-12-31T12:47:39Z pass action=failed error=timeout-8s
+2026-12-31T12:48:56Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=4040
+2026-12-31T12:49:12Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T12:49:12Z cap-reached attempts_last_hour=3 max=3 ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box when you can; the runner does not touch it
+2026-12-31T12:49:12Z pass action=cap-reached
