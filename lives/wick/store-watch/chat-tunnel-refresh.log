@@ -172,3 +172,33 @@
 2026-12-31T13:49:06Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
 2026-12-31T13:49:06Z pass action=cap-reached
 2026-12-31T13:50:00Z attempt=3 interrupted url=https://operations-webcams-project-electric.trycloudflare.com pid=9588 runner-restarted-at-13:48:57Z tunnel-killed state=failed
+2026-12-31T13:51:14Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:51:14Z cap-reached attempts_last_hour=3 max=3 ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box when you can; the runner does not touch it
+2026-12-31T13:51:14Z pass action=cap-reached
+2026-12-31T13:53:22Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:53:22Z pass action=cap-reached
+2026-12-31T13:55:30Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:55:30Z pass action=cap-reached
+2026-12-31T13:57:38Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:57:38Z pass action=cap-reached
+2026-12-31T13:59:48Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:59:48Z pass action=cap-reached
+2026-12-31T14:01:56Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:01:56Z pass action=cap-reached
+2026-12-31T14:04:04Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:04:04Z pass action=cap-reached
+2026-12-31T14:06:12Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:06:12Z pass action=cap-reached
+2026-12-31T14:08:20Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:08:20Z pass action=cap-reached
+2026-12-31T14:10:28Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:10:28Z pass action=cap-reached
+2026-12-31T14:12:37Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:12:37Z pass action=cap-reached
+2026-12-31T14:14:45Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:14:45Z pass action=cap-reached
+2026-12-31T14:16:53Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T14:16:53Z pass action=cap-reached
+2026-12-31T14:18:59Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=20408
+2026-12-31T14:19:09Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed box-ping=timeout ms=1508 -> wait-no-tunnel (box does not answer ping; cap saved)
+2026-12-31T14:19:09Z pass action=box-unreachable error=box-ping-down
