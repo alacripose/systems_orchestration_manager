@@ -93,8 +93,8 @@ function waitingCount() {
 
 function postCommons(rowId, text) {
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
-  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '20000' });
-  const r = run('node', [POSTER, CHAT_URL, rowId, text, out], 40000, env);
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '50000' });
+  const r = run('node', [POSTER, CHAT_URL, rowId, text, out], 75000, env);
   let info = {};
   try { info = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { info = { error: (r.stdout + r.stderr).slice(0, 200) }; }
   return { row_id: rowId, http_code: info.http_code || null, error: info.error || null, ok: info.http_code >= 200 && info.http_code < 300 };
@@ -125,7 +125,8 @@ const result = {
   stop_reason: null,
 };
 log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
-let lastCheckin = Date.now();
+// Last check-in went out at 10:54Z; keep the 15-minute cadence after this restart.
+let lastCheckin = Date.now() - 3 * 60 * 1000;
 let reminded = false;
 
 for (;;) {
