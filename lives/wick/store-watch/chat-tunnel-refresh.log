@@ -37,3 +37,138 @@
 2026-12-31T13:04:39Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=7204
 2026-12-31T13:04:55Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
 2026-12-31T13:04:55Z pass action=cap-reached
+2026-12-31T13:07:11Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:07:11Z pass action=cap-reached
+2026-12-31T13:09:27Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:09:27Z pass action=cap-reached
+2026-12-31T13:11:44Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:11:44Z pass action=cap-reached
+2026-12-31T13:14:00Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:14:00Z pass action=cap-reached
+2026-12-31T13:16:16Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:16:16Z pass action=cap-reached
+2026-12-31T13:18:32Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:18:32Z pass action=cap-reached
+2026-12-31T13:20:48Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:20:48Z pass action=cap-reached
+2026-12-31T13:23:04Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:23:04Z pass action=cap-reached
+2026-12-31T13:25:21Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:25:21Z pass action=cap-reached
+2026-12-31T13:27:37Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:27:37Z pass action=cap-reached
+2026-12-31T13:29:53Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:29:53Z pass action=cap-reached
+2026-12-31T13:32:09Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:32:09Z pass action=cap-reached
+2026-12-31T13:34:25Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:34:25Z pass action=cap-reached
+2026-12-31T13:36:41Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:36:41Z pass action=cap-reached
+2026-12-31T13:38:50Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:38:50Z attempt=3/3 per-hour start reason="current address not healthy: health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T13:38:53Z attempt=3 new-url=https://half-gdp-acrylic-everywhere.trycloudflare.com pid=16920 waiting-for-health ms=120000
+2026-12-31T13:38:53Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:38:55Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:38:57Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:38:59Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:01Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:03Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:05Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:08Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:10Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:12Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:14Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:16Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:18Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:20Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:22Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:25Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:27Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:29Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:31Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:33Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:35Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:37Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:39Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:42Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:44Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:46Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:48Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:50Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:39:52Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND half-gdp-acrylic-everywhere.trycloudflare.com; history=fetch failed
+2026-12-31T13:40:23Z attempt=3 check ok=false route=none error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:40:53Z attempt=3 check ok=false route=none error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:40:55Z attempt=3 failed url=https://half-gdp-acrylic-everywhere.trycloudflare.com error=health=timeout-8s; history=timeout-20s ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it
+2026-12-31T13:40:55Z pass action=failed error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:43:03Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:43:03Z attempt=3/3 per-hour start reason="current address not healthy: health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T13:43:07Z attempt=3 new-url=https://beneath-describing-coupon-florida.trycloudflare.com pid=6448 waiting-for-health ms=120000
+2026-12-31T13:43:07Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:09Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:11Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:13Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:15Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:18Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:20Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:22Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:24Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:26Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:28Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:30Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:32Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:35Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:37Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:39Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:41Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:43Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:45Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:48Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:50Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:52Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:54Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:56Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:43:58Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:00Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:02Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:05Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:07Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:09Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND beneath-describing-coupon-florida.trycloudflare.com; history=fetch failed
+2026-12-31T13:44:39Z attempt=3 check ok=false route=none error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:45:09Z attempt=3 check ok=false route=none error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:45:11Z attempt=3 failed url=https://beneath-describing-coupon-florida.trycloudflare.com error=health=timeout-8s; history=timeout-20s ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it
+2026-12-31T13:45:11Z pass action=failed error=health=timeout-8s; history=timeout-20s
+2026-12-31T13:47:19Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:47:21Z attempt=3/3 per-hour start reason="current address not healthy: health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T13:47:26Z attempt=3 new-url=https://operations-webcams-project-electric.trycloudflare.com pid=9588 waiting-for-health ms=120000
+2026-12-31T13:47:26Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:28Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:30Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:33Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:35Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:37Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:40Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:42Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:44Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:46Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:48Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:51Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:53Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:55Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:47:57Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:00Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:02Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:04Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:06Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:08Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:11Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:13Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:15Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:17Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:19Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:22Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:25Z attempt=3 check ok=false route=none error=health=getaddrinfo ENOTFOUND operations-webcams-project-electric.trycloudflare.com; history=fetch failed
+2026-12-31T13:48:57Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=20000
+2026-12-31T13:49:06Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:49:06Z pass action=cap-reached
+2026-12-31T13:50:00Z attempt=3 interrupted url=https://operations-webcams-project-electric.trycloudflare.com pid=9588 runner-restarted-at-13:48:57Z tunnel-killed state=failed
