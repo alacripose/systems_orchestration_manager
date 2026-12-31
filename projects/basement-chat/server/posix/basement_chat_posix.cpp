@@ -1168,11 +1168,12 @@ static void assignment_worker_loop() {
     }
 }
 
-static std::string assignment_runtime_json() {
+// The caller opens the store once and passes it in: /health asks for both the turn and assignment
+// counts in one body, and opening the store twice for that body doubled the wait on a busy store.
+static std::string assignment_runtime_json(sqlite3* db) {
     std::string body = "{\"worker\":\"" + std::string(g_worker_running.load() ? "running" : "stopped") +
                        "\",\"ticks\":" + std::to_string(g_worker_ticks.load()) +
                        ",\"ops_done\":" + std::to_string(g_worker_ops.load());
-    sqlite3* db = db_open();
     if (db) {
         sqlite3_stmt* q = nullptr;
         if (sqlite3_prepare_v2(db, "SELECT state, COUNT(*) FROM assignments GROUP BY state", -1, &q, nullptr) ==
@@ -1188,7 +1189,6 @@ static std::string assignment_runtime_json() {
             if (sqlite3_step(p) == SQLITE_ROW) body += ",\"pending_steps\":" + std::to_string(sqlite3_column_int64(p, 0));
             sqlite3_finalize(p);
         }
-        sqlite3_close(db);
     }
     return body + "}";
 }
@@ -3291,9 +3291,8 @@ static std::string turn_latest_running_json() {
     return turn_json(turn);
 }
 
-static std::string turn_runtime_json() {
+static std::string turn_runtime_json(sqlite3* db) {
     std::string body = "{\"running\":0";
-    sqlite3* db = db_open();
     if (db) {
         sqlite3_stmt* q = nullptr;
         if (sqlite3_prepare_v2(db, "SELECT state, COUNT(*) FROM turns GROUP BY state", -1, &q, nullptr) ==
@@ -3303,7 +3302,6 @@ static std::string turn_runtime_json() {
             }
             sqlite3_finalize(q);
         }
-        sqlite3_close(db);
     }
     return body + "}";
 }
@@ -5032,6 +5030,7 @@ static Reply route(const Request& request) {
     if (request.method == "GET" && request.path == "/api/me") return handle_me(request);
 
     if (request.method == "GET" && request.path == "/health") {
+        sqlite3* health_db = db_open();
         reply.body = std::string("{\"held\":true,\"schema\":\"") + kIdentitySchema +
                      "\",\"transport\":\"openssl-tls\",\"provider\":\"tokenrouter\","
                      "\"model\":\"" + kModel + "\",\"key\":" +
@@ -5039,13 +5038,14 @@ static Reply route(const Request& request) {
                      std::to_string(g_chats.load()) + ",\"agent\":\"" + agent_id() +
                      "\",\"contract_sha256\":\"" + g_contract_sha256 + "\",\"contract_bytes\":" +
                      std::to_string(g_contract_text.size()) + ",\"tools\":" + tool_names_json() +
-                     ",\"turns\":" + turn_runtime_json() + ",\"desktop_link\":\"" +
+                     ",\"turns\":" + turn_runtime_json(health_db) + ",\"desktop_link\":\"" +
                      ([&] {
                          std::string state;
                          if (!read_file("/run/popit-desktop-link", state)) return std::string("unknown");
                          state = trim(state);
                          return state.empty() ? std::string("unknown") : state;
-                     })() + "\",\"assignments\":" + assignment_runtime_json() + "}";
+                     })() + "\",\"assignments\":" + assignment_runtime_json(health_db) + "}";
+        if (health_db) sqlite3_close(health_db);
         return reply;
     }
     if (request.method == "GET" && request.path == "/identity.json") {
