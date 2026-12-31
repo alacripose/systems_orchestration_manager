@@ -1,0 +1,10 @@
+2026-12-31T12:36:53Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=20548
+2026-12-31T12:36:53Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com -> refresh
+2026-12-31T12:36:53Z attempt=1/3 per-hour start reason="current address not healthy: getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T12:36:57Z attempt=1 new-url=https://gazette-falls-cooling-pop.trycloudflare.com pid=14948 waiting-for-health ms=120000
+2026-12-31T12:38:58Z attempt=1 failed url=https://gazette-falls-cooling-pop.trycloudflare.com error=timeout-8s ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it
+2026-12-31T12:38:58Z pass action=failed error=timeout-8s
+2026-12-31T12:40:57Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=21024
+2026-12-31T12:41:13Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com -> refresh
+2026-12-31T12:41:13Z attempt=2/3 per-hour start reason="current address not healthy: getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com" origin=box LAN 192.168.0.15:8443 (chat app)
+2026-12-31T12:41:17Z attempt=2 new-url=https://novelty-extension-bargains-dual.trycloudflare.com pid=15988 waiting-for-health ms=120000

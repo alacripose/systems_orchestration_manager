@@ -1,0 +1,303 @@
+// Wick: refresh path for the Basement Chat quick tunnel address.
+// Reads the current chat address from Buffy's inbox chat-tunnel.json. When the address is not
+// healthy (530, refused, or no answer), it opens ONE quick tunnel of its own from this desktop to
+// the chat app through the box LAN address, waits for the new address, checks the chat health
+// route, and writes url + status + check time into chat-tunnel.json. It never restarts the box
+// service popit-basement-chat-tunnel.service; that restart is Marlowe's and Oriel's.
+// Every attempt is logged. Hard cap: 3 attempts in any rolling hour.
+// Usage: node chat-tunnel-refresh.mjs [--once]
+import fs from 'node:fs';
+import https from 'node:https';
+import { spawn, spawnSync } from 'node:child_process';
+
+const ROOT = 'F:/Documents/systems_orchestration_manager';
+const LANE = ROOT + '/lives/buffy/tree';
+const ADDRESS = LANE + '/route/buffy-inbox/chat-tunnel.json';
+const WATCH_DIR = ROOT + '/lives/wick/store-watch';
+const LOG = WATCH_DIR + '/chat-tunnel-refresh.log';
+const STATE = WATCH_DIR + '/chat-tunnel-refresh-state.json';
+const CF = ROOT + '/route/bin/cloudflared.exe';
+const CF_LOG = WATCH_DIR + '/chat-tunnel-cloudflared.log';
+const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
+const BOX_PUBLISHED = 'https://192.168.0.15:8443/tunnel-url.json';
+const ORIGIN = 'https://192.168.0.15:8443';
+const ORIGIN_LABEL = 'box LAN 192.168.0.15:8443 (chat app)';
+const MAX_PER_HOUR = 3;
+const HOUR_MS = 60 * 60 * 1000;
+const CHECK_MS = 120 * 1000;
+const URL_WAIT_MS = 60 * 1000;
+const HEALTH_WAIT_MS = 120 * 1000;
+const HEALTH_TIMEOUT_MS = 8000;
+const CHAT_SCHEMA = 'basement-chat.identity/1';
+const URL_RE = /https:\/\/[a-z0-9-]+\.trycloudflare\.com/g;
+
+function nowIso(ms) { return new Date(ms || Date.now()).toISOString().replace(/\.\d+Z$/, 'Z'); }
+function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+function log(line) { fs.appendFileSync(LOG, `${nowIso()} ${line}\n`); }
+
+function loadState() {
+  try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return {}; }
+}
+let state = loadState();
+if (!Array.isArray(state.attempts)) state.attempts = [];
+function saveState() {
+  state.updated_at = nowIso();
+  fs.writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+}
+
+function readAddress() {
+  try { return JSON.parse(fs.readFileSync(ADDRESS, 'utf8')); } catch { return null; }
+}
+function writeAddress(doc) {
+  fs.writeFileSync(ADDRESS, JSON.stringify(doc, null, 2) + '\n');
+}
+
+function checkHealth(url, timeoutMs) {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const req = https.get(url, { rejectUnauthorized: false, timeout: timeoutMs, headers: { 'User-Agent': 'wick-chat-tunnel-refresh/1', 'Cache-Control': 'no-store' } }, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => { if (body.length < 4096) body += chunk; });
+      res.on('end', () => resolve({ code: res.statusCode, body, ms: Date.now() - t0, error: null }));
+    });
+    req.on('timeout', () => req.destroy(new Error(`timeout-${Math.round(timeoutMs / 1000)}s`)));
+    req.on('error', (e) => resolve({ code: null, body: '', ms: Date.now() - t0, error: String(e && e.message || e).slice(0, 120) }));
+  });
+}
+
+// A healthy reply must be 200 JSON from the chat app, not a Cloudflare error page or another service.
+function validateHealth(r) {
+  if (!r || r.code !== 200) return { ok: false, status: r ? r.code : null, error: (r && (r.error || `http-${r.code}`)) || 'no-reply' };
+  let body = null;
+  try { body = JSON.parse(r.body); } catch { return { ok: false, status: 200, error: 'not-json' }; }
+  if (!body || body.schema !== CHAT_SCHEMA) return { ok: false, status: 200, error: 'not-chat-app' };
+  if (body.held !== true) return { ok: false, status: 200, error: 'held-false' };
+  if (body.transport !== 'schannel-tls') return { ok: false, status: 200, error: 'transport-mismatch' };
+  return { ok: true, status: 200, schema: body.schema, ms: r.ms };
+}
+
+function alive(pid) {
+  if (!pid) return false;
+  try { process.kill(pid, 0); return true; } catch { return false; }
+}
+
+function killOwned() {
+  const pid = state.tunnel_pid;
+  if (pid && alive(pid)) {
+    try { process.kill(pid); } catch { /* already gone */ }
+  }
+  state.tunnel_pid = null;
+  state.tunnel_url = null;
+  saveState();
+}
+
+function startOwnedTunnel(attempt) {
+  const out = fs.openSync(CF_LOG, 'a');
+  const startOffset = fs.fstatSync(out).size;
+  fs.writeSync(out, `# attempt=${attempt} at=${nowIso()} origin=${ORIGIN}\n`);
+  const offset = fs.fstatSync(out).size;
+  const child = spawn(CF, ['tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--no-tls-verify', '--url', ORIGIN], {
+    cwd: ROOT,
+    detached: true,
+    windowsHide: true,
+    stdio: ['ignore', out, out],
+  });
+  fs.closeSync(out);
+  child.unref();
+  state.tunnel_pid = child.pid || null;
+  state.tunnel_url = null;
+  saveState();
+  return { pid: child.pid || null, offset };
+}
+
+async function waitForUrl(offset, pid) {
+  const deadline = Date.now() + URL_WAIT_MS;
+  while (Date.now() < deadline) {
+    await sleep(1000);
+    let text = '';
+    try { text = fs.readFileSync(CF_LOG, 'utf8').slice(offset); } catch { /* not written yet */ }
+    const matches = text.match(URL_RE);
+    if (matches && matches.length > 0) return matches[matches.length - 1];
+    if (!alive(pid)) return null;
+  }
+  return null;
+}
+
+async function attemptRefresh(reason) {
+  const now = Date.now();
+  state.attempts = state.attempts.map(Number).filter((t) => now - t < HOUR_MS);
+  if (state.attempts.length >= MAX_PER_HOUR) {
+    if (!state.cap_logged_at || now - Date.parse(state.cap_logged_at) >= HOUR_MS) {
+      log(`cap-reached attempts_last_hour=${state.attempts.length} max=${MAX_PER_HOUR} ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box when you can; the runner does not touch it`);
+      state.cap_logged_at = nowIso();
+      saveState();
+    }
+    return { action: 'cap-reached' };
+  }
+  state.attempts.push(now);
+  state.last_attempt_at = nowIso();
+  state.last_result = 'running';
+  saveState();
+  const n = state.attempts.length;
+  log(`attempt=${n}/${MAX_PER_HOUR} per-hour start reason="${reason}" origin=${ORIGIN_LABEL}`);
+
+  killOwned();
+  const started = startOwnedTunnel(n);
+  if (!started.pid) {
+    state.last_result = 'failed';
+    state.last_error = 'cloudflared-spawn-failed';
+    saveState();
+    log(`attempt=${n} failed error=cloudflared-spawn-failed`);
+    return { action: 'failed', error: 'cloudflared-spawn-failed' };
+  }
+  const url = await waitForUrl(started.offset, started.pid);
+  if (!url) {
+    killOwned();
+    state.last_result = 'failed';
+    state.last_error = 'no-url';
+    saveState();
+    log(`attempt=${n} failed pid=${started.pid} error=no-url wait_ms=${URL_WAIT_MS}`);
+    return { action: 'failed', error: 'no-url' };
+  }
+  log(`attempt=${n} new-url=${url} pid=${started.pid} waiting-for-health ms=${HEALTH_WAIT_MS}`);
+
+  let v = { ok: false, error: 'health-timeout' };
+  const deadline = Date.now() + HEALTH_WAIT_MS;
+  while (Date.now() < deadline) {
+    v = validateHealth(await checkHealth(url + '/health', HEALTH_TIMEOUT_MS));
+    if (v.ok) break;
+    if (!alive(started.pid)) { v = { ok: false, error: 'tunnel-exited' }; break; }
+    await sleep(2000);
+  }
+  if (v.ok) {
+    const old = readAddress() || {};
+    const when = nowIso();
+    writeAddress({
+      schema: 'buffy-inbox.address/1',
+      kind: 'chat-tunnel',
+      url,
+      status: 'up',
+      checked_at: when,
+      updated_at: when,
+      checked_by: 'chat-tunnel-refresh: /health answered 200 JSON schema ' + CHAT_SCHEMA,
+      source: 'desktop cloudflared to ' + ORIGIN_LABEL,
+      previous_url: old.url || null,
+      previous_down_at: old.down_at || old.checked_at || null,
+      previous_error: old.last_error || null,
+      note: 'Chat tunnel address refreshed by Wick. Status up was written only after the chat health route answered from the chat app; the watcher reads this file on its next call.',
+    });
+    state.last_result = 'ok';
+    state.last_error = null;
+    state.last_url = url;
+    state.last_ok_at = when;
+    state.cap_logged_at = null;
+    saveState();
+    log(`attempt=${n} ok url=${url} health_ms=${v.ms} schema=${v.schema} status=up pid=${started.pid}`);
+    postCommonsNotice(url);
+    return { action: 'refreshed', url };
+  }
+  killOwned();
+  state.last_result = 'failed';
+  state.last_error = v.error || 'health-failed';
+  saveState();
+  log(`attempt=${n} failed url=${url} error=${state.last_error} ask-marlowe-oriel plain request: restart popit-basement-chat-tunnel.service on the box if the box tunnel is stalled; the runner does not touch it`);
+  return { action: 'failed', error: state.last_error };
+}
+
+async function markDown(current, err) {
+  const doc = readAddress() || {};
+  if (doc.status !== 'down' || doc.url !== current || doc.last_error !== err) {
+    const when = nowIso();
+    writeAddress({
+      schema: 'buffy-inbox.address/1',
+      kind: 'chat-tunnel',
+      url: doc.url || current || null,
+      status: 'down',
+      down_at: doc.status === 'down' && doc.down_at ? doc.down_at : when,
+      last_error: err,
+      checked_at: when,
+      updated_at: when,
+      note: 'Chat tunnel address is down; old address kept for the record. Do not chase it. The watcher uses the box LAN fallback while status is down.',
+    });
+  }
+}
+
+function postCommonsNotice(url) {
+  const when = nowIso();
+  const rowId = 'r-chattunnelrefreshed-' + when.replace(/[-:]/g, '');
+  const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
+  const text = `Wick for Buffy: the chat tunnel is back at ${url}. Status up written at ${when} after the chat /health route answered 200 with schema ${CHAT_SCHEMA}. The watcher reads chat-tunnel.json on its next call. Old address kept for the record.`;
+  const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
+  const r = spawnSync('node', [POSTER, url, rowId, text, out], { cwd: ROOT, encoding: 'utf8', timeout: 120000, env });
+  let info = {};
+  try { info = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { info = { error: (r.stderr || '').slice(0, 120) }; }
+  log(`commons-notice row=${rowId} code=${info.http_code || null} ok=${info.http_code >= 200 && info.http_code < 300}${info.error ? ' error=' + info.error : ''}`);
+}
+
+async function checkBoxPublished(current) {
+  // The box service publishes its own current address at /tunnel-url.json when someone restarts it.
+  const r = await checkHealth(BOX_PUBLISHED, HEALTH_TIMEOUT_MS);
+  if (!r || r.code !== 200) return { ok: false, error: r && (r.error || `http-${r.code}`) };
+  let body = null;
+  try { body = JSON.parse(r.body); } catch { return { ok: false, error: 'not-json' }; }
+  const url = body && typeof body.url === 'string' ? body.url.replace(/\/+$/, '') : null;
+  if (!url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) return { ok: false, error: 'no-url' };
+  if (url === current) return { ok: false, error: 'same-as-current' };
+  const h = validateHealth(await checkHealth(url + '/health', HEALTH_TIMEOUT_MS));
+  return { ok: h.ok, url, error: h.ok ? null : h.error, health_ms: h.ms };
+}
+
+async function pass() {
+  const doc = readAddress();
+  const current = doc && doc.url ? doc.url.replace(/\/+$/, '') : null;
+  const health = current ? validateHealth(await checkHealth(current + '/health', HEALTH_TIMEOUT_MS)) : { ok: false, error: 'no-url' };
+  let urlUp = health.ok ? current : null;
+  let upHealth = health;
+  let sourceNote = (doc && doc.source) || 'existing chat-tunnel.json address';
+  if (!urlUp) {
+    // Before opening a tunnel of our own, take the address the box publishes when its service restarts.
+    const box = await checkBoxPublished(current);
+    if (box.ok) { urlUp = box.url; upHealth = { ok: true, ms: box.health_ms }; sourceNote = 'box-published ' + BOX_PUBLISHED; log(`box-address url=${box.url} health_ms=${box.health_ms}`); }
+  }
+  if (urlUp) {
+    if (!doc || doc.status !== 'up' || current !== urlUp) {
+      const when = nowIso();
+      const old = doc || {};
+      writeAddress({
+        schema: 'buffy-inbox.address/1',
+        kind: 'chat-tunnel',
+        url: urlUp,
+        status: 'up',
+        checked_at: when,
+        updated_at: when,
+        checked_by: 'chat-tunnel-refresh: /health answered 200 JSON schema ' + CHAT_SCHEMA,
+        source: sourceNote,
+        previous_url: old.url && old.url.replace(/\/+$/, '') !== urlUp ? old.url : (old.previous_url || null),
+        previous_down_at: old.down_at || null,
+        previous_error: old.last_error || null,
+        note: 'Chat tunnel address is up; checked by chat-tunnel-refresh.',
+      });
+      log(`heal url=${urlUp} status=up health_ms=${upHealth.ms} source=${sourceNote}`);
+      if (current !== urlUp) postCommonsNotice(urlUp);
+    }
+    state.last_result = 'ok';
+    state.last_error = null;
+    state.last_check_at = nowIso();
+    saveState();
+    return { action: 'idle', url: urlUp, health_ms: upHealth.ms };
+  }
+  const err = health.error || 'unhealthy';
+  await markDown(current, err);
+  log(`down url=${current || 'none'} error=${err} -> refresh`);
+  return attemptRefresh(`current address not healthy: ${err}`);
+}
+
+const once = process.argv.includes('--once');
+log(`refresh-start check_ms=${CHECK_MS} max_per_hour=${MAX_PER_HOUR} origin=${ORIGIN_LABEL} pid=${process.pid}`);
+for (;;) {
+  const outcome = await pass();
+  log(`pass action=${outcome.action}${outcome.url ? ' url=' + outcome.url : ''}${outcome.error ? ' error=' + outcome.error : ''}`);
+  if (once) break;
+  await sleep(CHECK_MS);
+}

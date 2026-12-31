@@ -1,0 +1,12 @@
+{
+  "attempts": [
+    1798720613748,
+    1798720873722
+  ],
+  "last_attempt_at": "2026-12-31T12:41:13Z",
+  "last_result": "running",
+  "updated_at": "2026-12-31T12:41:13Z",
+  "tunnel_pid": 15988,
+  "tunnel_url": null,
+  "last_error": "timeout-8s"
+}
