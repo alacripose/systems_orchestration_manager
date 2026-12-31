@@ -202,3 +202,7 @@
 2026-12-31T14:18:59Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=20408
 2026-12-31T14:19:09Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed box-ping=timeout ms=1508 -> wait-no-tunnel (box does not answer ping; cap saved)
 2026-12-31T14:19:09Z pass action=box-unreachable error=box-ping-down
+2026-12-31T14:21:18Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed box-ping=timeout ms=1304 -> wait-no-tunnel (box does not answer ping; cap saved)
+2026-12-31T14:21:18Z pass action=box-unreachable error=box-ping-down
+2026-12-31T14:21:30Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=6672
+2026-12-31T14:21:31Z box-silent box-ping=timeout ms=1472 -> pass paused; ping every 180s, no tunnel, cap saved

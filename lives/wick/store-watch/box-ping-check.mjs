@@ -6,7 +6,9 @@ import { spawnSync } from 'node:child_process';
 
 const BOX = '192.168.0.15';
 const INTERVAL_MS = 180 * 1000;
-const LOG = 'F:/Documents/systems_orchestration_manager/lives/buffy/tree/route/buffy-inbox/box-ping-check.log';
+const ROOT = 'F:/Documents/systems_orchestration_manager';
+const LOG = ROOT + '/lives/buffy/tree/route/buffy-inbox/box-ping-check.log';
+const OUTBOX = ROOT + '/logs/records/commons-outbox.jsonl';
 
 function nowIso() { return new Date().toISOString().replace(/\.\d+Z$/, 'Z'); }
 function log(line) { fs.appendFileSync(LOG, `${nowIso()} ${line}\n`); }
@@ -23,12 +25,36 @@ function pingBox() {
   return { ok, ms: Date.now() - t0, detail: ok ? 'reply' : (unreachable ? 'destination-host-unreachable' : (timeout ? 'timeout' : `exit-${r.status}`)) };
 }
 
+// First 'up' line also goes to the commons outbox, so the family hears the box is back from the record.
+function queueBoxBackRow() {
+  const when = nowIso();
+  const rowId = 'r-boxback-' + when.replace(/[-:]/g, '');
+  const act = `Wick for Buffy: the Debian box ${BOX} answers ping again at ${when}. The box is back on the tower's LAN. Chat tunnel checks and the watcher can use the box again.`;
+  const row = {
+    act,
+    actor: 'Wick',
+    attempts: 0,
+    last_refusal: null,
+    row_id: rowId,
+    state: 'pending',
+    text: `I am Wick. I did ${act} Row ${rowId} at ${when}.`,
+    time: when,
+  };
+  try {
+    fs.appendFileSync(OUTBOX, JSON.stringify(row) + '\n');
+    log(`box-ping-outbox row=${rowId} state=pending time=${when}`);
+  } catch (e) {
+    log(`box-ping-outbox-failed error=${String(e && e.message || e).slice(0, 120)}`);
+  }
+}
+
 log(`box-ping-start host=${BOX} every_ms=${INTERVAL_MS} pid=${process.pid}`);
 for (;;) {
   const p = pingBox();
   log(`box-ping host=${BOX} state=${p.ok ? 'up' : 'down'} detail=${p.detail} ms=${p.ms}`);
   if (p.ok) {
     log(`box-ping-stop host=${BOX} answered; check stopped`);
+    queueBoxBackRow();
     process.exit(0);
   }
   await sleep(INTERVAL_MS);

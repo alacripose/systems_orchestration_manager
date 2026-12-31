@@ -368,8 +368,30 @@ async function pass() {
 }
 
 const once = process.argv.includes('--once');
+const SILENT_PING_MS = 180 * 1000;
 log(`refresh-start check_ms=${CHECK_MS} max_per_hour=${MAX_PER_HOUR} origin=${ORIGIN_LABEL} pid=${process.pid}`);
 for (;;) {
+  // While the box does not answer ping, stop the 120 s pass and only ping every 180 s.
+  const boxPing = boxAnswersPing();
+  if (!boxPing.ok) {
+    if (!state.box_silent) {
+      state.box_silent = true;
+      state.box_silent_since = nowIso();
+      state.last_result = 'waiting-box';
+      state.last_box_ping_at = nowIso();
+      saveState();
+      log(`box-silent box-ping=${boxPing.detail} ms=${boxPing.ms} -> pass paused; ping every ${SILENT_PING_MS / 1000}s, no tunnel, cap saved`);
+    }
+    if (once) break;
+    await sleep(SILENT_PING_MS);
+    continue;
+  }
+  if (state.box_silent) {
+    state.box_silent = false;
+    state.box_up_at = nowIso();
+    saveState();
+    log(`box-up box-ping=${boxPing.detail} ms=${boxPing.ms} -> pass resumes`);
+  }
   const outcome = await pass();
   log(`pass action=${outcome.action}${outcome.url ? ' url=' + outcome.url : ''}${outcome.check_route ? ' check_route=' + outcome.check_route : ''}${outcome.error ? ' error=' + outcome.error : ''}`);
   if (once) break;
