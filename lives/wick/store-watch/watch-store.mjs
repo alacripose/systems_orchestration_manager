@@ -256,11 +256,12 @@ for (;;) {
     const waiting = waitingCount();
     const gate = gateText(h, result.last_refusal);
     const nextAt = nowIso(Date.now() + result.poll_interval_ms);
+    const nextCheckinAt = nowIso(Date.now() + CHECKIN_MS);
     const answerLine = result.answer
       ? `Answer from ${result.answer.who} at ${result.answer.at}: "${result.answer.snippet}".`
       : 'Marlowe and Oriel have not answered yet.';
     const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
-    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}.`;
+    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}. Next check-in due about ${nextCheckinAt}.`;
     const c = postCommons(rowId, text);
     result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
     log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
