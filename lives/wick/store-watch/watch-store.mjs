@@ -20,7 +20,6 @@ const OUT = WATCH_DIR + '/watch-store-result.json';
 const LAST = WATCH_DIR + '/poll-last.json';
 const READER = ROOT + '/lives/wick/chat-history-read.mjs';
 const EVENTS_READER = ROOT + '/lives/wick/chat-events-read.mjs';
-const EVENTS_CURSOR = WATCH_DIR + '/events-cursor.json';
 const STATE = WATCH_DIR + '/watch-state.json';
 const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
 const DOOR_BIN = ROOT + '/orchestration-devkit/target/release/devkit-example.exe';
@@ -163,6 +162,7 @@ function saveState() {
     reminded_at: result.reminded_at,
     answer: result.answer,
     last_refusal: result.last_refusal,
+    events_max_seq: eventsMaxSeq,
     polls: result.polls,
   };
   fs.writeFileSync(STATE, JSON.stringify(s, null, 2) + '\n');
@@ -197,6 +197,11 @@ let lastCheckin = savedState.last_checkin_at ? Date.parse(savedState.last_checki
 let reminded = savedState.reminded === true;
 let consecutiveCheckinFailures = Number(savedState.consecutive_checkin_failures) || 0;
 let lastCheckinAttemptPoll = Number.isFinite(savedState.last_checkin_attempt_poll) ? savedState.last_checkin_attempt_poll : -10;
+let eventsMaxSeq = Number.isFinite(savedState.events_max_seq) ? savedState.events_max_seq : 0;
+if (!Number.isFinite(savedState.events_max_seq)) {
+  // One-time migration from the old separate cursor file.
+  try { eventsMaxSeq = Number(JSON.parse(fs.readFileSync(WATCH_DIR + '/events-cursor.json', 'utf8')).max_seq) || 0; } catch { eventsMaxSeq = 0; }
+}
 
 for (;;) {
   result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
@@ -239,7 +244,7 @@ for (;;) {
       lastCheckin = Date.now();
     } else {
       consecutiveCheckinFailures += 1;
-      const failLine = `- Check-in ${rowId} failed at ${nowIso()} with code=${c.http_code === null ? '000' : c.http_code}${c.error ? ' error=' + c.error : ''}; consecutive failures ${consecutiveCheckinFailures}.`;
+      const failLine = `- Check-in ${rowId} post failed at ${nowIso()} with code=${c.http_code === null ? '000' : c.http_code}${c.error ? ' error=' + c.error : ''}; this is a post/route failure, not a store fault; consecutive failures ${consecutiveCheckinFailures}.`;
       fs.appendFileSync(NOTE, '\n' + failLine + '\n');
       result.last_checkin_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed check-in in lane note');
     }
@@ -257,8 +262,7 @@ for (;;) {
     }
   }
   if (h.ok && !result.answer) {
-    let cursor = 0;
-    try { cursor = JSON.parse(fs.readFileSync(EVENTS_CURSOR, 'utf8')).max_seq || 0; } catch { cursor = 0; }
+    const cursor = eventsMaxSeq;
     if (cursor > 0) {
       const ev = readEventsAfter(cursor);
       if (ev.ok) {
@@ -268,7 +272,7 @@ for (;;) {
           log(`answer source=events who=${ea.who} at=${ea.at} snippet=${ea.snippet.slice(0, 100)}`);
         }
         const maxSeq = ev.events.reduce((mx, e) => Math.max(mx, Number(e.seq) || 0), cursor);
-        if (maxSeq > cursor) fs.writeFileSync(EVENTS_CURSOR, JSON.stringify({ max_seq: maxSeq, updated_at: nowIso() }, null, 2) + '\n');
+        if (maxSeq > cursor) { eventsMaxSeq = maxSeq; saveState(); }
       }
     }
   }
