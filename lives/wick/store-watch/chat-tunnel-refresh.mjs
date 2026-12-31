@@ -21,6 +21,7 @@ const CF_LOG = WATCH_DIR + '/chat-tunnel-cloudflared.log';
 const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
 const HISTORY_READER = ROOT + '/lives/wick/chat-history-read.mjs';
 const HISTORY_OUT = WATCH_DIR + '/chat-tunnel-check-history.json';
+const BOX_HOST = '192.168.0.15';
 const BOX_PUBLISHED = 'https://192.168.0.15:8443/tunnel-url.json';
 const PR198_COMMENT = 'https://github.com/alacripose/systems_orchestration_manager/pull/198#issuecomment-8254812811';
 const ORIGIN = 'https://192.168.0.15:8443';
@@ -106,6 +107,18 @@ async function checkChatApp(url, timeoutMs) {
 function checkProofText(v) {
   if (v.route === 'signed-history') return `signed history read returned ${v.rows} rows from the chat app`;
   return 'health answered 200 JSON schema ' + CHAT_SCHEMA;
+}
+
+// Do not spend the 3-per-hour cap on a tunnel while the box does not answer ping on the LAN.
+function boxAnswersPing() {
+  const t0 = Date.now();
+  const r = spawnSync('ping', ['-n', '1', '-w', '1500', BOX_HOST], { encoding: 'utf8', timeout: 6000, windowsHide: true });
+  const out = (r.stdout || '') + (r.stderr || '');
+  const timeout = /timed out/i.test(out);
+  const unreachable = /unreachable/i.test(out);
+  const replied = /TTL[= ]/i.test(out);
+  const ok = replied || (r.status === 0 && !timeout && !unreachable);
+  return { ok, ms: Date.now() - t0, detail: ok ? 'reply' : (unreachable ? 'destination-host-unreachable' : (timeout ? 'timeout' : `exit-${r.status}`)) };
 }
 
 function alive(pid) {
@@ -341,7 +354,16 @@ async function pass() {
   }
   const err = health.error || 'unhealthy';
   await markDown(current, err);
-  log(`down url=${current || 'none'} error=${err} -> refresh`);
+  const ping = boxAnswersPing();
+  if (!ping.ok) {
+    state.last_result = 'waiting-box';
+    state.last_error = err;
+    state.last_box_ping_at = nowIso();
+    saveState();
+    log(`down url=${current || 'none'} error=${err} box-ping=${ping.detail} ms=${ping.ms} -> wait-no-tunnel (box does not answer ping; cap saved)`);
+    return { action: 'box-unreachable', error: 'box-ping-down' };
+  }
+  log(`down url=${current || 'none'} error=${err} box-ping=${ping.detail} ms=${ping.ms} -> refresh`);
   return attemptRefresh(`current address not healthy: ${err}`);
 }
 
