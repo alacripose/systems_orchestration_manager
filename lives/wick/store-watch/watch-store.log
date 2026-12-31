@@ -146,3 +146,4 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T11:44:50Z reminder row=r-reminder-io-deploy-20261231T114425Z code=200 ok=true
 2026-12-31T11:44:59Z checkin row=r-watchcheckin-20261231T114450Z code=200 ok=true
 2026-12-31T11:50:10Z poll=2 read_code=000 rows=null ms=10627 ok=false error=fetch failed
+2026-12-31T11:55:49Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
