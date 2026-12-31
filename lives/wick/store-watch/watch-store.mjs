@@ -23,6 +23,7 @@ const DOOR_URL = 'https://enclosure-pierre-reproduction-ons.trycloudflare.com';
 const POLL_MS = 120 * 1000;
 const ROW_CAP_MS = 5 * 60 * 1000;
 const READ_TIMEOUT_MS = 45000;
+const CHECKIN_MS = 15 * 60 * 1000;
 
 function nowIso() { return new Date().toISOString().replace(/\.\d+Z$/, 'Z'); }
 function log(line) { fs.appendFileSync(LOG, `${nowIso()} ${line}\n`); }
@@ -78,12 +79,14 @@ const result = {
   row_attempts: 0,
   last_rows: null,
   last_refusal: null,
+  checkins: [],
   landed_row: null,
   commons_landed_row: null,
   stopped_at: null,
   stop_reason: null,
 };
-log('watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s');
+log('watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s checkin=15m');
+let lastCheckin = Date.now();
 const lastLandingRow = 'r-doortunnelask-0002';
 
 for (;;) {
@@ -134,6 +137,18 @@ for (;;) {
     }
   }
   log(line);
+  if (Date.now() - lastCheckin >= CHECKIN_MS) {
+    const waiting = fs.readFileSync(ROOT + '/logs/records/commons-outbox.jsonl', 'utf8').split('\n').filter(Boolean).length;
+    const gate = result.last_refusal
+      ? result.last_refusal.detail
+      : (h.ok ? 'no per-row pass since the last poll' : `signed read failed: ${h.error || h.code}`);
+    const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
+    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. Next check-in in 15 minutes.`;
+    const c = postCommons(rowId, text);
+    result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
+    log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
+    lastCheckin = Date.now();
+  }
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
   await new Promise((resolve) => setTimeout(resolve, POLL_MS));
 }
