@@ -1,25 +1,25 @@
 {
-  "started_at": "2026-12-31T11:19:25Z",
+  "started_at": "2026-12-31T11:23:43Z",
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "slow_poll_ms": 300000,
   "row_cap_ms": 300000,
   "polls": 1,
   "row_attempts": 1,
-  "last_rows": 113,
+  "last_rows": 116,
   "last_refusal": {
     "refusal": "outbox-load-gate-refused",
-    "detail": "load gate refused: io some avg10 reading 1 81.71 and reading 2 55.56 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002432s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+    "detail": "load gate refused: io some avg10 reading 1 74.21 and reading 2 79.69 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002618s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
     "rc": 1
   },
   "answer": null,
   "reminded_at": null,
   "checkins": [
     {
-      "row_id": "r-watchcheckin-20261231T112120Z",
-      "at": "2026-12-31T11:21:24Z",
-      "http_code": 200,
-      "ok": true,
+      "row_id": "r-watchcheckin-20261231T112819Z",
+      "at": "2026-12-31T11:28:56Z",
+      "http_code": 503,
+      "ok": false,
       "error": null
     }
   ],
@@ -27,5 +27,10 @@
   "commons_landed_row": null,
   "stopped_at": null,
   "stop_reason": null,
-  "poll_interval_ms": 120000
+  "poll_interval_ms": 120000,
+  "last_checkin_commit": {
+    "add": 0,
+    "commit": 0,
+    "out": "[life/buffy 117375a9] Record failed check-in in lane note\n 1 file changed, 2 insertions(+)\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'route/buffy-inbox/door-route-2026-12-31.md', LF will be replaced by CRLF the next time Git touches it\n"
+  }
 }
