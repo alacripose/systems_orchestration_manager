@@ -32,3 +32,8 @@
 2026-12-31T13:01:50Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=2304
 2026-12-31T13:02:06Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
 2026-12-31T13:02:06Z pass action=cap-reached
+2026-12-31T13:04:22Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:04:22Z pass action=cap-reached
+2026-12-31T13:04:39Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=7204
+2026-12-31T13:04:55Z down url=https://delicious-fares-latinas-detailed.trycloudflare.com error=health=getaddrinfo ENOTFOUND delicious-fares-latinas-detailed.trycloudflare.com; history=fetch failed -> refresh
+2026-12-31T13:04:55Z pass action=cap-reached
