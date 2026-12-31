@@ -164,6 +164,8 @@ log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-ro
 // Last check-in went out at 10:54:13Z; anchor the 15-minute cadence there across restarts.
 let lastCheckin = Date.parse('2026-12-31T10:54:13Z');
 let reminded = false;
+let consecutiveCheckinFailures = 0;
+let lastCheckinAttemptPoll = -10;
 
 for (;;) {
   const h = checkStore();
@@ -251,8 +253,11 @@ for (;;) {
     log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
   }
 
-  // Short commons check-in every 15 minutes while waiting.
-  if (Date.now() - lastCheckin >= CHECKIN_MS) {
+  // Short commons check-in every 15 minutes while waiting. After three failed check-ins in a row,
+  // try every other poll only, so a retry does not add pressure to a locked store.
+  const checkinDue = Date.now() - lastCheckin >= CHECKIN_MS;
+  const checkinBackoffSkip = consecutiveCheckinFailures >= 3 && (result.polls - lastCheckinAttemptPoll) < 2;
+  if (checkinDue && !checkinBackoffSkip) {
     const waiting = waitingCount();
     const gate = gateText(h, result.last_refusal);
     const nextAt = nowIso(Date.now() + result.poll_interval_ms);
@@ -263,9 +268,18 @@ for (;;) {
     const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
     const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}. Next check-in due about ${nextCheckinAt}.`;
     const c = postCommons(rowId, text);
+    lastCheckinAttemptPoll = result.polls;
     result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
     log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
-    if (c.ok) lastCheckin = Date.now();
+    if (c.ok) {
+      consecutiveCheckinFailures = 0;
+      lastCheckin = Date.now();
+    } else {
+      consecutiveCheckinFailures += 1;
+      const failLine = `- Check-in ${rowId} failed at ${nowIso()} with code=${c.http_code === null ? '000' : c.http_code}${c.error ? ' error=' + c.error : ''}; consecutive failures ${consecutiveCheckinFailures}.`;
+      fs.appendFileSync(NOTE, '\n' + failLine + '\n');
+      result.last_checkin_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed check-in in lane note');
+    }
   }
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
   await new Promise((resolve) => setTimeout(resolve, result.poll_interval_ms));
