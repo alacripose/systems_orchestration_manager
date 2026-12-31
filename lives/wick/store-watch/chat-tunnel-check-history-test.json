@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-31T12:48:39Z",
+  "url": "https://192.168.0.15:8443/api/history?view=conversation&limit=4",
+  "actor": "Wick",
+  "http_code": null,
+  "rows": null,
+  "error": "fetch failed",
+  "body": null,
+  "ms": 10608
+}
