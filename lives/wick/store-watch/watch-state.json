@@ -1,0 +1,14 @@
+{
+  "last_checkin_at": "2026-12-31T11:44:59Z",
+  "consecutive_checkin_failures": 0,
+  "last_checkin_attempt_poll": 0,
+  "reminded": true,
+  "reminded_at": "2026-12-31T11:44:50Z",
+  "answer": null,
+  "last_refusal": {
+    "refusal": "outbox-load-gate-refused",
+    "detail": "load gate refused: io some avg10 reading 1 74.21 and reading 2 79.69 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002618s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)",
+    "rc": 1
+  },
+  "polls": 1
+}

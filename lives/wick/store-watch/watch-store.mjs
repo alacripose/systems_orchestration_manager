@@ -21,6 +21,7 @@ const LAST = WATCH_DIR + '/poll-last.json';
 const READER = ROOT + '/lives/wick/chat-history-read.mjs';
 const EVENTS_READER = ROOT + '/lives/wick/chat-events-read.mjs';
 const EVENTS_CURSOR = WATCH_DIR + '/events-cursor.json';
+const STATE = WATCH_DIR + '/watch-state.json';
 const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
 const DOOR_BIN = ROOT + '/orchestration-devkit/target/release/devkit-example.exe';
 const CHAT_URL = 'https://192.168.0.15:8443';
@@ -144,8 +145,27 @@ function postCommons(rowId, text) {
 
 function gateText(h, lastRefusal) {
   if (lastRefusal && lastRefusal.detail) return lastRefusal.detail;
+  if (!h) return 'last read has not succeeded yet';
   if (!h.ok) return `signed read failed: ${h.error || h.code}`;
   return 'no per-row pass since the last poll';
+}
+
+function loadState() {
+  try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return {}; }
+}
+
+function saveState() {
+  const s = {
+    last_checkin_at: nowIso(lastCheckin),
+    consecutive_checkin_failures: consecutiveCheckinFailures,
+    last_checkin_attempt_poll: lastCheckinAttemptPoll,
+    reminded: reminded,
+    reminded_at: result.reminded_at,
+    answer: result.answer,
+    last_refusal: result.last_refusal,
+    polls: result.polls,
+  };
+  fs.writeFileSync(STATE, JSON.stringify(s, null, 2) + '\n');
 }
 
 const result = {
@@ -166,19 +186,69 @@ const result = {
   stopped_at: null,
   stop_reason: null,
 };
-log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
-// Last successful check-in went out at 11:44:59Z (after 3 failed check-ins); the one reminder
-// went out at 11:44:50Z (HTTP 200). Carry both across this restart.
-let lastCheckin = Date.parse('2026-12-31T11:44:59Z');
-let reminded = true;
-let consecutiveCheckinFailures = 0;
-let lastCheckinAttemptPoll = -10;
+log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json');
+// Carry check-in time, attempt count, reminder flag, answer and last refusal across restarts from the state file.
+const savedState = loadState();
+result.polls = Number(savedState.polls) || 0;
+result.answer = savedState.answer || null;
+result.reminded_at = savedState.reminded_at || null;
+result.last_refusal = savedState.last_refusal || null;
+let lastCheckin = savedState.last_checkin_at ? Date.parse(savedState.last_checkin_at) : Date.parse('2026-12-31T11:44:59Z');
+let reminded = savedState.reminded === true;
+let consecutiveCheckinFailures = Number(savedState.consecutive_checkin_failures) || 0;
+let lastCheckinAttemptPoll = Number.isFinite(savedState.last_checkin_attempt_poll) ? savedState.last_checkin_attempt_poll : -10;
 
 for (;;) {
+  result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
+
+  // Clock first: a due reminder or check-in goes out before the read, so a slow read cannot hold it up.
+  if (!reminded && !result.answer && Date.now() - ASK_AT_MS >= REMINDER_MS) {
+    const gate = gateText(null, result.last_refusal);
+    const rowId = 'r-reminder-io-deploy-' + nowIso().replace(/[-:]/g, '');
+    const text = `Wick reminder for Marlowe and Oriel: last gate reading ${gate}; please pause whatever is writing for ten minutes so one row can land.`;
+    const r = postCommons(rowId, text);
+    result.reminded_at = nowIso();
+    result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
+    if (r.ok) reminded = true;
+    log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
+    saveState();
+  }
+  const checkinDue = Date.now() - lastCheckin >= CHECKIN_MS;
+  const checkinBackoffSkip = consecutiveCheckinFailures >= 3 && (result.polls - lastCheckinAttemptPoll) < 2;
+  if (checkinDue && !checkinBackoffSkip) {
+    const waiting = waitingCount();
+    const gate = gateText(null, result.last_refusal);
+    const nextAt = nowIso(Date.now() + result.poll_interval_ms);
+    const nextCheckinAt = nowIso(Date.now() + CHECKIN_MS);
+    const answerLine = result.answer
+      ? `Answer from ${result.answer.who} at ${result.answer.at}: "${result.answer.snippet}".`
+      : 'Marlowe and Oriel have not answered yet.';
+    const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
+    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}. Next check-in due about ${nextCheckinAt}.`;
+    const c = postCommons(rowId, text);
+    lastCheckinAttemptPoll = result.polls;
+    result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
+    log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
+    if (c.ok) {
+      if (consecutiveCheckinFailures > 0) {
+        const recLine = `- Check-in recovery at ${nowIso()}: ${rowId} posted HTTP ${c.http_code} after ${consecutiveCheckinFailures} failed check-ins (attempt ${consecutiveCheckinFailures + 1}).`;
+        fs.appendFileSync(NOTE, '\n' + recLine + '\n');
+        result.recovery_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record check-in recovery in lane note');
+      }
+      consecutiveCheckinFailures = 0;
+      lastCheckin = Date.now();
+    } else {
+      consecutiveCheckinFailures += 1;
+      const failLine = `- Check-in ${rowId} failed at ${nowIso()} with code=${c.http_code === null ? '000' : c.http_code}${c.error ? ' error=' + c.error : ''}; consecutive failures ${consecutiveCheckinFailures}.`;
+      fs.appendFileSync(NOTE, '\n' + failLine + '\n');
+      result.last_checkin_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed check-in in lane note');
+    }
+    saveState();
+  }
+
   const h = checkStore();
   result.polls += 1;
   result.last_rows = h.rows;
-  result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
   if (h.ok) {
     const a = detectAnswer(h.messages);
     if (a && !result.answer) {
@@ -259,53 +329,7 @@ for (;;) {
     }
   }
   log(line);
-
-  // One gentle reminder to Marlowe and Oriel after an hour, only if they have not answered.
-  if (!reminded && !result.answer && Date.now() - ASK_AT_MS >= REMINDER_MS) {
-    const waiting = waitingCount();
-    const gate = gateText(h, result.last_refusal);
-    const rowId = 'r-reminder-io-deploy-' + nowIso().replace(/[-:]/g, '');
-    const text = `Wick reminder for Marlowe and Oriel: last gate reading ${gate}; please pause whatever is writing for ten minutes so one row can land.`;
-    const r = postCommons(rowId, text);
-    result.reminded_at = nowIso();
-    result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
-    if (r.ok) reminded = true;
-    log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
-  }
-
-  // Short commons check-in every 15 minutes while waiting. After three failed check-ins in a row,
-  // try every other poll only, so a retry does not add pressure to a locked store.
-  const checkinDue = Date.now() - lastCheckin >= CHECKIN_MS;
-  const checkinBackoffSkip = consecutiveCheckinFailures >= 3 && (result.polls - lastCheckinAttemptPoll) < 2;
-  if (checkinDue && !checkinBackoffSkip) {
-    const waiting = waitingCount();
-    const gate = gateText(h, result.last_refusal);
-    const nextAt = nowIso(Date.now() + result.poll_interval_ms);
-    const nextCheckinAt = nowIso(Date.now() + CHECKIN_MS);
-    const answerLine = result.answer
-      ? `Answer from ${result.answer.who} at ${result.answer.at}: "${result.answer.snippet}".`
-      : 'Marlowe and Oriel have not answered yet.';
-    const rowId = 'r-watchcheckin-' + nowIso().replace(/[-:]/g, '');
-    const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}. Next check-in due about ${nextCheckinAt}.`;
-    const c = postCommons(rowId, text);
-    lastCheckinAttemptPoll = result.polls;
-    result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
-    log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
-    if (c.ok) {
-      if (consecutiveCheckinFailures > 0) {
-        const recLine = `- Check-in recovery at ${nowIso()}: ${rowId} posted HTTP ${c.http_code} after ${consecutiveCheckinFailures} failed check-ins (attempt ${consecutiveCheckinFailures + 1}).`;
-        fs.appendFileSync(NOTE, '\n' + recLine + '\n');
-        result.recovery_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record check-in recovery in lane note');
-      }
-      consecutiveCheckinFailures = 0;
-      lastCheckin = Date.now();
-    } else {
-      consecutiveCheckinFailures += 1;
-      const failLine = `- Check-in ${rowId} failed at ${nowIso()} with code=${c.http_code === null ? '000' : c.http_code}${c.error ? ' error=' + c.error : ''}; consecutive failures ${consecutiveCheckinFailures}.`;
-      fs.appendFileSync(NOTE, '\n' + failLine + '\n');
-      result.last_checkin_commit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed check-in in lane note');
-    }
-  }
+  saveState();
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
   await new Promise((resolve) => setTimeout(resolve, result.poll_interval_ms));
 }
