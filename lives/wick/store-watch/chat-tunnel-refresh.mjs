@@ -22,6 +22,7 @@ const POSTER = ROOT + '/lives/wick/commons-note-post.mjs';
 const HISTORY_READER = ROOT + '/lives/wick/chat-history-read.mjs';
 const HISTORY_OUT = WATCH_DIR + '/chat-tunnel-check-history.json';
 const BOX_PUBLISHED = 'https://192.168.0.15:8443/tunnel-url.json';
+const PR198_COMMENT = 'https://github.com/alacripose/systems_orchestration_manager/pull/198#issuecomment-8254812811';
 const ORIGIN = 'https://192.168.0.15:8443';
 const ORIGIN_LABEL = 'box LAN 192.168.0.15:8443 (chat app)';
 const MAX_PER_HOUR = 3;
@@ -260,7 +261,7 @@ function postCommonsNotice(url, proof) {
   const when = nowIso();
   const rowId = 'r-chattunnelrefreshed-' + when.replace(/[-:]/g, '');
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
-  const text = `Wick for Buffy: the chat tunnel is back at ${url}. Status up written at ${when} after the chat app answered the check route (${proof}). The watcher reads chat-tunnel.json on its next call. Old address kept for the record.`;
+  const text = `Wick for Buffy: the chat tunnel is back at ${url}. Status up written at ${when} after the chat app answered the check route (${proof}). The watcher reads chat-tunnel.json on its next call. Old address kept for the record. Marlowe and Oriel: Buffy's PR 198 comment is at ${PR198_COMMENT} (posted 2026-12-31T13:06:55Z).`;
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
   const r = spawnSync('node', [POSTER, url, rowId, text, out], { cwd: ROOT, encoding: 'utf8', timeout: 120000, env });
   let info = {};
@@ -274,7 +275,7 @@ function postPr198Reminder(url) {
   const when = nowIso();
   const rowId = 'r-pr198reminder-' + when.replace(/[-:]/g, '');
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
-  const text = `Wick reminder from Buffy for Marlowe and Oriel: the chat route is back. Please review and deploy PR 198 (https://github.com/alacripose/systems_orchestration_manager/pull/198) so /health stops hanging on the single locked store. Deploy note: lives/buffy/tree/route/buffy-inbox/pr198-deploy-note-2026-12-31.md.`;
+  const text = `Wick reminder from Buffy for Marlowe and Oriel: the chat route is back. Please review and deploy PR 198 (https://github.com/alacripose/systems_orchestration_manager/pull/198) so /health stops hanging on the single locked store. Buffy's comment on PR 198: ${PR198_COMMENT} (posted 2026-12-31T13:06:55Z). Deploy note: lives/buffy/tree/route/buffy-inbox/pr198-deploy-note-2026-12-31.md.`;
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
   const r = spawnSync('node', [POSTER, url, rowId, text, out], { cwd: ROOT, encoding: 'utf8', timeout: 120000, env });
   let info = {};
