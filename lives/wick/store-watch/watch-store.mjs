@@ -56,12 +56,13 @@ function readAddress(jsonPath, txtPath) {
   return null;
 }
 
-// Chat address: chat-tunnel.json (url + status). When it is marked down, use the box LAN address.
-function chatUrl() {
+// Chat address: chat-tunnel.json (url + status). The tunnel URL is used only when status is up; otherwise use the box LAN address.
+function chatTarget() {
   const a = readAddress(CHAT_ADDRESS_JSON, CHAT_ADDRESS_TXT);
-  if (a && a.status !== 'down') return a.url.replace(/\/+$/, '');
-  return DEFAULT_CHAT_URL;
+  if (a && a.status === 'up') return { url: a.url.replace(/\/+$/, ''), route: 'tunnel' };
+  return { url: DEFAULT_CHAT_URL, route: 'lan-fallback' };
 }
+function chatUrl() { return chatTarget().url; }
 
 // Door address: route/state/current.json, written by the door watchdog.
 function doorUrl() {
@@ -89,7 +90,8 @@ function gitCommitMain(paths, message) {
 function checkStore() {
   try { fs.unlinkSync(LAST); } catch { /* first poll */ }
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: String(READ_TIMEOUT_MS) });
-  run('node', [READER, chatUrl(), LAST], 60000, env);
+  const target = chatTarget();
+  run('node', [READER, target.url, LAST], 60000, env);
   let res = {};
   try { res = JSON.parse(fs.readFileSync(LAST, 'utf8')); } catch { /* no result file */ }
   const msgs = res.body && Array.isArray(res.body.messages) ? res.body.messages : null;
@@ -102,6 +104,8 @@ function checkStore() {
     at: res.at || nowIso(),
     error: res.error || null,
     messages: msgs,
+    route: target.route,
+    url: target.url,
   };
 }
 
@@ -131,7 +135,7 @@ function detectAnswer(messages) {
 function readEventsAfter(cursor) {
   const out = WATCH_DIR + '/events-last.json';
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: String(READ_TIMEOUT_MS) });
-  run('node', [EVENTS_READER, chatUrl(), out, `after=${cursor}&limit=200`], 60000, env);
+  run('node', [EVENTS_READER, chatTarget().url, out, `after=${cursor}&limit=200`], 60000, env);
   let res = {};
   try { res = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* no result */ }
   const events = res.body && Array.isArray(res.body.events) ? res.body.events : null;
@@ -166,10 +170,11 @@ function waitingCount() {
 function postCommons(rowId, text) {
   const out = ROOT + '/lives/wick/commons-' + rowId + '.json';
   const env = Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0', WICK_COMMONS_TIMEOUT_MS: '90000' });
-  const r = run('node', [POSTER, chatUrl(), rowId, text, out], 120000, env);
+  const target = chatTarget();
+  const r = run('node', [POSTER, target.url, rowId, text, out], 120000, env);
   let info = {};
   try { info = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { info = { error: (r.stdout + r.stderr).slice(0, 200) }; }
-  return { row_id: rowId, http_code: info.http_code || null, error: info.error || null, ok: info.http_code >= 200 && info.http_code < 300 };
+  return { row_id: rowId, http_code: info.http_code || null, error: info.error || null, ok: info.http_code >= 200 && info.http_code < 300, route: target.route };
 }
 
 function gateText(h, lastRefusal) {
@@ -216,7 +221,7 @@ const result = {
   stopped_at: null,
   stop_reason: null,
 };
-log(`watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=${chatUrl()} door-url=${doorUrl() || 'unknown'}`);
+log(`watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=${chatUrl()} chat-route=${chatTarget().route} door-url=${doorUrl() || 'unknown'}`);
 // Carry check-in time, attempt count, reminder flag, answer and last refusal across restarts from the state file.
 const savedState = loadState();
 result.polls = Number(savedState.polls) || 0;
@@ -233,14 +238,14 @@ if (!Number.isFinite(savedState.events_max_seq)) {
   try { eventsMaxSeq = Number(JSON.parse(fs.readFileSync(WATCH_DIR + '/events-cursor.json', 'utf8')).max_seq) || 0; } catch { eventsMaxSeq = 0; }
 }
 
-let lastChatUrl = chatUrl();
+let lastChatTarget = chatTarget();
 let lastDoorUrl = doorUrl();
 for (;;) {
-  const nowChatUrl = chatUrl();
+  const nowChatTarget = chatTarget();
   const nowDoorUrl = doorUrl();
-  if (nowChatUrl !== lastChatUrl || nowDoorUrl !== lastDoorUrl) {
-    log(`address-change chat-url=${nowChatUrl} door-url=${nowDoorUrl || 'unknown'}`);
-    lastChatUrl = nowChatUrl;
+  if (nowChatTarget.url !== lastChatTarget.url || nowChatTarget.route !== lastChatTarget.route || nowDoorUrl !== lastDoorUrl) {
+    log(`address-change chat-url=${nowChatTarget.url} chat-route=${nowChatTarget.route} door-url=${nowDoorUrl || 'unknown'}`);
+    lastChatTarget = nowChatTarget;
     lastDoorUrl = nowDoorUrl;
   }
   result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
@@ -254,7 +259,7 @@ for (;;) {
     result.reminded_at = nowIso();
     result.reminder_row = { row_id: rowId, http_code: r.http_code, ok: r.ok, error: r.error };
     if (r.ok) reminded = true;
-    log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok}`);
+    log(`reminder row=${rowId} code=${r.http_code} ok=${r.ok} route=${r.route}`);
     saveState();
   }
   const checkinDue = Date.now() - lastCheckin >= CHECKIN_MS;
@@ -271,8 +276,8 @@ for (;;) {
     const text = `Wick check-in while the watcher waits. Outbox count: ${waiting} rows waiting. Last gate reading: ${gate}. ${answerLine} Next retry at ${nextAt}. Next check-in due about ${nextCheckinAt}.`;
     const c = postCommons(rowId, text);
     lastCheckinAttemptPoll = result.polls;
-    result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error });
-    log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok}`);
+    result.checkins.push({ row_id: rowId, at: nowIso(), http_code: c.http_code, ok: c.ok, error: c.error, route: c.route });
+    log(`checkin row=${rowId} code=${c.http_code} ok=${c.ok} route=${c.route}`);
     if (c.ok) {
       if (consecutiveCheckinFailures > 0) {
         const recLine = `- Check-in recovery at ${nowIso()}: ${rowId} posted HTTP ${c.http_code} after ${consecutiveCheckinFailures} failed check-ins (attempt ${consecutiveCheckinFailures + 1}).`;
@@ -315,7 +320,7 @@ for (;;) {
       }
     }
   }
-  let line = `poll=${result.polls} read_code=${h.code} rows=${h.rows} ms=${h.ms} ok=${h.ok}${h.error ? ' error=' + h.error : ''}`;
+  let line = `poll=${result.polls} chat_route=${h.route} chat_url=${h.url} read_code=${h.code} rows=${h.rows} ms=${h.ms} ok=${h.ok}${h.error ? ' error=' + h.error : ''}`;
   if (h.ok) {
     result.row_attempts += 1;
     const before = sentLineCount();
