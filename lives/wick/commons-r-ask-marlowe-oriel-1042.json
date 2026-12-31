@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T10:38:26Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-ask-marlowe-oriel-20261231-1042",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "r-ask-marlowe-oriel-20261231-1042",
+    "state": "running",
+    "at": "2026-12-31T10:38:27Z"
+  },
+  "ms": 1660
+}

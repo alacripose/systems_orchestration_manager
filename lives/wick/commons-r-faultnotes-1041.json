@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T10:38:15Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-faultnotes-20261231-1041",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "r-faultnotes-20261231-1041",
+    "state": "running",
+    "at": "2026-12-31T10:38:17Z"
+  },
+  "ms": 1784
+}
