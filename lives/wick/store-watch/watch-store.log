@@ -1,0 +1,106 @@
+2026-12-31T05:59:46Z watch-start
+2026-12-31T06:00:06Z poll=1 code=000 healthy=false
+2026-12-31T06:01:23Z poll=2 code=000 healthy=false
+2026-12-31T06:02:43Z poll=3 code=000 healthy=false
+2026-12-31T06:03:55Z poll=4 code=000 healthy=false
+2026-12-31T06:05:13Z poll=5 code=000 healthy=false
+2026-12-31T06:06:41Z poll=6 code=000 healthy=false
+2026-12-31T06:08:00Z poll=7 code=000 healthy=false
+2026-12-31T06:09:14Z poll=8 code=000 healthy=false
+2026-12-31T06:10:35Z poll=9 code=000 healthy=false
+2026-12-31T06:11:50Z poll=10 code=000 healthy=false
+2026-12-31T06:13:07Z poll=11 code=000 healthy=false
+2026-12-31T06:14:23Z poll=12 code=000 healthy=false
+2026-12-31T06:15:49Z poll=13 code=000 healthy=false
+2026-12-31T06:17:19Z poll=14 code=000 healthy=false
+2026-12-31T06:18:38Z poll=15 code=000 healthy=false
+2026-12-31T06:20:08Z poll=16 code=000 healthy=false
+2026-12-31T06:21:25Z poll=17 code=000 healthy=false
+2026-12-31T06:22:37Z poll=18 code=000 healthy=false
+2026-12-31T06:23:50Z poll=19 code=000 healthy=false
+2026-12-31T06:25:09Z poll=20 code=000 healthy=false
+2026-12-31T06:26:23Z poll=21 code=000 healthy=false
+2026-12-31T06:27:42Z poll=22 code=000 healthy=false
+2026-12-31T06:28:58Z poll=23 code=000 healthy=false
+2026-12-31T06:30:16Z poll=24 code=000 healthy=false
+2026-12-31T06:31:30Z poll=25 code=000 healthy=false
+2026-12-31T06:32:47Z poll=26 code=000 healthy=false
+2026-12-31T06:34:02Z poll=27 code=000 healthy=false
+2026-12-31T06:35:17Z poll=28 code=000 healthy=false
+2026-12-31T06:36:32Z poll=29 code=000 healthy=false
+2026-12-31T06:37:45Z poll=30 code=000 healthy=false
+2026-12-31T06:39:00Z poll=31 code=000 healthy=false
+2026-12-31T06:40:15Z poll=32 code=000 healthy=false
+2026-12-31T06:41:37Z poll=33 code=000 healthy=false
+2026-12-31T06:42:55Z poll=34 code=000 healthy=false
+2026-12-31T06:44:15Z poll=35 code=000 healthy=false
+2026-12-31T06:45:29Z poll=36 code=000 healthy=false
+2026-12-31T06:46:41Z poll=37 code=000 healthy=false
+2026-12-31T06:48:01Z poll=38 code=000 healthy=false
+2026-12-31T06:49:21Z poll=39 code=000 healthy=false
+2026-12-31T06:50:41Z poll=40 code=000 healthy=false
+2026-12-31T06:51:57Z poll=41 code=000 healthy=false
+2026-12-31T06:53:14Z poll=42 code=000 healthy=false
+2026-12-31T06:54:34Z poll=43 code=000 healthy=false
+2026-12-31T06:55:53Z poll=44 code=000 healthy=false
+2026-12-31T06:57:10Z poll=45 code=000 healthy=false
+2026-12-31T06:58:36Z poll=46 code=000 healthy=false
+2026-12-31T06:59:51Z poll=47 code=000 healthy=false
+2026-12-31T07:01:09Z poll=48 code=000 healthy=false
+2026-12-31T07:02:32Z poll=49 code=000 healthy=false
+2026-12-31T07:03:54Z poll=50 code=000 healthy=false
+2026-12-31T07:05:14Z poll=51 code=000 healthy=false
+2026-12-31T07:06:35Z poll=52 code=000 healthy=false
+2026-12-31T07:07:51Z poll=53 code=000 healthy=false
+2026-12-31T07:09:04Z poll=54 code=000 healthy=false
+2026-12-31T07:10:23Z poll=55 code=000 healthy=false
+2026-12-31T07:11:40Z poll=56 code=000 healthy=false
+2026-12-31T07:12:58Z poll=57 code=000 healthy=false
+2026-12-31T07:14:16Z poll=58 code=000 healthy=false
+2026-12-31T07:15:36Z poll=59 code=000 healthy=false
+2026-12-31T07:16:52Z poll=60 code=000 healthy=false
+2026-12-31T07:18:11Z poll=61 code=000 healthy=false
+2026-12-31T07:19:31Z poll=62 code=000 healthy=false
+2026-12-31T07:20:46Z poll=63 code=000 healthy=false
+2026-12-31T07:22:14Z poll=64 code=000 healthy=false
+2026-12-31T07:23:25Z poll=65 code=000 healthy=false
+2026-12-31T07:24:52Z poll=66 code=000 healthy=false
+2026-12-31T07:26:17Z poll=67 code=000 healthy=false
+2026-12-31T07:27:43Z poll=68 code=000 healthy=false
+2026-12-31T07:28:59Z poll=69 code=000 healthy=false
+2026-12-31T07:30:16Z poll=70 code=000 healthy=false
+2026-12-31T07:31:34Z poll=71 code=000 healthy=false
+2026-12-31T07:32:47Z poll=72 code=000 healthy=false
+2026-12-31T07:34:09Z poll=73 code=000 healthy=false
+2026-12-31T07:35:31Z poll=74 code=000 healthy=false
+2026-12-31T07:36:47Z poll=75 code=000 healthy=false
+2026-12-31T07:38:02Z poll=76 code=000 healthy=false
+2026-12-31T07:39:32Z poll=77 code=000 healthy=false
+2026-12-31T07:40:45Z poll=78 code=000 healthy=false
+2026-12-31T07:42:10Z poll=79 code=000 healthy=false
+2026-12-31T07:43:29Z poll=80 code=000 healthy=false
+2026-12-31T07:44:55Z poll=81 code=000 healthy=false
+2026-12-31T07:46:12Z poll=82 code=000 healthy=false
+2026-12-31T07:47:34Z poll=83 code=000 healthy=false
+2026-12-31T07:48:52Z poll=84 code=000 healthy=false
+2026-12-31T07:50:08Z poll=85 code=000 healthy=false
+2026-12-31T07:51:27Z poll=86 code=000 healthy=false
+2026-12-31T07:52:46Z poll=87 code=000 healthy=false
+2026-12-31T07:54:04Z poll=88 code=000 healthy=false
+2026-12-31T07:55:28Z poll=89 code=000 healthy=false
+2026-12-31T07:56:48Z poll=90 code=000 healthy=false
+2026-12-31T07:58:12Z poll=91 code=000 healthy=false
+2026-12-31T07:59:25Z poll=92 code=000 healthy=false
+2026-12-31T08:00:25Z store-still-locked-after-2h
+2026-12-31T09:39:48Z watch-start trigger=signed-history-read poll=120s
+2026-12-31T09:40:13Z poll=1 read_code=000 rows=null ms=25008 ok=false error=timeout-25s
+2026-12-31T09:42:39Z poll=2 read_code=000 rows=null ms=25016 ok=false error=timeout-25s
+2026-12-31T09:45:04Z poll=3 read_code=000 rows=null ms=25003 ok=false error=timeout-25s
+2026-12-31T09:46:44Z watch-start trigger=signed-history-read poll=120s
+2026-12-31T09:47:29Z poll=1 read_code=000 rows=null ms=45018 ok=false error=timeout-45s
+2026-12-31T09:49:32Z poll=2 read_code=200 rows=124 ms=2985 ok=true
+2026-12-31T09:49:35Z enabled state=Ready rc=0
+2026-12-31T10:19:35Z drain rc=null
+2026-12-31T10:19:35Z landed=null new_sent=0
+2026-12-31T10:19:37Z ask rc=0 ok=true row=r-doortunnelask-0002 code=200
+2026-12-31T10:19:39Z watch-stop {"landed":null,"ask":"r-doortunnelask-0002","ask_code":200,"waiting":186}

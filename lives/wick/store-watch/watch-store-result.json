@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-12-31T09:46:44Z",
+  "trigger": "signed GET /api/history 200 with messages array",
+  "poll_ms": 120000,
+  "polls": 2,
+  "last_code": "200",
+  "last_rows": 124,
+  "last_poll_at": "2026-12-31T09:49:29Z",
+  "store_back": true,
+  "enabled_at": "2026-12-31T09:49:32Z",
+  "enabled_state": "Ready",
+  "drain": {
+    "rc": null,
+    "stdout_tail": "",
+    "stderr_tail": ""
+  },
+  "landed_row": null,
+  "ask_row_id": "r-doortunnelask-0002",
+  "stopped_at": "2026-12-31T10:19:39Z",
+  "stop_reason": "store-readable",
+  "signal": {
+    "at": "2026-12-31T09:49:29Z",
+    "http_code": "200",
+    "rows": 124,
+    "ms": 2985
+  },
+  "new_sent_rows": 0,
+  "ask_http_code": 200,
+  "ask_error": null,
+  "waiting": 186,
+  "commit": {
+    "add": 0,
+    "commit": 0,
+    "out": "[life/buffy b0f363cc] Record store readable: drain enabled, first drain pass and ask row\n 1 file changed, 10 insertions(+)\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-31T10:19:35Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "r-doortunnelask-0002",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "r-doortunnelask-0002",
+    "state": "running",
+    "at": "2026-12-31T10:19:37Z"
+  },
+  "ms": 2355
+}
