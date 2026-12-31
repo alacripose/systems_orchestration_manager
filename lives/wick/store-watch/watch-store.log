@@ -173,3 +173,28 @@ Connection to 192.168.0.15 port 22 timed out) (need at least 1)
 2026-12-31T13:01:50Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://gnome-layers-arms-involves.trycloudflare.com
 2026-12-31T13:02:00Z checkin row=r-watchcheckin-20261231T130150Z code=null ok=false route=lan-fallback
 2026-12-31T13:02:12Z poll=14 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10624 ok=false error=fetch failed
+2026-12-31T13:07:24Z poll=15 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10594 ok=false error=fetch failed
+2026-12-31T13:12:36Z checkin row=r-watchcheckin-20261231T131225Z code=null ok=false route=lan-fallback
+2026-12-31T13:12:47Z poll=16 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10613 ok=false error=fetch failed
+2026-12-31T13:17:59Z poll=17 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10596 ok=false error=fetch failed
+2026-12-31T13:23:11Z checkin row=r-watchcheckin-20261231T132300Z code=null ok=false route=lan-fallback
+2026-12-31T13:23:22Z poll=18 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10619 ok=false error=fetch failed
+2026-12-31T13:28:34Z poll=19 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10634 ok=false error=fetch failed
+2026-12-31T13:33:46Z checkin row=r-watchcheckin-20261231T133335Z code=null ok=false route=lan-fallback
+2026-12-31T13:33:57Z poll=20 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10609 ok=false error=fetch failed
+2026-12-31T13:39:09Z poll=21 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10600 ok=false error=fetch failed
+2026-12-31T13:44:21Z checkin row=r-watchcheckin-20261231T134410Z code=null ok=false route=lan-fallback
+2026-12-31T13:44:32Z poll=22 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10633 ok=false error=fetch failed
+2026-12-31T13:49:44Z poll=23 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10623 ok=false error=fetch failed
+2026-12-31T13:54:45Z address-change chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T13:54:56Z checkin row=r-watchcheckin-20261231T135445Z code=null ok=false route=lan-fallback
+2026-12-31T13:55:08Z poll=24 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10615 ok=false error=fetch failed
+2026-12-31T14:00:20Z poll=25 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10599 ok=false error=fetch failed
+2026-12-31T14:05:32Z checkin row=r-watchcheckin-20261231T140521Z code=null ok=false route=lan-fallback
+2026-12-31T14:05:44Z poll=26 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10636 ok=false error=fetch failed
+2026-12-31T14:10:56Z poll=27 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10599 ok=false error=fetch failed
+2026-12-31T14:16:08Z checkin row=r-watchcheckin-20261231T141557Z code=null ok=false route=lan-fallback
+2026-12-31T14:16:24Z poll=28 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10631 ok=false error=fetch failed
+2026-12-31T14:21:36Z poll=29 chat_route=lan-fallback chat_url=https://192.168.0.15:8443 read_code=000 rows=null ms=10613 ok=false error=fetch failed
+2026-12-31T14:24:18Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m state-file=watch-state.json chat-url=https://192.168.0.15:8443 chat-route=lan-fallback door-url=https://delayed-wedding-desktops-frequent.trycloudflare.com
+2026-12-31T14:24:18Z box-silent box-ping=down/timeout at=2026-12-31T14:24:02Z chat-route=lan-fallback -> polls paused; waiting for box-ping state up

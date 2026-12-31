@@ -206,3 +206,6 @@
 2026-12-31T14:21:18Z pass action=box-unreachable error=box-ping-down
 2026-12-31T14:21:30Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=6672
 2026-12-31T14:21:31Z box-silent box-ping=timeout ms=1472 -> pass paused; ping every 180s, no tunnel, cap saved
+2026-12-31T14:24:18Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=8768
+2026-12-31T14:24:43Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=20800
+2026-12-31T14:24:44Z box-silent box-ping=timeout ms=1425 -> pass paused; ping every 180s, no tunnel, cap saved

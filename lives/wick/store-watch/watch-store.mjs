@@ -27,6 +27,7 @@ const DEFAULT_CHAT_URL = 'https://192.168.0.15:8443';
 const CHAT_ADDRESS_JSON = LANE + '/route/buffy-inbox/chat-tunnel.json';
 const CHAT_ADDRESS_TXT = LANE + '/route/buffy-inbox/chat-tunnel.txt';
 const DOOR_ADDRESS_JSON = ROOT + '/route/state/current.json';
+const BOX_PING_STATE = WATCH_DIR + '/box-ping-state.json';
 const POLL_MS = 120 * 1000;
 const SLOW_POLL_MS = 300 * 1000;
 const ROW_CAP_MS = 5 * 60 * 1000;
@@ -240,6 +241,10 @@ if (!Number.isFinite(savedState.events_max_seq)) {
 
 let lastChatTarget = chatTarget();
 let lastDoorUrl = doorUrl();
+let boxWasSilent = false;
+function boxPingState() {
+  try { return JSON.parse(fs.readFileSync(BOX_PING_STATE, 'utf8')); } catch { return null; }
+}
 for (;;) {
   const nowChatTarget = chatTarget();
   const nowDoorUrl = doorUrl();
@@ -247,6 +252,20 @@ for (;;) {
     log(`address-change chat-url=${nowChatTarget.url} chat-route=${nowChatTarget.route} door-url=${nowDoorUrl || 'unknown'}`);
     lastChatTarget = nowChatTarget;
     lastDoorUrl = nowDoorUrl;
+  }
+  // While the box does not answer ping, pause the polls (and check-ins) the same way as the runner.
+  const boxState = boxPingState();
+  if (!boxState || boxState.state !== 'up') {
+    if (!boxWasSilent) {
+      boxWasSilent = true;
+      log(`box-silent box-ping=${boxState ? boxState.state + '/' + boxState.detail + ' at=' + boxState.at : 'no-state'} chat-route=${nowChatTarget.route} -> polls paused; waiting for box-ping state up`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    continue;
+  }
+  if (boxWasSilent) {
+    boxWasSilent = false;
+    log(`box-up box-ping=up at=${boxState.at} chat-route=${nowChatTarget.route} -> polls resume`);
   }
   result.poll_interval_ms = Date.now() - FIRST_REFUSAL_MS >= 60 * 60 * 1000 ? SLOW_POLL_MS : POLL_MS;
 
