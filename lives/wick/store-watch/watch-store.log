@@ -110,3 +110,7 @@
 2026-12-31T10:44:52Z watch-start trigger=signed-history-read poll=120s per-row-flush cap=300s checkin=15m
 2026-12-31T10:45:49Z poll=1 read_code=200 rows=112 ms=2853 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 73.37 and reading 2 74.32 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002441s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)
 2026-12-31T10:49:22Z poll=2 read_code=200 rows=112 ms=20365 ok=true row_try=2 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 66.66 and reading 2 79.03 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002159s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)
+2026-12-31T10:50:49Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
+2026-12-31T10:51:34Z poll=1 read_code=000 rows=null ms=45016 ok=false error=timeout-45s
+2026-12-31T10:55:38Z poll=2 read_code=200 rows=113 ms=6789 ok=true row_try=1 rc=1 refusal=outbox-load-gate-refused new_sent=0 detail=load gate refused: io some avg10 reading 1 90.04 and reading 2 87.05 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002285s (need 200 under 2 seconds); finished turns last 15m 0 (need at least 1)
+2026-12-31T10:56:12Z watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m
