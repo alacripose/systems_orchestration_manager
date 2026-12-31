@@ -167,10 +167,11 @@ const result = {
   stop_reason: null,
 };
 log('watch-start trigger=signed-history-read poll=120s slow=300s-after-1h per-row-flush cap=300s checkin=15m');
-// Last check-in went out at 10:54:13Z; anchor the 15-minute cadence there across restarts.
-let lastCheckin = Date.parse('2026-12-31T10:54:13Z');
+// Last successful check-in went out at 11:21:24Z; carry the 15-minute cadence and the
+// three failed check-ins since (11:28:56Z, 11:35:55Z, 11:38:51Z) across this restart.
+let lastCheckin = Date.parse('2026-12-31T11:21:24Z');
 let reminded = false;
-let consecutiveCheckinFailures = 0;
+let consecutiveCheckinFailures = 3;
 let lastCheckinAttemptPoll = -10;
 
 for (;;) {
@@ -243,9 +244,15 @@ for (;;) {
       fs.writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n');
       const mainCommit = gitCommitMain(['lives/wick/store-watch/watch-store.log', 'lives/wick/store-watch/watch-store-result.json'], 'Record per-row drain landing and watcher stop');
       if (mainCommit.commit !== 0) {
-        const failLine = `- Stop commit failed at ${nowIso()} with exit code ${mainCommit.commit} (add=${mainCommit.add}); row landed, watcher stays stopped and leaves the commit for the next piece.`;
+        log(`watch-stop-commit-failed exit=3 commit=${mainCommit.commit} add=${mainCommit.add}`);
+        const failLine = `- Stop commit failed at ${nowIso()} with commit exit code ${mainCommit.commit} (add=${mainCommit.add}); watcher exit code 3; row landed, watcher stays stopped and leaves the commit for the next piece.`;
         fs.appendFileSync(NOTE, '\n' + failLine + '\n');
-        gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed stop commit in lane note');
+        let laneCommit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed stop commit in lane note');
+        if (laneCommit.commit !== 0) {
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2000);
+          laneCommit = gitCommit(['route/buffy-inbox/door-route-2026-12-31.md'], 'Record failed stop commit in lane note');
+        }
+        if (laneCommit.commit !== 0) log(`lane-note-commit-failed exit=3 commit=${laneCommit.commit} add=${laneCommit.add}; line left uncommitted`);
         process.exit(3);
       }
       process.exit(0);
