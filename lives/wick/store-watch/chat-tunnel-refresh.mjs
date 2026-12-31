@@ -370,6 +370,7 @@ async function pass() {
 const once = process.argv.includes('--once');
 const SILENT_PING_MS = 180 * 1000;
 log(`refresh-start check_ms=${CHECK_MS} max_per_hour=${MAX_PER_HOUR} origin=${ORIGIN_LABEL} pid=${process.pid}`);
+state.box_silent = false; // log the silent state again after a restart
 for (;;) {
   // While the box does not answer ping, stop the 120 s pass and only ping every 180 s.
   const boxPing = boxAnswersPing();
