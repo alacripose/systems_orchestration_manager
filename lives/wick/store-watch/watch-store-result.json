@@ -3,12 +3,12 @@
   "trigger": "signed GET /api/history 200 with messages array",
   "poll_ms": 120000,
   "row_cap_ms": 300000,
-  "polls": 1,
-  "row_attempts": 1,
+  "polls": 2,
+  "row_attempts": 2,
   "last_rows": 112,
   "last_refusal": {
     "refusal": "outbox-load-gate-refused",
-    "detail": "load gate refused: io some avg10 reading 1 73.37 and reading 2 74.32 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002441s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)",
+    "detail": "load gate refused: io some avg10 reading 1 66.66 and reading 2 79.03 (limit 40 on two readings 30 seconds apart); /health 000 in 3.002159s (need 200 under 2 seconds); finished turns last 15m 1 (need at least 1)",
     "rc": 1
   },
   "checkins": [],
