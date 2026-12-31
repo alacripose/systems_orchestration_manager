@@ -13,6 +13,7 @@ import { spawn, spawnSync } from 'node:child_process';
 const ROOT = 'F:/Documents/systems_orchestration_manager';
 const LANE = ROOT + '/lives/buffy/tree';
 const ADDRESS = LANE + '/route/buffy-inbox/chat-tunnel.json';
+const ADDRESS_TXT = LANE + '/route/buffy-inbox/chat-tunnel.txt';
 const WATCH_DIR = ROOT + '/lives/wick/store-watch';
 const LOG = WATCH_DIR + '/chat-tunnel-refresh.log';
 const STATE = WATCH_DIR + '/chat-tunnel-refresh-state.json';
@@ -54,6 +55,15 @@ function readAddress() {
 }
 function writeAddress(doc) {
   fs.writeFileSync(ADDRESS, JSON.stringify(doc, null, 2) + '\n');
+  if (doc && doc.status === 'up' && typeof doc.url === 'string' && doc.url) {
+    fs.writeFileSync(ADDRESS_TXT, [
+      doc.url,
+      'kind: Basement Chat tunnel (popit-basement-chat-tunnel.service)',
+      `status: up since ${doc.updated_at || doc.checked_at} (checked by chat-tunnel-refresh)`,
+      `updated_at: ${doc.updated_at || doc.checked_at}`,
+      'note: line 1 is the current Basement Chat tunnel address. Buffy reads line 1; the watcher reads chat-tunnel.json first.',
+    ].join('\n') + '\n');
+  }
 }
 
 function checkHealth(url, timeoutMs) {
@@ -236,6 +246,7 @@ async function attemptRefresh(reason) {
     state.last_result = 'ok';
     state.last_error = null;
     state.last_url = url;
+    state.txt_written_at = when;
     state.last_ok_at = when;
     state.cap_logged_at = null;
     saveState();
@@ -343,6 +354,7 @@ async function pass() {
         note: 'Chat tunnel address is up; checked by chat-tunnel-refresh.',
       });
       log(`heal url=${urlUp} status=up check_route=${upHealth.route} ms=${upHealth.ms} source=${sourceNote}`);
+      log(`address-written json=${ADDRESS} txt=${ADDRESS_TXT} url=${urlUp}`);
       if (current !== urlUp) postCommonsNotice(urlUp, checkProofText(upHealth));
     }
     state.last_result = 'ok';
