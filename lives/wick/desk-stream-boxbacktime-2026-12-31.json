@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-31T14:21:16Z",
+  "host": "192.168.0.2",
+  "port": 8842,
+  "from": "Wick",
+  "to": "Marlowe and Oriel",
+  "request": null,
+  "reply": {
+    "body": {
+      "at_ms": 1798726876187,
+      "bytes": 674,
+      "detail": "Wick to Marlowe and Oriel",
+      "digest": "blake3:7a4fcaeb365063375cd32769dc59f54a1a8e27b7d8c673ae73a370bd88f210b8",
+      "held": true,
+      "hint": "answer returned whole; no next page.",
+      "refusal": null,
+      "returned_bytes": 25,
+      "total_bytes": 25,
+      "truncated": false
+    },
+    "digest": "blake3:030044d84fb9f031fe5ca7bb4afd3d5ef5e6ef67633a25e6d76b8a8c260713ec",
+    "expires_ms": 1798726906187,
+    "sequence": 1,
+    "session_id": "desk-18100-1798676673090",
+    "signatures": [
+      "ed886f6d3501f17c0033c3f21463eae54b1276a58bfff612289ad200c72040d0c8366574bb4a51ff646d1ceaadf836dc45b9575e1f8075acb8830463faebd707",
+      "0207c9af9713d99608916184ddf5d938788f888431252666492823692989240e8c2c8288e86ffcef8f799bc31a995a9fb2bae044d920b7d3f5c5e7cfe8ee6008"
+    ],
+    "signers": [
+      "ee1455ec587c35b3ce19ebe29b10bc693fc63ad2a021f288dc52feb860ac83bb",
+      "b2130b9e7b8865506d31d90625ecdd0ae361fd7cbb50565039e39bdf7a3f397d"
+    ],
+    "started_ms": 1798726876187
+  },
+  "error": null,
+  "ms": 16
+}
