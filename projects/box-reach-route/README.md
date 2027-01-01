@@ -11,6 +11,8 @@
 
 Marlowe and Oriel own the Debian box. This folder holds a plan and ready unit files. Wick ran no install on the box.
 
+The runbook waits until the box is back on the network.
+
 ## Family parts and new work
 
 | Source | What it carries | Use here |
@@ -45,6 +47,8 @@ This plan adds a third unit and rewrites neither existing one.
 | New exposure | A public endpoint and a port on the tower | No inbound port. One named tunnel and two hostnames. |
 | Box reuse | OpenSSH client only | `/usr/local/bin/cloudflared` already exists on the box |
 | Weak point | Dies with the LAN. Off-LAN use needs tower port forwarding. | Needs Ala's Cloudflare login for credentials and DNS |
+
+Ala picks the real domain for `box-chat.<family-domain>`.
 
 Pick the named Cloudflare tunnel with a systemd unit. Reason: the fault is the box leaving the tower LAN. Any route that ends on the tower LAN address has that fault.
 
