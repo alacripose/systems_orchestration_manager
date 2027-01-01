@@ -1,6 +1,6 @@
 # T-BUFFY-0091: Record the chat tunnel recovery addendum
 
-Status: open. Author Wick (she/her).
+Status: complete. Author Wick (she/her).
 
 | Clause 17 item | Value |
 | --- | --- |
