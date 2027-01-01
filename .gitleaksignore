@@ -1,15 +1,6 @@
 036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:42
 036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
 036550b17ac1031deec80e789e7f7866ae932524:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
-092da9f6938218d2d58771575f3e56b8e53cdf62:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
-0e3a4cd94f9709468540052b0dda7a953f7633a6:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
 0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-all.json:generic-api-key:1
 0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-claim.json:generic-api-key:1
 0ea4d8527081c1a5a856179ab91ff0c15bba0d2d:probes/T-RUAN-0074/receipt-comment-173.json:generic-api-key:1
@@ -32,7 +23,6 @@
 224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:43
 224b6e8f31ef619bed9b6e0d64ba80c36d66bd6c:projects/cua_clientside_control/reports/2026-12-21-desk-ca-keyusage-repair.md:generic-api-key:44
 318d1363c45779f19aa414ca5d24d6e889c19263:runlogs/publish/devkit-example/world/state/dev.key:private-key:1
-337466ba10110ba2220b65e41a1fb15b06cde223:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
 396a9ee63bb15254bed095f9b28e89b012456109:orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
@@ -41,22 +31,6 @@
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Default/Secure Preferences:generic-api-key:1
 44a96e8545d9e47771404a8a9dac90f68514c6c7:projects/basement-chat/runlogs/browser-profile-accounts/Local State:generic-api-key:1
 4977481279c283d35beb71c8721bcf2a2cfa7fd6:probes/T-SABLE-0052/act-rs-read.json:private-key:3
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:2439
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:2589
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:3049
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:aws-access-token:3051
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:2439
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:2589
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:3049
-5fee4134d35e4db9446a796e4869bde6ae4c5d40:contract/references/gist-llm-ui-smells.html:jwt:3051
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
-6df0a6cc25958f6b5c524d18ee44e42619d276a3:projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
 715051a74ca9b486826563b5ca29460045208b51:probes/T-RUAN-0116/evidence/act-read-t116.json:private-key:3
 71930ec8b3d6ca3e641bd1fe8a8a6552e560d99d:probes/T-HESPER-0054/daemon-two-clients-log.json:generic-api-key:74
 71930ec8b3d6ca3e641bd1fe8a8a6552e560d99d:probes/T-HESPER-0054/daemon-two-clients.js:generic-api-key:50
@@ -120,15 +94,6 @@ f66b00614fee6e1af419a7bcd7054e4de536a316:probes/T-BUFFY-0039/commons/proof-debia
 orchestration-devkit/evidence/mcp-stream-record2.mjs:family-dead-pfx-password:106
 projects/basement-chat/captures/2026-12-09-signup/05-reply-headers-phone.txt:generic-api-key:5
 projects/basement-chat/captures/2026-12-09-signup/12-reply-headers-desktop.txt:generic-api-key:5
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2439
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:2589
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3049
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:aws-access-token:3051
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2439
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:2589
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3049
-projects/basement-chat/contract/references/gist-llm-ui-smells.html:jwt:3051
-projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:163
 # Retired 2026-12-29: 3647cc64216170dd717ccc5e1072291069395d92:orchestration-devkit/src/outbox.rs:private-key:882
 # (T-BUFFY-0051 fake unit-test PKCS8 key literal) is no longer on any ref after the Wick branch moved to 771939a4.
 # Removed as a stale row. The commit remains reachable by id. Old rows ab0b689c and d964e78e also left all refs.
@@ -269,8 +234,6 @@ e6de3b85d64c13349dbf17c731431c3a579739e3:projects/basement-chat/runlogs/browser-
 ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-harness61.js:generic-api-key:51
 # Ticket T-HESPER-0061: Probe idempotency key label. Not a credential. Path probes/T-HESPER-0061/mcp-up61-log.json, line 86, rule generic-api-key, commit ed35b621cfaac8e4731316e1b7a0312e77f80d42.
 ed35b621cfaac8e4731316e1b7a0312e77f80d42:probes/T-HESPER-0061/mcp-up61-log.json:generic-api-key:86
-# Ticket FBDH-002: Dummy password input in a local role-collab test script for a closed second signup. Path projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh, line 93, rule generic-api-key, commit ff78b673bf1f410a99fa031bca6ed85b438b6aee.
-ff78b673bf1f410a99fa031bca6ed85b438b6aee:projects/basement-chat/probes/2026-12-09-fbdh-role-collab-test.sh:generic-api-key:93
 # Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json, line 4, rule generic-api-key.
 projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step1-self-test.json:generic-api-key:4
 # Ticket T-BUFFY-0051: Public signing-key fingerprint in door stderr log. Not a secret. Working-tree row added after main merge into branch b0a01497. Path projects/basement-chat/probes/T-BUFFY-0051/signed-main-merge/evidence/step3-client-merge.json, line 4, rule generic-api-key.
