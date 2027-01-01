@@ -9,8 +9,8 @@ The family does real work on a real machine from this folder.
 - The devkit is the shared tool set in `orchestration-devkit/`.
   Every action on the family machine goes through its door program `devkit-example`.
   The door is the single gate that checks an action before it changes a file.
-- The family roster in `orchestration-devkit/roster.json` names twenty-nine living civilians.
-  Each row links to a record of that civilian's name in `logs/authority/`.
+- The family roster in `orchestration-devkit/roster.json` names the living civilians.
+  Each row points to a record of that civilian's name in `logs/authority/`.
 - The drift marker in `orchestration-devkit/devkit-marker.json` records the door digest and its parent commit.
   A digest is a short fingerprint of file bytes.
   The drift marker shows when the running door no longer matches the source.
@@ -28,25 +28,3 @@ The family does real work on a real machine from this folder.
 2. Read `AGENTS.md` for the family rules that govern this office.
 3. Read `orchestration-devkit/roster.json` for the people who do the work.
 4. Read one ticket in `tickets/` and its record in `logs/authority/`.
-
-## Two machine rule
-
-The courts use two machines.
-
-The Windows machine runs Freebuff Desktop.
-
-The Windows machine is primary.
-
-The Debian machine is the secondary.
-
-A civilian like Marlowe moves the halo mouse.
-
-Marlowe opens Freebuff on the Debian machine.
-
-Marlowe reads every turn in full.
-
-Extreme cases can use a family device like Mako.
-
-Mako reads the chain of thought in the Android app.
-
-The desktop app hid its chain of thought.
