@@ -1,6 +1,6 @@
 // Hidden watchdog for the tower quick tunnel to the box Basement Chat PWA.
-// Restarts cloudflared on a failed signed health read. Rewrites route inbox files on URL change.
-// Writes one heartbeat line to the route inbox after each health read.
+// Restarts cloudflared on a failed signed health read. Marks route files down on failure.
+// Publishes a URL only after a signed health read passes. Writes one direct heartbeat line.
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 
@@ -47,8 +47,12 @@ const readUrlFromLog = () => {
     return m && m.length ? m[m.length - 1] : null;
   } catch { return null; }
 };
-const readInboxUrl = () => {
-  try { return JSON.parse(fs.readFileSync(INBOX_JSON, 'utf8')).url || null; } catch { return null; }
+const readInbox = () => {
+  try { return JSON.parse(fs.readFileSync(INBOX_JSON, 'utf8')); } catch { return {}; }
+};
+const routeIsUp = (url) => {
+  const j = readInbox();
+  return j.status === 'up' && j.url === url;
 };
 const doorWrite = (rel, content) => {
   const r = spawnSync(DOOR, ['prove-write', '--path', rel, '--ticket', ROUTE_TICKET,
@@ -64,6 +68,39 @@ const doorWrite = (rel, content) => {
   const held = !r.error && r.status === 0 && /"held"\s*:\s*true/.test(out) && /"refusal"\s*:\s*null/.test(out);
   if (!held) log('door prove-write failed rel=' + rel + ' status=' + r.status + ' err=' + (r.error || r.stderr || out || '').toString().replace(/\s+/g, ' ').slice(0, 180));
   return held;
+};
+const publishDown = (failedAt, reason) => {
+  const txt = [
+    'down',
+    'kind: Basement Chat tunnel (tower quick tunnel to box PWA over LAN; watchdog managed)',
+    'status: down since ' + failedAt + ' (last signed health read failed)',
+    'updated_at: ' + failedAt,
+    'note: line 1 is the current Basement Chat tunnel state. A URL appears here only after a signed health read returns 200.',
+    '',
+  ].join('\n');
+  const json = JSON.stringify({
+    schema: 'buffy-inbox.address/1',
+    kind: 'chat-tunnel',
+    url: null,
+    status: 'down',
+    down_at: failedAt,
+    checked_at: failedAt,
+    updated_at: failedAt,
+    reason: reason || 'last signed health read failed',
+    note: 'Watchdog-managed tower quick tunnel to the box PWA over LAN. No address is published without a passing signed health read. The tower quick tunnel is not a reliable route. The real fix needs the box console.',
+  }, null, 2) + '\n';
+  const a = doorWrite(INBOX_TXT_REL, txt);
+  const b = doorWrite(INBOX_JSON_REL, json);
+  return a && b;
+};
+let downMarked = false;
+const markDown = (failedAt, reason) => {
+  if (downMarked) return true;
+  const j = readInbox();
+  if (j.status === 'down' && !j.url) { downMarked = true; return true; }
+  const ok = publishDown(failedAt, reason);
+  if (ok) downMarked = true;
+  return ok;
 };
 const publishRoutes = (url, verifiedAt) => {
   const txt = [
@@ -173,8 +210,9 @@ const startAndVerify = async () => {
   log('cloudflared url=' + url + ' pid=' + pid);
   const health = await waitForHealth(url, 45);
   if (health && health.ok) {
-    const changed = readInboxUrl() !== url;
+    const changed = !routeIsUp(url);
     const routed = changed ? publishRoutes(url, health.at) : true;
+    if (routed) downMarked = false;
     log('tunnel up url=' + url + ' changed=' + changed + ' route_write=' + routed);
     return { url, health };
   }
@@ -208,14 +246,21 @@ while (true) {
   if (!health.ok) {
     failures++;
     log('health failed http=' + health.http + ' error=' + health.error + ' url=' + currentUrl + ' restarts=' + restarts);
+    markDown(health.at, 'last signed health read failed: http=' + health.http + ' error=' + health.error);
     restarts++;
     const started = await startAndVerify();
     currentUrl = started.url;
     currentPid = readPid();
+    if (started.health && !started.health.ok) {
+      markDown(started.health.at, 'started tunnel health failed: http=' + started.health.http + ' error=' + started.health.error);
+    }
     health = started.health || health;
   } else {
     currentPid = readPid();
-    if (readInboxUrl() !== currentUrl) publishRoutes(currentUrl, health.at);
+    if (!routeIsUp(currentUrl)) {
+      const routed = publishRoutes(currentUrl, health.at);
+      if (routed) downMarked = false;
+    }
   }
   const hb = [
     at(),
