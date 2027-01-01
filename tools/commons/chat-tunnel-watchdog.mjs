@@ -7,7 +7,6 @@ import { spawn, spawnSync } from 'node:child_process';
 const ROOT = 'F:/Documents/systems_orchestration_manager';
 const DOOR = ROOT + '/orchestration-devkit/target/release/devkit-example.exe';
 const CLIENT = ROOT + '/tools/commons/commons-buffy.mjs';
-const START_SCRIPT = ROOT + '/tools/commons/chat-tunnel-lan.ps1';
 const NODE = process.execPath;
 const CF = ROOT + '/route/bin/cloudflared.exe';
 const TARGET = 'https://192.168.0.15:8443';
@@ -24,9 +23,11 @@ const INBOX_TXT_REL = 'lives/buffy/tree/route/buffy-inbox/chat-tunnel.txt';
 const HEARTBEAT_REL = 'lives/buffy/tree/route/buffy-inbox/chat-tunnel-heartbeat.txt';
 const INBOX_JSON = ROOT + '/' + INBOX_JSON_REL;
 const INBOX_TXT = ROOT + '/' + INBOX_TXT_REL;
+const HEARTBEAT = ROOT + '/' + HEARTBEAT_REL;
 const ROUTE_TICKET = 'T-BUFFY-0006 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager';
-const CHECK_MS = Number(process.env.CHAT_TUNNEL_CHECK_MS || 15000);
-const HEALTH_TIMEOUT_MS = 20000;
+const CHECK_MS = Number(process.env.CHAT_TUNNEL_CHECK_MS || 10000);
+const PROTOCOL = process.env.CHAT_TUNNEL_PROTOCOL || 'http2';
+const HEALTH_TIMEOUT_MS = 15000;
 
 const at = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -47,7 +48,7 @@ const readUrlFromLog = () => {
   } catch { return null; }
 };
 const readInboxUrl = () => {
-  try { const j = JSON.parse(fs.readFileSync(INBOX_JSON, 'utf8')); return j.url || null; } catch { return null; }
+  try { return JSON.parse(fs.readFileSync(INBOX_JSON, 'utf8')).url || null; } catch { return null; }
 };
 const doorWrite = (rel, content) => {
   const r = spawnSync(DOOR, ['prove-write', '--path', rel, '--ticket', ROUTE_TICKET,
@@ -56,14 +57,12 @@ const doorWrite = (rel, content) => {
     env: { ...process.env, DEVKIT_ROOT: ROOT, MSYS2_ARG_CONV_EXCL: '*' },
     input: content,
     encoding: 'utf8',
-    timeout: 20000,
+    timeout: 45000,
     windowsHide: true,
   });
-  let held = false;
-  if (!r.error && r.status === 0) {
-    try { const j = JSON.parse(r.stdout); held = j.held === true && !j.refusal; } catch {}
-  }
-  if (!held) log('door prove-write failed rel=' + rel + ' status=' + r.status + ' err=' + (r.error || r.stderr || '').toString().replace(/\s+/g, ' ').slice(0, 180));
+  const out = String(r.stdout || '');
+  const held = !r.error && r.status === 0 && /"held"\s*:\s*true/.test(out) && /"refusal"\s*:\s*null/.test(out);
+  if (!held) log('door prove-write failed rel=' + rel + ' status=' + r.status + ' err=' + (r.error || r.stderr || out || '').toString().replace(/\s+/g, ' ').slice(0, 180));
   return held;
 };
 const publishRoutes = (url, verifiedAt) => {
@@ -91,33 +90,51 @@ const publishRoutes = (url, verifiedAt) => {
   return a && b;
 };
 const heartbeat = (line) => {
-  const ok = doorWrite(HEARTBEAT_REL, line.replace(/[\r\n]+/g, ' ') + '\n');
-  if (!ok) {
-    try { fs.mkdirSync(ROOT + '/lives/buffy/tree/route/buffy-inbox', { recursive: true }); fs.writeFileSync(ROOT + '/' + HEARTBEAT_REL, line.replace(/[\r\n]+/g, ' ') + '\n'); } catch {}
-  }
-  return ok;
+  try {
+    fs.mkdirSync(ROOT + '/lives/buffy/tree/route/buffy-inbox', { recursive: true });
+    fs.writeFileSync(HEARTBEAT, line.replace(/[\r\n]+/g, ' ') + '\n');
+    return true;
+  } catch (e) { log('heartbeat write failed ' + String(e.message || e)); return false; }
 };
 const stopTunnel = (pid) => {
   if (!pid) return;
   try { process.kill(pid, 'SIGKILL'); } catch {}
 };
-const startTunnelScript = () => {
+const spawnTunnel = () => {
   fs.mkdirSync(STATE, { recursive: true });
-  const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', START_SCRIPT, '-Root', ROOT, '-Target', TARGET], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    timeout: 90000,
+  const oldPid = readPid();
+  if (oldPid && alive(oldPid)) stopTunnel(oldPid);
+  try { fs.unlinkSync(LOG); } catch {}
+  try { fs.unlinkSync(OUT); } catch {}
+  const outFd = fs.openSync(OUT, 'a');
+  const errFd = fs.openSync(LOG, 'a');
+  const child = spawn(CF, ['tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--protocol', PROTOCOL, '--url', TARGET, '--no-tls-verify'], {
+    cwd: ROOT + '/route',
+    detached: true,
     windowsHide: true,
+    stdio: ['ignore', outFd, errFd],
   });
-  let j = {};
-  try {
-    const lines = String(r.stdout || '').trim().split(/\r?\n/).filter(Boolean);
-    j = JSON.parse(lines[lines.length - 1] || '{}');
-  } catch {}
-  if (!j.pid) log('start script failed status=' + r.status + ' out=' + String(r.stdout || '').replace(/\s+/g, ' ').slice(0, 180) + ' err=' + String(r.stderr || '').replace(/\s+/g, ' ').slice(0, 180));
-  return j;
+  child.on('error', (e) => log('cloudflared spawn error ' + String(e.message || e)));
+  child.on('exit', (code, signal) => log('cloudflared exit pid=' + child.pid + ' code=' + code + ' signal=' + signal));
+  child.unref();
+  fs.writeFileSync(PIDFILE, String(child.pid));
+  fs.closeSync(outFd);
+  fs.closeSync(errFd);
+  log('started cloudflared pid=' + child.pid + ' protocol=' + PROTOCOL);
+  return child.pid;
+};
+const waitForUrl = async (pid, seconds) => {
+  const until = Date.now() + seconds * 1000;
+  while (Date.now() < until) {
+    const url = readUrlFromLog();
+    if (url) return url;
+    if (!alive(pid)) return null;
+    await sleep(1000);
+  }
+  return readUrlFromLog();
 };
 const healthCheck = (url) => {
+  if (!url) return { at: at(), ok: false, http: null, rows: null, ms: null, error: 'no-url', url: null };
   const r = spawnSync(NODE, [CLIENT, 'read', url, HEALTHLAST], {
     cwd: ROOT,
     env: { ...process.env, WICK_COMMONS_TIMEOUT_MS: String(HEALTH_TIMEOUT_MS) },
@@ -142,19 +159,18 @@ const healthCheck = (url) => {
 const waitForHealth = async (url, seconds) => {
   const until = Date.now() + seconds * 1000;
   let last = null;
-  while (Date.now() < until) {
+  while (Date.now() < until && url) {
     last = healthCheck(url);
     if (last.ok) return last;
     await sleep(3000);
   }
-  return last || healthCheck(url);
+  return last;
 };
 const startAndVerify = async () => {
-  const started = startTunnelScript();
-  const pid = started.pid;
-  const url = started.url;
-  if (!url) { log('no tunnel URL from start script pid=' + (pid || 0)); return { url: null, health: null }; }
-  log('start script pid=' + pid + ' url=' + url + ' alive=' + started.alive);
+  const pid = spawnTunnel();
+  const url = await waitForUrl(pid, 120);
+  if (!url) { log('no tunnel URL from cloudflared pid=' + pid); stopTunnel(pid); return { url: null, health: null }; }
+  log('cloudflared url=' + url + ' pid=' + pid);
   const health = await waitForHealth(url, 45);
   if (health && health.ok) {
     const changed = readInboxUrl() !== url;
@@ -180,26 +196,14 @@ let restarts = 0;
 let currentUrl = readUrlFromLog();
 let currentPid = readPid();
 if (!currentUrl || !alive(currentPid)) {
-  const started = await startAndVerify();
   restarts++;
+  const started = await startAndVerify();
   currentUrl = started.url;
   currentPid = readPid();
-} else if (readInboxUrl() !== currentUrl) {
-  const h = healthCheck(currentUrl);
-  if (h.ok) publishRoutes(currentUrl, h.at);
 }
 
 while (true) {
-  let health;
-  if (!currentUrl) {
-    restarts++;
-    const started = await startAndVerify();
-    currentUrl = started.url;
-    currentPid = readPid();
-    health = started.health || { at: at(), ok: false, http: null, rows: null, ms: null, error: 'no-tunnel', url: currentUrl };
-  } else {
-    health = healthCheck(currentUrl);
-  }
+  let health = healthCheck(currentUrl);
   try { fs.appendFileSync(HEALTHLOG, JSON.stringify(health) + '\n'); } catch {}
   if (!health.ok) {
     failures++;
@@ -208,14 +212,14 @@ while (true) {
     const started = await startAndVerify();
     currentUrl = started.url;
     currentPid = readPid();
-    health = started.health || { at: at(), ok: false, http: null, rows: null, ms: null, error: 'restart-failed', url: currentUrl };
+    health = started.health || health;
   } else {
     currentPid = readPid();
     if (readInboxUrl() !== currentUrl) publishRoutes(currentUrl, health.at);
   }
   const hb = [
     at(),
-    'health=' + (health && health.ok ? health.http : 'fail:' + (health ? health.http : 'none')),
+    'health=' + (health && health.ok ? health.http : 'fail:' + (health && health.http !== null && health.http !== undefined ? health.http : 'none')),
     'rows=' + (health && health.rows !== null && health.rows !== undefined ? health.rows : 'null'),
     'ms=' + (health && health.ms !== null && health.ms !== undefined ? health.ms : 'null'),
     'url=' + (currentUrl || 'none'),
@@ -224,6 +228,5 @@ while (true) {
     'failures=' + failures,
   ].join(' ');
   heartbeat(hb);
-  const wait = Math.max(1000, CHECK_MS);
-  await sleep(wait);
+  await sleep(Math.max(1000, CHECK_MS));
 }
