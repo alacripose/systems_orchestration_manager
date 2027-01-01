@@ -49,7 +49,7 @@
       "project": "deadlock-classic"
     },
     {
-      "digest": "blake3:c63bdf7f415160182fbb69b54169424f463ace8eddfdd55e1924dd76dd399e99",
+      "digest": "blake3:3be2386f2c1a7b179afdc652359ee1929692c96d59a85f31bef640ad4bde5772",
       "name": "build-family",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
       "project": "systems_orchestration_manager"
@@ -60,6 +60,21 @@
       "path": "C:/Program Files/GitHub CLI/gh.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads the pull request the gate judges"
+    },
+    {
+      "name": "blood",
+      "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+      "project": "systems_orchestration_manager",
+      "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
+      "bytes": 50477568
+    },
+    {
+      "digest": "blake3:07d6fc2a747b9c550e1b1a9623f5763168cd8e87a699ebbc611399b9ee8fd87a",
+      "name": "candidate-devkit-example.exe",
+      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+      "project": "systems_orchestration_manager",
+      "bytes": 8321024,
+      "purpose": "candidate door binary on the office candidate path"
     }
   ],
   "schema": "popit.devkit-programs/1"
