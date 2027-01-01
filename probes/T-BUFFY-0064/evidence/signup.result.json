@@ -1,0 +1,14 @@
+{
+  "at": "2027-01-01T08:52:45Z",
+  "url": "https://few-custody-ordered-mercy.trycloudflare.com/sign-up",
+  "username": "Wick",
+  "invite_name": "Wick",
+  "invite_created_at": "2027-01-01T08:52:43Z",
+  "invite_expires_at": "2027-01-04T08:52:43Z",
+  "invite_token_length": 43,
+  "invite_token_sha256": "deda9d136b4db67c9020b8bdc36b093f8602318aedc55ef330d6218539256b60",
+  "http_status": 303,
+  "location": "/",
+  "session_cookie_present": true,
+  "session_cookie_length": 79
+}

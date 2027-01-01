@@ -1,0 +1,24 @@
+AT=2027-01-01T08:52:55Z EXIT=0
+{
+  "argv": [
+    "/srv/external-family-chat-sandbox/app/hearth-invite",
+    "list"
+  ],
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-invite list|T-BUFFY-0064@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3573,
+  "refusal": null,
+  "returned_bytes": 56,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"now\":\"2027-01-01T08:52:58Z\",\"invites\":[]}\n",
+  "stdout_digest": "blake3:7a28b036fbf465f7d9dfda0b041fc05c781f03a0865a1aee5788059db1cd753d",
+  "ticket": "T-BUFFY-0064@debian",
+  "total_bytes": 56,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "53a8a1031d2859f9b84cc23adb0ca057ef670f85b2d15a624c6dbb4b5b759604 signed by 2 distinct keys"
+}

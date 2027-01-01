@@ -1,0 +1,24 @@
+AT=2027-01-01T08:55:46Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/srv/external-family-chat-sandbox/data/public-address.txt"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /srv/external-family-chat-sandbox/data/public-address.txt|T-BUFFY-0064@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 346,
+  "refusal": null,
+  "returned_bytes": 52,
+  "stderr": "",
+  "stdout": "https://few-custody-ordered-mercy.trycloudflare.com\n",
+  "stdout_digest": "blake3:9610eaa711913defd4857503b572a0ecaa119b10c5b660a4fd7933644041c945",
+  "ticket": "T-BUFFY-0064@debian",
+  "total_bytes": 52,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "234f5c629b3e706804c4de6f9ae328a8615d9f02aa9c296ad2172e8c6c2670e5 signed by 2 distinct keys"
+}
