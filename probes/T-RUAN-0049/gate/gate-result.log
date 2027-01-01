@@ -1,0 +1,28 @@
+{
+  "body": {
+    "declared": null,
+    "exit": 0,
+    "held": true,
+    "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 4,\n  \"prose_strings\": 372,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
+    "stdout_digest": "blake3:b149ab3d91a25698347a6e4629de1cc1ff283b961e8921693ff4fa8ad735200a",
+    "ticket": "T-RUAN-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+  },
+  "digest": "blake3:367ae8f087148b80de7e51fb9752ffd3c00b1fdea2d6ae1b3c45998591761f2b",
+  "expires_ms": 1798120451885,
+  "sequence": 1,
+  "signatures": [
+    "afa500b3d715ff93a70fcbbadc12518fdb375d584d4ce897bf0198e5b3a9742028869ecde8423358f812f3dd2057212d5ae69abf0e4cf993764fb9a26f0fb107",
+    "3ffd155923b941edb152bd833501b8aab038b84b4b78922e268b1b74054d200df1401ecd3224f86998fa491c64f9664f2fdfd9157649e10f06c99a0b66b3930b"
+  ],
+  "signers": [
+    "6f5ffc984b999601ec47274f930aef38cf78ccc633747faea168f41825b832f4",
+    "1807768a0fd9113fd6a037f87a5d009f62ab2a41c17a294a62240ba5321c6d33"
+  ],
+  "started_ms": 1798120391885
+}

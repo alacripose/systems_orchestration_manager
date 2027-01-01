@@ -532,7 +532,12 @@ fn refusal_value(refusal: String) -> Value {
 
 /// Read a file as an act. Returns the digest of the bytes and the bytes themselves, because a reader that gets a
 /// count cannot check anything.
-pub fn read(path: &str, ticket: &str) -> Value {
+pub fn read(path: &str, ticket: &str) -> Value { read_encoded(path, ticket, "utf8") }
+
+/// A read with a named encoding. `utf8` is strict: invalid UTF-8 refuses by name instead of
+/// being rewritten through a lossy conversion. `base64` carries the bytes honestly and states the
+/// decoded digest so a caller can prove the round trip.
+pub fn read_encoded(path: &str, ticket: &str, encoding: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -541,34 +546,7 @@ pub fn read(path: &str, ticket: &str) -> Value {
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
     match std::fs::read(&target) {
-        Ok(bytes) => {
-            let text = String::from_utf8_lossy(&bytes).to_string();
-            // A read that got no text is not a successful read. Measured 2026-12-13: a contents read of a commit
-            // ref answered with no content, the caller wrote a zero-byte file, and the digest of nothing was
-            // reported as the digest of a file. The refusal names the cause, the path and the status it got.
-            if text.trim().is_empty() {
-                return json!({
-                    "held": false,
-                    "refusal": "content-absent",
-                    "ref": Value::Null,
-                    "path": target.display().to_string(),
-                    "bytes": bytes.len(),
-                    "status": "the read returned no text",
-                    "detail": "the read got no text, so it writes nothing and reports no digest",
-                });
-            }
-            json!({
-                "held": true,
-                "refusal": Value::Null,
-                "path": target.display().to_string(),
-                "bytes": bytes.len(),
-                "lines": text.lines().count(),
-                "digest": digest_of(&bytes),
-                "ticket": ticket,
-                // The bytes, not an excerpt. An excerpt is a summary and the digest does not cover it.
-                "content": text,
-            })
-        }
+        Ok(bytes) => read_answer(&bytes, &target.display().to_string(), ticket, encoding),
         Err(error) => json!({
             "held": false,
             "refusal": "read-failed",
@@ -576,6 +554,74 @@ pub fn read(path: &str, ticket: &str) -> Value {
             "detail": format!("{error}"),
         }),
     }
+}
+
+/// The answer for bytes already read. This is the pure part the selftest can prove without writing files.
+pub fn read_answer(bytes: &[u8], path: &str, ticket: &str, encoding: &str) -> Value {
+    if encoding == "base64" {
+        let decoded_digest = digest_of(bytes);
+        return json!({
+            "held": true,
+            "refusal": Value::Null,
+            "path": path,
+            "bytes": bytes.len(),
+            "digest": decoded_digest,
+            "decoded_digest": decoded_digest,
+            "encoding": "base64",
+            "ticket": ticket,
+            "content": encode_base64(bytes),
+        });
+    }
+    let text = match std::str::from_utf8(bytes) {
+        Ok(text) => text,
+        Err(_) => return json!({
+            "held": false,
+            "refusal": "read-binary-refused",
+            "path": path,
+            "bytes": bytes.len(),
+            "digest": digest_of(bytes),
+            "encoding": "utf8",
+            "honest_route": "--encoding base64",
+            "detail": "the file is not valid UTF-8; use --encoding base64",
+        }),
+    };
+    if text.trim().is_empty() {
+        return json!({
+            "held": false,
+            "refusal": "content-absent",
+            "ref": Value::Null,
+            "path": path,
+            "bytes": bytes.len(),
+            "status": "the read returned no text",
+            "detail": "the read got no text, so it writes nothing and reports no digest",
+        });
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "path": path,
+        "bytes": bytes.len(),
+        "lines": text.lines().count(),
+        "digest": digest_of(bytes),
+        "ticket": ticket,
+        "content": text,
+    })
+}
+
+fn encode_base64(bytes: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for chunk in bytes.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
+        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
+        let n = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push(if chunk.len() > 1 { TABLE[((n >> 6) & 63) as usize] as char } else { '=' });
+        out.push(if chunk.len() > 2 { TABLE[(n & 63) as usize] as char } else { '=' });
+    }
+    out
 }
 
 /// The byte path: ticket, office boundary, scope guard, then `fs::write`. No signature check.
@@ -794,7 +840,49 @@ pub fn claim_for_write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<S
 
 /// `write_with_proof` over bytes. The proof is over these exact bytes, so a receipt for other bytes is refused;
 /// this is the arm a PNG reaches, and it keeps every refusal the text arm has.
+/// Whether a path is a shared register that several civilians write whole.
+fn is_shared_write(target: &Path) -> bool {
+    let text = target.to_string_lossy().replace('\\', "/").to_lowercase();
+    text.ends_with("/orchestration-devkit/roster.json")
+}
+
+/// The compare-and-swap guard for a shared write: the writer passes the digest it read before it edited.
+///
+/// A shared file with no digest is refused with write-if-digest-required. A digest that differs from the bytes
+/// on disk now is refused with write-digest-changed and both digests, so two writers cannot silently erase one
+/// another's row. The word absent names a file that does not exist yet.
+pub fn shared_write_guard(target: &Path, if_digest: &str) -> Result<(), Value> {
+    let expected = if_digest.trim().trim_matches('"');
+    if is_shared_write(target) && expected.is_empty() {
+        return Err(json!({
+            "held": false, "refusal": "write-if-digest-required",
+            "path": target.display().to_string(),
+            "detail": "this is a shared file; pass --if-digest with the digest you read, or absent when it does not exist yet",
+        }));
+    }
+    if !expected.is_empty() {
+        let current = match std::fs::read(target) {
+            Ok(bytes) => digest_of(&bytes),
+            Err(_) => "absent".to_string(),
+        };
+        if expected != current {
+            return Err(json!({
+                "held": false, "refusal": "write-digest-changed",
+                "path": target.display().to_string(),
+                "expected": expected, "current": current,
+                "detail": "the file changed since it was read; read it again and re-sign",
+            }));
+        }
+    }
+    Ok(())
+}
+
 pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &str) -> Value {
+    write_bytes_with_proof_expected(path, bytes, ticket, proof, "")
+}
+
+/// The same write with the compare-and-swap digest a shared-file writer read (--if-digest).
+pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, proof: &str, if_digest: &str) -> Value {
     let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
@@ -802,6 +890,9 @@ pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &st
     // Authority first: a ticket that does not carry the register's digest is refused before the envelope is judged.
     if let Err(refusal) = agents_gate(&target, ticket) {
         return refusal_value(refusal);
+    }
+    if let Err(frame) = shared_write_guard(&target, if_digest) {
+        return frame;
     }
     if proof.trim().is_empty() {
         return json!({
