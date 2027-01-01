@@ -1,0 +1,59 @@
+--- a/lives/sable/skydive-halo-cursor/tools/skydive/debian_cursor.py
++++ b/lives/sable/skydive-halo-cursor/tools/skydive/debian_cursor.py
+@@ -91,28 +91,40 @@
+-    def cursor_window(self, x, y, name):
+-        w, h = max(120, len(name) * 7 + 18), 64
+-        wx, wy = max(0, min(self.w - w, int(x) - 4)), max(0, min(self.h - h, int(y) - 4))
++    def cursor_window(self, x, y, name, bubble=None):
++        # Live bubble above the pointer: text comes from the cursor file's "bubble" field.
++        btxt = bubble.get("text") if isinstance(bubble, dict) else (bubble if isinstance(bubble, str) else None)
++        btxt = (btxt or "").strip()[:40] or None
++        bh = 28 if btxt else 0
++        bw = min(280, max(len(btxt or "") * 7 + 18, 60)) if btxt else 0
++        w, h = max(120, len(name) * 7 + 18, bw + 8), 64 + bh
++        wx, wy = max(0, min(self.w - w, int(x) - 4)), max(0, min(self.h - h, int(y) - 4 - bh))
+         a = XAttrs(); a.override_redirect, a.background_pixel, a.border_pixel = 1, self.orange, self.white
+         win = self.x.XCreateWindow(self.d, self.root, wx, wy, w, h, 0, self.depth, 1, None, 0x020A, ctypes.byref(a))
+         if not win: return None
+-        pts = [XPoint(4, 4), XPoint(4, 30), XPoint(10, 23), XPoint(16, 36), XPoint(21, 34), XPoint(15, 21), XPoint(24, 21)]
++        pts = [XPoint(4, 4 + bh), XPoint(4, 30 + bh), XPoint(10, 23 + bh), XPoint(16, 36 + bh), XPoint(21, 34 + bh), XPoint(15, 21 + bh), XPoint(24, 21 + bh)]
+         arr = (XPoint * len(pts))(*pts)
+-        lx, ly, lh, lw = 4, 38, 20, min(w - 8, len(name) * 7 + 12)
++        lx, ly, lh, lw = 4, 38 + bh, 20, min(w - 8, len(name) * 7 + 12)
+         mask = self.x.XCreatePixmap(self.d, self.root, w, h, 1)
+         mgc = self.x.XCreateGC(self.d, mask, 0, None)
+         self.x.XSetForeground(self.d, mgc, 1)
+         self.x.XFillPolygon(self.d, mask, mgc, arr, len(pts), 0, 0)
+         self.x.XFillRectangle(self.d, mask, mgc, lx, ly, lw, lh)
++        if btxt:
++            self.x.XFillRectangle(self.d, mask, mgc, 4, 2, min(w - 8, len(btxt) * 7 + 10), bh - 8)
+         self.e.XShapeCombineMask(self.d, win, 0, 0, 0, mask, 0)
+         self.x.XFreeGC(self.d, mgc); self.x.XFreePixmap(self.d, mask)
+         gc = self.x.XCreateGC(self.d, win, 0, None)
+         self.x.XSetFont(self.d, gc, self.font)
+         self.x.XSetForeground(self.d, gc, self.orange); self.x.XFillPolygon(self.d, win, gc, arr, len(pts), 0, 0)
+         self.x.XSetForeground(self.d, gc, self.white); self.x.XDrawLines(self.d, win, gc, arr, len(pts), 0)
+         self.x.XSetForeground(self.d, gc, self.dark); self.x.XFillRectangle(self.d, win, gc, lx, ly, lw, lh)
+         self.x.XSetForeground(self.d, gc, self.light)
+         raw = name.encode("utf-8")[:64]
+         self.x.XDrawString(self.d, win, gc, lx + 5, ly + 15, raw, len(raw))
++        if btxt:
++            self.x.XSetForeground(self.d, gc, self.light); self.x.XFillRectangle(self.d, win, gc, 4, 2, min(w - 8, len(btxt) * 7 + 10), bh - 8)
++            self.x.XSetForeground(self.d, gc, self.dark)
++            rawb = btxt.encode("utf-8")[:64]
++            self.x.XDrawString(self.d, win, gc, 9, 2 + bh - 12, rawb, len(rawb))
+         self.x.XFreeGC(self.d, gc)
+         self.x.XStoreName(self.d, win, ("Skydive " + name).encode())
+         self.x.XMapRaised(self.d, win); self.x.XFlush(self.d)
+         return win
+@@ -149,7 +161,8 @@
+                 sc = st.get("screen") or {}; sw = float(sc.get("width") or x.w); sh = float(sc.get("height") or x.h)
+                 ax, ay = int(round(px * x.w / sw)), int(round(py * x.h / sh))
+-                active.add(ag); sig = (ax, ay, ag, st.get("seq"), st.get("updated_at"))
++                bubble = st.get("bubble")
++                active.add(ag); sig = (ax, ay, ag, st.get("seq"), st.get("updated_at"), repr(bubble))
+                 if seen.get(ag) == sig and ag in wins: continue
+                 if ag in wins: x.x.XDestroyWindow(x.d, wins.pop(ag))
+-                win = x.cursor_window(ax, ay, ag)
++                win = x.cursor_window(ax, ay, ag, bubble)
+                 if win: wins[ag] = win; seen[ag] = sig

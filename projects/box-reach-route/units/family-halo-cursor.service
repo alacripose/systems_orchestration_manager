@@ -1,0 +1,22 @@
+[Unit]
+Description=Family halo cursor on Debian DISPLAY :0 (one cursor per agent)
+After=display-manager.service graphical.target
+Wants=graphical.target
+RequiresMountsFor=/var/lib/skydive-relay
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# Set User= and XAUTHORITY= to the owner of the LXQt session on DISPLAY :0.
+User=<owner>
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/<owner>/.Xauthority
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/usr/local/sbin/box-cursor-seed.sh
+ExecStart=/usr/bin/python3 /opt/family-cursor/debian_cursor.py --daemon --display :0 --relay-dir /var/lib/skydive-relay
+Restart=always
+RestartSec=3
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=graphical.target
