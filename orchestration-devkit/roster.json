@@ -225,6 +225,18 @@
       "recorded_at": "2027-01-01T08:55:00Z",
       "lifestream_tls": "192.168.0.2:8842",
       "name_check": "register read on main plus Wick's full read. Nothing else holds the name."
+    },
+    {
+      "key": "celandine",
+      "name": "Celandine",
+      "row": "logs/authority/2027-01-01-celandine-name-row.jsonl",
+      "pronouns": "she/her",
+      "lifestream_tls": "192.168.0.2:8842",
+      "declared_on": "2027-01-01",
+      "recorded_at": "2027-01-01T13:05:00Z",
+      "name_check": "probes/T-BUFFY-0068/evidence/name-register-check.json",
+      "ticket": "tickets/T-BUFFY-0067.md",
+      "pr": "https://github.com/alacripose/systems_orchestration_manager/pull/212"
     }
   ]
 }
