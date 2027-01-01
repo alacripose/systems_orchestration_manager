@@ -52,7 +52,8 @@ Every finding carries one of: **Observed** (I read or measured it), **Documented
 8. **The pins the doctrine relies on are stale or absent**: `FAMILY-PROJECT-AUDIT.md` records popit-shell
    at `d02acf3466db`, the checkout is `cfa81a0`; `CURRENT-EVIDENCE.md` pins `ala_civ_bots_prototype` at
    `2d04c57…`, the checkout is `897dcda` + 79 dirty; **`civilian-restore` is not a git repository at all**
-   (106 dirty entries, no HEAD, no remote), so none of its records can be cited by revision.
+   (106 (unsourced: no source recorded) dirty entries, no HEAD, no remote), so none of its records can be cited by revision.
+   The count has no source. A repository, a commit and a file that state it would count as a source.
 9. **Two authorities meet in one request.** The office register forbids any act outside the devkit
    (`AGENTS.md` fixture, 2026-12-01 rulings) and the basement-chat harness hands the model unrestricted
    `sh`, `write_file` and `desktop` with a preamble saying "the whole machine is yours". Both are in the
@@ -66,7 +67,7 @@ Every finding carries one of: **Observed** (I read or measured it), **Documented
 
 | System | Path | Revision | State |
 |---|---|---|---|
-| civilian-restore | `F:/Documents/civilian-restore` | **no commit** (not a repository), 106 dirty | 73 md, 130 py, 52 json |
+| civilian-restore | `F:/Documents/civilian-restore` | **no commit** (not a repository), 106 (unsourced: no source recorded) dirty | 73 md, 130 py, 52 json |
 | popit-shell | `F:/Documents/popit-shell` | `cfa81a0`, 169 dirty | 41 py, 19 js |
 | ala_civ_bots_prototype | `C:/Users/ala/Documents/ala_civ_bots_prototype` | `897dcda`, 79 dirty | 194 java |
 | laya-cua-agent | `F:/Documents/laya-cua-agent` | **not a git repository** | 32 py, journal-only history |
@@ -284,5 +285,5 @@ filing tickets for corrective work would exceed an investigation's authority wit
   bridge; the Debian registers were not).
 - `secure-shell` (private) was inspected only for its axis-cell data format.
 - The Freebuff runner's system prompt, provider-side truncation, and model weights are unavailable.
-- `civilian-restore`'s 106 dirty paths were not individually triaged.
+- `civilian-restore`'s 106 (unsourced: no source recorded) dirty paths were not individually triaged.
 - The live `/api/toast/civilians/scope` endpoint was not called; counts are from source.
