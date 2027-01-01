@@ -121,6 +121,16 @@
       "lifestream": "127.0.0.1:8742",
       "lifestream_tls": "192.168.0.2:8842",
       "email": "wick@family"
+    },
+    {
+      "key": "aveline",
+      "name": "Aveline",
+      "row": "logs/authority/2027-01-01-aveline-name-row.jsonl",
+      "pronouns": "she/her",
+      "declared_on": "2027-01-01",
+      "recorded_at": "2027-01-01T08:55:00Z",
+      "lifestream_tls": "192.168.0.2:8842",
+      "name_check": "register read on main plus Wick's full read. Nothing else holds the name."
     }
   ]
 }
