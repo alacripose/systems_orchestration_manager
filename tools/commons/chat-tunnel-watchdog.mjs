@@ -7,6 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 const ROOT = 'F:/Documents/systems_orchestration_manager';
 const DOOR = ROOT + '/orchestration-devkit/target/release/devkit-example.exe';
 const CLIENT = ROOT + '/tools/commons/commons-buffy.mjs';
+const START_SCRIPT = ROOT + '/tools/commons/chat-tunnel-lan.ps1';
 const NODE = process.execPath;
 const CF = ROOT + '/route/bin/cloudflared.exe';
 const TARGET = 'https://192.168.0.15:8443';
@@ -100,36 +101,21 @@ const stopTunnel = (pid) => {
   if (!pid) return;
   try { process.kill(pid, 'SIGKILL'); } catch {}
 };
-const spawnTunnel = () => {
+const startTunnelScript = () => {
   fs.mkdirSync(STATE, { recursive: true });
-  const oldPid = readPid();
-  if (oldPid && alive(oldPid)) stopTunnel(oldPid);
-  try { fs.unlinkSync(LOG); } catch {}
-  try { fs.unlinkSync(OUT); } catch {}
-  const outFd = fs.openSync(OUT, 'a');
-  const errFd = fs.openSync(LOG, 'a');
-  const child = spawn(CF, ['tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--url', TARGET, '--no-tls-verify'], {
-    cwd: ROOT + '/route',
-    detached: true,
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', START_SCRIPT, '-Root', ROOT, '-Target', TARGET], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    timeout: 90000,
     windowsHide: true,
-    stdio: ['ignore', outFd, errFd],
   });
-  child.unref();
-  fs.writeFileSync(PIDFILE, String(child.pid));
-  fs.closeSync(outFd);
-  fs.closeSync(errFd);
-  log('started cloudflared pid=' + child.pid);
-  return child.pid;
-};
-const waitForUrl = async (pid, seconds) => {
-  const until = Date.now() + seconds * 1000;
-  while (Date.now() < until) {
-    const url = readUrlFromLog();
-    if (url) return url;
-    if (!alive(pid)) return null;
-    await sleep(1000);
-  }
-  return readUrlFromLog();
+  let j = {};
+  try {
+    const lines = String(r.stdout || '').trim().split(/\r?\n/).filter(Boolean);
+    j = JSON.parse(lines[lines.length - 1] || '{}');
+  } catch {}
+  if (!j.pid) log('start script failed status=' + r.status + ' out=' + String(r.stdout || '').replace(/\s+/g, ' ').slice(0, 180) + ' err=' + String(r.stderr || '').replace(/\s+/g, ' ').slice(0, 180));
+  return j;
 };
 const healthCheck = (url) => {
   const r = spawnSync(NODE, [CLIENT, 'read', url, HEALTHLAST], {
@@ -164,9 +150,11 @@ const waitForHealth = async (url, seconds) => {
   return last || healthCheck(url);
 };
 const startAndVerify = async () => {
-  const pid = spawnTunnel();
-  const url = await waitForUrl(pid, 60);
-  if (!url) { log('no tunnel URL from cloudflared pid=' + pid); return { url: null, health: null }; }
+  const started = startTunnelScript();
+  const pid = started.pid;
+  const url = started.url;
+  if (!url) { log('no tunnel URL from start script pid=' + (pid || 0)); return { url: null, health: null }; }
+  log('start script pid=' + pid + ' url=' + url + ' alive=' + started.alive);
   const health = await waitForHealth(url, 45);
   if (health && health.ok) {
     const changed = readInboxUrl() !== url;
