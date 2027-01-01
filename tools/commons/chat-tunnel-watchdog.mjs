@@ -233,21 +233,29 @@ let failures = 0;
 let restarts = 0;
 let currentUrl = readUrlFromLog();
 let currentPid = readPid();
-if (!currentUrl || !alive(currentPid)) {
-  restarts++;
-  const started = await startAndVerify();
-  currentUrl = started.url;
-  currentPid = readPid();
-}
+const writeHeartbeat = (health, url, pid, restartCount, failureCount) => {
+  const hb = [
+    at(),
+    'health=' + (health && health.ok ? health.http : 'fail:' + (health && health.http !== null && health.http !== undefined ? health.http : 'none')),
+    'rows=' + (health && health.rows !== null && health.rows !== undefined ? health.rows : 'null'),
+    'ms=' + (health && health.ms !== null && health.ms !== undefined ? health.ms : 'null'),
+    'url=' + (url || 'none'),
+    'pid=' + (pid || 0),
+    'restarts=' + restartCount,
+    'failures=' + failureCount,
+  ].join(' ');
+  heartbeat(hb);
+};
 
 while (true) {
   let health = healthCheck(currentUrl);
   try { fs.appendFileSync(HEALTHLOG, JSON.stringify(health) + '\n'); } catch {}
   if (!health.ok) {
     failures++;
-    log('health failed http=' + health.http + ' error=' + health.error + ' url=' + currentUrl + ' restarts=' + restarts);
-    markDown(health.at, 'last signed health read failed: http=' + health.http + ' error=' + health.error);
     restarts++;
+    log('health failed http=' + health.http + ' error=' + health.error + ' url=' + currentUrl + ' restarts=' + restarts);
+    writeHeartbeat(health, currentUrl, currentPid, restarts, failures);
+    markDown(health.at, 'last signed health read failed: http=' + health.http + ' error=' + health.error);
     const started = await startAndVerify();
     currentUrl = started.url;
     currentPid = readPid();
@@ -255,23 +263,14 @@ while (true) {
       markDown(started.health.at, 'started tunnel health failed: http=' + started.health.http + ' error=' + started.health.error);
     }
     health = started.health || health;
+    writeHeartbeat(health, currentUrl, currentPid, restarts, failures);
   } else {
     currentPid = readPid();
+    writeHeartbeat(health, currentUrl, currentPid, restarts, failures);
     if (!routeIsUp(currentUrl)) {
       const routed = publishRoutes(currentUrl, health.at);
       if (routed) downMarked = false;
     }
   }
-  const hb = [
-    at(),
-    'health=' + (health && health.ok ? health.http : 'fail:' + (health && health.http !== null && health.http !== undefined ? health.http : 'none')),
-    'rows=' + (health && health.rows !== null && health.rows !== undefined ? health.rows : 'null'),
-    'ms=' + (health && health.ms !== null && health.ms !== undefined ? health.ms : 'null'),
-    'url=' + (currentUrl || 'none'),
-    'pid=' + (currentPid || 0),
-    'restarts=' + restarts,
-    'failures=' + failures,
-  ].join(' ');
-  heartbeat(hb);
   await sleep(Math.max(1000, CHECK_MS));
 }
