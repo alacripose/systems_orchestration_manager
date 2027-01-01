@@ -26,12 +26,14 @@ $args = @('tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--url', $Targe
 $p = Start-Process -FilePath $cf -ArgumentList $args -WorkingDirectory $route -WindowStyle Hidden -RedirectStandardError $log -RedirectStandardOutput $out -PassThru
 Set-Content -Path $pidFile -Value $p.Id -Encoding ascii
 $url = $null
-for ($i = 0; $i -lt 60; $i++) {
+for ($i = 0; $i -lt 120; $i++) {
   Start-Sleep -Milliseconds 1000
   if (Test-Path $log) {
-    $text = Get-Content -Path $log -Raw -ErrorAction SilentlyContinue
-    $m = [regex]::Matches($text, 'https://[a-zA-Z0-9-]+\.trycloudflare\.com')
-    if ($m.Count -gt 0) { $url = $m[$m.Count - 1].Value; break }
+    $text = [string](Get-Content -Path $log -Raw -ErrorAction SilentlyContinue)
+    if ($text) {
+      $m = [regex]::Matches($text, 'https://[a-zA-Z0-9-]+\.trycloudflare\.com')
+      if ($m.Count -gt 0) { $url = $m[$m.Count - 1].Value; break }
+    }
   }
 }
 $alive = $false
