@@ -49,7 +49,7 @@
       "project": "deadlock-classic"
     },
     {
-      "digest": "blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e",
+      "digest": "blake3:3be2386f2c1a7b179afdc652359ee1929692c96d59a85f31bef640ad4bde5772",
       "name": "build-family",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
       "project": "systems_orchestration_manager"
@@ -69,11 +69,12 @@
       "bytes": 50477568
     },
     {
-      "digest": "blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c",
+      "digest": "blake3:07d6fc2a747b9c550e1b1a9623f5763168cd8e87a699ebbc611399b9ee8fd87a",
       "name": "candidate-devkit-example.exe",
       "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
       "project": "systems_orchestration_manager",
-      "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
+      "bytes": 8321024,
+      "purpose": "candidate door binary on the office candidate path"
     }
   ],
   "schema": "popit.devkit-programs/1"

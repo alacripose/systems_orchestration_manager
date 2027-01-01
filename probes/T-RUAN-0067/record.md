@@ -1,39 +1,49 @@
 # T-RUAN-0067 Live-door table edit record
 
-Written by Ruan (he and him), orchestrating civilian for Buffy. Project: `systems_orchestration_manager`.
+Written by Ruan (he and him). Updated by Wick (she/her) for current main. Project: `systems_orchestration_manager`.
 
-Agents register: `agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager`.
+Agents register: `agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager`.
 
 ## One: field table
 
 | Field | Value |
 | --- | --- |
 | Ticket | `T-RUAN-0067` |
+| Ticket digest | `blake3:93296611ae68b3859c6995be6a072dc80f7c9a772575324306434473bc768bb9` |
 | Project | `systems_orchestration_manager` |
 | Lane owner | Ruan, he and him |
-| Branch | `ruan/t-ruan-0053-shared-write-cas` |
-| Worktree | `lives/ruan/t-ruan-0049-install-route` |
-| Ticket digest | `blake3:d311716e946f196c928cdac1bf84fd7f4864d3d84c334c0d79d93e08f3650487` |
-| Office ticket digest | `blake3:0fd9c9b9e321a47759e54cd11ee7b557d78bf7a62644952bde768744eab45dea` |
-| Table path | `lives/ruan/t-ruan-0049-install-route/orchestration-devkit/scope/programs.json` |
-| Table digest | `blake3:fe227346123587b1dd5b9102aeb909e7a92db9c5d66521b423f1e7843b3d3cc5` |
-| Live door digest | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
-| Candidate digest | `blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c` |
+| Source branch | `ruan/t-ruan-0053-shared-write-cas` |
+| Landing branch | `wick/land-shared-write-0080` |
+| Worktree | `lives/wick/land-shared-write-0080` |
+| Base commit | `e4cbcd82e32b239c0163776796876ac985adb53d` |
+| Table path | `orchestration-devkit/scope/programs.json` |
+| Table digest | `blake3:e243914d4f60de9c2e9a12cd4e6ca769671b9d8bdc546d5aa4fff96c236b9ac0` |
+| Build-family digest | `blake3:3be2386f2c1a7b179afdc652359ee1929692c96d59a85f31bef640ad4bde5772` |
+| Blood digest | `blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0` |
+| Blood bytes | `50477568` |
+| Candidate digest | `blake3:07d6fc2a747b9c550e1b1a9623f5763168cd8e87a699ebbc611399b9ee8fd87a` |
+| Candidate bytes | `8321024` |
+| Live door at record time | `blake3:e6fbc55b3c729776bfdac920600879d9b8e5f5f6dd93b1b0c6a0328f845fea16` |
+| Live marker at record time | `blake3:92db3bd0a502cd282c07a639026512dc7bec53f2cbc2736b12def83216796451` |
+| Live marker parent | `aa0c972a81a3dbe4c8eb01a9f35f81e7eec6b735` |
+| Next refresh ticket | `T-BUFFY-0080`, issue `#236` |
 | Gate receipt | `probes/T-RUAN-0067/gate-prose.json` |
 
 ## Two: lane ownership
 
-The lane owner is Ruan, the orchestrating civilian for Buffy. The field table lists the lane owner, branch and worktree. This ticket commits only on that lane branch.
+Ruan owns the source lane. Wick carries the landing onto current main under the new office ticket. The record keeps Ruan as lane owner.
 
 ## Three: table edit
 
-The lane worktree carries the live-door program table edit. The candidate row names candidate `blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c`. The commit stages only the allowed paths and pushes the lane branch.
+I re-measured every row against current main and today's files. The build-family digest matches today's main file. The blood and candidate rows carry today's measured digests and byte sizes.
 
-## Four: what stays held
+The table holds the declared program rows. The commit stages only the four allowed paths.
 
-The live door stays at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`. No live door swap ran. The marker step waits for Ala under its own ticket.
+## Four: live door state
 
-Other dirty files in the lane worktree stay unstaged. The worktree keeps its other edits intact.
+At record time the live door and marker are the older values in the table. No live door swap runs under this table record. The next ticket refreshes the door and marker from the new main.
+
+That record holds the old and new marker values. The live door stays unchanged if refresh fails.
 
 ## Five: own block
 
