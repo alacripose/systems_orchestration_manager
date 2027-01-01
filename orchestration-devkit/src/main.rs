@@ -43,6 +43,8 @@ mod main_merge;
 mod main_push;
 // T-BUFFY-0051: shared signed-request checks and Buffy's signed account-file route.
 mod signed_route;
+// T-SABLE-0094: the named-action door shell for a civilian cursor session.
+mod shell;
 mod account_file;
 mod tree_remove;
 mod tls;
@@ -422,14 +424,14 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 78] = [
+      const ARM_NAMES: [&str; 79] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "account-file", "main-merge", "main-push", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "version",
-    "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
+    "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan", "shell",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write", "outbox", "chat-read",
 ];
@@ -517,7 +519,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 78] = [
+      const VERBS: [&str; 79] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -558,6 +560,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "outbox",
     // T-BUFFY-0054: read one Freebuff thread's turns from the desktop store, read-only.
     "chat-read",
+    // T-SABLE-0094: named-action shell route for a civilian cursor session.
+    "shell",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -3497,6 +3501,31 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::refresh_program(&program, &ticket, &proof);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("shell") => {
+            let mut agent = String::new();
+            let mut action = String::new();
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--agent" => agent = rest.next().cloned().unwrap_or_default(),
+                    "--action" => action = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if agent.is_empty() || action.is_empty() || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example shell --agent <civilian> --action read|list --path <path> --ticket <ticket>");
+                std::process::exit(2);
+            }
+            let answer = shell::run(&agent, &action, &path, &ticket);
             println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
