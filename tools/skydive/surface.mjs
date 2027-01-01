@@ -1486,6 +1486,21 @@ const TOOL_DEFS = [
         },
     },
     {
+        name: 'door_shell',
+        description: 'Ask the door to run one named action for the calling agent\'s live cursor session. Named actions are read and list; no command string is accepted. The door answers with the action result and leaves a Basement Chat commons row under the agent\'s own account and key.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                agent: { type: 'string', description: 'civilian name with a live cursor session' },
+                action: { type: 'string', description: 'named action: read or list' },
+                path: { type: 'string', description: 'path for the named action' },
+                ticket: { type: 'string', description: 'ticket string with project suffix and agents digest' },
+                host: { type: 'string', description: 'optional known host; must match the cursor session check' },
+            },
+            required: ['agent', 'action', 'path', 'ticket'],
+        },
+    },
+    {
         name: 'turn_read',
         description: 'Read back a published turn record and check the capture file against the record SHA-256 hash.',
         inputSchema: {
@@ -1496,6 +1511,49 @@ const TOOL_DEFS = [
         },
     },
 ];
+
+function toolDoorShell(a) {
+    const agent = String(a.agent || '').trim();
+    const badName = civilianRefusal(agent);
+    if (badName) return badName;
+    const hostBad = hostRefusal(a.host);
+    if (hostBad) return hostBad;
+    const c = connected.get(agent);
+    if (!c) return refuse('cursor-not-connected', `'${agent}' has no live cursor session; call cursor_start first`);
+    const action = String(a.action || '').trim();
+    if (action !== 'read' && action !== 'list') {
+        return refuse('shell-action-unknown', `shell action '${action}' is not one of: read, list`);
+    }
+    const target = String(a.path || '').trim();
+    if (!target) return refuse('shell-path-required', 'door_shell needs a path');
+    const ticket = String(a.ticket || process.env.DEVKIT_TICKET || '').trim();
+    if (!ticket) return refuse('act-not-ticketed', 'door_shell is an act and needs a ticket');
+    const r = spawnSync(DOOR, ['shell', '--agent', agent, '--action', action, '--path', target, '--ticket', ticket], {
+        encoding: 'utf8',
+        timeout: 120000,
+        windowsHide: true,
+    });
+    let door = null;
+    try { door = JSON.parse((r.stdout || '').trim()); } catch {}
+    if (!door) {
+        const detail = (r.stderr || r.stdout || 'no output').trim().slice(0, 240);
+        return refuse('door-shell-failed', `door exited ${r.status}: ${detail}`);
+    }
+    const event = appendEvent(agent, 'door_shell', {
+        action,
+        path: target,
+        ticket,
+        held: door.held === true,
+        commons_row: door.commons && door.commons.row_id ? door.commons.row_id : null,
+    });
+    renderSurfacePage();
+    return {
+        ...door,
+        tool: 'door_shell',
+        cursor: { agent, host: c.host, connected_at: c.connected_at },
+        event_seq: event.seq,
+    };
+}
 
 function callTool(name, arg) {
     const a = arg && typeof arg === 'object' ? arg : {};
@@ -1509,6 +1567,7 @@ function callTool(name, arg) {
         case 'stream_read': return toolStreamRead(a);
         case 'turn_publish': return toolTurnPublish(a);
         case 'turn_read': return toolTurnRead(a);
+        case 'door_shell': return toolDoorShell(a);
         default: return refuse('tool-unknown', `the tools are: ${TOOL_DEFS.map((t) => t.name).join(', ')}`);
     }
 }
