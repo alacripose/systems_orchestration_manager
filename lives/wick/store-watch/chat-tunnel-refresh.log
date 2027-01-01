@@ -211,3 +211,5 @@
 2026-12-31T14:24:44Z box-silent box-ping=timeout ms=1425 -> pass paused; ping every 180s, no tunnel, cap saved
 2026-12-31T23:22:03Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=4068
 2026-12-31T23:22:04Z box-silent box-ping=timeout ms=1083 -> pass paused; ping every 180s, no tunnel, cap saved
+2027-01-01T00:20:34Z refresh-start check_ms=120000 max_per_hour=3 origin=box LAN 192.168.0.15:8443 (chat app) pid=2492
+2027-01-01T00:20:35Z box-silent box-ping=timeout ms=1164 -> pass paused; ping every 180s, no tunnel, cap saved

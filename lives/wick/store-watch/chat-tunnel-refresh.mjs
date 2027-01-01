@@ -8,6 +8,7 @@
 // Usage: node chat-tunnel-refresh.mjs [--once]
 import fs from 'node:fs';
 import https from 'node:https';
+import net from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
 
 const ROOT = 'F:/Documents/systems_orchestration_manager';
@@ -129,6 +130,39 @@ function boxAnswersPing() {
   const replied = /TTL[= ]/i.test(out);
   const ok = replied || (r.status === 0 && !timeout && !unreachable);
   return { ok, ms: Date.now() - t0, detail: ok ? 'reply' : (unreachable ? 'destination-host-unreachable' : (timeout ? 'timeout' : `exit-${r.status}`)) };
+}
+
+// Port check on the box: the chat app listens on 8443. A closed port with a live ping means the box is
+// on the LAN but the chat app is down; the refresh pass still runs, and one ask per hour goes to the outbox.
+function checkBoxPort(host, port) {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const s = net.connect({ host, port, timeout: 2500 });
+    let done = false;
+    const finish = (open, detail) => { if (done) return; done = true; try { s.destroy(); } catch { /* closed */ } resolve({ open, ms: Date.now() - t0, detail }); };
+    s.on('connect', () => finish(true, 'open'));
+    s.on('timeout', () => finish(false, 'timeout'));
+    s.on('error', (e) => finish(false, String(e && e.code || e && e.message || e).slice(0, 60)));
+    s.on('close', () => finish(false, 'closed'));
+  });
+}
+
+function queueChatAppDownAsk(err) {
+  const hour = Math.floor(Date.now() / HOUR_MS);
+  if (state.chat_app_down_asked_hour === hour) return;
+  state.chat_app_down_asked_hour = hour;
+  saveState();
+  const when = nowIso();
+  const rowId = 'r-chatappdown-' + when.replace(/[-:]/g, '');
+  const act = `Wick for Buffy: the box 192.168.0.15 answers ping, but the chat app port 8443 is closed (${err}). The chat app on the box is down while the box is on the LAN. The refresh pass still runs; no tunnel to the chat app can pass health until the app answers. Marlowe and Oriel: please restart popit-basement-chat.service on the box when you can. Wick did not touch the box.`;
+  const row = { act, actor: 'Wick', attempts: 0, last_refusal: null, row_id: rowId, state: 'pending', text: `I am Wick. I did ${act} Row ${rowId} at ${when}.`, time: when };
+  try {
+    fs.appendFileSync(ROOT + '/logs/records/commons-outbox.jsonl', JSON.stringify(row) + '\n');
+    fs.writeFileSync(ROOT + '/lives/wick/commons-' + rowId + '.json', JSON.stringify(row) + '\n');
+    log(`chat-app-down-ask row=${rowId} state=pending`);
+  } catch (e) {
+    log(`chat-app-down-ask-failed error=${String(e && e.message || e).slice(0, 120)}`);
+  }
 }
 
 function alive(pid) {
@@ -375,7 +409,12 @@ async function pass() {
     log(`down url=${current || 'none'} error=${err} box-ping=${ping.detail} ms=${ping.ms} -> wait-no-tunnel (box does not answer ping; cap saved)`);
     return { action: 'box-unreachable', error: 'box-ping-down' };
   }
-  log(`down url=${current || 'none'} error=${err} box-ping=${ping.detail} ms=${ping.ms} -> refresh`);
+  const boxPort = await checkBoxPort(BOX_HOST, 8443);
+  if (!boxPort.open) {
+    log(`box-up-chat-app-down box-ping=${ping.detail} ms=${ping.ms} box-port-8443=${boxPort.detail} error=${err} -> refresh still runs; ask Marlowe/Oriel to restart popit-basement-chat.service`);
+    queueChatAppDownAsk(boxPort.detail);
+  }
+  log(`down url=${current || 'none'} error=${err} box-ping=${ping.detail} box-port-8443=${boxPort.open ? 'open' : boxPort.detail} ms=${ping.ms} -> refresh`);
   return attemptRefresh(`current address not healthy: ${err}`);
 }
 
