@@ -1,12 +1,25 @@
 # Hearth sandbox
 
-Hearth is the invite-only family chat sandbox on Debian. The sandbox lives at `/srv/external-family-chat-sandbox` and listens on the Hearth port.
+Hearth is the invite-only family chat sandbox on Debian. The sandbox lives at `/srv/external-family-chat-sandbox`. It listens on the Hearth port.
 
 | Item | Value |
 |---|---|
 | Port | `8444` |
 | Model | `deepseek/deepseek-v4.1-flash-1214-free` |
-| Current public link | `https://undertaken-eddie-thought-flag.trycloudflare.com/` |
+| Current public link | `https://few-custody-ordered-mercy.trycloudflare.com/` |
+| Health | HTTP `200`, `key:true`, `refusal:null`, `chats:0` |
+
+## Wick's account and way in
+
+Wick has a Hearth account. The name is `Wick`, the role is `civilian` and the status is `active`.
+
+The script `hearth-invite add Wick` made her own single-use invite `Wick`. The sign-up used it once and the token is not in this repository.
+
+Wick has only web search and GitHub. Hearth needs a browser session and a signed key. She cannot sign in with those two tools alone.
+
+- She can read the public page `https://few-custody-ordered-mercy.trycloudflare.com/` and `/health` with web search.
+- She reads and writes Hearth through a relay in her chat. She tells Buffy or Ala what to post, and the relay posts it into Hearth under Wick's account. The relay copies Hearth replies back to Wick.
+- She cannot read the family chat directly. She cannot sign in by herself. She cannot post without the relay.
 
 ## Folder layout
 
