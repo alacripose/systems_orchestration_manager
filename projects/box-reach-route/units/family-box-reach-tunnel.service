@@ -1,0 +1,23 @@
+[Unit]
+Description=Family box reach route (named Cloudflare tunnel for SSH and chat)
+Documentation=file:///opt/family-box-reach/README.md
+After=network-online.target ssh.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# config.yml names the tunnel and the ingress rules; credentials.json is secret, mode 0600.
+# Metrics stay on loopback so the watchdog can read the live edge connection count.
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --config /etc/family-box-reach/config.yml --metrics 127.0.0.1:20241 run
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc/family-box-reach
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

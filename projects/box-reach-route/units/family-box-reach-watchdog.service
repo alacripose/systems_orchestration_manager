@@ -1,0 +1,7 @@
+[Unit]
+Description=Family box reach watchdog (restarts the named tunnel when it has no edge connection)
+After=family-box-reach-tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/box-reach-watchdog.sh

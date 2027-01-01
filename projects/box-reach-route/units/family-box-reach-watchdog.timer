@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the family box reach watchdog every 2 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Persistent=true
+Unit=family-box-reach-watchdog.service
+
+[Install]
+WantedBy=timers.target

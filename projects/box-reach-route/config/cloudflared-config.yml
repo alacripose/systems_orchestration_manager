@@ -1,0 +1,16 @@
+# Copy to /etc/family-box-reach/config.yml on the box, mode 0640 root:root.
+# Fill the tunnel UUID and the two hostnames from the owner's Cloudflare account.
+# Never commit credentials.json; keep it at /etc/family-box-reach/credentials.json mode 0600.
+tunnel: <TUNNEL-UUID>
+credentials-file: /etc/family-box-reach/credentials.json
+
+ingress:
+  # Family shell route: cloudflared access ssh --hostname box-reach.<family-domain>
+  - hostname: box-reach.<family-domain>
+    service: ssh://localhost:22
+  # Stable Basement Chat address (replaces the quick tunnel name that changes on every restart).
+  - hostname: box-chat.<family-domain>
+    service: https://localhost:8443
+    originRequest:
+      noTLSVerify: true
+  - service: http_status:404
