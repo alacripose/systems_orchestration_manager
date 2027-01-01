@@ -1,12 +1,12 @@
 {
   "schema": "pages.writer-pin/1",
-  "ticket": "T-PAGES-0001",
+  "ticket": "T-PAGES-0002",
   "writer": {
     "source": "orchestration-devkit/src/page.rs",
-    "source_digest": "blake3:15810b06b7b0cce24fbfd10d5b577b1be29b1d9911b6d8d7ab089ef57db3393b"
+    "source_digest": "blake3:43f6430576e74e3d736aed5998db3a586350a1292a5fa1a0fa40aa4f55e7a974"
   },
   "pins": {
     "path": "projects/pages/proof/pages.pins.json",
-    "digest": "blake3:6bc880ec800ffa2b406886f2fa74a646c9b5a5a89a8ec3bd41e0980a324e2fa9"
+    "digest": "blake3:efe1dd34ddf954eaa95123db4b8ee8c1b8e43c833da0a40714d5cdd140374fdb"
   }
 }

@@ -16,27 +16,27 @@ CI checks each page and audits the contour. It publishes the emitted bytes.
 
 ## Theme case
 
-The writer emits the Settings attributes and theme roles from pins. Two themes produce two different pages. The theme switch changes the theme and stores the choice.
+The writer emits the Settings window for each themed page. The window carries the Settings frame, title bar, sections and rows. The theme switch cycles midnight, paper and dawn. It stores the choice.
 
 The contour audit still holds after the switch.
 
 ```
 Writer source:  orchestration-devkit/src/page.rs
-Source digest:  blake3:15810b06b7b0cce24fbfd10d5b577b1be29b1d9911b6d8d7ab089ef57db3393b
+Source digest:  blake3:43f6430576e74e3d736aed5998db3a586350a1292a5fa1a0fa40aa4f55e7a974
 Proof pins:     projects/pages/proof/pages.pins.json
-Pins digest:    blake3:6bc880ec800ffa2b406886f2fa74a646c9b5a5a89a8ec3bd41e0980a324e2fa9
-Public writer:  alacripose/orchestration-devkit commit 14a5627b75e038b8c2886943fe5a067677aa20cc
+Pins digest:    blake3:efe1dd34ddf954eaa95123db4b8ee8c1b8e43c833da0a40714d5cdd140374fdb
+Public writer:  alacripose/orchestration-devkit commit 6aa1315
+Live proof:     https://alacripose.github.io/orchestration-devkit/
 ```
 
 ## Proof pages
 
 The proof pins live in `projects/pages/proof/pages.pins.json`. The emitted pages live in `projects/pages/proof/site/`. Every page passes `page --check`.
 
-## Proving repo
+## Base look
 
-The proving repo is the deadlock-model-forge checkout at `C:/Users/ala/Documents/deadlock-model-forge`. Its remote is `alacripose/hero-retarget-workbench`. Its pages workflow fetches the pinned public writer, emits and checks the pages, and publishes them.
+`docs/settings-window-base.md` records the Settings window parts. Those parts come from the popit-shell sources read through the door.
 
-## Open work
+## Retired copy
 
-- The deadlock-model-forge workflow and its live address need final proof.
-- The office selftest page group reports four refusals in a separate working copy. That copy lives under `projects/hero-retarget-workbench-family/landing/`.
+`projects/hero-retarget-workbench-family/landing/` is retired. The writer walks skip it. The copy stays untouched.

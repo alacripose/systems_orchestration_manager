@@ -6,7 +6,7 @@ The Basement Chat pins emit the main chat page and three account pages. The acco
 
 The popit app system and the Settings app themes live in `F:/Documents/popit-shell`. The Settings package holds theme, frame, material, motion, dpi and colour roles. The shared theme sheet is `ui/contour-theme.css`.
 
-The door writer now reads a `settings` object from pins. It emits the theme attributes and the theme roles. It emits a theme switch on every themed page.
+The door writer now reads a `settings` object from pins. It emits the Settings package window for themed pages. The window has the frame, title bar, sections and rows. It emits the theme attributes and the theme roles. It emits a theme switch on every themed page.
 
 The switch stores the chosen theme in the browser.
 
