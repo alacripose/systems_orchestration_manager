@@ -26,7 +26,7 @@ const INBOX_TXT = ROOT + '/' + INBOX_TXT_REL;
 const HEARTBEAT = ROOT + '/' + HEARTBEAT_REL;
 const ROUTE_TICKET = 'T-BUFFY-0006 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager';
 const CHECK_MS = Number(process.env.CHAT_TUNNEL_CHECK_MS || 10000);
-const PROTOCOL = process.env.CHAT_TUNNEL_PROTOCOL || 'http2';
+const PROTOCOL = process.env.CHAT_TUNNEL_PROTOCOL || 'quic';
 const HEALTH_TIMEOUT_MS = 15000;
 
 const at = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
