@@ -1,0 +1,20 @@
+{
+  "detail": "installed byte-exact; previous file retained for restore",
+  "drift": {
+    "carried": "72e8861c2b52d1f2f2ae0e848e76c711e5760361",
+    "detail": "the marker carries 72e8861c2b52d1f2f2ae0e848e76c711e5760361 and this door is 0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "held": false,
+    "measured": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "refusal": "drift-parent-changed"
+  },
+  "held": true,
+  "installed_digest": "blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4",
+  "marker_digest": "blake3:e811df9f5ab7ffa1223689b5a371db27dc2d419e0858d201caf6a82d0a1944bd",
+  "marker_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+  "previous_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+  "refusal": null,
+  "restore_available": true,
+  "source": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t49-small-target/release/devkit-example.exe",
+  "source_digest": "blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4",
+  "target": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+}

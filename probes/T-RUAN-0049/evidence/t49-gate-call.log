@@ -1,0 +1,42 @@
+{
+  "port": 8764,
+  "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "ok": null,
+  "frame": {
+    "body": {
+      "declared": null,
+      "exit": 0,
+      "held": true,
+      "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+      "refusal": null,
+      "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+      "state": "completed",
+      "stderr": "",
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stdout": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 4,\n  \"prose_strings\": 358,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
+      "stdout_digest": "blake3:62ef52d9074868648fc2857a7f711211610fa9d4cba8704598ce456ac0328a83",
+      "ticket": "T-RUAN-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+    },
+    "digest": "blake3:b308ad9c47dee7e86c2f4438514341693b042cf5ca31689a78791eba4404d358",
+    "expires_ms": 1798119800232,
+    "sequence": 1,
+    "signatures": [
+      "f4263dab04d07a86676bf1603f1602cff53d12aaef109e913c37f786178741bd506c52a310d6a3246aa14ec7ef8c6dabc5a406f35653729cd8482b1181b52e0f",
+      "8f8f984cac4c443e27982a85f2f352b8d29061e5423df7cb9648e1d98ba7c804d9ec1521833e429ef29f8057cd02d5c8363274d085a8b6339d5479b73da97109"
+    ],
+    "signers": [
+      "d15e6d19b004430bd955c3476928e5a0affa4859446964ab8492ace69ddd68be",
+      "2fb635ad56c90a3ecd064089231c9a914020e0743a12ab40c6c526feb9f20852"
+    ],
+    "started_ms": 1798119740232
+  }
+}

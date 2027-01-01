@@ -1,0 +1,3 @@
+desk-door blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4
+streaming surface on 127.0.0.1:8742 (plain-loopback, not tls: frames are signed but the channel is not encrypted; signed frames; ttl 30000ms)
+TLS desk on 192.168.0.2:8842 (encrypted; signed frames; a peer with no family certificate is refused by name)
