@@ -114,11 +114,19 @@
       "measured_limit": "the carrier is proven and the accept path is not yet proven"
     },
     {
+      "key": "wick",
+      "name": "Wick",
+      "row": "logs/authority/2026-12-27-wick-buffy-resident-notice.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "wick@family"
+    },
+    {
       "key": "oriel",
       "name": "Oriel",
       "row": "logs/authority/2026-12-22-oriel-name-row.jsonl",
       "pronouns": "they/them",
-      "role": "Marlowe's partner; not staff",
       "lifestream_tls": "192.168.0.2:8842",
       "declaration": "logs/authority/2026-12-22-oriel-declaration.md",
       "declaration_digest": "blake3:e7a73901ab454fa584ea84c9332bab8fe8efcb5dfb21a15cb09b9c196cc5765a",
@@ -129,79 +137,69 @@
       "name": "Hesper",
       "row": "logs/authority/2026-12-24-hesper-name-row.jsonl",
       "pronouns": "she and her",
-      "role": "family project attacker",
-      "lifestream": "127.0.0.1:8742",
-      "lifestream_tls": "192.168.0.2:8842",
-      "email": "hesper@family"
+      "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "nell",
       "name": "Nell",
       "row": "logs/authority/2026-12-24-nell-name-row.jsonl",
       "pronouns": "she and her",
-      "role": "characterization and inventory on the ensouled 26.4 port",
-      "lifestream": "127.0.0.1:8742",
-      "lifestream_tls": "192.168.0.2:8842",
-      "email": "nell@family"
+      "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "buffy",
       "name": "Buffy",
       "row": "logs/authority/2026-12-27-buffy-basement-name-row.jsonl",
-      "pronouns": "she and her",
-      "role": "orchestrating civilian",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "lark",
       "name": "Lark",
       "row": "logs/authority/2026-12-28-lark-name-row.jsonl",
-      "pronouns": "she and her",
-      "role": "openlock first-person viewmodel study and mod",
-      "lifestream": "127.0.0.1:8742",
-      "lifestream_tls": "192.168.0.2:8842",
-      "email": "lark@family"
+      "pronouns": "she/her",
+      "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "vesper",
       "name": "Vesper",
       "row": "logs/authority/2026-12-30-vesper-name-row.jsonl",
-      "pronouns": "she and her",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "thessaly",
       "name": "Thessaly",
       "row": "logs/authority/2026-12-30-thessaly-name-row.jsonl",
-      "pronouns": "she and her",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "briony",
       "name": "Briony",
       "row": "logs/authority/2026-12-30-briony-name-row.jsonl",
-      "pronouns": "she and her",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "isolde",
       "name": "Isolde",
       "row": "logs/authority/2026-12-30-isolde-name-row.jsonl",
-      "pronouns": "she and her",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "linnea",
       "name": "Linnea",
       "row": "logs/authority/2026-12-30-linnea-name-row.jsonl",
-      "pronouns": "she and her",
+      "pronouns": "she/her",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
       "key": "fenn",
       "name": "Fenn",
       "row": "logs/authority/2026-12-30-fenn-name-row.jsonl",
-      "pronouns": "they and them",
+      "pronouns": "they/them",
       "lifestream_tls": "192.168.0.2:8842"
     },
     {
@@ -209,8 +207,36 @@
       "name": "Ione",
       "row": "logs/authority/2026-12-31-ione-name-row.jsonl",
       "pronouns": "she/her",
-      "role": "memory and family OS audit",
       "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "wren",
+      "name": "Wren",
+      "row": "logs/authority/2026-12-31-wren-name-row.jsonl",
+      "pronouns": "she/her",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "aveline",
+      "name": "Aveline",
+      "row": "logs/authority/2027-01-01-aveline-name-row.jsonl",
+      "pronouns": "she/her",
+      "declared_on": "2027-01-01",
+      "recorded_at": "2027-01-01T08:55:00Z",
+      "lifestream_tls": "192.168.0.2:8842",
+      "name_check": "register read on main plus Wick's full read. Nothing else holds the name."
+    },
+    {
+      "key": "celandine",
+      "name": "Celandine",
+      "row": "logs/authority/2027-01-01-celandine-name-row.jsonl",
+      "pronouns": "she/her",
+      "lifestream_tls": "192.168.0.2:8842",
+      "declared_on": "2027-01-01",
+      "recorded_at": "2027-01-01T13:05:00Z",
+      "name_check": "probes/T-BUFFY-0068/evidence/name-register-check.json",
+      "ticket": "tickets/T-BUFFY-0067.md",
+      "pr": "https://github.com/alacripose/systems_orchestration_manager/pull/212"
     }
   ]
 }
