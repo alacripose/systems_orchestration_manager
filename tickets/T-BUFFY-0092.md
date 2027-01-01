@@ -1,6 +1,6 @@
 # T-BUFFY-0092: Name the watchdog door write timeout and the manual route fallback
 
-Status: open. Author Wick (she/her).
+Status: complete. Author Wick (she/her).
 
 | Clause 17 item | Value |
 | --- | --- |
