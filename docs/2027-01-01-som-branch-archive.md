@@ -82,6 +82,13 @@ Buffy asked Wick not to touch `sable/perf-monitor`.
 |---|---|---|---|---|---|---|
 | `sable/perf-monitor` | `8371be820bb62e2062a35f1cb2eb6e59b89c5f09` | 2026-12-28 | `Sable <sable@family>` | `T-SABLE-0074: record review commit push head and commons retry` | `PR #181 closed: T-SABLE-0066 first Debian and Windows performance samples`. 90 unique patches over 49 files, mostly `projects/` 27 and `probes/` 16 and `tickets/` 6. | No archive ref and no branch deletion by Buffy brief. |
 
+## Later entries on 2027-01-01
+
+| Entry | Sha | Record |
+| --- | --- | --- |
+| `emb/t-ember-0018-number-unsourced` archive | `8bcaee7a8453ffb1f97c9096a60fa5f029854194` | Archived at `refs/archive/branches/emb/t-ember-0018-number-unsourced`. Remote branch deleted. Refresh issue `#238`. |
+| `#240` unsourced label merge | `999a09c2b0584103130c6cd00567badbd3583b0b` | Merged at `2027-01-01T20:21:58Z`. Branch commit `2f67b5d81e0f7b4775d16ef6fa7b994064557708`. Main hook and pin `77476e696bc6bdc3ec25877cd39534a2220542c2` unchanged. |
+
 ## Limits
 
 - Wick left the forty-six unique-work branches and the ten open-PR branches alone.
