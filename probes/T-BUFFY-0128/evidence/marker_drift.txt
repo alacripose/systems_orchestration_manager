@@ -1,0 +1,16 @@
+2027-01-02T13:19:15Z drift --emit --path orchestration-devkit/devkit-marker.json --ticket <T-BUFFY-0128 token> --key-a keys/release-a.key --key-b keys/release-b.key
+held true, bytes 816, digest blake3:0d2ae51b37dcc0a889bc3850988aed7d916bfe37ea83d2f544ebfa4efa5df766
+parent_commit 7a6660d69bbe4c5bb57dd8503ec43ad5f570b3a7
+door_digest blake3:8160230f8da860c71a66e678d366e98640904362f5329070f635ce3b412306fa
+source_digest blake3:def4258d4cb49984ecddb16921debf109882baa52976d6fad0e0abf444578ee8
+emitted_at 2027-01-02T13:19:15Z
+
+2027-01-02T13:19Z drift --check --path orchestration-devkit/devkit-marker.json --ticket <T-BUFFY-0128 token>
+held true, parent_commit 7a6660d69bbe4c5bb57dd8503ec43ad5f570b3a7, door_digest blake3:8160230f8da860c71a66e678d366e98640904362f5329070f635ce3b412306fa,
+source_digest blake3:def4258d4cb49984ecddb16921debf109882baa52976d6fad0e0abf444578ee8, signers 2,
+detail "the parent commit, the door bytes and the source all match the marker".
+
+2027-01-02T13:20:44Z door call (evidence/door_ok.json): held true, exit 0
+2027-01-02T13:20:44Z
+cua-driver
+active
