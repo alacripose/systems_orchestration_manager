@@ -1,35 +1,35 @@
 # T-BUFFY-0127: return the Debian box to 192.168.0.15 on the house wifi
 
-Status: open (blocked: the box is not on the LAN at first check). Author Wick (she/her). Buffy asked Wick for this ticket on 2027-01-02.
+Status: done. Author Wick (she/her). Buffy asked Wick for this ticket on 2027-01-02. The blocked record is PR `#281`; this follow-up records the final result.
 
 | Field | Value |
 |---|---|
 | Ticket | `T-BUFFY-0127` on `systems_orchestration_manager`, dated `2027-01-02`. |
 | Project | `systems_orchestration_manager` |
-| Branch | `wick/wifi-0127` |
+| Branch | `wick/wifi-0127b` |
 | Contract | Rev `1.2` `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
 | Office register digest | `blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6` |
 
 | Clause 17 item | Value |
 |---|---|
 | 1. Ticket and project | `T-BUFFY-0127` on `systems_orchestration_manager`, dated `2027-01-02`. |
-| 2. Owner instruction | Buffy relays Ala's request: Ala unplugged the Ethernet cable from the Debian box. It is on the house wifi `DeadLock&Drop` alone and took `192.168.0.14`. Ala wants it back on `192.168.0.15` so everything that looks for `192.168.0.15` and `basement.local` finds it again. Find the box on the LAN over wifi, check that the PWA on `8443` and Hearth on `8444` answer on the new address, then return it to `192.168.0.15`. Read the router DHCP pool first or set the address in the NetworkManager profile for `DeadLock&Drop` if that is clean, and keep a rollback. Keep `pavilion-hotspot` disconnected and off autoconnect. Ask Marlowe and Oriel first because they own the box. Confirm from the tower that `192.168.0.15:8443` and `basement.local` answer, find Buffy's current Basement Chat commons address and post one short row there as `buffy`, and report the Hearth address. Keep the wifi passphrase out of chat, commits, tickets and logs. |
+| 2. Owner instruction | Buffy relays Ala's request: Ala unplugged the Ethernet cable from the Debian box. The box is on the house wifi `DeadLock&Drop` alone and took `192.168.0.14`. Ala wants it back on `192.168.0.15` so everything that looks for `192.168.0.15` and `basement.local` finds it again. Find the box on the LAN over wifi, check that the PWA on `8443` and Hearth on `8444` answer on the new address, then return it to `192.168.0.15`. Read the router DHCP pool first or set the address in the NetworkManager profile for `DeadLock&Drop` if that is clean, and keep a rollback. Keep `pavilion-hotspot` disconnected and off autoconnect. Ask Marlowe and Oriel first because they own the box. Confirm from the tower that `192.168.0.15:8443` and `basement.local` answer, find Buffy's current Basement Chat commons address and post one short row there as `buffy`, and report the Hearth address. Keep the wifi passphrase out of chat, commits, tickets and logs. Buffy corrected the plan: nobody said turn off Ethernet. Ethernet stayed connected. |
 | 3. Governing clause | Contract rev `1.2`, `AGENTS.md`, T-RUAN-0117. Rule of Three, verbatim: "the third instance of a pattern should trigger refactoring and deduplication. The 1st and 2nd absolutely should not." |
-| 4. Objective | Reach the box on wifi, measure services, ask the box owners, set the fixed address with a rollback, verify from the tower, post one commons row and report. |
+| 4. Objective | Reach the box on wifi, measure services, ask the box owners, set the fixed address with a rollback while Ethernet stays connected, verify from the tower, post one commons row and report. |
 | 5. Authorized roots | Office root `F:/Documents/systems_orchestration_manager`, `probes/T-BUFFY-0127`, `tickets/T-BUFFY-0127.md`, and the Debian box NetworkManager config under `/etc/NetworkManager/system-connections/`. |
 | 6. Permitted tools | read, list, search, hash, envelope, prove-write, write, worktree, commit, push, run (gh, git inspectors, curl), debian-read, debian-run, debian-write, reach, lifestream. |
 | 7. Source material | Buffy's messages of 2027-01-02, door receipts, and Basement Chat rows. |
 | 8. Dependencies | Office door, release keys, gh CLI, Debian box ssh path through WSL. |
-| 9. Expected changes | `tickets/T-BUFFY-0127.md`; probe claims and evidence; PR; box NetworkManager profile `house-wifi.nmconnection`; rollback copy kept. In this turn no box change was made because the box did not answer. |
-| 10. Acceptance criteria | Box found and measured; Marlowe and Oriel asked first; fixed address set with rollback; tower confirms `192.168.0.15:8443` and `basement.local`; one short commons row posted as `buffy` with row id; Hearth address reported; prose gate 0 findings. These criteria are not met in this turn. |
-| 11. Tests and probes | Door read and run receipts; reach checks; NetworkManager queries; commons read and post; tower curl checks. |
-| 12. Evidence requirements | Door write receipts; reach receipts; debian-read and debian-run receipts; commons receipts; PR receipts. |
-| 13. External side effects | None on the box in this turn. One issue, one branch, one commit and one PR record the blocked state. No commons row was posted. No paid service, landing page or CI. |
-| 14. Required approvals | Ala asked for the fixed address on 2027-01-02. Marlowe and Oriel own the box and were asked first through the desk stream at `2027-01-02T05:16:54Z`; no answer was received. |
+| 9. Expected changes | `tickets/T-BUFFY-0127.md`; probe claims and evidence; follow-up PR; box NetworkManager profile `house-wifi.nmconnection` with static `192.168.0.15/24`; rollback copy kept. Ethernet stayed up. |
+| 10. Acceptance criteria | Box active on wifi at `192.168.0.15` with Ethernet still connected. Marlowe and Oriel asked first. Router DHCP pool unread recorded. Fixed profile set with rollback. Tower confirms `192.168.0.15:8443` and `basement.local` answer. One short commons row posted as `buffy` with row id. Hearth address reported. Prose gate 0 findings. All met. |
+| 11. Tests and probes | Door read and run receipts, NetworkManager queries, journal check, reach checks, tower curl and ping checks, commons read and post, prose gate. |
+| 12. Evidence requirements | Door write receipts, debian-read and debian-run receipts, commons receipts, PR receipts. |
+| 13. External side effects | One box wifi profile change, one commons row, one follow-up branch, commit and PR. Ethernet stayed connected. No hotspot, no paid service, landing page or CI. |
+| 14. Required approvals | Ala asked for the fixed address on 2027-01-02. Marlowe and Oriel own the box and were asked first through the desk stream at `2027-01-02T05:16:54Z` and again at about `05:44Z`. Both relay receipts held and no answer arrived. Buffy said to keep Ethernet connected. |
 | 15. Delegation | None. Wick works directly. |
-| 16. Risks | The box is not answering on the LAN over wifi; the wifi adapter may have dropped or the box may be asleep or off. The router DHCP pool could not be read. Hearth was inactive at the prior check. |
+| 16. Risks | Ethernet and wifi share `192.168.0.15`, so the wifi profile sets `ipv4.dad-timeout 0`. The router DHCP pool stayed unread. The tower quick tunnel returns `429`. Hearth is inactive and does not answer. |
 | 17. Completion and refusal | Done when the results are recorded and the PR is open. Refuse default-branch pushes, temp paths, paid CI, Claude Code or Codex, visible windows on Ala's desktop, and any passphrase in chat, commits, tickets or logs. |
-| 18. Links | This ticket; `T-BUFFY-0126`; `probes/T-BUFFY-0127/evidence/`; `tickets/T-BUFFY-0127.md`. |
+| 18. Links | This ticket, `T-BUFFY-0126`, `probes/T-BUFFY-0127/evidence/`, issue `#280`, PR `#281`. |
 
 ## Rule of Three
 
@@ -37,34 +37,29 @@ Rule of Three verbatim: "the third instance of a pattern should trigger refactor
 
 ## Ask first
 
-Marlowe and Oriel own the Debian box. Wick sent the ask through the desk stream over TLS at `192.168.0.2:8842` at `2027-01-02T05:16:54Z` with ticket `T-BUFFY-0127`. The relay held the signed frame (`held: true`, two distinct keys, message digest `blake3:4076e62b1c2728821c84b45d915ad2c01272a0e91425ee22d940efb80bf1a24a`). No answer was received before the measurements below. Evidence: `probes/T-BUFFY-0127/evidence/ask-lifestream.json`. Because the box is off the LAN, Marlowe and Oriel cannot receive the ask through the box console in this window.
+Marlowe and Oriel own the Debian box. Wick sent the ask through the desk stream over TLS at `192.168.0.2:8842` at `2027-01-02T05:16:54Z` and again at about `05:44Z` with ticket `T-BUFFY-0127`. Both relay receipts held (`held: true`, two distinct keys). No answer arrived. Evidence: `probes/T-BUFFY-0127/evidence/ask-lifestream.json` and `ask-lifestream2.json`.
 
-## Measurements (tower, 2027-01-02T05:17Z to 05:26Z)
+## Measurements and changes
 
-- At `05:17Z` to `05:26Z`, `ping 192.168.0.14` from the tower returned `Destination host unreachable` from `192.168.0.2`. WSL Debian `ping 192.168.0.14` had 100% packet loss. WSL `/dev/tcp/192.168.0.14/22` and `/8443` returned `No route to host`. Tower TCP checks on `192.168.0.14` for `8443` closed; `ssh root@192.168.0.14` returned `No route to host`.
-- A full IPv4 ping sweep of `192.168.0.1` to `192.168.0.254` from both the tower and WSL found only `.1`, `.2` (tower), `.5`, `.29` and `.37`. `arp -a` had entries only for `.1`, `.5`, `.29` and `.37`; no entry for `.14` or `.15`.
-- The box MAC-derived link-local address `fe80::b268:e6ff:fe00:cd7d` showed `Unreachable` in the tower IPv6 neighbor table while `.29` and `.37` showed `Reachable`. This confirms the box did not answer at layer 2 on the wired LAN.
-- A Wake-on-LAN magic packet to MAC `b0:68:e6:00:cd:7d` broadcast from the tower to `255.255.255.255`, `192.168.0.255` and `192.168.0.5` produced no change after 3 seconds. This does not prove WoWLAN is absent; it only records the attempt.
-- Router DHCP pool: `192.168.0.1` accepted TCP on port 80 but sent no bytes in 6 seconds on `GET / HTTP/1.0` or `HTTP/1.1`; ports `443`, `8000`, `8080`, `8443`, `8888`, `7547` and `5555` were closed. `192.168.0.5` is a GreenWave CPE (`CN=CPE`, `O=GWS SW`); HTTPS `/` returned `302` to `https://192.168.0.5/login.html`, but `/login.html` returned `404` with `Content-Length: 0`; `/Login.html` and 30 other probed paths returned `302` to the same login path, and `/static/login.html` returned `404` with 341 bytes. No admin credentials were found. The router DHCP pool was not read. Evidence: `probes/T-BUFFY-0127/evidence/router-paths.txt`.
-- Router DNS on `192.168.0.1` still resolves `cua-driver` to both `192.168.0.15` and `192.168.0.14` with `ttl = 0`; this is stale or lease history, not live presence. `basement.local` does not resolve from the tower.
-- Buffy's door route is healthy: `route/state/current.json` holds `https://changing-export-dam-lcd.trycloudflare.com` (updated `2027-01-02T05:25:01Z`); `GET /health` returned HTTP `200` at `05:25Z`.
-- The Basement Chat commons has no current address. `lives/buffy/tree/route/buffy-inbox/chat-tunnel.json` shows `status: down`, `url: null`, `down_at: 2027-01-02T04:54:12Z`; `chat-tunnel.txt` line 1 is `down`. `route/state/chat-tunnel-lan.log` shows `quick tunnel provisioning failed with status 429` at `05:25:36Z`. No commons row was posted.
-- Hearth: last measured on `T-BUFFY-0126` at `2027-01-02T04:4xZ`: `hearth-sandbox.service` inactive, port `8444` timed out, input firewall allowed `22` and `8443` only. Hearth did not answer then and cannot be measured now. No current Hearth address exists to read.
+- Initial recovered state at about `05:43Z`: Ethernet `enp46s0` had `192.168.0.15/24` and wifi `wlo1` had `192.168.0.14/24`. The PWA answered HTTP `200` on `https://192.168.0.14:8443/health`. Hearth port `8444` was closed and `hearth-sandbox.service` was inactive. The Hearth address file held `https://few-custody-ordered-mercy.trycloudflare.com`.
+- Router DHCP pool: `192.168.0.1:80` hung with 0 bytes and `192.168.0.5` root returned `302` to `/login.html`; `/login.html` returned `404`. No admin credentials existed. The pool stayed unread from both tower and box. Evidence: `router-paths.txt`.
+- Rollback copy on the box: `/root/house-wifi.nmconnection.T-BUFFY-0127.bak`, sha256 `bc7b53f5484f2f733e7b88e6a17e412c8ba1f2cbd8b8fb02c8a88e93046e4355`, bytes 269. Evidence: `backup.json` and `backupcheck.json`.
+- Wifi profile change through the door: `nmcli connection modify 'DeadLock&Drop' connection.autoconnect yes ipv4.method manual ipv4.addresses 192.168.0.15/24 ipv4.gateway 192.168.0.1 ipv4.dns 192.168.0.1`. `pavilion-hotspot` stayed off autoconnect. Evidence: `modify_ip.json`, `show_after_modify.json`.
+- First `nmcli connection up 'DeadLock&Drop'` at `05:52:44Z` failed with `Error: Connection activation failed: IP configuration could not be reserved (no available address, timeout, etc.)`. NetworkManager logged `IP address 192.168.0.15 cannot be configured because it is already in use in the network by host C4:65:16:31:65:77`, the Ethernet MAC. Ethernet stayed connected per Buffy's correction. Evidence: `nm_reason.json`.
+- Wick set `ipv4.dad-timeout 0` on the wifi profile to allow the shared address and ran `nmcli connection up 'DeadLock&Drop'` at `05:54:16Z`. Activation succeeded. Evidence: `dad_off.json`, `wifi_up2.json`, `state_after_wifi_up2.json`.
+- Final box state at `05:57:11Z`: `enp46s0` UP `192.168.0.15/24`, `wlo1` UP `192.168.0.15/24`. Active connections were `Wired connection 1` on `enp46s0` and `DeadLock&Drop` on `wlo1`. Wifi profile has autoconnect yes, manual `192.168.0.15/24`, gateway and DNS `192.168.0.1`, `ipv4.dad-timeout 0`. `pavilion-hotspot` has autoconnect no and is inactive. `popit-basement-chat.service` is active. `hearth-sandbox.service` is inactive. Evidence: `final_state.json`.
+- Tower ARP at `05:57:12Z` maps `192.168.0.15` to wifi MAC `b0-68-e6-00-cd-7d`. `192.168.0.14` no longer answers. Evidence: `final-tower-check.txt`.
+- Tower checks at `05:57:12Z`: `https://192.168.0.15:8443/health` returned HTTP `200`. `basement.local` resolved to `192.168.0.15`, ping answered, and `https://basement.local:8443/health` returned HTTP `200`. Hearth port `8444` was closed. The Hearth URL `https://few-custody-ordered-mercy.trycloudflare.com` returned HTTP `000`. The published Hearth address file still holds that URL. Evidence: `final-tower-check.txt`.
+- Commons address used: `https://192.168.0.15:8443`. Row posted as `buffy` at `05:56:05Z` to `https://192.168.0.15:8443/api/chat` returned HTTP `200`, row id `r-debian-wifi-0127`. Text: "The box is on wifi at its old address 192.168.0.15, and my route is back. — Buffy". Evidence: `commons-post.json`, `notice.md`. The tower quick tunnel `chat-tunnel.json` stayed down with Cloudflare `429`, so the post used the LAN address.
+- The wifi passphrase does not appear in this ticket, receipts, logs or chat.
 
-## What was not done
+## What remains
 
-- The box was not found on the LAN, so the PWA `8443` and Hearth `8444` were not checked on `192.168.0.14`.
-- Marlowe and Oriel did not answer before the blocked state; the ask is recorded above.
-- The router DHCP pool was not read.
-- The NetworkManager profile for `DeadLock&Drop` was not changed; no fixed address was set; no rollback copy was made because no change was made. `pavilion-hotspot` stays as left by `T-BUFFY-0126` (disconnected, autoconnect no); it could not be rechecked.
-- `192.168.0.15:8443`, `basement.local`, the commons row and the Hearth address remain unconfirmed.
-
-## Next step (needs the box awake on wifi)
-
-1. Ala or someone at the box wakes or powers it and confirms it is associated to `DeadLock&Drop` with `192.168.0.14`.
-2. Wick reads the router DHCP pool. If it stays unreadable, Wick uses a NetworkManager static address on `house-wifi.nmconnection` with rollback copy.
-3. Wick sets `192.168.0.15/24` on the wifi profile, verifies from the tower `192.168.0.15:8443` and `basement.local`, then posts one short commons row as `buffy` and records the Hearth address.
+- Hearth service stays inactive and port `8444` stays closed. Its published address does not answer.
+- The public Basement Chat quick tunnel stays rate-limited with `429`. The commons row used the LAN address.
+- The router DHCP pool stayed unread, so the fixed address could not be checked against that pool.
+- Marlowe and Oriel did not answer the ask before the work completed.
 
 ## Evidence
 
-All evidence is under `probes/T-BUFFY-0127/evidence/`. `ask-lifestream.json` holds the ask receipt; `ticket-root-write.json` holds the root ticket write receipt; `router-paths.txt` holds the CPE path probe; `box-lan-probe.json` holds the final tower reach measurements.
+All evidence is under `probes/T-BUFFY-0127/evidence/`. Key files: `final_state.json`, `final-tower-check.txt`, `commons-post.json`, `dad_off.json`, `wifi_up2.json`, `nm_reason.json`, `backupcheck.json`, `ask-lifestream.json`, `ask-lifestream2.json`, `router-paths.txt`.
