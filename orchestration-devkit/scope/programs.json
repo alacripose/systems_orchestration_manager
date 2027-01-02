@@ -75,6 +75,13 @@
       "project": "systems_orchestration_manager",
       "bytes": 8321024,
       "purpose": "candidate door binary on the office candidate path"
+    },
+    {
+      "digest": "blake3:453558b717b658f9b59ce33cf0f331f44b0d7ceded0a64672d571a835a2b9987",
+      "name": "cua-gater.exe",
+      "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/cua-gater.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "runs the declared page act from the cua route"
     }
   ],
   "schema": "popit.devkit-programs/1"

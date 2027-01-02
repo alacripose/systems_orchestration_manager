@@ -18,6 +18,7 @@ mod dialog;
 mod drift;
 // The registered endpoint: one process that dials out over TLS and reads only its declared roots.
 mod endpoint;
+mod outbox;
 mod routes;
 mod envelope;
 mod gate;
@@ -35,8 +36,6 @@ mod ratchet;
 mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
-// T-BUFFY-0051: the commons outbox row and flush used by Buffy's main-merge route.
-mod outbox;
 // T-BUFFY-0051: Buffy's fast-forward route into local main.
 mod main_merge;
 // T-BUFFY-0051: Buffy's exact-lease push of local main to origin/main.
@@ -432,7 +431,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 80] = [
+      const ARM_NAMES: [&str; 84] = ["tag-delete", "default-branch", "repo-read", "outbox-probe",
     "register-digest", "status",
     "agents-mark", "audit", "branch-delete", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -527,7 +526,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 80] = [
+      const VERBS: [&str; 84] = ["tag-delete", "default-branch", "repo-read", "outbox-probe",
     "verify", "branch-delete", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -858,6 +857,18 @@ pub(crate) fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
 
 // The office root above `lives/`: the executable sits at lives/<life>/<tree>/target/release, so the
 // ancestor named lives names the root. A build outside a life falls back to the manifest's parent.
+/// Append one JSONL row to a records file, making its folder first. Every reviewed route uses this one
+/// writer, so the row shape and the append fault handling cannot drift between routes.
+pub(crate) fn append_record_row(path: &std::path::Path, row: &serde_json::Value) {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).ok();
+    }
+    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        use std::io::Write;
+        writeln!(file, "{}", row).ok();
+    }
+}
+
 fn door_root() -> std::path::PathBuf {
     let office = std::path::PathBuf::from(crate::act::office());
     if !office.as_os_str().is_empty() {
@@ -1041,6 +1052,9 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("main-push", &["--signed-request"]),
     ("account-file", &["--signed-request"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
+    ("repo-read", &["--repo", "--branch", "--notice", "--ticket", "--proof"]),
+    ("outbox", &["--queue", "--flush", "--status", "--park", "--drain-when-quiet", "--one", "--skip-load-gate", "--actor", "--act", "--row-id", "--state", "--account", "--ticket", "--max-batches", "--timeout"]),
+    ("outbox-probe", &["--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1100,6 +1114,319 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     ));
     let _ = std::fs::remove_file(&probe);
     rows
+}
+
+fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
+    let mut target = String::new();
+    let mut remote = String::from("origin");
+    let mut ticket = String::new();
+    let mut reason = String::new();
+    let mut path = String::new();
+    let mut rest = args.iter().skip(1);
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--branch" | "--tag" => target = rest.next().cloned().unwrap_or_default(),
+            "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+            "--path" => path = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
+    let is_branch = verb == "branch-delete";
+    let declared = serde_json::json!({"at": utc_now_iso(), "route": verb, "target": target, "reason": reason, "ticket": ticket, "remote": remote});
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        let rows = root.join("logs/authority/push-review-rows.jsonl");
+        crate::append_record_row(&rows, &row);
+        if answer["held"].as_bool() == Some(true) {
+            let route_name = answer["route"].as_str().unwrap_or("route");
+            let target = answer["target"].as_str().unwrap_or("");
+            crate::outbox::note(&root, answer["ticket"].as_str().unwrap_or(""), route_name, target);
+        }
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    if target.is_empty() || ticket.is_empty() || reason.trim().is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
+    }
+    if !ticket_file_present(&root, &ticket) {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
+    }
+    let default_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--symref").arg(&remote).arg("HEAD").output().ok();
+    let default = default_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().lines().find_map(|line| line.strip_prefix("ref: refs/heads/").and_then(|rest| rest.split_whitespace().next()).map(|name| name.to_string())).unwrap_or_default();
+    if is_branch && !default.is_empty() && target == default {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-default-refused", "detail": format!("{target} is the default branch and stays held"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-default-refused"); finish(answer, row);
+    }
+    let refspec = if is_branch { format!("refs/heads/{target}") } else { format!("refs/tags/{target}") };
+    let output = std::process::Command::new("git").arg("-C").arg(&repo).arg("push").arg(&remote).arg("--delete").arg(&refspec).output();
+    let (ok, stdout, stderr) = match output { Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (false, String::new(), format!("{error}")) };
+    let answer = serde_json::json!({"held": ok, "route": verb, "target": target, "refspec": refspec, "remote": remote, "default": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }, "stdout": stdout, "stderr": stderr});
+    let mut row = declared.clone(); row["refspec"] = serde_json::json!(refspec); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }; finish(answer, row);
+}
+
+/// `repo-read --repo <owner/name> --ticket <id> --proof <envelope>`: read one public GitHub repository
+/// into a throwaway read area under the office and write the row it read.
+///
+/// Read-only by design: the clone is `git clone --no-local --bare` (no mirror, so no copied config or
+/// hooks; no worktree; no checkout), submodule recursion is off in three places, stored credentials are
+/// disabled so only public anonymous reads work, and the route never runs a push. The remote's refs are
+/// listed before and after, and the row carries whether they stayed the same.
+fn reviewed_repo_read(args: &[String]) -> ! {
+    let mut slug = String::new();
+    let mut branch = String::new();
+    let mut notice = false;
+    let mut label = String::new();
+    let mut ticket = String::new();
+    let mut proof = String::new();
+    let mut rest = args.iter().skip(1).peekable();
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--repo" => slug = rest.next().cloned().unwrap_or_default(),
+            "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+            "--notice" => {
+                notice = true;
+                if rest.peek().map(|word| !word.starts_with("--")).unwrap_or(false) {
+                    label = rest.next().cloned().unwrap_or_default();
+                }
+            }
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let rows = root.join("logs/records/repo-reads.jsonl");
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        crate::append_record_row(&rows, &row);
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    let base_row = |code: Option<&str>| -> serde_json::Value {
+        serde_json::json!({"at": utc_now_iso(), "route": "repo-read", "repo": slug, "ticket": ticket,
+            "held": code.is_none(), "read_only": true, "mirror": false, "wrote_remote": false,
+            "submodule_recurse": false, "clone": "git clone --no-local --bare",
+            "refusal": code})
+    };
+    let parts: Vec<&str> = slug.split('/').collect();
+    let valid = parts.len() == 2 && !slug.contains("..")
+        && parts.iter().all(|part| !part.is_empty() && part.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.'));
+    if !valid {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-repo-invalid",
+            "detail": "name one public repository as owner/name", "repo": slug, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-repo-invalid")));
+    }
+    let branch_ok = branch.is_empty()
+        || (!branch.contains("..") && !branch.starts_with('-')
+            && branch.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' || c == '/'));
+    if !branch_ok {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-branch-invalid",
+            "detail": "a branch name holds letters, digits, '-', '_', '.', '/' and no '..'", "branch": branch, "repo": slug, "ticket": ticket});
+        let mut row = base_row(Some("repo-read-branch-invalid")); row["branch"] = serde_json::json!(branch); finish(answer, row);
+    }
+    let claim = format!("repo-read|{slug}|{branch}|{ticket}");
+    if let Some(refusal) = crate::routes::judge_proof(&claim, &ticket, &proof) {
+        let code = refusal["refusal"].as_str().unwrap_or("receipt-absent").to_string();
+        let mut row = base_row(Some(&code)); row["claim"] = serde_json::json!(claim); finish(refusal, row);
+    }
+    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
+    if ticket_text.is_empty() {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "gate-route-ticket-absent", "repo": slug, "ticket": ticket});
+        finish(answer, base_row(Some("gate-route-ticket-absent")));
+    }
+    let url = format!("https://github.com/{slug}.git");
+    let read_area = root.join("orchestration-devkit/read-area");
+    let area = read_area.join(format!("{}-{}", parts[0], parts[1]));
+    let inside = area.starts_with(&root) && !read_area.starts_with(&area);
+    if !inside {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-area-refused", "repo": slug, "area": area.display().to_string(), "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-area-refused")));
+    }
+    let hooks = read_area.join("hooks-empty");
+    std::fs::create_dir_all(&hooks).ok();
+    let hooks_text = hooks.display().to_string();
+    let git = |dir: Option<&std::path::Path>, words: &[&str]| -> std::io::Result<std::process::Output> {
+        let mut cmd = std::process::Command::new("git");
+        if let Some(dir) = dir { cmd.arg("-C").arg(dir); }
+        cmd.arg("-c").arg("submodule.recurse=false")
+            .arg("-c").arg("credential.helper=")
+            .arg("-c").arg(format!("core.hooksPath={hooks_text}"))
+            .args(words)
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .env("GIT_CONFIG_COUNT", "1")
+            .env("GIT_CONFIG_KEY_0", "submodule.recurse")
+            .env("GIT_CONFIG_VALUE_0", "false")
+            .env_remove("GIT_DIR")
+            .env_remove("GIT_WORK_TREE")
+            .env_remove("GIT_INDEX_FILE")
+            .env_remove("GIT_OBJECT_DIRECTORY")
+            .env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES");
+        cmd.output()
+    };
+    let failing = |output: std::io::Result<std::process::Output>| -> (bool, String, String) {
+        match output {
+            Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()),
+            Err(error) => (false, String::new(), format!("{error}")),
+        }
+    };
+    let (ok_before, before_refs, before_err) = failing(git(None, &["ls-remote", &url]));
+    if !ok_before {
+        let detail: String = before_err.chars().take(400).collect();
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-remote-unreadable", "repo": slug, "url": url, "detail": detail, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-remote-unreadable")));
+    }
+    let branch_ref = format!("refs/heads/{branch}");
+    if !branch.is_empty() && !before_refs.lines().any(|line| line.split_whitespace().nth(1) == Some(branch_ref.as_str())) {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-branch-absent",
+            "detail": format!("{branch} is not a branch on the remote"), "branch": branch, "repo": slug, "url": url, "ticket": ticket});
+        let mut row = base_row(Some("repo-read-branch-absent")); row["branch"] = serde_json::json!(branch); finish(answer, row);
+    }
+    if area.exists() { std::fs::remove_dir_all(&area).ok(); }
+    std::fs::create_dir_all(&read_area).ok();
+    let area_text = area.display().to_string();
+    let mut clone_words: Vec<&str> = vec!["clone", "--no-local", "--bare", "--no-recurse-submodules", "--quiet"];
+    if !branch.is_empty() { clone_words.push("--single-branch"); clone_words.push("--branch"); clone_words.push(&branch); }
+    clone_words.push(&url);
+    clone_words.push(&area_text);
+    let clone = failing(git(None, &clone_words));
+    if !clone.0 {
+        std::fs::remove_dir_all(&area).ok();
+        let detail: String = clone.2.chars().take(400).collect();
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-clone-failed", "repo": slug, "url": url, "read_only": true, "detail": detail, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-clone-failed")));
+    }
+    let (ok_refs, refs_out, _) = failing(git(Some(&area), &["for-each-ref", "--format=%(refname) %(objectname)"]));
+    let refs_lines: Vec<&str> = refs_out.lines().filter(|line| !line.trim().is_empty()).collect();
+    let heads = refs_lines.iter().filter(|line| line.starts_with("refs/heads/")).count();
+    let tags = refs_lines.iter().filter(|line| line.starts_with("refs/tags/")).count();
+    let (_, default_out, _) = failing(git(Some(&area), &["symbolic-ref", "--short", "HEAD"]));
+    let default = default_out.trim().to_string();
+    let (_, commits_out, _) = failing(git(Some(&area), &["rev-list", "--all", "--count"]));
+    let commits: u64 = commits_out.trim().parse().unwrap_or(0);
+    let removed = std::fs::remove_dir_all(&area).is_ok();
+    let (ok_after, after_refs, _) = failing(git(None, &["ls-remote", &url]));
+    let before_digest = format!("blake3:{}", blake3::hash(before_refs.as_bytes()).to_hex());
+    let after_digest = format!("blake3:{}", blake3::hash(after_refs.as_bytes()).to_hex());
+    let unchanged = ok_after && before_digest == after_digest;
+    let notice_id = if ok_refs && notice { Some(crate::outbox::notice_row_id("read", &slug)) } else { None };
+    let answer = serde_json::json!({"held": ok_refs, "route": "repo-read", "repo": slug, "url": url,
+        "read_only": true, "wrote_remote": false, "mirror": false, "clone": "git clone --no-local --bare",
+        "submodule_recurse": false, "checkout": false, "branch": if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) },
+        "default_branch": default,
+        "refs": refs_lines.len(), "heads": heads, "tags": tags, "commits": commits,
+        "remote_refs_digest_before": before_digest, "remote_refs_digest_after": after_digest,
+        "remote_unchanged": unchanged, "area": area_text, "area_removed": removed,
+        "notice_row_id": if notice_id.is_some() { serde_json::json!(notice_id) } else { serde_json::Value::Null },
+        "refusal": if ok_refs { serde_json::Value::Null } else { serde_json::json!("repo-read-refs-unreadable") },
+        "ticket": ticket, "claim": claim});
+    if let Some(row_id) = notice_id {
+        let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
+        let actor = crate::outbox::resolve_actor(&root, &ticket, &slug);
+        let act = if label.trim().is_empty() {
+            format!("read public repository {slug}")
+        } else {
+            format!("read public repository {slug}: {}", label.trim())
+        };
+        let _ = crate::outbox::enqueue(&root, &actor, &act, &row_id, &outbox_state);
+    }
+    let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
+    row["url"] = serde_json::json!(url);
+    row["branch"] = if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) };
+    row["default_branch"] = serde_json::json!(default);
+    row["refs"] = serde_json::json!(refs_lines.len());
+    row["heads"] = serde_json::json!(heads);
+    row["tags"] = serde_json::json!(tags);
+    row["commits"] = serde_json::json!(commits);
+    row["remote_refs_digest_before"] = serde_json::json!(before_digest);
+    row["remote_refs_digest_after"] = serde_json::json!(after_digest);
+    row["remote_unchanged"] = serde_json::json!(unchanged);
+    row["area"] = serde_json::json!(area_text);
+    row["area_removed"] = serde_json::json!(removed);
+    row["claim"] = serde_json::json!(claim);
+    finish(answer, row);
+}
+
+fn reviewed_default_branch(args: &[String]) -> ! {
+    let mut target = String::new();
+    let mut remote = String::from("origin");
+    let mut ticket = String::new();
+    let mut reason = String::new();
+    let mut path = String::new();
+    let mut rest = args.iter().skip(1);
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--branch" => target = rest.next().cloned().unwrap_or_default(),
+            "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+            "--path" => path = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
+    let declared = serde_json::json!({"at": utc_now_iso(), "route": "default-branch", "target": target, "reason": reason, "ticket": ticket, "remote": remote});
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        let rows = root.join("logs/authority/push-review-rows.jsonl");
+        crate::append_record_row(&rows, &row);
+        if answer["held"].as_bool() == Some(true) {
+            let route_name = answer["route"].as_str().unwrap_or("route");
+            let target = answer["target"].as_str().unwrap_or("");
+            crate::outbox::note(&root, answer["ticket"].as_str().unwrap_or(""), route_name, target);
+        }
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    if target.is_empty() || ticket.is_empty() || reason.trim().is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
+    }
+    if !ticket_file_present(&root, &ticket) {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
+    }
+    let default_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--symref").arg(&remote).arg("HEAD").output().ok();
+    let default = default_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().lines().find_map(|line| line.strip_prefix("ref: refs/heads/").and_then(|rest| rest.split_whitespace().next()).map(|name| name.to_string())).unwrap_or_default();
+    if target == default {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-default-unchanged", "detail": format!("{target} is already the default branch"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-default-unchanged"); finish(answer, row);
+    }
+    let heads = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--heads").arg(&remote).arg(format!("refs/heads/{target}")).output().ok();
+    let exists = heads.map(|done| !String::from_utf8_lossy(&done.stdout).trim().is_empty()).unwrap_or(false);
+    if !exists {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-branch-absent", "detail": format!("{target} is not a branch on {remote}"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-branch-absent"); finish(answer, row);
+    }
+    let url_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("remote").arg("get-url").arg(&remote).output().ok();
+    let url = url_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().trim().to_string();
+    let slug = url.trim_end_matches(".git").split("github.com").last().unwrap_or("").trim_matches(|c| c == ':' || c == '/').to_string();
+    if slug.is_empty() || !slug.contains('/') {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-remote-unreadable", "detail": format!("{remote} is not a github address the route can name"), "url": url, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-remote-unreadable"); finish(answer, row);
+    }
+    let token_text = std::process::Command::new("gh").args(["auth", "token"]).output().ok();
+    let token = token_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().trim().to_string();
+    if token.is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-credential-absent", "detail": "no github credential was returned for the default branch route", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-credential-absent"); finish(answer, row);
+    }
+    let body = serde_json::json!({"default_branch": target}).to_string();
+    let output = std::process::Command::new("curl")
+        .arg("-sS").arg("-X").arg("PATCH")
+        .arg("-H").arg(format!("Authorization: Bearer {token}"))
+        .arg("-H").arg("Accept: application/vnd.github+json")
+        .arg("-H").arg("Content-Type: application/json")
+        .arg("-d").arg(&body)
+        .arg(format!("https://api.github.com/repos/{slug}"))
+        .output();
+    let (stdout, stderr) = match output { Ok(done) => (String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (String::new(), format!("{error}")) };
+    let ok = stdout.contains(&format!("\"default_branch\":\"{target}\"")) || stdout.contains(&format!("\"default_branch\": \"{target}\""));
+    let answer = serde_json::json!({"held": ok, "route": "default-branch", "target": target, "repo": slug, "remote": remote, "default_before": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-default-branch-failed") }, "answer_bytes": stdout.len(), "stderr": stderr});
+    let mut row = declared.clone(); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-default-branch-failed") }; finish(answer, row);
 }
 
 fn main() {
@@ -1541,7 +1868,9 @@ fn main() {
             // GATE-0040: the other fetch this door was missing is a read of a named remote.
             let mut remote = String::new();
             let mut reference = String::from("main");
-            let mut rest = args.iter().skip(1);
+            let mut notice = false;
+            let mut label = String::new();
+            let mut rest = args.iter().skip(1).peekable();
             while let Some(word) = rest.next() {
                 match word.as_str() {
                     "--get" => name = rest.next().cloned().unwrap_or_default(),
@@ -1549,6 +1878,12 @@ fn main() {
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--remote" => remote = rest.next().cloned().unwrap_or_default(),
                     "--ref" => reference = rest.next().cloned().unwrap_or_default(),
+                    "--notice" => {
+                        notice = true;
+                        if rest.peek().map(|next| !next.starts_with("--")).unwrap_or(false) {
+                            label = rest.next().cloned().unwrap_or_default();
+                        }
+                    }
                     other => {
                         eprintln!("fetch: unknown option {other}");
                         eprintln!("usage: devkit-example fetch --get <declared> --ticket <id> [--proof <envelope>]");
@@ -1562,6 +1897,20 @@ fn main() {
                 routes::fetch_get(&name, &ticket, &proof)
             };
             println!("{}", crate::answer_shape::compact(&answer));
+            if answer["held"].as_bool() == Some(true) && remote.is_empty() {
+                crate::outbox::note(&door_root(), &ticket, "fetch --get", &name);
+            } else if answer["held"].as_bool() == Some(true) && notice {
+                let root = door_root();
+                let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
+                let actor = crate::outbox::resolve_actor(&root, &ticket, &remote);
+                let row_id = crate::outbox::notice_row_id("fetch", &format!("{remote}-{reference}"));
+                let act = if label.trim().is_empty() {
+                    format!("fetched remote {remote} ref {reference}")
+                } else {
+                    format!("fetched remote {remote} ref {reference}: {}", label.trim())
+                };
+                let _ = crate::outbox::enqueue(&root, &actor, &act, &row_id, &outbox_state);
+            }
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("browser") => {
@@ -1689,6 +2038,9 @@ fn main() {
             let mut body = Vec::new();
             std::io::Read::read_to_end(&mut std::io::stdin(), &mut body).ok();
             let answer = verbs::ticket_write(&path, &body, &ticket, &proof);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "ticket", &path);
+            }
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -1715,6 +2067,9 @@ fn main() {
                 }
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "issue", &format!("{repo} {title}"));
+            }
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2165,6 +2520,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "write", &path);
         }
         // **A read from the command line, so verifying a kit write does not need a surface.**
         // **A family repository may not be private.** Ala's permanent fixture forbids it, so the door reads the
@@ -2234,6 +2590,8 @@ fn main() {
             let mut act_kind = String::new();
             let mut out = String::new();
             let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut probe = String::new();
             let mut life = String::new();
             let mut x = String::new();
             let mut y = String::new();
@@ -2246,14 +2604,34 @@ fn main() {
                     "--act" => act_kind = rest.next().cloned().unwrap_or_default(),
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--probe" => probe = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
                     "--x" => x = rest.next().cloned().unwrap_or_default(),
                     "--y" => y = rest.next().cloned().unwrap_or_default(),
                     "--caller" => caller = rest.next().cloned().unwrap_or_default(),
                     "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     "--selected" => selected = true,
-                    _ => {}
+                    other => {
+                        eprintln!("cua: unknown option {other}");
+                        eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
+                        eprintln!("       devkit-example cua --act page [--probe <name>] --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
                 }
+            }
+            if act_kind == "page" {
+                if !out.is_empty() || !life.is_empty() || !x.is_empty() || !y.is_empty()
+                    || !caller.is_empty() || !reason.is_empty() || selected {
+                    let answer = crate::cua::refused("cua-page-flag-refused",
+                        "--act page allows only --probe, --ticket and --proof; no screen, life, halo or click flags");
+                    println!("{}", crate::answer_shape::pretty(&answer));
+                    std::process::exit(1);
+                }
+                let answer = crate::cua::page(&probe, &ticket, &proof);
+                println!("{}", crate::answer_shape::pretty(&answer));
+                if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
+                return;
             }
             if act_kind == "halo" {
                 if x.is_empty() || y.is_empty() || caller.is_empty() || ticket.is_empty() {
@@ -2271,6 +2649,7 @@ fn main() {
             }
             if act_kind.is_empty() || ticket.is_empty() {
                 eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
+                eprintln!("       devkit-example cua --act page [--probe <name>] --ticket <id> --proof <envelope>");
                 std::process::exit(2);
             }
             if !life.is_empty() {
@@ -2469,6 +2848,8 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            let where_at = if !worktree.is_empty() { worktree.clone() } else if !path.is_empty() { path.clone() } else { life.clone() };
+            crate::outbox::note(&door_root(), &ticket, "commit", &where_at);
         }
         Some("run-log") => {
             let mut run = String::new();
@@ -2804,6 +3185,9 @@ fn main() {
                 }
             }
             let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof, &name, &email);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "merge", &format!("{from} into {branch}"));
+            }
             println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2815,6 +3199,7 @@ fn main() {
             let mut tag = String::new();
             let mut path = String::new();
             let mut life = String::new();
+            let mut reason = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2825,6 +3210,7 @@ fn main() {
                     "--tag" => tag = rest.next().cloned().unwrap_or_default(),
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -2832,9 +3218,9 @@ fn main() {
                 eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
                 std::process::exit(2);
             }
-            if forced {
-                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
-                    "detail": format!("{branch} may not be forced; the door pushes a fast-forward only") });
+            if forced && reason.trim().is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-route-reason-absent",
+                    "detail": "a reviewed force push names its target reason" });
                 println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
@@ -2904,10 +3290,10 @@ fn main() {
                 std::process::exit(1);
             }
             let refspec = format!("{branch}:{branch}");
-            let output = std::process::Command::new("git")
-                .arg("-C").arg(&repo)
-                .arg("push").arg(&remote).arg(&refspec)
-                .output();
+            let mut push_cmd = std::process::Command::new("git");
+            push_cmd.arg("-C").arg(&repo).arg("push");
+            if forced { push_cmd.arg("--force"); }
+            let output = push_cmd.arg(&remote).arg(&refspec).output();
             let (ok, stdout, stderr) = match output {
                 Ok(done) => (done.status.success(),
                              String::from_utf8_lossy(&done.stdout).to_string(),
@@ -2920,15 +3306,48 @@ fn main() {
                 .map(|text| text.trim().to_string()).unwrap_or_default();
             let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
                 "worktree": repo.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
-                "refspec": refspec, "head": head,
+                "refspec": refspec, "head": head, "force": forced, "reason": reason,
                 "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
                 "stdout": stdout, "stderr": stderr,
                 "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
                 "ticket": ticket });
+            if forced {
+                let row = serde_json::json!({"at": utc_now_iso(), "route": if forced { "force-push" } else { "push" },
+                    "target": answer["branch"], "reason": answer["reason"], "ticket": answer["ticket"],
+                    "held": answer["held"], "head": answer["head"], "refusal": answer["refusal"]});
+                let rows = root.join("logs/authority/push-review-rows.jsonl");
+                crate::append_record_row(&rows, &row);
+            }
             println!("{}", crate::answer_shape::pretty(&answer));
             if !ok {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, if forced { "force-push" } else { "push" }, &format!("branch {branch} {head}"));
+        }
+        Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
+        Some("default-branch") => reviewed_default_branch(&args),
+        Some("repo-read") => reviewed_repo_read(&args),
+        Some("outbox-probe") => {
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            let answer = if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "outbox-probe", "local_standin": true,
+                    "refusal": "act-not-ticketed: an outbox probe is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "outbox-probe", "local_standin": true,
+                    "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else {
+                outbox::probe(&root, &ticket)
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("index-reset") => {
             let mut worktree = String::new();
@@ -3869,6 +4288,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "debian-write", &path);
         }
         Some("remove-tree") => {
             let mut path = String::new();
@@ -3892,6 +4312,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "remove-tree", &path);
         }
         Some("remove") => {
             let mut path = String::new();
@@ -3916,6 +4337,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "remove", &path);
         }
         Some("index-add") => {
             let mut root = String::new();
@@ -4064,6 +4486,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "rename", &format!("{old} to {new}"));
         }
         Some("desk") => {
             let mut app = String::new();
@@ -4388,6 +4811,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "replace", &path);
         }
         Some("verify") => {
             let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());

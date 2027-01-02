@@ -1,0 +1,12 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045|blake3:cec5666bcf43e90ff60042a459f92bb8e5de0279cc5ea7ecc8f90f64740e9052|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "7d4e3b588880d107d7b29c284d8cee9f4e04c14a503cd32572edcdf3385a884a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "fafce385d4eb6d3da935c378c9bc9fcb1834881c3db08339f8b27ea7668abbf99869a3c395cdb94c7e91ba1d1e76a56ebb8d2f26f06f2865e16688d0e7cc8708",
+    "646f6b017837904292f7e32e1244f4a9bdb08879a7279699bcde1c2a40f0a43931339d1f6aa7a5377d0677dc18e2b8bc220688dd5be1227f129146bb120aec02"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "bytes": 816,
+  "digest": "blake3:546bf125576b5a265a485aa1a3380d84432a530fc7b4ca524794b9538f711e2c",
+  "door_digest": "blake3:a510905a607e23d282494c8451ef7e9d9a68c90f0c7db3fbe1c9685a3c2d6ae3",
+  "held": true,
+  "parent_commit": "e15661bee07b5036a519bb4f675558e894e2e021",
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\devkit-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:58b7b90a395e0435ee161887107d25d0ea23ee1304b60af04ab6d75281c592d3"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:a510905a607e23d282494c8451ef7e9d9a68c90f0c7db3fbe1c9685a3c2d6ae3",
+  "emitted_at": "2026-12-28T14:17:34Z",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "parent_commit": "e15661bee07b5036a519bb4f675558e894e2e021",
+  "refusal": null,
+  "returned_bytes": 69,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:58b7b90a395e0435ee161887107d25d0ea23ee1304b60af04ab6d75281c592d3",
+  "total_bytes": 69,
+  "truncated": false
+}

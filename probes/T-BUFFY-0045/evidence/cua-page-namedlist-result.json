@@ -1,0 +1,10 @@
+{
+  "code": "cua-page-probe-refused",
+  "detail": "probe page_ab is not in the named page-act list (page_act, page_act_missing)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "cua-page-probe-refused",
+  "returned_bytes": 76,
+  "total_bytes": 76,
+  "truncated": false
+}

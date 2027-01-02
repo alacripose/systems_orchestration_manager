@@ -1,0 +1,590 @@
+{
+  "schema": "openlock.wick-runbook-proof/1",
+  "agent": "Wick",
+  "ran_at": "2026-12-28T23:08:35.240Z",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "runbook": "docs/CURSOR-RUNBOOK.md",
+  "how": "Each typed line copies a runbook command with the civilian name filled in. Commands run in the project folder with the runbook shell variables set and nothing else.",
+  "environment": {
+    "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+    "DEVKIT_ROOT": "F:/Documents/systems_orchestration_manager",
+    "OPENLOCK_FAMILY_ROSTER": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\orchestration-devkit\\roster.json"
+  },
+  "steps": [
+    {
+      "step": "start Wick (civilian)",
+      "typed": "node tools/skydive-fast/cursor.mjs start --name Wick",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 745,
+      "held": true,
+      "returned": {
+        "held": true,
+        "already_running": false,
+        "command": "node tools/skydive-fast/cursor.mjs start --name Wick",
+        "member": "Wick",
+        "pid": 19144,
+        "pid_alive": true,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T23:08:35.811Z",
+        "color": "#6ae3d6",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "cursor": {
+          "x": 1700,
+          "y": 260
+        },
+        "stream": "logs/stream/agents/Wick.jsonl"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "start Lark (test reader with note)",
+      "typed": "node tools/skydive-fast/cursor.mjs start --name Lark --note \"test reader, not Lark at work\"",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 636,
+      "held": true,
+      "returned": {
+        "held": true,
+        "already_running": false,
+        "command": "node tools/skydive-fast/cursor.mjs start --name Lark",
+        "member": "Lark",
+        "pid": 4496,
+        "pid_alive": true,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "started_at": "2026-12-28T23:08:36.459Z",
+        "color": "#f0c454",
+        "note": "test reader, not Lark at work",
+        "role": "test-reader",
+        "test_reader": true,
+        "cursor": {
+          "x": 1700,
+          "y": 260
+        },
+        "stream": "logs/stream/agents/Lark.jsonl"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "status Wick",
+      "typed": "node tools/skydive-fast/cursor.mjs status --name Wick",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 248,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs status --name Wick",
+        "member": "Wick",
+        "pid": 19144,
+        "pid_alive": true,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T23:08:35.811Z",
+        "color": "#6ae3d6",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "stopped_at": null
+      },
+      "stderr": ""
+    },
+    {
+      "step": "list sessions",
+      "typed": "node tools/skydive-fast/cursor.mjs list",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 253,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs list",
+        "count": 2,
+        "sessions": [
+          {
+            "member": "Lark",
+            "pid": 4496,
+            "pid_alive": true,
+            "port": 8962,
+            "page_port": 8963,
+            "page_url": "https://127.0.0.1:8963/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+            "started_at": "2026-12-28T23:08:36.459Z",
+            "color": "#f0c454",
+            "note": "test reader, not Lark at work",
+            "role": "test-reader",
+            "test_reader": true,
+            "stopped_at": null
+          },
+          {
+            "member": "Wick",
+            "pid": 19144,
+            "pid_alive": true,
+            "port": 8960,
+            "page_port": 8961,
+            "page_url": "https://127.0.0.1:8961/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+            "started_at": "2026-12-28T23:08:35.811Z",
+            "color": "#6ae3d6",
+            "note": null,
+            "role": "civilian",
+            "test_reader": false,
+            "stopped_at": null
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "step": "bubble Wick",
+      "typed": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 316,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+        "tool": "bubble_show",
+        "agent": "Wick",
+        "bubble": {
+          "id": "wick-1798499317414-1",
+          "agent": "Wick",
+          "host": "windows",
+          "text": "Wick is at the desk.",
+          "color": "#6ae3d6",
+          "at": "2026-12-28T23:08:37.414Z",
+          "ttl_seconds": 20,
+          "expires_at": "2026-12-28T23:08:57.414Z",
+          "cursor": {
+            "x": 1700,
+            "y": 260
+          },
+          "read_by": []
+        },
+        "driver_bubble": false,
+        "surface": {
+          "stored": true,
+          "rendered": true,
+          "page": "logs/stream/skydive.html",
+          "page_url": "https://127.0.0.1:8961/",
+          "read_by": "bubble_read",
+          "seam": "driverShowBubble"
+        },
+        "driver": {
+          "supported": false,
+          "driver": "cua-driver 0.28.2",
+          "absent_call": "set_agent_cursor_bubble",
+          "seam": "driverShowBubble",
+          "detail": "the driver has no bubble call; the surface stores, renders and serves the bubble above the cursor"
+        },
+        "detail": "cua-driver 0.28.2 has no bubble call; the surface carries the bubble above the cursor and other civilians read it with bubble_read"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "turn Wick with the real door",
+      "typed": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 7693,
+      "held": true,
+      "returned": {
+        "schema": "openlock.skydive-door-turn/1",
+        "agent": "Wick",
+        "turn": "runbook-turn-1",
+        "ran_at": "2026-12-28T23:08:45.118Z",
+        "command": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+        "door": {
+          "route": "cua",
+          "act": "page",
+          "probe": "page_act",
+          "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+          "receipt": "projects/cua_clientside_control/reports/page-act.json",
+          "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73",
+          "held": true,
+          "page_acted": true,
+          "frames_received": 12,
+          "moves_sent": 12,
+          "elapsed_ms": 7150,
+          "verdict": {
+            "all_held": true,
+            "clip_constant": true,
+            "clip_full_screen": true,
+            "endpoint_class": "undisturbed",
+            "foreground_unchanged": true,
+            "frames_streamed": true,
+            "fresh_context": true,
+            "halo_equals_page_pointer": true,
+            "halo_painted": true,
+            "never_asked_for_pointer_lock": true,
+            "no_window": true,
+            "real_pointer_equal": true
+          },
+          "selected_halo": {
+            "move_index": 6,
+            "page_x": 504,
+            "page_y": 45,
+            "selected": true
+          },
+          "last_halo": {
+            "move_index": 11,
+            "page_x": 923,
+            "page_y": 45
+          },
+          "halo_count": 12,
+          "viewport": [
+            1280,
+            720
+          ],
+          "exit": 0
+        },
+        "follow": {
+          "held": true,
+          "tool": "act_follow",
+          "schema": "openlock.skydive-act-follow/1",
+          "agent": "Wick",
+          "host": "windows",
+          "turn": "runbook-turn-1",
+          "at": "2026-12-28T23:08:45.003Z",
+          "act": {
+            "route": "cua",
+            "act": "page",
+            "probe": "page_act",
+            "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73",
+            "held": true,
+            "frames_received": 12,
+            "moves_sent": 12,
+            "elapsed_ms": 7150,
+            "verdict": {
+              "all_held": true,
+              "clip_constant": true,
+              "clip_full_screen": true,
+              "endpoint_class": "undisturbed",
+              "foreground_unchanged": true,
+              "frames_streamed": true,
+              "fresh_context": true,
+              "halo_equals_page_pointer": true,
+              "halo_painted": true,
+              "never_asked_for_pointer_lock": true,
+              "no_window": true,
+              "real_pointer_equal": true
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "viewport_width": 1280,
+            "viewport_height": 720,
+            "halo_count": 12,
+            "selected_halo": {
+              "move_index": 6,
+              "page_x": 504,
+              "page_y": 45,
+              "selected": true
+            },
+            "last_halo": {
+              "move_index": 11,
+              "page_x": 923,
+              "page_y": 45
+            }
+          },
+          "target": {
+            "page": {
+              "x": 504,
+              "y": 45
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "fraction": {
+              "x": 0.39,
+              "y": 0.06
+            },
+            "screen": {
+              "x": 756,
+              "y": 68
+            }
+          },
+          "cursor": {
+            "before": {
+              "x": 1700,
+              "y": 260
+            },
+            "after": {
+              "x": 756,
+              "y": 68
+            },
+            "smoothed": {
+              "x": 1110,
+              "y": 140
+            },
+            "sample_ms": 9131,
+            "left_pct": 39.38,
+            "top_pct": 6.3
+          },
+          "bubble": {
+            "id": "wick-1798499325093-2",
+            "text": "Read the page and pressed at 504, 45.",
+            "expires_at": "2026-12-28T23:10:45.093Z"
+          },
+          "read": {
+            "schema": "openlock.skydive-screen-read/1",
+            "agent": "Wick",
+            "host": "windows",
+            "turn": "runbook-turn-1",
+            "at": "2026-12-28T23:08:45.003Z",
+            "reads_in_turn": 1,
+            "file": "logs/stream-fast/sessions/wick/reads/runbook-turn-1.png",
+            "sha256": "6c5bab4f123f5dc367b8412aedadda87edcdb4302710b11a246000f562bac89e",
+            "bytes": 367181,
+            "width": 1920,
+            "height": 1080,
+            "act": {
+              "route": "cua",
+              "act": "page",
+              "probe": "page_act",
+              "receipt": "projects/cua_clientside_control/reports/page-act.json",
+              "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73"
+            }
+          },
+          "driver_move_ms": 42.01
+        },
+        "held": true
+      },
+      "stderr": ""
+    },
+    {
+      "step": "stop Lark",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Lark",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 558,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Lark",
+        "member": "Lark",
+        "pid": 4496,
+        "pid_alive": false,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "started_at": "2026-12-28T23:08:36.459Z",
+        "color": "#f0c454",
+        "note": "test reader, not Lark at work",
+        "role": "test-reader",
+        "test_reader": true,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Lark",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "step": "stop Wick",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "exit": 0,
+      "ms": 553,
+      "held": true,
+      "returned": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+        "member": "Wick",
+        "pid": 19144,
+        "pid_alive": false,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T23:08:35.811Z",
+        "color": "#6ae3d6",
+        "note": null,
+        "role": "civilian",
+        "test_reader": false,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Wick",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "typed": [
+      "node tools/skydive-fast/cursor.mjs start --name Wick",
+      "node tools/skydive-fast/cursor.mjs start --name Lark --note \"test reader, not Lark at work\"",
+      "node tools/skydive-fast/cursor.mjs status --name Wick",
+      "node tools/skydive-fast/cursor.mjs list",
+      "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+      "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+      "node tools/skydive-fast/cursor.mjs stop --name Lark",
+      "node tools/skydive-fast/cursor.mjs stop --name Wick"
+    ],
+    "all_exit_zero": true,
+    "all_held": true,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "returned_held": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "left_behind": {
+    "turn_record": {
+      "file": "logs/stream-fast/sessions/wick/door/runbook-turn-1.turn.json",
+      "agent": "Wick",
+      "turn": "runbook-turn-1",
+      "held": true,
+      "door_held": true,
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73",
+      "elapsed_ms": 7150,
+      "selected_halo": {
+        "move_index": 6,
+        "page_x": 504,
+        "page_y": 45,
+        "selected": true
+      },
+      "cursor": {
+        "before": {
+          "x": 1700,
+          "y": 260
+        },
+        "after": {
+          "x": 756,
+          "y": 68
+        },
+        "smoothed": {
+          "x": 1110,
+          "y": 140
+        },
+        "sample_ms": 9131,
+        "left_pct": 39.38,
+        "top_pct": 6.3
+      },
+      "target": {
+        "page": {
+          "x": 504,
+          "y": 45
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "fraction": {
+          "x": 0.39,
+          "y": 0.06
+        },
+        "screen": {
+          "x": 756,
+          "y": 68
+        }
+      },
+      "bubble": {
+        "id": "wick-1798499325093-2",
+        "text": "Read the page and pressed at 504, 45.",
+        "expires_at": "2026-12-28T23:10:45.093Z"
+      },
+      "read": {
+        "schema": "openlock.skydive-screen-read/1",
+        "agent": "Wick",
+        "host": "windows",
+        "turn": "runbook-turn-1",
+        "at": "2026-12-28T23:08:45.003Z",
+        "reads_in_turn": 1,
+        "file": "logs/stream-fast/sessions/wick/reads/runbook-turn-1.png",
+        "sha256": "6c5bab4f123f5dc367b8412aedadda87edcdb4302710b11a246000f562bac89e",
+        "bytes": 367181,
+        "width": 1920,
+        "height": 1080,
+        "act": {
+          "route": "cua",
+          "act": "page",
+          "probe": "page_act",
+          "receipt": "projects/cua_clientside_control/reports/page-act.json",
+          "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73"
+        }
+      },
+      "reads_in_turn": 1
+    },
+    "follow_file": "logs/stream-fast/sessions/wick/turns/runbook-turn-1.follow.json",
+    "read": {
+      "file": "logs/stream-fast/sessions/wick/reads/runbook-turn-1.png",
+      "sha256": "6c5bab4f123f5dc367b8412aedadda87edcdb4302710b11a246000f562bac89e",
+      "bytes": 367181
+    },
+    "follows_bubble_texts": [
+      "Read the page and pressed at 504, 45.",
+      "Read the page and pressed at 504, 45.",
+      "Read the page and pressed at 504, 45."
+    ],
+    "lark_session": {
+      "role": "test-reader",
+      "test_reader": true,
+      "note": "test reader, not Lark at work",
+      "pid_alive": false
+    },
+    "room_members_after": [],
+    "receipt_copy_sha256": "1bbf29c80c50aee014698896c33b4f74525cdc3ceb42b39bd149a1130f277bda"
+  }
+}

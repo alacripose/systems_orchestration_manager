@@ -7,16 +7,10 @@
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #0c0e11; overflow: hidden; }
   #surface { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
-  #note {
-    position: absolute; left: 24px; top: 20px; z-index: 2; pointer-events: none;
-    font: 13px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: #8f9aa8;
-  }
-  #note b { color: #f0c454; font-weight: 600; }
 </style>
 </head>
 <body>
 <canvas id="surface"></canvas>
-<div id="note"><b>cua page act fixture</b><br>the act drives this page; a click is the old way</div>
 <script>
   // The act installs the tracker. This default keeps the page readable when opened by hand.
   window.__cua = window.__cua || { x: 0, y: 0, moves: 0, frames: 0, lock: false, asked: false };
@@ -46,6 +40,17 @@
     }
   });
 
+  // One 48px grid tile drawn once; each frame shifts the pattern instead of stroking every line.
+  const grid = document.createElement('canvas');
+  grid.width = 48;
+  grid.height = 48;
+  const gctx = grid.getContext('2d');
+  gctx.strokeStyle = '#1b2027';
+  gctx.lineWidth = 1;
+  gctx.beginPath(); gctx.moveTo(0.5, 0); gctx.lineTo(0.5, 48); gctx.stroke();
+  gctx.beginPath(); gctx.moveTo(0, 0.5); gctx.lineTo(48, 0.5); gctx.stroke();
+  let gridPattern = null;
+
   let frame = 0;
   function paint() {
     frame += 1;
@@ -55,15 +60,13 @@
     ctx.fillRect(0, 0, w, h);
 
     // A grid that moves, so every frame differs and the screencast has something to stream.
-    ctx.strokeStyle = '#1b2027';
-    ctx.lineWidth = 1;
     const offset = (frame * 0.6) % 48;
-    for (let x = -48 + offset; x < w + 48; x += 48) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-    for (let y = -48 + offset; y < h + 48; y += 48) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
+    if (!gridPattern) gridPattern = ctx.createPattern(grid, 'repeat');
+    ctx.save();
+    ctx.fillStyle = gridPattern;
+    ctx.translate(offset, offset);
+    ctx.fillRect(-offset, -offset, w, h);
+    ctx.restore();
 
     // The page's own pointer, drawn as a quiet ring. The act reports this same point to the halo.
     const px = window.__cua.x;
@@ -74,12 +77,11 @@
     ctx.beginPath(); ctx.moveTo(px - 22, py); ctx.lineTo(px + 22, py); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(px, py - 22); ctx.lineTo(px, py + 22); ctx.stroke();
 
-    ctx.fillStyle = '#8f9aa8';
-    ctx.font = '13px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.fillText(`pointer ${Math.round(px)},${Math.round(py)}  moves ${window.__cua.moves}  lock ${window.__cua.lock}`, 24, h - 24);
-
+    if (!window.__cua.painted) window.__cua.painted = true;
     requestAnimationFrame(paint);
   }
+  // The script is ready before the paint loop starts. Readiness waits for the first painted frame.
+  window.__cua.ready = true;
   requestAnimationFrame(paint);
 </script>
 </body>

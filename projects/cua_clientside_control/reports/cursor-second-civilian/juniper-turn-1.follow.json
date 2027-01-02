@@ -1,0 +1,112 @@
+{
+  "schema": "openlock.skydive-act-follow/1",
+  "agent": "Juniper",
+  "host": "windows",
+  "turn": "juniper-turn-1",
+  "at": "2026-12-28T23:24:23.420Z",
+  "act": {
+    "route": "cua",
+    "act": "page",
+    "probe": "page_act",
+    "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "receipt": "projects/cua_clientside_control/reports/page-act.json",
+    "receipt_digest": "blake3:5c4683897769f3dfa6980fb41ce60a47db2ab7abe692eab8646c7c1364786f62",
+    "held": true,
+    "frames_received": 12,
+    "moves_sent": 12,
+    "elapsed_ms": 4785,
+    "verdict": {
+      "all_held": true,
+      "clip_constant": true,
+      "clip_full_screen": true,
+      "endpoint_class": "undisturbed",
+      "foreground_unchanged": true,
+      "frames_streamed": true,
+      "fresh_context": true,
+      "halo_equals_page_pointer": true,
+      "halo_painted": true,
+      "never_asked_for_pointer_lock": true,
+      "no_window": true,
+      "real_pointer_equal": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "viewport_width": 1280,
+    "viewport_height": 720,
+    "halo_count": 12,
+    "selected_halo": {
+      "move_index": 6,
+      "page_x": 504,
+      "page_y": 45,
+      "selected": true
+    },
+    "last_halo": {
+      "move_index": 11,
+      "page_x": 923,
+      "page_y": 45
+    }
+  },
+  "target": {
+    "page": {
+      "x": 504,
+      "y": 45
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "fraction": {
+      "x": 0.39,
+      "y": 0.06
+    },
+    "screen": {
+      "x": 756,
+      "y": 68
+    }
+  },
+  "cursor": {
+    "before": {
+      "x": 1130,
+      "y": 590
+    },
+    "after": {
+      "x": 756,
+      "y": 68
+    },
+    "smoothed": {
+      "x": 1043.88,
+      "y": 263.06
+    },
+    "sample_ms": 24796,
+    "left_pct": 39.38,
+    "top_pct": 6.3
+  },
+  "bubble": {
+    "id": "juniper-1798500263488-2",
+    "text": "Read the page and pressed at 504, 45.",
+    "expires_at": "2026-12-28T23:26:23.488Z"
+  },
+  "read": {
+    "schema": "openlock.skydive-screen-read/1",
+    "agent": "Juniper",
+    "host": "windows",
+    "turn": "juniper-turn-1",
+    "at": "2026-12-28T23:24:23.420Z",
+    "reads_in_turn": 1,
+    "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-1.png",
+    "sha256": "13febbba32f7be1e3cddcd341e601a5bdfa8fb2aaedb696fe53c2e8ecc6b9b85",
+    "bytes": 400345,
+    "width": 1920,
+    "height": 1080,
+    "act": {
+      "route": "cua",
+      "act": "page",
+      "probe": "page_act",
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:5c4683897769f3dfa6980fb41ce60a47db2ab7abe692eab8646c7c1364786f62"
+    }
+  },
+  "driver_move_ms": 18.23
+}

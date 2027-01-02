@@ -1,0 +1,391 @@
+{
+  "schema": "wick.cursor-room-report/1",
+  "title": "Two cursors alive at once on the fast copy: room merge, own name and colour, cross-read bubbles, one-command launch",
+  "ran_at": "2026-12-28T22:03:27.771Z",
+  "branch": "wick/skydive-fast-cursor",
+  "head_before_commit": "03036f55",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": "revision 1.2, blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81, @civilians",
+  "participants": {
+    "Wick": "civilian at work, this session",
+    "Lark": "short-lived test reader, not Lark at work"
+  },
+  "evidence_files": [
+    "reports/windows-cursor-room-proof/wick-fast-room-proof.annotated.png",
+    "reports/windows-cursor-room-proof/wick-room-evidence.json",
+    "reports/windows-cursor-room-proof/wick-room-frames.json",
+    "reports/windows-cursor-room-proof/wick-room-run.json",
+    "reports/windows-cursor-room-proof/report.json"
+  ],
+  "the_one_command": {
+    "start": "node tools/skydive-fast/cursor.mjs start --name <Name>   (run from the project folder; optional --x N --y N --color #rrggbb)",
+    "stop": "node tools/skydive-fast/cursor.mjs stop --name <Name>",
+    "status": "node tools/skydive-fast/cursor.mjs status --name <Name>",
+    "list": "node tools/skydive-fast/cursor.mjs list",
+    "what_it_does": "Allocates the next free port pair from 8960, creates logs/stream-fast/sessions/<name>/ (surface.log, surface.pid, session.json, agent streams), joins the shared room logs/stream-fast/room, starts the fast surface for that member and calls cursor_start. Stop asks the surface to stop cleanly, waits for the pid file to disappear, and verifies the ports are free.",
+    "proof": {
+      "wick": {
+        "pid": 2248,
+        "port": 8960,
+        "page_port": 8961,
+        "color": "#6ae3d6",
+        "start_ms": 484.29,
+        "stop_held": true,
+        "stop_pid_alive": false,
+        "stop_pid_file_present": false,
+        "stop_port_free": true
+      },
+      "lark": {
+        "pid": 15060,
+        "port": 8962,
+        "page_port": 8963,
+        "color": "#f0c454",
+        "start_ms": 480.19,
+        "stop_held": true,
+        "stop_pid_alive": false,
+        "stop_pid_file_present": false,
+        "stop_port_free": true
+      },
+      "room_members_after_stop": []
+    }
+  },
+  "frame_table": {
+    "note": "One rAF sample per animation frame from headless Edge on Wick page https://127.0.0.1:8961/ (through the measurement relay on 8954). Both cursors were drawn and moved on the same page at once; each moved at 5 px per 100 ms plan step, sent through its own session port, both requests issued together on every step.",
+    "frame_source": "wick-room-frames.json (raw rows: t, cursors.Wick, cursors.Lark)",
+    "move_window": {
+      "planned_spacing_ms": 100,
+      "steps": 32,
+      "from": "2026-12-28T22:03:40.015Z",
+      "to": "2026-12-28T22:03:43.408Z"
+    },
+    "cursors": {
+      "Wick": {
+        "page": "https://127.0.0.1:8961/",
+        "color": "#6ae3d6",
+        "sample_ms_from_moves": {
+          "count": 32,
+          "min": 47,
+          "median": 96,
+          "p50": 96,
+          "p95": 237,
+          "max": 356,
+          "mean": 117.063
+        },
+        "move_call_ms": {
+          "count": 32,
+          "min": 36.243,
+          "median": 49.479,
+          "p50": 49.479,
+          "p95": 115.224,
+          "max": 288.508,
+          "mean": 70.043
+        },
+        "frames_with_cursor": 273,
+        "effective_fps": 60.2,
+        "position_change_frames": 187,
+        "gap_between_changes_ms": {
+          "count": 185,
+          "min": 16.5,
+          "median": 16.7,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 116.6,
+          "mean": 19.098
+        },
+        "gap_idle_before_motion_ms": [
+          249.89999999999964
+        ],
+        "step_px": {
+          "count": 187,
+          "min": 0.015,
+          "p50": 0.341,
+          "median": 0.341,
+          "p95": 0.45,
+          "max": 0.702
+        },
+        "max_step_px": 0.702,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "sample_ms_seen": [
+          "10733",
+          "356",
+          "96",
+          "110",
+          "109",
+          "94",
+          "91",
+          "111",
+          "113",
+          "95",
+          "93",
+          "106",
+          "112",
+          "97",
+          "79",
+          "308",
+          "47",
+          "237"
+        ],
+        "transitions_seen_ms": [
+          "1000",
+          "338",
+          "91",
+          "105",
+          "104",
+          "89",
+          "86",
+          "107",
+          "90",
+          "88",
+          "101",
+          "106",
+          "92",
+          "75",
+          "293",
+          "45",
+          "225"
+        ],
+        "colors_seen": [
+          "#6ae3d6"
+        ],
+        "dot_bg_seen": [
+          "rgb(106, 227, 214)"
+        ]
+      },
+      "Lark": {
+        "page": "https://127.0.0.1:8963/ (merged room view; same shared room)",
+        "color": "#f0c454",
+        "sample_ms_from_moves": {
+          "count": 32,
+          "min": 48,
+          "median": 95,
+          "p50": 95,
+          "p95": 236,
+          "max": 357,
+          "mean": 117.063
+        },
+        "move_call_ms": {
+          "count": 32,
+          "min": 30.606,
+          "median": 48.755,
+          "p50": 48.755,
+          "p95": 114.995,
+          "max": 288.575,
+          "mean": 66.332
+        },
+        "frames_with_cursor": 273,
+        "effective_fps": 60.2,
+        "position_change_frames": 193,
+        "gap_between_changes_ms": {
+          "count": 191,
+          "min": 16.5,
+          "median": 16.7,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 99.9,
+          "mean": 18.585
+        },
+        "gap_idle_before_motion_ms": [
+          233.3000000000011
+        ],
+        "step_px": {
+          "count": 193,
+          "min": 0.015,
+          "p50": 0.337,
+          "median": 0.337,
+          "p95": 0.481,
+          "max": 0.682
+        },
+        "max_step_px": 0.682,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "sample_ms_seen": [
+          "10249",
+          "357",
+          "110",
+          "94",
+          "95",
+          "92",
+          "109",
+          "96",
+          "113",
+          "93",
+          "106",
+          "111",
+          "91",
+          "116",
+          "77",
+          "294",
+          "127",
+          "48",
+          "236"
+        ],
+        "transitions_seen_ms": [
+          "1000",
+          "339",
+          "105",
+          "89",
+          "90",
+          "87",
+          "104",
+          "91",
+          "107",
+          "88",
+          "101",
+          "86",
+          "110",
+          "73",
+          "279",
+          "121",
+          "46",
+          "224"
+        ],
+        "colors_seen": [
+          "#f0c454"
+        ],
+        "dot_bg_seen": [
+          "rgb(240, 196, 84)"
+        ]
+      }
+    },
+    "joint": {
+      "frames_with_both_cursors": 272,
+      "frames_both_moved_same_frame": 187,
+      "a1_change_frames": 187,
+      "a2_change_frames": 193
+    }
+  },
+  "bubbles": {
+    "summary": "Wick and Lark each showed a bubble on their own session; Lark read Wick bubble on Lark surface and Wick read Lark bubble on Wick surface; owner views list the other reader; both merged pages carry both bubbles.",
+    "wick_id": "wick-1798495425004-1",
+    "lark_id": "lark-1798495425010-1",
+    "lark_reads_wick": [
+      {
+        "id": "wick-1798495425004-1",
+        "agent": "Wick",
+        "text": "Wick here. Two cursors alive on the fast copy.",
+        "color": "#6ae3d6"
+      }
+    ],
+    "wick_reads_lark": [
+      {
+        "id": "lark-1798495425010-1",
+        "agent": "Lark",
+        "text": "Lark here, test reader. I read Wick on the room page.",
+        "color": "#f0c454"
+      }
+    ],
+    "wick_owner_read_by": [
+      {
+        "agent": "Wick",
+        "at": "2026-12-28T22:03:45.536Z"
+      },
+      {
+        "agent": "Lark",
+        "at": "2026-12-28T22:03:45.529Z"
+      }
+    ],
+    "lark_owner_read_by": [
+      {
+        "agent": "Lark",
+        "at": "2026-12-28T22:03:45.544Z"
+      },
+      {
+        "agent": "Wick",
+        "at": "2026-12-28T22:03:45.533Z"
+      }
+    ],
+    "pages_after": {
+      "wick_page_has_both_bubbles": true,
+      "lark_page_has_both_bubbles": true,
+      "wick_page_bytes": 11873,
+      "lark_page_bytes": 11873
+    }
+  },
+  "capture": {
+    "turn": "wick-fast-room-proof",
+    "publisher": "Wick",
+    "record_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png",
+    "annotated_file": "reports/windows-cursor-room-proof/wick-fast-room-proof.annotated.png",
+    "annotated_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+    "raw_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+    "annotated_sha256_from_record": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+    "annotated_sha256_match": true,
+    "annotated_sha256_file_matches_record": true,
+    "cursors_drawn": [
+      {
+        "agent": "Lark",
+        "color": "#f0c454",
+        "x": 1260,
+        "y": 651,
+        "bubble_id": "lark-1798495425010-1"
+      },
+      {
+        "agent": "Wick",
+        "color": "#6ae3d6",
+        "x": 1020,
+        "y": 469,
+        "bubble_id": "wick-1798495425004-1"
+      }
+    ],
+    "bubble_count": 2,
+    "room_in_record": {
+      "merged": true,
+      "members": [
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 2248,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "lark",
+          "member": "Lark",
+          "pid": 15060,
+          "cursors": 1,
+          "local": false
+        }
+      ]
+    },
+    "turn_read_ok": true,
+    "turn_read_verify": {
+      "capture_exists": true,
+      "capture_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+      "sha256_match": true,
+      "annotated_exists": true,
+      "annotated_capture_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+      "annotated_match": true,
+      "capture_read_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png"
+    }
+  },
+  "what_changed": [
+    "tools/skydive-fast/surface.mjs: per-member room snapshot (logs/stream-fast/room/members/<instance>.json) and append-only cross-read receipts (room/reads.jsonl); buildPageState merges fresh live peers so one page shows all room cursors and bubbles; per-cursor colour (--cursor-color, palette by name plus optional explicit colour); bubble_read merges room bubbles and records cross-surface reads; turn_publish annotates every live cursor and bubble in the merged room with its colour, then the publisher on top; snapshot removed on clean shutdown.",
+    "tools/skydive-fast/annotate_capture.ps1: optional -ColorHex (#rrggbb) sets dot, label accent and tinted label text per civilian; default stays pink.",
+    "tools/skydive-fast/cursor.mjs: new one-command launcher (start/stop/status/list) giving each civilian own free port pair from 8960, own session folder with log and pid, shared room folder."
+  ],
+  "what_i_ran": [
+    "Started Wick and Lark as two separate live sessions with tools/skydive-fast/cursor.mjs start (ports 8960/8961 and 8962/8963, own pid, log and session folder).",
+    "Checked /state and / on both pages: each page merges both cursors with own colour (Wick #6ae3d6, Lark #f0c454).",
+    "Loaded Wick merged page in headless Edge through the measurement relay on 8954 and recorded one rAF sample per frame while two separate stream clients moved Wick and Lark together on a 100 ms plan through their own session ports.",
+    "Showed one bubble from each session; each read the other bubble from the other bubble owner; checked owner read_by lists and both merged pages.",
+    "Published turn wick-fast-room-proof from Wick session and read it back; viewed the annotated capture.",
+    "Stopped both sessions with cursor.mjs stop and checked pids, pid files, ports and room members."
+  ],
+  "what_i_saw": {
+    "both_merged": "Both /state views listed Wick and Lark with distinct colours; room.members showed both member sessions.",
+    "motion_both": "Wick: 273 frames, 60.2 fps, 187 change frames, gap median 16.7 ms (motion gaps p95 16.8 ms, one idle gap 249.9 ms before planned motion), step median 0.341 px, max 0.702 px, 0 jumps over 2 px, sample times 47-356 ms (median see evidence). Lark: 273 frames, 60.2 fps, 193 change frames, gap median 16.7 ms (motion p95 16.8 ms, one idle gap 233.3 ms), step median 0.337 px, max 0.682 px, 0 jumps over 2 px. Joint: 272 frames with both cursors, 187 frames where both changed in the same frame.",
+    "bubbles": "Lark read Wick bubble (count 1) and Wick read Lark bubble (count 1). Wick owner view read_by = Wick + Lark; Lark owner view read_by = Lark + Wick. Both merged pages carried both bubble texts.",
+    "capture": "One annotated capture shows teal Wick at 1020,469 with its bubble and gold Lark at 1260,651 with its bubble; turn_read ok: true; annotated SHA-256 match: true.",
+    "stop": "Both stop calls held, pid_alive false, pid file absent, both ports free, room members empty after stop."
+  },
+  "plain_sentence": "Two fast cursor sessions ran side by side on one shared page, each with its own name and colour, both moved at 60 frames a second with steps under 1 px and no jumps over 2 px, each read the other bubble, one annotated capture shows both names and both bubbles, and one command starts or stops either session.",
+  "rule_of_three": "No third shape: the room is one generic merge for any number of member sessions (each member writes one snapshot; every page merges fresh peers), used by both Wick and Lark without per-name code. The launcher is one script for any civilian name.",
+  "limits": [
+    "Lark was a short-lived test reader in this proof, not Lark at work.",
+    "The first sample spacing after cursor_start is long (10.2-10.7 s) because the proof waited for page load before moving; planned move sample times are 47-356 ms with a few driver-bound spikes up to 308 ms when both moves arrive together.",
+    "The single gap over 150 ms in each frame table is the quiet pause before the planned moves began; all motion gaps are 16.5-116.6 ms.",
+    "The fast copy stays separate; Sable default tools/skydive and ports 8942/8943 are untouched.",
+    "Tunnel is down (orchestration-devkit/outbox-address.txt absent), so the commons outbox row stays pending."
+  ]
+}

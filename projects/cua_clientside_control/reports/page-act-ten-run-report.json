@@ -1,0 +1,79 @@
+{
+  "schema": "popit.cua-page-ten-run/1",
+  "ticket": "T-BUFFY-0046",
+  "date": "2026-12-28",
+  "source": "ten consecutive live door calls, same page, same probe page_act",
+  "project_folder": "lives/wick/T-BUFFY-0045/projects/cua_clientside_control",
+  "bounds": {"act_ms": 3000, "launch_ms": 1200, "close_ms": 900, "launch_close_judged_on": "median of ten runs", "act_goal": "eight of ten runs under 3000"},
+  "result": {
+    "act_under_3000_count": 4,
+    "act_under_3000_runs": [1, 5, 6, 9],
+    "done": false,
+    "reason": "Four of ten runs had act_ms under 3000. All ten held every safety check. The spread sits in load_wait and frame_wait while F: has 1.8 GB free at 100 percent use."
+  },
+  "after_runs": [
+    {"run": 1, "total": 3924, "launch": 610, "act": 2962, "close": 311, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 2065, "frame_wait": 699},
+    {"run": 2, "total": 4884, "launch": 548, "act": 4014, "close": 282, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1195, "frame_wait": 2608},
+    {"run": 3, "total": 4379, "launch": 560, "act": 3360, "close": 420, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 2029, "frame_wait": 1124},
+    {"run": 4, "total": 4296, "launch": 787, "act": 3062, "close": 412, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1820, "frame_wait": 1036},
+    {"run": 5, "total": 3731, "launch": 627, "act": 2409, "close": 654, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 967, "frame_wait": 1227},
+    {"run": 6, "total": 3779, "launch": 481, "act": 2836, "close": 424, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 2133, "frame_wait": 490},
+    {"run": 7, "total": 4356, "launch": 553, "act": 3275, "close": 490, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 2169, "frame_wait": 881},
+    {"run": 8, "total": 4358, "launch": 565, "act": 3329, "close": 427, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1675, "frame_wait": 1434},
+    {"run": 9, "total": 3333, "launch": 603, "act": 2244, "close": 386, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1090, "frame_wait": 937},
+    {"run": 10, "total": 4394, "launch": 547, "act": 3461, "close": 349, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 2781, "frame_wait": 461}
+  ],
+  "after_summary": {
+    "median": {"total": 4326, "launch": 562.5, "act": 3168.5, "close": 416, "load_wait": 1924.5, "frame_wait": 986.5},
+    "spread": {"total": 1551, "launch": 306, "act": 1770, "close": 372, "load_wait": 1814, "frame_wait": 2147},
+    "launch_bound_held": true,
+    "close_bound_held": true,
+    "act_bound_held": false,
+    "all_safety_checks_held": true
+  },
+  "before_runs": [
+    {"run": 1, "total": 5565, "launch": 1592, "act": 3215, "close": 721, "frames": 12, "halos": 12},
+    {"run": 2, "total": 4636, "launch": 654, "act": 2948, "close": 490, "frames": 12, "halos": 12},
+    {"run": 3, "total": 5419, "launch": 996, "act": 3074, "close": 1051, "frames": 12, "halos": 12},
+    {"run": 4, "total": 3408, "launch": 726, "act": 2073, "close": 575, "frames": 12, "halos": 12},
+    {"run": 5, "total": 4371, "launch": 524, "act": 3453, "close": 358, "frames": 12, "halos": 12}
+  ],
+  "before_summary": {"median": {"total": 4636, "launch": 726, "act": 3074, "close": 575}, "act_under_3000": 2, "total_under_3000": 0},
+  "changes": [
+    "The fixture sets window.__cua.ready at the end of its script and window.__cua.painted after the first painted frame.",
+    "Readiness waits for window.__cua.painted, the first painted frame, instead of document.readyState and the load event.",
+    "The fixture starts its paint loop at load instead of on the first mousemove.",
+    "The fixture no longer draws text in each frame, so no font shaping runs in the paint loop.",
+    "wait_for_target re-reads DevToolsActivePort so a kept warm profile cannot pin the wait to a stale port.",
+    "process_tree_ended is true when the child has exited or taskkill succeeds; before this change a child that closed on Browser.close reported false."
+  ],
+  "missed_goal": "The goal was eight of ten runs under 3000 ms on act_ms. The result is four of ten. Median act_ms is 3168.5 ms. Median launch_ms is 562.5 ms, under the 1200 ms bound. Median close_ms is 416 ms, under the 900 ms bound. All ten runs held all_held true, undisturbed, 12 halo samples, 12 frames in strict sequence, zero visible windows, process tree ended and profile removed.",
+  "disk_finding": {
+    "f_free_gb": 1.8,
+    "f_use_percent": 100,
+    "numbers": "Load wait ranged 967 to 2781 ms (spread 1814 ms). Frame wait ranged 461 to 2608 ms (spread 2147 ms). Launch ranged 481 to 787 ms (spread 306 ms) and close ranged 282 to 654 ms (spread 372 ms). The two large movers are page readiness and frame delivery, not launch or close. The 10-run spread is consistent with a near-full F: drive and shared machine load. Per the owner instruction, the work stops at this measurement instead of tuning around it.",
+    "samples": {
+      "load_wait_vs_act": "run 10 load_wait 2781 ms, act 3461 ms; run 5 load_wait 967 ms, act 2409 ms",
+      "frame_wait_vs_act": "run 2 frame_wait 2608 ms, act 4014 ms; run 10 frame_wait 461 ms, act 3461 ms"
+    }
+  },
+  "warm_profile_probe": {
+    "probe_file": "probes/page_act_warm.rs",
+    "in_certified_route": false,
+    "runs": [
+      {"run": 1, "total": 1968, "launch": 675, "act": 911, "process_tree_ended": true, "profile_removed": false, "windows_visible": 0, "windows_total": 7, "all_held": true, "endpoint_class": "undisturbed", "halos": 12, "frames": 12},
+      {"run": 2, "total": 1818, "launch": 536, "act": 871, "process_tree_ended": true, "profile_removed": false, "windows_visible": 0, "windows_total": 7, "all_held": true, "endpoint_class": "undisturbed", "halos": 12, "frames": 12}
+    ],
+    "effect": "The warm probe keeps one profile across runs. It reports profile_removed false. It still ends the process tree, reports zero visible windows, keeps undisturbed and passes all_held. The certified route is unchanged and still removes its profile."
+  },
+  "missing_page_refusal": {
+    "held": false,
+    "refusal": "page-act-failed",
+    "detail": "page F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/missing-page.html is not readable",
+    "before_browser": true
+  },
+  "timeout_flag": {
+    "tested": false,
+    "note": "The work stopped at the disk finding before a --timeout style cap was tested. A cap that stops the wait while loading continues can only report readiness before the page or compositor is ready; it does not remove the first-frame stall named in this report."
+  }
+}

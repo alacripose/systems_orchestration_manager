@@ -57,14 +57,24 @@ fn names(kind: &str) -> Vec<String> {
 
 /// The same judgement every other act gets: no ticket is refused first, then no proof, then a proof that is malformed,
 /// unsigned, or signed over another act.
-fn judge_proof(claim: &str, ticket: &str, proof: &str) -> Option<Value> {
+pub(crate) fn judge_proof(claim: &str, ticket: &str, proof: &str) -> Option<Value> {
     if ticket.trim().is_empty() {
         return Some(json!({ "held": false, "refusal": "act-not-ticketed: a route call is an act and needs a ticket", "claim": claim }));
     }
     if proof.trim().is_empty() {
         return Some(json!({ "held": false, "refusal": "receipt-absent", "claim": claim }));
     }
-    let envelope: crate::envelope::Envelope = match serde_json::from_str(proof) {
+    // The proof is an envelope, given either as the JSON itself or as the path to one, the same
+    // convention `commit` uses.
+    let proof_text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof.trim()) {
+            Ok(text) => text,
+            Err(error) => return Some(json!({ "held": false, "refusal": "envelope-malformed", "detail": format!("{proof}: {error}"), "claim": claim })),
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&proof_text) {
         Ok(envelope) => envelope,
         Err(error) => return Some(json!({ "held": false, "refusal": "envelope-malformed", "detail": error.to_string(), "claim": claim })),
     };

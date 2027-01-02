@@ -1,0 +1,10 @@
+{
+  "code": "window-refused",
+  "detail": "headed, on-screen, click-lock requested; every page act is headless and no visible window may exist",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "window-refused",
+  "returned_bytes": 99,
+  "total_bytes": 99,
+  "truncated": false
+}

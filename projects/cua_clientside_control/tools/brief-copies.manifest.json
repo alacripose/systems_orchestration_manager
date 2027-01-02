@@ -1,0 +1,26 @@
+{
+  "schema": "cua_clientside_control.brief-copies/1",
+  "ticket": "T-BUFFY-0046",
+  "copies": [
+    {
+      "path": "projects/cua_clientside_control/AGENTS.md",
+      "role": "repo copy",
+      "sha256": "2295b57a6113f726f16ec4bdd868beb28ac4ffb41989dd4a99ffb08014aa25c2"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "F: header fixture",
+      "sha256": "87d01670d85369e7a1bb03597f135f8fb87cd3235cf2757be0571c7747ccc2f9"
+    },
+    {
+      "path": "/home/alacrity/cua-devkit/AGENTS.md",
+      "role": "Debian dev-kit copy",
+      "sha256": "27da38de2b69b357787c3f40ad70806fb1db2c5b3b7187d05aad6b0ed0cbb1c7"
+    },
+    {
+      "path": "F:/Documents/systems_orchestration_manager/AGENTS.md",
+      "role": "F: root AGENTS copy",
+      "sha256": "87d01670d85369e7a1bb03597f135f8fb87cd3235cf2757be0571c7747ccc2f9"
+    }
+  ]
+}

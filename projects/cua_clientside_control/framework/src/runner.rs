@@ -139,6 +139,17 @@ impl Runner {
                     self.inside(path)?;
                 }
                 Act::Page { plan, gate } => {
+                    // Only the named warm route may keep a profile. Every other probe route stays cold.
+                    if plan.warm_profile && probe.name != "page_act_warm" {
+                        return Err(Refusal::WarmProfileRefused {
+                            detail: format!("probe {} may not keep a browser profile; only page_act_warm may", probe.name),
+                        });
+                    }
+                    if probe.name == "page_act_warm" && !plan.warm_profile {
+                        return Err(Refusal::WarmProfileRefused {
+                            detail: "the page_act_warm route needs warm_profile true and a profile in the life worktree".into(),
+                        });
+                    }
                     // No run may open a window, a window on screen, or a pointer lock. This is checked before
                     // the manifest and before the browser: the old A/B declaration cannot run again.
                     crate::page::headless_only(plan)?;

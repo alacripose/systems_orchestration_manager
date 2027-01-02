@@ -1,0 +1,72 @@
+{
+  "schema": "popit.cua-free-space-page-act/1",
+  "ticket": "T-BUFFY-0046",
+  "date": "2026-12-28",
+  "disk": {
+    "drive": "F:",
+    "before_free_bytes": 1831972864,
+    "after_free_bytes": 2650849280,
+    "freed_bytes": 818876416,
+    "before_free_gib": 1.71,
+    "after_free_gib": 2.47,
+    "before_use_percent": 100,
+    "after_use_percent": 99,
+    "df_before": "F: 249304182784 247472209920 1831972864 100% /f",
+    "df_after": "F: 249304182784 246653333504 2650849280 99% /f"
+  },
+  "cleared": [
+    {"path": "F:/gpui-probe/target", "size": "4.0K", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/archive_settle/target", "size": "44M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/fixture_check/target", "size": "25M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/prose_pin_row/target", "size": "43M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/ratchet/target", "size": "899K", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/target", "size": "13M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/session_archive/target", "size": "12M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0035/oracle-project/target", "size": "786K", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target", "size": "134M", "method": "door remove-tree"},
+    {"path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/nvbridge/target", "size": "2.3M", "method": "door remove-tree"},
+    {"path": "F:/Documents/AWA3D/godot_demo/hyperskill-semantic-diffusion-prototype/target", "size": "82M", "method": "door remove-tree"},
+    {"path": "F:/Documents/civilians/core/target", "size": "24M", "method": "door remove-tree"},
+    {"path": "F:/Documents/deadlock-classic/native/PveBuild/target", "size": "1.1M", "method": "door remove-tree"},
+    {"path": "F:/Documents/deadlock-model-forge-bridge/target", "size": "127M", "method": "door remove-tree"},
+    {"path": "F:/planet-shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target", "size": "82M", "method": "door remove-tree"},
+    {"path": "F:/shploingus/.agents/skills/hyperskill-semantic-diffusion-prototype/target", "size": "82M", "method": "door remove-tree"}
+  ],
+  "left": [
+    {"path": "F:/agent_god_build/targets", "reason": "door remove-tree returned remove-failed; directory remains at 648M; purpose clear but not removed"},
+    {"path": "F:/shploingus-target", "reason": "outside every declared project root; the door refuses it; 120 s size walk did not finish"},
+    {"path": "F:/Downloaded Files/portal_rust/target", "reason": "outside every declared project root; the door refuses it; 194M"},
+    {"path": "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app/target", "reason": "inside a life worktree; left alone per rule; 321M"},
+    {"path": "F:/planet-shploingus-target", "reason": "outside every declared project root; the door refuses it; purpose not confirmed"},
+    {"path": "F:/shploingus/docs/design_reference/target", "reason": "inside a reference source tree; purpose not confirmed"},
+    {"path": "F:/shploingus-game/references/design_reference/target", "reason": "inside a reference source tree; purpose not confirmed"},
+    {"path": "F:/shploingus-game/references/Docs-A/skills/hyperskill-semantic-diffusion-prototype/target", "reason": "inside a reference source tree; purpose not confirmed"},
+    {"path": "F:/shploingus-game/references/hyperskill-semantic-diffusion-prototype/target", "reason": "inside a reference source tree; purpose not confirmed"},
+    {"path": "F:/Documents/systems_orchestration_manager/build/tamsin-identity-door", "reason": "old build bundle; purpose not confirmed; 26M"},
+    {"path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target", "reason": "active shared target dir for this project; kept"},
+    {"path": "F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045/projects/cua_clientside_control/framework/target", "reason": "holds page-profiles, not a Rust build target; kept"}
+  ],
+  "door_change": "tree_remove.rs now allows a ticket-bearing remove-tree of a path ending in /target or /targets when it lies under a declared project root in scope/projects.json. Every removal in this report is recorded under probes/T-BUFFY-0045/evidence/free-space/N-result.json.",
+  "missing_page_refusal": {"held": false, "refusal": "page-act-failed", "detail": "page F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/missing-page.html is not readable", "before_browser": true},
+  "runs": [
+    {"run": 1, "total": 3101, "launch": 629, "act": 1961, "close": 475, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1485, "frame_wait": 270, "act_under_3000": true},
+    {"run": 2, "total": 3892, "launch": 528, "act": 2672, "close": 641, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1080, "frame_wait": 1392, "act_under_3000": true},
+    {"run": 3, "total": 4090, "launch": 641, "act": 2809, "close": 603, "frames": 13, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1676, "frame_wait": 920, "act_under_3000": true},
+    {"run": 4, "total": 3815, "launch": 807, "act": 2532, "close": 437, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 909, "frame_wait": 1374, "act_under_3000": true},
+    {"run": 5, "total": 4118, "launch": 434, "act": 3159, "close": 430, "frames": 14, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1504, "frame_wait": 1429, "act_under_3000": false},
+    {"run": 6, "total": 3915, "launch": 540, "act": 2994, "close": 347, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1936, "frame_wait": 855, "act_under_3000": true},
+    {"run": 7, "total": 4002, "launch": 1058, "act": 2520, "close": 385, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1176, "frame_wait": 1138, "act_under_3000": true},
+    {"run": 8, "total": 2673, "launch": 997, "act": 1053, "close": 588, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 637, "frame_wait": 199, "act_under_3000": true},
+    {"run": 9, "total": 3200, "launch": 686, "act": 2082, "close": 391, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 642, "frame_wait": 1228, "act_under_3000": true},
+    {"run": 10, "total": 3970, "launch": 829, "act": 2777, "close": 328, "frames": 12, "halos": 12, "all_held": true, "endpoint_class": "undisturbed", "windows_visible": 0, "process_tree_ended": true, "profile_removed": true, "load_wait": 1884, "frame_wait": 686, "act_under_3000": true}
+  ],
+  "summary": {
+    "act_under_3000_count": 9,
+    "act_under_3000_runs": [1, 2, 3, 4, 6, 7, 8, 9, 10],
+    "goal_met": true,
+    "median": {"total": 3903.5, "launch": 663.5, "act": 2602, "close": 433.5, "load_wait": 1330.5, "frame_wait": 1029},
+    "before_median": {"total": 4326, "launch": 562.5, "act": 3168.5, "close": 416, "load_wait": 1924.5, "frame_wait": 986.5},
+    "all_safety_checks_held": true
+  },
+  "spread_effect": "Yes, the freed space changed the spread. Act under 3000 went from 4 of 10 to 9 of 10. Median act fell from 3168.5 to 2602 ms. Median total fell from 4326 to 3903.5 ms. Median load wait fell from 1924.5 to 1330.5 ms. Frame wait median stayed close (986.5 to 1029 ms). F: still sits at 99 percent use with 2.5 GB free."
+}

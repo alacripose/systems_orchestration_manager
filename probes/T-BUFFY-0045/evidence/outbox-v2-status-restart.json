@@ -1,0 +1,38 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 675,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0045\\outbox\\written-test.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f56d96a0538b00",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0045\\outbox\\written-test.md. Row r-write-18f56d96a0538b00 at 2026-12-28T13:21:59Z.",
+      "time": "2026-12-28T13:21:59Z"
+    },
+    {
+      "act": "posted force-push review row",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-checkin-1",
+      "state": "pending",
+      "text": "I am Wick. I did posted force-push review row. Row r-checkin-1 at 2026-12-28T13:22:00Z.",
+      "time": "2026-12-28T13:22:00Z"
+    }
+  ],
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.jsonl",
+  "summary": "2 row(s) waiting",
+  "total": 2,
+  "total_bytes": 675,
+  "truncated": false,
+  "waiting": 2
+}

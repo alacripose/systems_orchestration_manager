@@ -1,0 +1,1050 @@
+{
+  "schema": "wick.windows-cursor-proof/1",
+  "at": "2026-12-28T20:48:19.325Z",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "branch": "wick/buffy-som-public-rewrite",
+  "head_before_commit": "d8bda999",
+  "project_root": "lives/wick/T-BUFFY-0045/projects/cua_clientside_control",
+  "ran_at": "2026-12-28T20:47:36.993Z",
+  "surface": {
+    "tool": "tools/skydive/surface.mjs (Sable shared surface)",
+    "client": "tools/skydive/client.mjs",
+    "code_changed": false,
+    "host": "windows",
+    "surface_host": "windows",
+    "project_basename": "cua_clientside_control"
+  },
+  "roster_change": {
+    "needed": true,
+    "reason": "The first surface_stop guard with agent Wick was refused: unknown-civilian; Wick was not in the roster the surface read (F:/Documents/systems_orchestration_manager/orchestration-devkit/roster.json, 19 members).",
+    "first_refusal": {
+      "held": true,
+      "tool": "surface_stop",
+      "agent": "Wick",
+      "stopping": true,
+      "reason": "surface-stop",
+      "stopped_by": "Wick",
+      "detail": "the surface releases connected cursors, removes its pid file and writes a shutdown row after this reply"
+    },
+    "branch_file": "lives/wick/T-BUFFY-0045/orchestration-devkit/roster.json",
+    "branch_name_row": "lives/wick/T-BUFFY-0045/logs/authority/2026-12-28-wick-name-row.jsonl",
+    "change": "Synced the live root roster members into my worktree roster and added Wick (20 members total, name row added).",
+    "how_surface_used_it": "Existing OPENLOCK_FAMILY_ROSTER environment hook in surface.mjs loadCivilians(); no surface code change.",
+    "guard_after_fix": {
+      "held": true,
+      "tool": "surface_stop",
+      "agent": "Wick",
+      "stopped_by": "Wick",
+      "pid_after": "absent",
+      "life_rows": [
+        {
+          "schema": "openlock.skydive-life/1",
+          "at": "2026-12-28T20:45:20.240Z",
+          "action": "start",
+          "pid": 2464,
+          "project": "cua_clientside_control",
+          "host": "127.0.0.1",
+          "port": 8942,
+          "page_port": 8943,
+          "surface_host": "windows",
+          "restored_bubbles": 0,
+          "restored_capture": null,
+          "smooth_decay": 0.6,
+          "quiet_stop_seconds": 120,
+          "idle_stop_seconds": 30
+        },
+        {
+          "schema": "openlock.skydive-life/1",
+          "at": "2026-12-28T20:45:20.776Z",
+          "action": "shutdown",
+          "pid": 2464,
+          "reason": "surface-stop",
+          "stopped_by": "Wick",
+          "connected": [],
+          "idle_stop_seconds": 30,
+          "quiet_stop_seconds": 120
+        }
+      ]
+    }
+  },
+  "cursor_session": {
+    "agent": "Wick",
+    "name_label": "Wick",
+    "start": {
+      "held": true,
+      "cursor": {
+        "x": 900,
+        "y": 520
+      },
+      "smoothed": {
+        "x": 900,
+        "y": 520
+      },
+      "smoothing": {
+        "method": "sample-weighted-average-with-decay",
+        "decay": 0.6,
+        "history_stored": false
+      },
+      "session": "Wick",
+      "stream": "logs/stream/agents/Wick.jsonl",
+      "driver": {
+        "path": "C:\\Users\\ala\\AppData\\Local\\Programs\\Cua\\cua-driver\\bin\\cua-driver.exe",
+        "version": "0.28.2",
+        "theme": "cua.default",
+        "theme_credit": "Cua Driver built-in theme cua.default (trycua/cua), borrowed under MIT",
+        "glide_duration_ms": 900,
+        "idle_hide_ms": 60000,
+        "quiet_release_seconds": 120
+      },
+      "client_duration_ms": 5542,
+      "connected_at": "2026-12-28T20:47:42.409Z"
+    },
+    "moves": {
+      "held_count": 15,
+      "first_raw": {
+        "x": 908,
+        "y": 521
+      },
+      "last_raw": {
+        "x": 960,
+        "y": 550
+      },
+      "last_smoothed": {
+        "x": 959.84,
+        "y": 549.82
+      },
+      "smoothing": {
+        "method": "sample-weighted-average-with-decay",
+        "decay": 0.6,
+        "history_stored": false
+      },
+      "per_sample": [
+        {
+          "i": 1,
+          "x": 908,
+          "y": 521,
+          "at": "2026-12-28T20:47:44.215Z",
+          "smoothed": {
+            "x": 905,
+            "y": 520.63
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 2,
+          "x": 918,
+          "y": 523,
+          "at": "2026-12-28T20:47:45.877Z",
+          "smoothed": {
+            "x": 911.63,
+            "y": 521.84
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 3,
+          "x": 928,
+          "y": 526,
+          "at": "2026-12-28T20:47:47.539Z",
+          "smoothed": {
+            "x": 919.15,
+            "y": 523.75
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 4,
+          "x": 938,
+          "y": 530,
+          "at": "2026-12-28T20:47:49.215Z",
+          "smoothed": {
+            "x": 927.33,
+            "y": 526.46
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 5,
+          "x": 947,
+          "y": 535,
+          "at": "2026-12-28T20:47:50.932Z",
+          "smoothed": {
+            "x": 935.58,
+            "y": 530.04
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 6,
+          "x": 955,
+          "y": 541,
+          "at": "2026-12-28T20:47:52.602Z",
+          "smoothed": {
+            "x": 943.57,
+            "y": 534.55
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 7,
+          "x": 960,
+          "y": 546,
+          "at": "2026-12-28T20:47:54.274Z",
+          "smoothed": {
+            "x": 950.26,
+            "y": 539.21
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 8,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:56.005Z",
+          "smoothed": {
+            "x": 954.19,
+            "y": 543.57
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 9,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:57.687Z",
+          "smoothed": {
+            "x": 956.53,
+            "y": 546.16
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 10,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:59.409Z",
+          "smoothed": {
+            "x": 957.92,
+            "y": 547.7
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 11,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:01.072Z",
+          "smoothed": {
+            "x": 958.76,
+            "y": 548.62
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 12,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:02.726Z",
+          "smoothed": {
+            "x": 959.25,
+            "y": 549.17
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 13,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:04.368Z",
+          "smoothed": {
+            "x": 959.55,
+            "y": 549.5
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 14,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:06.028Z",
+          "smoothed": {
+            "x": 959.73,
+            "y": 549.7
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 15,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:07.700Z",
+          "smoothed": {
+            "x": 959.84,
+            "y": 549.82
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        }
+      ]
+    }
+  },
+  "bubble": {
+    "held": true,
+    "id": "wick-1798490887913-1",
+    "agent": "Wick",
+    "text": "Wick here. Family cursor online on Windows.",
+    "ttl_seconds": 300,
+    "expires_at": "2026-12-28T20:53:07.913Z",
+    "cursor": {
+      "x": 960,
+      "y": 550
+    },
+    "driver_bubble": false,
+    "page_rendered": true
+  },
+  "capture": {
+    "turn": "wick-cursor-proof",
+    "verified": true,
+    "capture_file_untouched": "logs/stream/captures/wick-cursor-proof.png",
+    "capture_sha256_untouched": "800d11042c1cd142bea37e2ab451826d5b64771e8f39f81a4198ca24de2ce76b",
+    "annotated_file_source": "logs/stream/captures/wick-cursor-proof.annotated.png",
+    "annotated_sha256": "791da5d74ecf0e0ad4a04dfc0443c3885d3cea1759955b0a6778fe3e4339c8dc",
+    "annotated_sha256_match": true,
+    "annotated_copy_in_report": "reports/windows-cursor-proof/wick-cursor-proof.annotated.png",
+    "annotated_copy_sha256": "791da5d74ecf0e0ad4a04dfc0443c3885d3cea1759955b0a6778fe3e4339c8dc",
+    "record_cursor": {
+      "x": 960,
+      "y": 550,
+      "source": "surface"
+    },
+    "record_annotated_bubble_text": "Wick here. Family cursor online on Windows.",
+    "record_has_bubble": true,
+    "record_bubble_id": "wick-1798490887913-1",
+    "turn_read_verify": {
+      "capture_exists": true,
+      "capture_sha256": "800d11042c1cd142bea37e2ab451826d5b64771e8f39f81a4198ca24de2ce76b",
+      "sha256_match": true,
+      "annotated_exists": true,
+      "annotated_capture_sha256": "791da5d74ecf0e0ad4a04dfc0443c3885d3cea1759955b0a6778fe3e4339c8dc",
+      "annotated_match": true,
+      "capture_read_file": "logs/stream/captures/wick-cursor-proof.annotated.png"
+    },
+    "client_duration_ms": 2841,
+    "reader_page": "logs/stream/latest-turn.html",
+    "turn_page": "logs/stream/turn-pages/wick-cursor-proof.html"
+  },
+  "reader_proof": {
+    "reader": "Lark",
+    "note": "Lark was a second short-lived cursor session used only as a test reader, not Lark acting.",
+    "lark_cursor_start": {
+      "held": true,
+      "agent": "Lark",
+      "cursor": {
+        "x": 1400,
+        "y": 300
+      },
+      "client_duration_ms": 4454
+    },
+    "lark_bubble_read": {
+      "held": true,
+      "reader": "Lark",
+      "at": "2026-12-28T20:48:16.408Z",
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "wick-1798490887913-1",
+          "agent": "Wick",
+          "host": "windows",
+          "text": "Wick here. Family cursor online on Windows.",
+          "at": "2026-12-28T20:48:07.913Z",
+          "ttl_seconds": 300,
+          "expires_at": "2026-12-28T20:53:07.913Z",
+          "cursor": {
+            "x": 960,
+            "y": 550
+          }
+        }
+      ],
+      "recorded": true,
+      "client_duration_ms": 177
+    },
+    "wick_owner_view_read_by": [
+      {
+        "id": "wick-1798490887913-1",
+        "read_by": [
+          {
+            "agent": "Lark",
+            "at": "2026-12-28T20:48:16.408Z"
+          },
+          {
+            "agent": "Wick",
+            "at": "2026-12-28T20:48:16.585Z"
+          }
+        ],
+        "read_count": 2
+      }
+    ],
+    "lark_stream_events": [
+      {
+        "seq": 1,
+        "kind": "connected",
+        "at": "2026-12-28T20:48:16.229Z"
+      },
+      {
+        "seq": 2,
+        "kind": "bubble_read",
+        "at": "2026-12-28T20:48:16.408Z",
+        "bubble_ids": [
+          "wick-1798490887913-1"
+        ]
+      }
+    ]
+  },
+  "live_page": {
+    "method": "Fetched https://127.0.0.1:8943/state and / with the family client certificate; not opened in a browser window.",
+    "state_before_reader": {
+      "schema": "openlock.skydive-page/1",
+      "at": "2026-12-28T20:48:08.699Z",
+      "host": "windows",
+      "screen": {
+        "width": 1920,
+        "height": 1080
+      },
+      "smoothing": {
+        "method": "sample-weighted-average-with-decay",
+        "decay": 0.6,
+        "history_stored": false
+      },
+      "page_url": "https://127.0.0.1:8943/",
+      "connected_count": 1,
+      "releasing_count": 0,
+      "cursors": [
+        {
+          "agent": "Wick",
+          "host": "windows",
+          "raw": {
+            "x": 960,
+            "y": 550
+          },
+          "smoothed": {
+            "x": 959.84,
+            "y": 549.82
+          },
+          "left_pct": 49.992,
+          "top_pct": 50.909,
+          "connected_at": "2026-12-28T20:47:42.409Z",
+          "bubble": {
+            "id": "wick-1798490887913-1",
+            "agent": "Wick",
+            "text": "Wick here. Family cursor online on Windows.",
+            "at": "2026-12-28T20:48:07.913Z",
+            "expires_at": "2026-12-28T20:53:07.913Z",
+            "ttl_seconds": 300,
+            "cursor": {
+              "x": 960,
+              "y": 550
+            }
+          },
+          "released": false
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "wick-1798490887913-1",
+          "agent": "Wick",
+          "text": "Wick here. Family cursor online on Windows.",
+          "at": "2026-12-28T20:48:07.913Z",
+          "expires_at": "2026-12-28T20:53:07.913Z",
+          "ttl_seconds": 300,
+          "cursor": {
+            "x": 960,
+            "y": 550
+          }
+        }
+      ],
+      "latest_capture": null
+    },
+    "html_checks": {
+      "status": 200,
+      "bytes": 7584,
+      "has_label_class": true,
+      "has_bubble_class": true,
+      "has_wick_label": true,
+      "label_css": ".label { position:absolute; left:8px; top:8px; font-weight:600; ... } always visible, not a hover tooltip",
+      "bubble_css": ".bubble { position:absolute; left:0; top:0; transform:translate(-50%, calc(-100% - 14px)); max-width:260px; ... }",
+      "poll_css": "setInterval(..., 500) in the page script",
+      "poll_interval_ms": 500,
+      "cursor_movement_css_transition": false
+    }
+  },
+  "timing": {
+    "smoothing": {
+      "method": "sample-weighted-average-with-decay",
+      "decay": 0.6,
+      "history_stored": false,
+      "formula": "sum_new = sum_old * decay + sample; weight_new = weight_old * decay + 1; smoothed = sum_new / weight_new",
+      "source": "tools/skydive/surface.mjs addSmoothSample / smoothingInfo",
+      "sample_count": 16,
+      "total_weight": 2.499295,
+      "weights": [
+        {
+          "index": 0,
+          "label": "cursor_start",
+          "x": 900,
+          "y": 520,
+          "decay_power": 15,
+          "weight": 0.00047,
+          "share": 0.000188
+        },
+        {
+          "index": 1,
+          "label": "cursor_move_1",
+          "x": 908,
+          "y": 521,
+          "decay_power": 14,
+          "weight": 0.000784,
+          "share": 0.000314
+        },
+        {
+          "index": 2,
+          "label": "cursor_move_2",
+          "x": 918,
+          "y": 523,
+          "decay_power": 13,
+          "weight": 0.001306,
+          "share": 0.000523
+        },
+        {
+          "index": 3,
+          "label": "cursor_move_3",
+          "x": 928,
+          "y": 526,
+          "decay_power": 12,
+          "weight": 0.002177,
+          "share": 0.000871
+        },
+        {
+          "index": 4,
+          "label": "cursor_move_4",
+          "x": 938,
+          "y": 530,
+          "decay_power": 11,
+          "weight": 0.003628,
+          "share": 0.001452
+        },
+        {
+          "index": 5,
+          "label": "cursor_move_5",
+          "x": 947,
+          "y": 535,
+          "decay_power": 10,
+          "weight": 0.006047,
+          "share": 0.002419
+        },
+        {
+          "index": 6,
+          "label": "cursor_move_6",
+          "x": 955,
+          "y": 541,
+          "decay_power": 9,
+          "weight": 0.010078,
+          "share": 0.004032
+        },
+        {
+          "index": 7,
+          "label": "cursor_move_7",
+          "x": 960,
+          "y": 546,
+          "decay_power": 8,
+          "weight": 0.016796,
+          "share": 0.00672
+        },
+        {
+          "index": 8,
+          "label": "cursor_move_8",
+          "x": 960,
+          "y": 550,
+          "decay_power": 7,
+          "weight": 0.027994,
+          "share": 0.011201
+        },
+        {
+          "index": 9,
+          "label": "cursor_move_9",
+          "x": 960,
+          "y": 550,
+          "decay_power": 6,
+          "weight": 0.046656,
+          "share": 0.018668
+        },
+        {
+          "index": 10,
+          "label": "cursor_move_10",
+          "x": 960,
+          "y": 550,
+          "decay_power": 5,
+          "weight": 0.07776,
+          "share": 0.031113
+        },
+        {
+          "index": 11,
+          "label": "cursor_move_11",
+          "x": 960,
+          "y": 550,
+          "decay_power": 4,
+          "weight": 0.1296,
+          "share": 0.051855
+        },
+        {
+          "index": 12,
+          "label": "cursor_move_12",
+          "x": 960,
+          "y": 550,
+          "decay_power": 3,
+          "weight": 0.216,
+          "share": 0.086424
+        },
+        {
+          "index": 13,
+          "label": "cursor_move_13",
+          "x": 960,
+          "y": 550,
+          "decay_power": 2,
+          "weight": 0.36,
+          "share": 0.144041
+        },
+        {
+          "index": 14,
+          "label": "cursor_move_14",
+          "x": 960,
+          "y": 550,
+          "decay_power": 1,
+          "weight": 0.6,
+          "share": 0.240068
+        },
+        {
+          "index": 15,
+          "label": "cursor_move_15",
+          "x": 960,
+          "y": 550,
+          "decay_power": 0,
+          "weight": 1,
+          "share": 0.400113
+        }
+      ],
+      "weighted_average_final": {
+        "x": 959.839,
+        "y": 549.8218
+      },
+      "recurrence_final": {
+        "x": 959.84,
+        "y": 549.82
+      },
+      "surface_reported_final": {
+        "x": 959.84,
+        "y": 549.82
+      },
+      "weighted_average_matches_surface": true,
+      "recurrence_matches_surface_each_sample": true,
+      "per_sample_observed": [
+        {
+          "i": 1,
+          "x": 908,
+          "y": 521,
+          "at": "2026-12-28T20:47:44.215Z",
+          "smoothed": {
+            "x": 905,
+            "y": 520.63
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 2,
+          "x": 918,
+          "y": 523,
+          "at": "2026-12-28T20:47:45.877Z",
+          "smoothed": {
+            "x": 911.63,
+            "y": 521.84
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 3,
+          "x": 928,
+          "y": 526,
+          "at": "2026-12-28T20:47:47.539Z",
+          "smoothed": {
+            "x": 919.15,
+            "y": 523.75
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 4,
+          "x": 938,
+          "y": 530,
+          "at": "2026-12-28T20:47:49.215Z",
+          "smoothed": {
+            "x": 927.33,
+            "y": 526.46
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 5,
+          "x": 947,
+          "y": 535,
+          "at": "2026-12-28T20:47:50.932Z",
+          "smoothed": {
+            "x": 935.58,
+            "y": 530.04
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 6,
+          "x": 955,
+          "y": 541,
+          "at": "2026-12-28T20:47:52.602Z",
+          "smoothed": {
+            "x": 943.57,
+            "y": 534.55
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 7,
+          "x": 960,
+          "y": 546,
+          "at": "2026-12-28T20:47:54.274Z",
+          "smoothed": {
+            "x": 950.26,
+            "y": 539.21
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 8,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:56.005Z",
+          "smoothed": {
+            "x": 954.19,
+            "y": 543.57
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 9,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:57.687Z",
+          "smoothed": {
+            "x": 956.53,
+            "y": 546.16
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 10,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:47:59.409Z",
+          "smoothed": {
+            "x": 957.92,
+            "y": 547.7
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 11,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:01.072Z",
+          "smoothed": {
+            "x": 958.76,
+            "y": 548.62
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 12,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:02.726Z",
+          "smoothed": {
+            "x": 959.25,
+            "y": 549.17
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 13,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:04.368Z",
+          "smoothed": {
+            "x": 959.55,
+            "y": 549.5
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 14,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:06.028Z",
+          "smoothed": {
+            "x": 959.73,
+            "y": 549.7
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        },
+        {
+          "i": 15,
+          "x": 960,
+          "y": 550,
+          "at": "2026-12-28T20:48:07.700Z",
+          "smoothed": {
+            "x": 959.84,
+            "y": 549.82
+          },
+          "smoothing": {
+            "method": "sample-weighted-average-with-decay",
+            "decay": 0.6,
+            "history_stored": false
+          }
+        }
+      ]
+    },
+    "movement_samples": {
+      "target_spacing_ms": 120,
+      "response_at_first": "2026-12-28T20:47:44.215Z",
+      "response_at_last": "2026-12-28T20:48:07.700Z",
+      "sample_interval_ms": [
+        1662,
+        1662,
+        1676,
+        1717,
+        1670,
+        1672,
+        1731,
+        1682,
+        1722,
+        1663,
+        1654,
+        1642,
+        1660,
+        1672
+      ],
+      "sample_interval_stats": {
+        "count": 14,
+        "min_ms": 1642,
+        "median_ms": 1671,
+        "mean_ms": 1677.5,
+        "max_ms": 1731
+      },
+      "client_roundtrip_ms": [
+        1645,
+        1669,
+        1673,
+        1676,
+        1713,
+        1673,
+        1658,
+        1737,
+        1691,
+        1712,
+        1657,
+        1666,
+        1638,
+        1658,
+        1679
+      ],
+      "client_roundtrip_stats": {
+        "count": 15,
+        "min_ms": 1638,
+        "median_ms": 1673,
+        "mean_ms": 1676.33,
+        "max_ms": 1737
+      }
+    },
+    "page_poll": [
+      "  setInterval(function () {",
+      "    fetch('/state', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('state'); return r.json(); }).then(render).catch(function () {"
+    ]
+  },
+  "stop": {
+    "request": {
+      "held": true,
+      "stopping": true,
+      "reason": "surface-stop",
+      "stopped_by": "Wick",
+      "client_t0": "2026-12-28T20:48:16.865Z",
+      "client_t1": "2026-12-28T20:48:17.025Z",
+      "client_duration_ms": 160
+    },
+    "life_rows_for_pid_13240": [
+      {
+        "schema": "openlock.skydive-life/1",
+        "at": "2026-12-28T20:47:37.741Z",
+        "action": "start",
+        "pid": 13240,
+        "project": "cua_clientside_control",
+        "host": "127.0.0.1",
+        "port": 8942,
+        "page_port": 8943,
+        "surface_host": "windows",
+        "restored_bubbles": 0,
+        "restored_capture": null,
+        "smooth_decay": 0.6,
+        "quiet_stop_seconds": 120,
+        "idle_stop_seconds": 30
+      },
+      {
+        "schema": "openlock.skydive-life/1",
+        "at": "2026-12-28T20:48:19.325Z",
+        "action": "shutdown",
+        "pid": 13240,
+        "reason": "surface-stop",
+        "stopped_by": "Wick",
+        "connected": [],
+        "idle_stop_seconds": 30,
+        "quiet_stop_seconds": 120
+      }
+    ],
+    "shutdown_at": "2026-12-28T20:48:19.325Z",
+    "shutdown_delay_after_reply_ms": 2300,
+    "pid_after_stop": "absent",
+    "log_tail": [
+      "skydive: peer connected 127.0.0.1 cert=family-desk-client",
+      "skydive: peer connected 127.0.0.1 cert=family-desk-client",
+      "skydive: peer connected 127.0.0.1 cert=family-desk-client",
+      "skydive: shutting down: surface-stop"
+    ],
+    "no_node_process_seen_after_stop": true,
+    "no_listener_on_8942_or_8943_after_stop": true
+  },
+  "constraints": {
+    "debian_files_changed": false,
+    "debian_service_started": false,
+    "surface_code_changed": false,
+    "runtime_logs_untracked": true
+  }
+}

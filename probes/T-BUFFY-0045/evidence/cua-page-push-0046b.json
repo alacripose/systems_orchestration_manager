@@ -1,0 +1,19 @@
+{
+  "branch": "wick/buffy-som-public-rewrite",
+  "force": false,
+  "head": "cfd765bc38781691ec05b612e535614de298a6c7",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "reason": "",
+  "refspec": "wick/buffy-som-public-rewrite:wick/buffy-som-public-rewrite",
+  "refusal": null,
+  "remote": "origin",
+  "returned_bytes": 0,
+  "stderr": "To https://github.com/alacripose/systems_orchestration_manager.git\n   ffd9a607..cfd765bc  wick/buffy-som-public-rewrite -> wick/buffy-som-public-rewrite\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 0,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045"
+}

@@ -1,0 +1,230 @@
+{
+  "schema": "openlock.wick-second-civilian-transcript/1",
+  "agent": "Wick",
+  "second_civilian": "Juniper",
+  "ran_at": "2026-12-28T23:23:53.556Z",
+  "runbook": {
+    "file": "docs/CURSOR-RUNBOOK.md",
+    "sha256": "25b2c30dcddaf111a509dd0e9f2cd65b4903ee27d3439ad0993cf217169dca38",
+    "heading_for_brief": "For a brief"
+  },
+  "runbook_lines": {
+    "importCert": {
+      "line": 71,
+      "template": "certutil -user -f -p \"<pfx password>\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot"
+    },
+    "openWindow": {
+      "line": 77,
+      "template": "node tools/skydive-fast/open_window.mjs --url PAGE_URL"
+    },
+    "picker": {
+      "line": 85,
+      "template": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/skydive-fast/confirm-cert-picker.ps1 -ProcessIdFilter EDGE_PID"
+    },
+    "removeCert": {
+      "line": 91,
+      "template": "certutil -user -delstore My FINGERPRINT"
+    },
+    "start": {
+      "line": 12,
+      "template": "node tools/skydive-fast/cursor.mjs start --name Wick"
+    },
+    "bubble": {
+      "line": 28,
+      "template": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\""
+    },
+    "turn": {
+      "line": 36,
+      "template": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn door-turn-3"
+    },
+    "stop": {
+      "line": 57,
+      "template": "node tools/skydive-fast/cursor.mjs stop --name Wick"
+    }
+  },
+  "environment": {
+    "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+    "DEVKIT_ROOT": "F:/Documents/systems_orchestration_manager",
+    "OPENLOCK_FAMILY_ROSTER": "lives/wick/T-BUFFY-0045/orchestration-devkit/roster.json"
+  },
+  "steps": [
+    {
+      "step": "load client certificate (runbook line)",
+      "typed": "certutil -user -f -p \"<pfx password>\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot",
+      "exit": 0,
+      "ms": 273,
+      "stderr": null
+    },
+    {
+      "step": "start other cursor Wick (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs start --name Wick",
+      "exit": 0,
+      "ms": 1091,
+      "stderr": null
+    },
+    {
+      "step": "start second civilian Juniper (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs start --name Juniper",
+      "exit": 0,
+      "ms": 743,
+      "stderr": null
+    },
+    {
+      "step": "open proof window (runbook line)",
+      "typed": "node tools/skydive-fast/open_window.mjs --url https://127.0.0.1:8963/",
+      "exit": 0,
+      "ms": 265,
+      "stderr": null
+    },
+    {
+      "step": "bubble by Juniper (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs bubble --name Juniper --text \"Juniper is at the desk.\"",
+      "exit": 0,
+      "ms": 352,
+      "stderr": null
+    },
+    {
+      "step": "turn by Juniper with the real door (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs turn --name Juniper --turn juniper-turn-1",
+      "exit": 0,
+      "ms": 5455,
+      "stderr": null
+    },
+    {
+      "step": "stop second civilian Juniper (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Juniper",
+      "exit": 0,
+      "ms": 688,
+      "stderr": null
+    },
+    {
+      "step": "stop other cursor Wick (runbook line)",
+      "typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+      "exit": 0,
+      "ms": 571,
+      "stderr": null
+    },
+    {
+      "step": "remove client certificate (runbook line)",
+      "typed": "certutil -user -delstore My 7b329b47dbfb7034f2a806d9595be44f084e2264",
+      "exit": 0,
+      "ms": 216,
+      "stderr": null
+    }
+  ],
+  "bubble_reads": {
+    "wick": {
+      "held": true,
+      "tool": "bubble_read",
+      "reader": "Wick",
+      "at": "2026-12-28T23:24:16.292Z",
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "color": "#ff9b6a",
+          "text": "Juniper is at the desk.",
+          "at": "2026-12-28T23:24:15.492Z",
+          "expires_at": "2026-12-28T23:24:35.492Z",
+          "ttl_seconds": 20,
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          }
+        }
+      ],
+      "recorded": true,
+      "driver_bubble": false,
+      "detail": "bubbles live on the surface; cua-driver 0.28.2 has no bubble call"
+    },
+    "juniper": {
+      "held": true,
+      "tool": "bubble_read",
+      "reader": "Juniper",
+      "at": "2026-12-28T23:24:16.375Z",
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "host": "windows",
+          "text": "Juniper is at the desk.",
+          "color": "#ff9b6a",
+          "at": "2026-12-28T23:24:15.492Z",
+          "ttl_seconds": 20,
+          "expires_at": "2026-12-28T23:24:35.492Z",
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          },
+          "read_by": [
+            {
+              "agent": "Juniper",
+              "at": "2026-12-28T23:24:16.375Z"
+            },
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T23:24:16.292Z"
+            }
+          ],
+          "read_count": 2
+        }
+      ],
+      "recorded": true,
+      "driver_bubble": false,
+      "detail": "bubbles live on the surface; cua-driver 0.28.2 has no bubble call",
+      "recorded_bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "reader": "Juniper"
+        }
+      ]
+    }
+  },
+  "moves": {
+    "other": {
+      "held": true,
+      "tool": "cursor_move",
+      "agent": "Wick",
+      "host": "windows",
+      "cursor": {
+        "x": 840,
+        "y": 430
+      },
+      "smoothed": {
+        "x": 1162.5,
+        "y": 366.25
+      },
+      "sample_ms": 860,
+      "smoothing": {
+        "method": "sample-weighted-average-with-decay",
+        "decay": 0.6,
+        "history_stored": false
+      },
+      "at": "2026-12-28T23:23:58.583Z"
+    },
+    "second": {
+      "held": true,
+      "tool": "cursor_move",
+      "agent": "Juniper",
+      "host": "windows",
+      "cursor": {
+        "x": 1130,
+        "y": 590
+      },
+      "smoothed": {
+        "x": 1343.75,
+        "y": 466.25
+      },
+      "sample_ms": 230,
+      "smoothing": {
+        "method": "sample-weighted-average-with-decay",
+        "decay": 0.6,
+        "history_stored": false
+      },
+      "at": "2026-12-28T23:23:58.693Z"
+    }
+  }
+}

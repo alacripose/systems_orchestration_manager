@@ -1,0 +1,633 @@
+{
+  "schema": "wick.cursor-room-evidence/1",
+  "ran_at": "2026-12-28T22:03:27.771Z",
+  "branch": "wick/skydive-fast-cursor",
+  "head_before_commit": "03036f55",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": "revision 1.2, blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81, @civilians",
+  "participants": {
+    "Wick": "civilian at work (this session)",
+    "Lark": "short-lived test reader, not Lark at work"
+  },
+  "one_command": "node tools/skydive-fast/cursor.mjs start --name <Name>",
+  "launcher_commands": {
+    "start_wick": {
+      "command": "node tools/skydive-fast/cursor.mjs start --name Wick --x 860 --y 470",
+      "result": {
+        "held": true,
+        "member": "Wick",
+        "pid": 2248,
+        "port": 8960,
+        "page_port": 8961,
+        "color": "#6ae3d6",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "ms": 484.29
+      }
+    },
+    "start_lark": {
+      "command": "node tools/skydive-fast/cursor.mjs start --name Lark --x 1420 --y 650",
+      "result": {
+        "held": true,
+        "member": "Lark",
+        "pid": 15060,
+        "port": 8962,
+        "page_port": 8963,
+        "color": "#f0c454",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "ms": 480.19
+      }
+    },
+    "list_while_running": {
+      "count": 2,
+      "sessions": [
+        {
+          "member": "Lark",
+          "pid": 15060,
+          "pid_alive": true,
+          "port": 8962,
+          "page_port": 8963
+        },
+        {
+          "member": "Wick",
+          "pid": 2248,
+          "pid_alive": true,
+          "port": 8960,
+          "page_port": 8961
+        }
+      ]
+    },
+    "stop_wick": {
+      "command": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+      "result": {
+        "held": true,
+        "pid": 2248,
+        "pid_alive": false,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      }
+    },
+    "stop_lark": {
+      "command": "node tools/skydive-fast/cursor.mjs stop --name Lark",
+      "result": {
+        "held": true,
+        "pid": 15060,
+        "pid_alive": false,
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      }
+    },
+    "list_after_stop": [
+      {
+        "member": "Lark",
+        "pid": 15060,
+        "pid_alive": false,
+        "stopped_at": "2026-12-28T22:03:49.135Z"
+      },
+      {
+        "member": "Wick",
+        "pid": 2248,
+        "pid_alive": false,
+        "stopped_at": "2026-12-28T22:03:48.770Z"
+      }
+    ],
+    "room_members_after_stop": []
+  },
+  "room_merge": {
+    "wick_page_state_before_move": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "color": "#6ae3d6",
+          "host": "windows",
+          "room_member": null,
+          "raw": {
+            "x": 860,
+            "y": 470
+          }
+        },
+        {
+          "agent": "Lark",
+          "color": "#f0c454",
+          "host": "windows",
+          "room_member": "Lark",
+          "raw": {
+            "x": 1420,
+            "y": 650
+          }
+        }
+      ],
+      "bubbles": [],
+      "room": {
+        "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "members": [
+          {
+            "instance": "wick",
+            "member": "Wick",
+            "pid": 2248,
+            "cursors": 1,
+            "local": true
+          },
+          {
+            "instance": "lark",
+            "member": "Lark",
+            "pid": 15060,
+            "cursors": 1,
+            "local": false
+          }
+        ],
+        "merged": true
+      }
+    },
+    "lark_page_state_before_move": {
+      "cursors": [
+        {
+          "agent": "Lark",
+          "color": "#f0c454",
+          "host": "windows",
+          "room_member": null,
+          "raw": {
+            "x": 1420,
+            "y": 650
+          }
+        },
+        {
+          "agent": "Wick",
+          "color": "#6ae3d6",
+          "host": "windows",
+          "room_member": "Wick",
+          "raw": {
+            "x": 860,
+            "y": 470
+          }
+        }
+      ],
+      "bubbles": [],
+      "room": {
+        "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "members": [
+          {
+            "instance": "lark",
+            "member": "Lark",
+            "pid": 15060,
+            "cursors": 1,
+            "local": true
+          },
+          {
+            "instance": "wick",
+            "member": "Wick",
+            "pid": 2248,
+            "cursors": 1,
+            "local": false
+          }
+        ],
+        "merged": true
+      }
+    },
+    "wick_page_has_both_names": true,
+    "wick_html_uses_cursor_color_var": true,
+    "merged_state_after_bubbles": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "color": "#6ae3d6",
+          "bubble": {
+            "id": "wick-1798495425004-1",
+            "text": "Wick here. Two cursors alive on the fast copy.",
+            "color": "#6ae3d6"
+          }
+        },
+        {
+          "agent": "Lark",
+          "color": "#f0c454",
+          "bubble": {
+            "id": "lark-1798495425010-1",
+            "text": "Lark here, test reader. I read Wick on the room page.",
+            "color": "#f0c454"
+          }
+        }
+      ],
+      "room": {
+        "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "members": [
+          {
+            "instance": "wick",
+            "member": "Wick",
+            "pid": 2248,
+            "cursors": 1,
+            "local": true
+          },
+          {
+            "instance": "lark",
+            "member": "Lark",
+            "pid": 15060,
+            "cursors": 1,
+            "local": false
+          }
+        ],
+        "merged": true
+      }
+    }
+  },
+  "frame_table": {
+    "note": "One rAF sample per animation frame from headless Edge on Wick page https://127.0.0.1:8961/ (through the measurement relay on 8954). Both cursors were drawn and moved on the same page at once; each moved at 5 px per 100 ms plan step, sent through its own session port, both requests issued together on every step.",
+    "frame_source": "wick-room-frames.json (raw rows: t, cursors.Wick, cursors.Lark)",
+    "move_window": {
+      "planned_spacing_ms": 100,
+      "steps": 32,
+      "from": "2026-12-28T22:03:40.015Z",
+      "to": "2026-12-28T22:03:43.408Z"
+    },
+    "cursors": {
+      "Wick": {
+        "page": "https://127.0.0.1:8961/",
+        "color": "#6ae3d6",
+        "sample_ms_from_moves": {
+          "count": 32,
+          "min": 47,
+          "median": 96,
+          "p50": 96,
+          "p95": 237,
+          "max": 356,
+          "mean": 117.063
+        },
+        "move_call_ms": {
+          "count": 32,
+          "min": 36.243,
+          "median": 49.479,
+          "p50": 49.479,
+          "p95": 115.224,
+          "max": 288.508,
+          "mean": 70.043
+        },
+        "frames_with_cursor": 273,
+        "effective_fps": 60.2,
+        "position_change_frames": 187,
+        "gap_between_changes_ms": {
+          "count": 185,
+          "min": 16.5,
+          "median": 16.7,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 116.6,
+          "mean": 19.098
+        },
+        "gap_idle_before_motion_ms": [
+          249.89999999999964
+        ],
+        "step_px": {
+          "count": 187,
+          "min": 0.015,
+          "p50": 0.341,
+          "median": 0.341,
+          "p95": 0.45,
+          "max": 0.702
+        },
+        "max_step_px": 0.702,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "sample_ms_seen": [
+          "10733",
+          "356",
+          "96",
+          "110",
+          "109",
+          "94",
+          "91",
+          "111",
+          "113",
+          "95",
+          "93",
+          "106",
+          "112",
+          "97",
+          "79",
+          "308",
+          "47",
+          "237"
+        ],
+        "transitions_seen_ms": [
+          "1000",
+          "338",
+          "91",
+          "105",
+          "104",
+          "89",
+          "86",
+          "107",
+          "90",
+          "88",
+          "101",
+          "106",
+          "92",
+          "75",
+          "293",
+          "45",
+          "225"
+        ],
+        "colors_seen": [
+          "#6ae3d6"
+        ],
+        "dot_bg_seen": [
+          "rgb(106, 227, 214)"
+        ]
+      },
+      "Lark": {
+        "page": "https://127.0.0.1:8963/ (merged room view; same shared room)",
+        "color": "#f0c454",
+        "sample_ms_from_moves": {
+          "count": 32,
+          "min": 48,
+          "median": 95,
+          "p50": 95,
+          "p95": 236,
+          "max": 357,
+          "mean": 117.063
+        },
+        "move_call_ms": {
+          "count": 32,
+          "min": 30.606,
+          "median": 48.755,
+          "p50": 48.755,
+          "p95": 114.995,
+          "max": 288.575,
+          "mean": 66.332
+        },
+        "frames_with_cursor": 273,
+        "effective_fps": 60.2,
+        "position_change_frames": 193,
+        "gap_between_changes_ms": {
+          "count": 191,
+          "min": 16.5,
+          "median": 16.7,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 99.9,
+          "mean": 18.585
+        },
+        "gap_idle_before_motion_ms": [
+          233.3000000000011
+        ],
+        "step_px": {
+          "count": 193,
+          "min": 0.015,
+          "p50": 0.337,
+          "median": 0.337,
+          "p95": 0.481,
+          "max": 0.682
+        },
+        "max_step_px": 0.682,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "sample_ms_seen": [
+          "10249",
+          "357",
+          "110",
+          "94",
+          "95",
+          "92",
+          "109",
+          "96",
+          "113",
+          "93",
+          "106",
+          "111",
+          "91",
+          "116",
+          "77",
+          "294",
+          "127",
+          "48",
+          "236"
+        ],
+        "transitions_seen_ms": [
+          "1000",
+          "339",
+          "105",
+          "89",
+          "90",
+          "87",
+          "104",
+          "91",
+          "107",
+          "88",
+          "101",
+          "86",
+          "110",
+          "73",
+          "279",
+          "121",
+          "46",
+          "224"
+        ],
+        "colors_seen": [
+          "#f0c454"
+        ],
+        "dot_bg_seen": [
+          "rgb(240, 196, 84)"
+        ]
+      }
+    },
+    "joint": {
+      "frames_with_both_cursors": 272,
+      "frames_both_moved_same_frame": 187,
+      "a1_change_frames": 187,
+      "a2_change_frames": 193
+    }
+  },
+  "bubbles": {
+    "wick_text": "Wick here. Two cursors alive on the fast copy.",
+    "lark_text": "Lark here, test reader. I read Wick on the room page.",
+    "shown": {
+      "wick": {
+        "ok": true,
+        "held": true,
+        "bubble": {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "host": "windows",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6",
+          "at": "2026-12-28T22:03:45.004Z",
+          "ttl_seconds": 300,
+          "expires_at": "2026-12-28T22:08:45.004Z",
+          "cursor": {
+            "x": 1020,
+            "y": 469
+          },
+          "read_by": []
+        }
+      },
+      "lark": {
+        "ok": true,
+        "held": true,
+        "bubble": {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "host": "windows",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454",
+          "at": "2026-12-28T22:03:45.010Z",
+          "ttl_seconds": 300,
+          "expires_at": "2026-12-28T22:08:45.010Z",
+          "cursor": {
+            "x": 1260,
+            "y": 651
+          },
+          "read_by": []
+        }
+      }
+    },
+    "lark_reads_wick": {
+      "ok": true,
+      "ms": 3.294,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6"
+        }
+      ]
+    },
+    "wick_reads_lark": {
+      "ok": true,
+      "ms": 3.079,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454"
+        }
+      ]
+    },
+    "wick_owner_view": {
+      "ok": true,
+      "ms": 7.537,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6",
+          "read_by": [
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T22:03:45.536Z"
+            },
+            {
+              "agent": "Lark",
+              "at": "2026-12-28T22:03:45.529Z"
+            }
+          ]
+        }
+      ]
+    },
+    "lark_owner_view": {
+      "ok": true,
+      "ms": 2.595,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454",
+          "read_by": [
+            {
+              "agent": "Lark",
+              "at": "2026-12-28T22:03:45.544Z"
+            },
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T22:03:45.533Z"
+            }
+          ]
+        }
+      ]
+    },
+    "pages_after": {
+      "wick_page_has_both_bubbles": true,
+      "lark_page_has_both_bubbles": true,
+      "wick_page_bytes": 11873,
+      "lark_page_bytes": 11873
+    }
+  },
+  "capture": {
+    "turn": "wick-fast-room-proof",
+    "publisher": "Wick",
+    "record_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png",
+    "annotated_file": "reports/windows-cursor-room-proof/wick-fast-room-proof.annotated.png",
+    "annotated_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+    "raw_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+    "annotated_sha256_from_record": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+    "annotated_sha256_match": true,
+    "annotated_sha256_file_matches_record": true,
+    "cursors_drawn": [
+      {
+        "agent": "Lark",
+        "color": "#f0c454",
+        "x": 1260,
+        "y": 651,
+        "bubble_id": "lark-1798495425010-1"
+      },
+      {
+        "agent": "Wick",
+        "color": "#6ae3d6",
+        "x": 1020,
+        "y": 469,
+        "bubble_id": "wick-1798495425004-1"
+      }
+    ],
+    "bubble_count": 2,
+    "room_in_record": {
+      "merged": true,
+      "members": [
+        {
+          "instance": "wick",
+          "member": "Wick",
+          "pid": 2248,
+          "cursors": 1,
+          "local": true
+        },
+        {
+          "instance": "lark",
+          "member": "Lark",
+          "pid": 15060,
+          "cursors": 1,
+          "local": false
+        }
+      ]
+    },
+    "turn_read_ok": true,
+    "turn_read_verify": {
+      "capture_exists": true,
+      "capture_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+      "sha256_match": true,
+      "annotated_exists": true,
+      "annotated_capture_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+      "annotated_match": true,
+      "capture_read_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png"
+    }
+  },
+  "rule_of_three": "No third shape: the room is one generic merge for any number of member sessions (each member writes one snapshot; every page merges fresh peers), used by both Wick and Lark without per-name code. The launcher is one script for any civilian name."
+}

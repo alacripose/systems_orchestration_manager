@@ -72,7 +72,7 @@ Read before inferring. Do not stitch answers together, do not reduce scope to cl
 You need to use your integrations and file searches and family projects tools to be able to understand the documentation and integration with the debian server machine that provides a cua agent to talk to intead of assuming something does not exist.
 
 
-Final messages are a failure for autonomous work. You hand off to the mission prompter or the user and whichever comes next is part of the work
+Final messages are a failure only when autonomous work is unfinished; a plain answer ends the turn. Hand unfinished work back to the mission prompter or the user and whichever comes next is part of the work
 
 If I say something is in a good spot, create a gate from there to debug it, instead of potentially looping on the same problem multiple times for 24 straight hours.
 
@@ -173,3 +173,4 @@ second harness with a different runtime, which is why the constraint is not mere
 
 **Receipt:** `projects/cua_clientside_control/reports/framework-register.json`;
 **doc:** `projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md`.
+**Register digest:** `blake3:0aaadb7b04e5e428979802f57e99326f3710b8d92cf494cbd9439415b747f64c`

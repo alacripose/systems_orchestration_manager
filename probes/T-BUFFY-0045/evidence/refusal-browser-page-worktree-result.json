@@ -1,0 +1,12 @@
+REFUSED drift-parent-changed: the marker carries b6f979aff5776a1cf559f095623d20c746e925a6 and this door is 96497321434bc59014b9b0f8d9a18bb1d96072e6
+{
+  "carried": "b6f979aff5776a1cf559f095623d20c746e925a6",
+  "detail": "the marker carries b6f979aff5776a1cf559f095623d20c746e925a6 and this door is 96497321434bc59014b9b0f8d9a18bb1d96072e6",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "measured": "96497321434bc59014b9b0f8d9a18bb1d96072e6",
+  "refusal": "drift-parent-changed",
+  "returned_bytes": 117,
+  "total_bytes": 117,
+  "truncated": false
+}

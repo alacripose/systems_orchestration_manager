@@ -1,0 +1,13 @@
+{
+  "action": "flush",
+  "failed": 1,
+  "held": false,
+  "refusal": "outbox-account-mismatch",
+  "route": "outbox",
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-mismatch.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-mismatch.jsonl",
+  "summary": "1 row(s) waiting",
+  "url": "http://127.0.0.1:47899/api/chat",
+  "waiting": 1
+}

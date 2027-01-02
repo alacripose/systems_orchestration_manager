@@ -1,0 +1,73 @@
+{
+  "schema": "popit.cua-page-timing-spread/1",
+  "ticket": "T-BUFFY-0046",
+  "date": "2026-12-28",
+  "source": "five consecutive live door calls, same page, same probe page_act",
+  "page": "projects/cua_clientside_control/pages/page-act.html",
+  "fixture_changed": true,
+  "fixture_note": "The fixture changed as its own step. The grid tile is cached and paint starts on the first move. The note overlay is off because the prose gate rejected it.",
+  "runs": [
+    {"run": 1, "total": 5565, "launch": 1592, "act": 3215, "capture": 19, "close": 721, "target": 1586, "ws": 1, "halo_start": 5, "load_wait": 2727, "moves": 244, "frame_wait": 238, "kill": 655, "profile_remove": 37, "frames": 12, "halo_samples": 12, "all_held": true, "endpoint_class": "undisturbed"},
+    {"run": 2, "total": 4636, "launch": 654, "act": 2948, "capture": 525, "close": 490, "target": 647, "ws": 1, "halo_start": 5, "load_wait": 2352, "moves": 381, "frame_wait": 206, "kill": 433, "profile_remove": 29, "frames": 12, "halo_samples": 12, "all_held": true, "endpoint_class": "undisturbed"},
+    {"run": 3, "total": 5419, "launch": 996, "act": 3074, "capture": 279, "close": 1051, "target": 989, "ws": 1, "halo_start": 5, "load_wait": 2434, "moves": 428, "frame_wait": 204, "kill": 793, "profile_remove": 232, "frames": 12, "halo_samples": 12, "all_held": true, "endpoint_class": "undisturbed"},
+    {"run": 4, "total": 3408, "launch": 726, "act": 2073, "capture": 16, "close": 575, "target": 720, "ws": 0, "halo_start": 4, "load_wait": 840, "moves": 527, "frame_wait": 703, "kill": 525, "profile_remove": 24, "frames": 12, "halo_samples": 12, "all_held": true, "endpoint_class": "undisturbed"},
+    {"run": 5, "total": 4371, "launch": 524, "act": 3453, "capture": 18, "close": 358, "target": 517, "ws": 1, "halo_start": 5, "load_wait": 1762, "moves": 563, "frame_wait": 1122, "kill": 306, "profile_remove": 25, "frames": 12, "halo_samples": 12, "all_held": true, "endpoint_class": "undisturbed"}
+  ],
+  "summary": {
+    "total": {"min": 3408, "median": 4636, "max": 5565, "spread": 2157},
+    "launch": {"min": 524, "median": 726, "max": 1592, "spread": 1068},
+    "act": {"min": 2073, "median": 3074, "max": 3453, "spread": 1380},
+    "capture": {"min": 16, "median": 19, "max": 525, "spread": 509},
+    "close": {"min": 358, "median": 575, "max": 1051, "spread": 693},
+    "target": {"min": 517, "median": 720, "max": 1586, "spread": 1069},
+    "load_wait": {"min": 840, "median": 2352, "max": 2727, "spread": 1887},
+    "moves": {"min": 244, "median": 428, "max": 563, "spread": 319},
+    "frame_wait": {"min": 204, "median": 238, "max": 1122, "spread": 918},
+    "kill": {"min": 306, "median": 525, "max": 793, "spread": 487},
+    "profile_remove": {"min": 24, "median": 29, "max": 232, "spread": 208}
+  },
+  "launch_breakdown": {
+    "residual_before_session_ms": "18 to 19 ms: profile directory, stderr file and process spawn before the timer starts",
+    "target_ms": "517 to 1586 ms: wait for DevToolsActivePort and the page target; 98.8 to 99.6 percent of launch_ms",
+    "ws_ms": "0 to 1 ms: loopback WebSocket connect",
+    "halo_ms": "4 to 5 ms: halo surface start",
+    "fast_launch": "run 5: launch 524 ms, target 517 ms, ws 1 ms, halo 5 ms; load_wait 1762 ms; total 4371 ms",
+    "slow_launch": "run 1: launch 1592 ms, target 1586 ms, ws 1 ms, halo 5 ms; load_wait 2727 ms; total 5565 ms",
+    "variance_note": "The fast and slow launch differ almost only in target_ms, the time for Edge to publish its DevTools target. ws connect and halo start stay flat."
+  },
+  "spread_evidence": {
+    "total_drivers": "Pearson correlation over the five runs: load_wait vs total 0.96; launch vs total 0.70; target_ms vs load_wait 0.59; frame_wait vs total -0.62.",
+    "reading": "Launch variance is real, but page readiness (load_wait) moves total time more than launch does. Frame wait trades off against load_wait: when the page becomes ready late, the twelve frames arrive quickly; when it becomes ready early, frame wait rises.",
+    "capture_spike": "capture_ms is usually 16 to 19 ms and spiked to 279 and 525 ms in runs 3 and 2. F: had 1.8 GB free at 100 percent use during the sample, so disk pressure is a likely cause of the capture and profile-remove spikes.",
+    "environment": "F: 233G size, 231G used, 1.8G free, 100 percent use."
+  },
+  "warm_reuse_hypothesis": {
+    "measured": false,
+    "decision": "Not measured live because a reused process or kept profile changes the lifecycle the receipt certifies: process_tree_ended and profile_removed would become false, and a persistent browser process would not be checked as zero windows outside its run.",
+    "upper_bound_from_measurements": "A warm or reused process could remove at most target_ms: median 720 ms, max 1586 ms, min 517 ms. It would not remove load_wait (median 2352 ms), close (median 575 ms) or capture spikes.",
+    "class_effect": "Endpoint class undisturbed depends on pointer, foreground and hook samples. Reuse does not by itself disturb them, but keeping a browser alive changes the no-visible-window guarantee and the profile and process-tree checks. No class change was made.",
+    "recommendation": "Do not reuse a browser for the certified page act without Owner approval and a new isolation check. A separate warm-profile probe can measure the gain later without changing the certified run."
+  },
+  "irreducible": [
+    "Cold Edge process start to DevTools target: target_ms median 720 ms, max 1586 ms.",
+    "Windows process-tree teardown: kill_ms median 525 ms, max 793 ms.",
+    "Browser compositor frame pacing and the shared machine scheduling load.",
+    "Disk-pressure spikes on F: while it holds 1.8 GB free at 100 percent use."
+  ],
+  "still_ours": [
+    "load_wait_ms: median 2352 ms, spread 1887 ms, and the strongest correlation with total. The readiness loop polls Runtime.evaluate every 10 ms; the largest variable is still our wait for document ready and window.__cua.",
+    "frame_wait_ms: median 238 ms, max 1122 ms. The stream starts after moves and blocks on read_next, but frame delivery still stalls.",
+    "capture_ms spikes: median 19 ms, max 525 ms. Disk writes for the two BMP captures and the receipt can likely be reduced or ordered better.",
+    "profile_remove_ms spikes: median 29 ms, max 232 ms, likely tied to disk pressure."
+  ],
+  "decision_note": [
+    "Decision needed: should the 3000 ms target cover total elapsed including launch and close, or the act alone?",
+    "View: set the 3000 ms target on the act alone, and give launch and close their own separate bound.",
+    "Numbers: over five runs total had median 4636 ms, minimum 3408 ms and maximum 5565 ms. Even the best run never reached 3000 ms.",
+    "Outside the act, launch median 726 ms plus capture median 19 ms plus close median 575 ms is about 1320 ms, and the worst launch plus close reached 2643 ms.",
+    "For total to meet 3000 ms with a typical launch and close, the act would need to finish near 1680 ms. The act median is 3074 ms and its minimum is 2073 ms.",
+    "The act alone is also not at a repeatable 3000 ms yet: its median 3074 ms misses by 74 ms, while two of five runs passed (2948 ms and 2073 ms).",
+    "Launch and close measure the machine and Edge startup, not the control's moves. Mixing them into one number hides which part the control can still cut.",
+    "If total elapsed must carry the 3000 ms gate, the numbers do not support it on this machine without browser reuse or a faster host. A total bound near 5000 ms would fit the observed median; the act target stays 3000 ms."
+  ]
+}

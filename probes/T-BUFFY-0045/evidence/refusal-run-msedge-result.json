@@ -1,0 +1,9 @@
+{
+  "detail": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe is none of: an inspector ([\"git\", \"git.exe\", \"sha256sum\", \"sha256sum.exe\", \"where\", \"where.exe\", \"cargo\", \"cargo.exe\"]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "run-script-program-refused",
+  "returned_bytes": 286,
+  "total_bytes": 286,
+  "truncated": false
+}

@@ -14,7 +14,6 @@ use std::path::PathBuf;
 use std::process::Command;
 
 use crate::act;
-use crate::envelope;
 
 /// The register that names the declared remotes beside the declared routes.
 fn register_path() -> PathBuf {
@@ -37,25 +36,6 @@ pub fn declared_remotes() -> Vec<String> {
                 .collect()
         })
         .unwrap_or_default()
-}
-
-/// A proof over one claim. Empty is `receipt-absent`, a proof for other words is `receipt-not-this-act`.
-fn proof_over(claim: &str, proof: &str) -> Result<(), String> {
-    if proof.trim().is_empty() {
-        return Err("receipt-absent".to_string());
-    }
-    let parsed: envelope::Envelope =
-        serde_json::from_str(proof).map_err(|_| "envelope-malformed".to_string())?;
-    match envelope::verify(&parsed) {
-        Ok(_) => {
-            if parsed.claim == claim {
-                Ok(())
-            } else {
-                Err("receipt-not-this-act".to_string())
-            }
-        }
-        Err(code) => Err(code.to_string()),
-    }
 }
 
 fn git(root: &PathBuf, words: &[&str]) -> (bool, String, String) {
@@ -122,8 +102,8 @@ pub fn fetch_remote(remote: &str, reference: &str, ticket: &str, proof: &str) ->
             "detail": "name the ref to read with --ref", "ticket": ticket });
     }
     let claim = format!("fetch|{remote}|{reference}|{ticket}");
-    if let Err(code) = proof_over(&claim, proof) {
-        return json!({ "held": false, "refusal": code, "claim": claim, "ticket": ticket });
+    if let Some(refusal) = crate::routes::judge_proof(&claim, ticket, proof) {
+        return refusal;
     }
     let root = PathBuf::from(act::office());
     // The tracking ref is what a fetch moves, so that is what the row names on both sides of the act.
@@ -205,8 +185,8 @@ pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proo
         }
     };
     let claim = format!("merge|{worktree}|{from}|{branch}|{ticket}");
-    if let Err(code) = proof_over(&claim, proof) {
-        return json!({ "held": false, "refusal": code, "claim": claim, "ticket": ticket });
+    if let Some(refusal) = crate::routes::judge_proof(&claim, ticket, proof) {
+        return refusal;
     }
     let root = PathBuf::from(act::office());
     let candidate = PathBuf::from(worktree);

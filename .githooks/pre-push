@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local pre-push caller for the one read-only brief-copies check.
+# The Debian copy is checked by the Debian caller, because that path lives on that host.
+root=$(git rev-parse --show-toplevel) || exit 0
+exec node "$root/projects/cua_clientside_control/tools/brief-copies-check.mjs" --scope local --root "$root"

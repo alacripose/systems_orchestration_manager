@@ -1,0 +1,736 @@
+{
+  "schema": "openlock.wick-cursor-runbook-report/1",
+  "agent": "Wick",
+  "ran_at": "2026-12-28T23:15:44.756Z",
+  "project": "projects/cua_clientside_control",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": "1.2 blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
+  "branch": "wick/skydive-fast-cursor",
+  "base_commit": "8c30ce9143de827804cda3078fce503156c4aed0",
+  "what_is_proved": {
+    "one_command_set": "tools/skydive-fast/cursor.mjs has start, bubble, turn, stop, status and list for any civilian name; door_turn.mjs is deleted and its logic lives in turn.",
+    "clean_real_window": "A real desktop Edge window shows two named cursors, one bubble, the test-reader label, a padlock address bar and no security warning, using a throwaway profile with no relay and no --ignore-certificate-errors.",
+    "runbook": "docs/CURSOR-RUNBOOK.md tells another civilian how to start, bubble, turn, check, stop and what to look for.",
+    "runbook_proof": "Eight runbook commands ran from the project folder with nothing else; every one exited zero with held true."
+  },
+  "commands": [
+    {
+      "command": "start --name <Name> [--x ..] [--y ..] [--note \"..\"]",
+      "what_it_does": "Starts one session surface on a free port pair, places the named cursor on the shared room and records the member role from the note.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs start --name Wick",
+      "observed": "held true, member Wick, role civilian, ports 8960 and 8961, page_url https://127.0.0.1:8961/; with note \"test reader, not Lark at work\" member Lark got role test-reader, ports 8962 and 8963."
+    },
+    {
+      "command": "bubble --name <Name> --text \"..\" [--ttl <sec>]",
+      "what_it_does": "Shows a short text bubble above the named cursor in the room until its time runs out.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+      "observed": "held true, one bubble by Wick with text \"Wick is at the desk.\" and the cursor point; in the window proof Wick had one bubble \"Read the page and pressed at 504, 45.\"."
+    },
+    {
+      "command": "turn --name <Name> --turn <id> [--probe page_act] [--action \"..\"] [--ttl <sec>] [--ticket <id>]",
+      "what_it_does": "Runs one real door page act, then reads the screen once under the named cursor and moves it to the page point the door touched, with a bubble.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+      "observed": "held true; door held with receipt projects/cua_clientside_control/reports/page-act.json, selected page point 504, 45, follow moved Wick from 1700, 260 to 756, 68 and stored one read reads/runbook-turn-1.png."
+    },
+    {
+      "command": "stop --name <Name>",
+      "what_it_does": "Stops the named session surface, frees its port pair and removes its cursor from the room.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+      "observed": "held true, pid_alive false, port_free true, page_port_free true for both Wick and Lark."
+    },
+    {
+      "command": "status --name <Name>",
+      "what_it_does": "Reports the named session record, ports, role and whether its process lives.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs status --name Wick",
+      "observed": "held true, member Wick, pid_alive true, role civilian, note null, ports 8960 and 8961."
+    },
+    {
+      "command": "list",
+      "what_it_does": "Lists every session record in the project with its role and live state.",
+      "example_typed": "node tools/skydive-fast/cursor.mjs list",
+      "observed": "held true, count 2, Lark test-reader live and Wick civilian live."
+    }
+  ],
+  "real_window": {
+    "proof": "probes/T-BUFFY-0045/cert10/cert10-run.cjs",
+    "screenshot": {
+      "file": "reports/cursor-runbook-proof/edge-trusted-window.png",
+      "sha256": "2ccc7f902047a6b2a1c0048e2fc49608c0cb976ebb961f8827a70dcef3a7acd6",
+      "bytes": 84697
+    },
+    "browser": {
+      "name": "Microsoft Edge",
+      "version": "159.0.4402.78",
+      "pid": 20408,
+      "window_title": "Skydive shared surface - Personal - Microsoft Edge",
+      "window_rect": [
+        140,
+        50,
+        1500,
+        950
+      ],
+      "profile_dir": "projects/cua_clientside_control/logs/edge-trust-cert10 (removed after capture)"
+    },
+    "url": "https://127.0.0.1:8961/",
+    "flags": [
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--disable-sync",
+      "--disable-features=msEdgeSyncPromo,msEdgeAccountConsistency",
+      "--test-type",
+      "--ignore-certificate-errors-spki-list=r5jA7HNcHH/fCL6vjC9tU03d9oD60sHIecEaPfOaf+g=",
+      "--user-data-dir=F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\edge-trust-cert10",
+      "--window-size=1500,950",
+      "--window-position=140,50",
+      "--new-window",
+      "https://127.0.0.1:8961/"
+    ],
+    "why_these_flags": {
+      "profile": "--user-data-dir points Edge at a fresh throwaway profile; --no-first-run, --disable-sync, --disable-features=msEdgeSyncPromo,msEdgeAccountConsistency stop the sync popup; --disable-extensions keeps the window plain.",
+      "certificate": "--ignore-certificate-errors-spki-list=r5jA7HNcHH/fCL6vjC9tU03d9oD60sHIecEaPfOaf+g= trusts only the family-desk server certificate (CN=family-desk, SPKI pin) in this Edge process; the flag --ignore-certificate-errors is absent and no relay is used.",
+      "test_type": "--test-type hides the unsupported-flag infobar that Edge shows for command line flags."
+    },
+    "client_certificate": "The family-desk-client certificate enters the Windows CurrentUser My store for the run (certutil -user -f -p <pass> -importPFX My <pfx> NoRoot) and Wick removes it after capture. Edge shows a native certificate picker once for a fresh profile; probes/T-BUFFY-0045/cert10/confirm-cert-picker.ps1 selects the row with Space and confirms with Enter.",
+    "picker": {
+      "confirmed": true,
+      "tries": [
+        {
+          "try": 1,
+          "status": 1,
+          "result": {
+            "pid": 20408,
+            "reason": "picker-absent",
+            "confirmed": false
+          }
+        },
+        {
+          "try": 2,
+          "status": 0,
+          "result": {
+            "picker_still_open": false,
+            "pid": 20408,
+            "foreground_matched": true,
+            "confirmed": true
+          }
+        }
+      ]
+    },
+    "observed_in_screenshot": {
+      "by": "Wick viewed the PNG reports/cursor-runbook-proof/edge-trusted-window.png",
+      "one_tab": true,
+      "address_bar": "https://127.0.0.1:8961",
+      "padlock_shown": true,
+      "not_secure_text_absent": true,
+      "security_warning_bar_absent": true,
+      "unsupported_flag_infobar_absent": true,
+      "sync_popup_absent": true,
+      "named_cursors_seen": [
+        "Wick (teal, at the stage point near the top)",
+        "Lark (test reader) (gold, lower right)"
+      ],
+      "bubbles_seen": 1,
+      "bubble_text": "Read the page and pressed at 504, 45.",
+      "other_pointer": "A plain pink arrow sits near Lark; it is that session cua-driver desktop overlay pointer at Lark raw screen position (1150, 600), not a named room cursor.",
+      "windows_security_toast": "A Windows Security toast intrudes at the bottom-right corner of the desktop, outside the Edge page."
+    },
+    "page_state_after_turn": {
+      "html": {
+        "status": 200,
+        "bytes": 13190,
+        "has_both_names": true,
+        "has_test_reader_label": true
+      },
+      "cursors": [
+        {
+          "agent": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "raw": {
+            "x": 756,
+            "y": 68
+          },
+          "left_pct": 42.474,
+          "top_pct": 22.714,
+          "bubble": "Read the page and pressed at 504, 45."
+        },
+        {
+          "agent": "Lark",
+          "role": "test-reader",
+          "test_reader": true,
+          "raw": {
+            "x": 1150,
+            "y": 600
+          },
+          "left_pct": 60.091,
+          "top_pct": 52.778,
+          "bubble": null
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "wick-1798499163580-1",
+          "agent": "Wick",
+          "text": "Read the page and pressed at 504, 45.",
+          "ttl_seconds": 120,
+          "cursor": {
+            "x": 756,
+            "y": 68
+          }
+        }
+      ]
+    },
+    "door_turn": {
+      "agent": "Wick",
+      "turn": "door-turn-2",
+      "held": true,
+      "door": {
+        "route": "cua",
+        "act": "page",
+        "probe": "page_act",
+        "held": true,
+        "page_acted": true,
+        "frames_received": 12,
+        "moves_sent": 12,
+        "elapsed_ms": 6642,
+        "verdict": {
+          "all_held": true,
+          "clip_constant": true,
+          "clip_full_screen": true,
+          "endpoint_class": "undisturbed",
+          "foreground_unchanged": true,
+          "frames_streamed": true,
+          "fresh_context": true,
+          "halo_equals_page_pointer": true,
+          "halo_painted": true,
+          "never_asked_for_pointer_lock": true,
+          "no_window": true,
+          "real_pointer_equal": true
+        },
+        "receipt": "projects/cua_clientside_control/reports/page-act.json",
+        "receipt_digest": "blake3:ab1de4177cc71f465844b63c36b1c1ab1dcf58455eeaba7bad2c301623005ccd",
+        "selected_halo": {
+          "move_index": 6,
+          "page_x": 504,
+          "page_y": 45,
+          "selected": true
+        },
+        "last_halo": {
+          "move_index": 11,
+          "page_x": 923,
+          "page_y": 45
+        },
+        "halo_count": 12,
+        "viewport": [
+          1280,
+          720
+        ]
+      },
+      "follow": {
+        "cursor": {
+          "before": {
+            "x": 900,
+            "y": 430
+          },
+          "after": {
+            "x": 756,
+            "y": 68
+          },
+          "smoothed": {
+            "x": 815.51,
+            "y": 245.31
+          },
+          "sample_ms": 11850,
+          "left_pct": 39.38,
+          "top_pct": 6.3
+        },
+        "target": {
+          "page": {
+            "x": 504,
+            "y": 45
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "fraction": {
+            "x": 0.39,
+            "y": 0.06
+          },
+          "screen": {
+            "x": 756,
+            "y": 68
+          }
+        },
+        "bubble": {
+          "id": "wick-1798499163580-1",
+          "text": "Read the page and pressed at 504, 45.",
+          "expires_at": "2026-12-28T23:08:03.580Z"
+        },
+        "read": {
+          "schema": "openlock.skydive-screen-read/1",
+          "agent": "Wick",
+          "host": "windows",
+          "turn": "door-turn-2",
+          "at": "2026-12-28T23:06:03.488Z",
+          "reads_in_turn": 1,
+          "file": "logs/stream-fast/sessions/wick/reads/door-turn-2.png",
+          "sha256": "7265efc410383df6f6cefc6a70b3baf9a3c4e1450101c70c04d05b85468a653b",
+          "bytes": 398696,
+          "width": 1920,
+          "height": 1080,
+          "act": {
+            "route": "cua",
+            "act": "page",
+            "probe": "page_act",
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:ab1de4177cc71f465844b63c36b1c1ab1dcf58455eeaba7bad2c301623005ccd"
+          }
+        }
+      }
+    },
+    "turn_read": {
+      "file": "logs/stream-fast/sessions/wick/reads/door-turn-2.png",
+      "sha256": "7265efc410383df6f6cefc6a70b3baf9a3c4e1450101c70c04d05b85468a653b",
+      "bytes": 398696
+    },
+    "files": [
+      {
+        "file": "reports/cursor-runbook-proof/door-turn-2.turn.json",
+        "sha256": "2f0d2dea910becb18964745be0a945b62965969a165674c4dc0f5358a2cf328e",
+        "bytes": 4458
+      },
+      {
+        "file": "reports/cursor-runbook-proof/door-turn-2.door.json",
+        "sha256": "8895cab886b62ddca2b422982bde2d48acb1aeb7cc50092fa9a98c66a074ce92",
+        "bytes": 2044
+      },
+      {
+        "file": "reports/cursor-runbook-proof/door-turn-2.follow.json",
+        "sha256": "d094bc4d07b9cc5cec44315601ab80303d3a41ef8b07597f46561229590bc3dd",
+        "bytes": 2737
+      },
+      {
+        "file": "reports/cursor-runbook-proof/door-turn-2.evidence.json",
+        "sha256": "ea4a85a7ef58df666cc77b610745de96b6fa916f9416d74b33440c42d21fe18c",
+        "bytes": 1447
+      },
+      {
+        "file": "reports/cursor-runbook-proof/door-turn-2.read.png",
+        "sha256": "7265efc410383df6f6cefc6a70b3baf9a3c4e1450101c70c04d05b85468a653b",
+        "bytes": 398696
+      }
+    ]
+  },
+  "runbook": {
+    "file": "projects/cua_clientside_control/docs/CURSOR-RUNBOOK.md",
+    "sha256": "8ef0a5bc9558721acf2e20d87108135933f32cdf1d270fac74f510858f11957f",
+    "covers": [
+      "before the first command",
+      "start a cursor",
+      "label a test reader with a note",
+      "send a bubble",
+      "turn with the door",
+      "status and list",
+      "stop a cursor",
+      "look at the room and three things to look for"
+    ],
+    "prose_gate": "The project AGENTS.md prose gate applies to new markdown; the door commit result records whether this file passed."
+  },
+  "runbook_proof": {
+    "how": "Each typed line copies a runbook command with the civilian name filled in. Commands run in the project folder with the runbook shell variables set and nothing else.",
+    "environment": {
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "DEVKIT_ROOT": "F:/Documents/systems_orchestration_manager",
+      "OPENLOCK_FAMILY_ROSTER": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\orchestration-devkit\\roster.json"
+    },
+    "summary": {
+      "typed": [
+        "node tools/skydive-fast/cursor.mjs start --name Wick",
+        "node tools/skydive-fast/cursor.mjs start --name Lark --note \"test reader, not Lark at work\"",
+        "node tools/skydive-fast/cursor.mjs status --name Wick",
+        "node tools/skydive-fast/cursor.mjs list",
+        "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+        "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+        "node tools/skydive-fast/cursor.mjs stop --name Lark",
+        "node tools/skydive-fast/cursor.mjs stop --name Wick"
+      ],
+      "all_exit_zero": true,
+      "all_held": true,
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "returned_held": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "steps": [
+      {
+        "step": "start Wick (civilian)",
+        "typed": "node tools/skydive-fast/cursor.mjs start --name Wick",
+        "exit": 0,
+        "held": true,
+        "ms": 745,
+        "returned_summary": {
+          "held": true,
+          "member": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "note": null,
+          "port": 8960,
+          "page_port": 8961,
+          "page_url": "https://127.0.0.1:8961/",
+          "pid_alive": true
+        }
+      },
+      {
+        "step": "start Lark (test reader with note)",
+        "typed": "node tools/skydive-fast/cursor.mjs start --name Lark --note \"test reader, not Lark at work\"",
+        "exit": 0,
+        "held": true,
+        "ms": 636,
+        "returned_summary": {
+          "held": true,
+          "member": "Lark",
+          "role": "test-reader",
+          "test_reader": true,
+          "note": "test reader, not Lark at work",
+          "port": 8962,
+          "page_port": 8963,
+          "page_url": "https://127.0.0.1:8963/",
+          "pid_alive": true
+        }
+      },
+      {
+        "step": "status Wick",
+        "typed": "node tools/skydive-fast/cursor.mjs status --name Wick",
+        "exit": 0,
+        "held": true,
+        "ms": 248,
+        "returned_summary": {
+          "held": true,
+          "member": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "note": null,
+          "port": 8960,
+          "page_port": 8961,
+          "page_url": "https://127.0.0.1:8961/",
+          "pid_alive": true
+        }
+      },
+      {
+        "step": "list sessions",
+        "typed": "node tools/skydive-fast/cursor.mjs list",
+        "exit": 0,
+        "held": true,
+        "ms": 253,
+        "returned_summary": {
+          "held": true,
+          "count": 2,
+          "sessions": [
+            {
+              "member": "Lark",
+              "role": "test-reader",
+              "pid_alive": true
+            },
+            {
+              "member": "Wick",
+              "role": "civilian",
+              "pid_alive": true
+            }
+          ]
+        }
+      },
+      {
+        "step": "bubble Wick",
+        "typed": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\"",
+        "exit": 0,
+        "held": true,
+        "ms": 316,
+        "returned_summary": {
+          "held": true,
+          "bubble": {
+            "id": "wick-1798499317414-1",
+            "agent": "Wick",
+            "text": "Wick is at the desk.",
+            "ttl_seconds": 20,
+            "expires_at": "2026-12-28T23:08:57.414Z",
+            "cursor": {
+              "x": 1700,
+              "y": 260
+            }
+          }
+        }
+      },
+      {
+        "step": "turn Wick with the real door",
+        "typed": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn runbook-turn-1",
+        "exit": 0,
+        "held": true,
+        "ms": 7693,
+        "returned_summary": {
+          "held": true,
+          "turn": "runbook-turn-1",
+          "agent": "Wick",
+          "door": {
+            "held": true,
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73",
+            "elapsed_ms": 7150,
+            "selected_halo": {
+              "move_index": 6,
+              "page_x": 504,
+              "page_y": 45,
+              "selected": true
+            },
+            "halo_count": 12
+          }
+        }
+      },
+      {
+        "step": "stop Lark",
+        "typed": "node tools/skydive-fast/cursor.mjs stop --name Lark",
+        "exit": 0,
+        "held": true,
+        "ms": 558,
+        "returned_summary": {
+          "held": true,
+          "member": "Lark",
+          "role": "test-reader",
+          "test_reader": true,
+          "note": "test reader, not Lark at work",
+          "port": 8962,
+          "page_port": 8963,
+          "page_url": "https://127.0.0.1:8963/",
+          "pid_alive": false,
+          "port_free": true,
+          "page_port_free": true
+        }
+      },
+      {
+        "step": "stop Wick",
+        "typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+        "exit": 0,
+        "held": true,
+        "ms": 553,
+        "returned_summary": {
+          "held": true,
+          "member": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "note": null,
+          "port": 8960,
+          "page_port": 8961,
+          "page_url": "https://127.0.0.1:8961/",
+          "pid_alive": false,
+          "port_free": true,
+          "page_port_free": true
+        }
+      }
+    ],
+    "left_behind": {
+      "turn_record": {
+        "file": "logs/stream-fast/sessions/wick/door/runbook-turn-1.turn.json",
+        "agent": "Wick",
+        "turn": "runbook-turn-1",
+        "held": true,
+        "door_held": true,
+        "receipt": "projects/cua_clientside_control/reports/page-act.json",
+        "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73",
+        "elapsed_ms": 7150,
+        "selected_halo": {
+          "move_index": 6,
+          "page_x": 504,
+          "page_y": 45,
+          "selected": true
+        },
+        "cursor": {
+          "before": {
+            "x": 1700,
+            "y": 260
+          },
+          "after": {
+            "x": 756,
+            "y": 68
+          },
+          "smoothed": {
+            "x": 1110,
+            "y": 140
+          },
+          "sample_ms": 9131,
+          "left_pct": 39.38,
+          "top_pct": 6.3
+        },
+        "target": {
+          "page": {
+            "x": 504,
+            "y": 45
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "fraction": {
+            "x": 0.39,
+            "y": 0.06
+          },
+          "screen": {
+            "x": 756,
+            "y": 68
+          }
+        },
+        "bubble": {
+          "id": "wick-1798499325093-2",
+          "text": "Read the page and pressed at 504, 45.",
+          "expires_at": "2026-12-28T23:10:45.093Z"
+        },
+        "read": {
+          "schema": "openlock.skydive-screen-read/1",
+          "agent": "Wick",
+          "host": "windows",
+          "turn": "runbook-turn-1",
+          "at": "2026-12-28T23:08:45.003Z",
+          "reads_in_turn": 1,
+          "file": "logs/stream-fast/sessions/wick/reads/runbook-turn-1.png",
+          "sha256": "6c5bab4f123f5dc367b8412aedadda87edcdb4302710b11a246000f562bac89e",
+          "bytes": 367181,
+          "width": 1920,
+          "height": 1080,
+          "act": {
+            "route": "cua",
+            "act": "page",
+            "probe": "page_act",
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:e64114011d36b89efd8b62810b4199be06610dbc1be42b96de89b3b11e2a8b73"
+          }
+        },
+        "reads_in_turn": 1
+      },
+      "follow_file": "logs/stream-fast/sessions/wick/turns/runbook-turn-1.follow.json",
+      "read": {
+        "file": "logs/stream-fast/sessions/wick/reads/runbook-turn-1.png",
+        "sha256": "6c5bab4f123f5dc367b8412aedadda87edcdb4302710b11a246000f562bac89e",
+        "bytes": 367181
+      },
+      "lark_session": {
+        "role": "test-reader",
+        "test_reader": true,
+        "note": "test reader, not Lark at work",
+        "pid_alive": false
+      },
+      "room_members_after": [],
+      "receipt_copy_sha256": "1bbf29c80c50aee014698896c33b4f74525cdc3ceb42b39bd149a1130f277bda"
+    },
+    "transcript_file": {
+      "file": "reports/cursor-runbook-proof/runbook-proof.json",
+      "sha256": "2494d6bd9d85ad42dbac1c4e3eaf50e298493f0522c2a4a551c29e39929e13d6"
+    },
+    "note": "The transcript keeps every full command stdout object in runbook-proof.json; steps here summarize the same returns."
+  },
+  "certificate_trust": {
+    "decision": "Throwaway profile, no relay, no --ignore-certificate-errors.",
+    "what_works_without_elevation": "Edge loads https://127.0.0.1:8961 with a padlock in a fresh profile when the family-desk server certificate matches the scoped SPKI pin flag and the family-desk-client certificate sits in Windows CurrentUser My.",
+    "limits": [
+      "Edge on Windows reads trusted roots and client certificates from the Windows user store, not from files inside the profile folder, so the profile alone cannot hold the family CA.",
+      "Adding the family CA to CurrentUser Root from a script blocks on a Windows Security Warning consent dialog (probe evidence cert10-root-prompt.png); Wick killed that attempt.",
+      "Writing Edge CACertificates or AutoSelectCertificateForUrls policy under HKCU returns Access Denied without elevation (probe set-edge-policy.ps1).",
+      "The native client certificate picker appears once per fresh profile and needs a keypress; confirm-cert-picker.ps1 handles it. Full auto-selection needs the Edge policy and elevation.",
+      "The family client certificate enters CurrentUser My for the run (NoRoot) and Wick deletes it after capture; the store returns to its earlier counts."
+    ],
+    "no_relay": true,
+    "ignore_certificate_errors_flag_absent": true,
+    "inprivate_used": false,
+    "store": {
+      "before": {
+        "root_count": 2,
+        "my_count": 2,
+        "family_in_root": false,
+        "family_client_in_my": false
+      },
+      "after_import": {
+        "root_count": 2,
+        "my_count": 3,
+        "family_in_root": false,
+        "family_client_in_my": true
+      },
+      "after_script": {
+        "root_count": 2,
+        "my_count": 3,
+        "family_in_root": false,
+        "family_client_in_my": true
+      },
+      "script_delstore_with_colon_fingerprint_reported_success": true,
+      "script_delstore_removed_cert": false
+    },
+    "store_final_check": "The first certutil -delstore call in cert10-run.cjs used the colon fingerprint and reported success but left the certificate in the store. Wick removed it by hand with certutil -user -delstore My <colonless fingerprint>; final check Root count 2 (no family CA), My count 2 (no family client). The script now passes the colonless fingerprint."
+  },
+  "cleanup": {
+    "sessions_stopped": {
+      "wick": {
+        "held": true,
+        "pid_alive": false,
+        "port_free": true,
+        "page_port_free": true
+      },
+      "lark": {
+        "held": true,
+        "pid_alive": false,
+        "port_free": true,
+        "page_port_free": true
+      }
+    },
+    "listeners_check": "netstat showed no listeners on 8960 to 8963 after the runs.",
+    "throwaway_edge_closed": true,
+    "pfx_removed": true
+  },
+  "sable_untouched": {
+    "default_ports_8942_8943": "not touched; the launcher skips 8942, 8943, 8952, 8953 and 8954",
+    "old_relay_proof": "kept unchanged in reports/windows-cursor-door-proof",
+    "user_edge_profile": "not touched by this run; cert10-run.cjs closes only msedge processes whose command line contains edge-trust-cert10"
+  },
+  "rule_of_three": {
+    "third_shape_seen": false,
+    "note": "No third shape of the same fix appeared. The three touch points are cursor commands, runbook, and the certificate profile proof. The two repeated shapes were the per-session turn block (door-turn and runbook-turn) and the teardown sequence (stop, close throwaway Edge, remove temporary store entries), and each ran once per session or run. No refactor was needed."
+  },
+  "files": [
+    "projects/cua_clientside_control/tools/skydive-fast/cursor.mjs",
+    "projects/cua_clientside_control/tools/skydive-fast/door_turn.mjs (deleted, logic folded into cursor.mjs turn)",
+    "projects/cua_clientside_control/docs/CURSOR-RUNBOOK.md",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/door-turn-2.turn.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/door-turn-2.door.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/door-turn-2.follow.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/door-turn-2.evidence.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/door-turn-2.read.png",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/runbook-turn-1.read.png",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/edge-trusted-window.png",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/runbook-proof.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/runbook-turn-1.turn.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/runbook-turn-1.follow.json",
+    "projects/cua_clientside_control/reports/cursor-runbook-proof/runbook-page-act.receipt.json"
+  ],
+  "evidence_probe_scripts": [
+    "probes/T-BUFFY-0045/cert10/cert10-run.cjs",
+    "probes/T-BUFFY-0045/cert10/runbook-proof.cjs",
+    "probes/T-BUFFY-0045/cert10/build-report.cjs",
+    "probes/T-BUFFY-0045/cert10/confirm-cert-picker.ps1"
+  ],
+  "outbox": {
+    "row_id": "r-wick-cursor-runbook-20261228",
+    "status": "pending while tunnel is down (orchestration-devkit/outbox-address.txt absent)"
+  }
+}

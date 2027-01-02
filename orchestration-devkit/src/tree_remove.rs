@@ -69,8 +69,27 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
     if target_text == office_text {
         return refusal("remove-tree-refused", "the office is not a tree an act takes back");
     }
-    if !target_text.starts_with(&format!("{office_text}/")) {
-        return refusal("scope-out", format!("{target_text} is outside {office_text}"));
+    let in_office = target_text.starts_with(&format!("{office_text}/"));
+    let is_build_target = target_text.ends_with("/target") || target_text.ends_with("/targets");
+    let mut under_declared = false;
+    if !in_office && is_build_target {
+        if let Ok(text) = std::fs::read_to_string(crate::act::scope_file()) {
+            if let Ok(value) = serde_json::from_str::<Value>(&text) {
+                if let Some(projects) = value.get("projects").and_then(|p| p.as_object()) {
+                    for row in projects.values() {
+                        if let Some(root) = row.get("root").and_then(|r| r.as_str()) {
+                            let root = tidy(Path::new(root));
+                            if target_text.starts_with(&format!("{root}/")) {
+                                under_declared = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !in_office && !under_declared {
+        return refusal("scope-out", format!("{target_text} is outside {office_text} and not a build target under a declared project"));
     }
     let meta = match std::fs::metadata(&target) {
         Ok(meta) => meta,

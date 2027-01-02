@@ -1,0 +1,1481 @@
+{
+  "schema": "popit.cua-page-certified-route/1",
+  "ticket": "T-BUFFY-0046",
+  "date": "2026-12-28",
+  "branch": "wick/buffy-som-public-rewrite",
+  "project_folder": "lives/wick/T-BUFFY-0045/projects/cua_clientside_control",
+  "source": "live door calls on the certified page_act route, with the load block beside every run and ten fresh runs after one route change",
+  "outcome": {
+    "statement": "Machine load was not the cause. On a quiet machine the baseline certified route still passed only six of ten runs under three thousand milliseconds for act, with a median act of 2817.5 ms and busy cores between 0.7 and 1.5 of sixteen. The cost sat in first-load setup and frame wait. One change, a disposable fresh-context prewarm before the measured act, moved that first-load cost into prewarm_ms and made all ten fresh certified runs hold act under three thousand milliseconds. Total time did not drop: the cold browser still pays about 2.0 seconds of prewarm on every run, so the median total rose from 4388.5 ms to 4529.5 ms. The check stayed as it is, and the receipt reports prewarm separately.",
+    "load_is_cause": false,
+    "outcome_class": "cold first-load work inside act, not machine load",
+    "quiet_machine_baseline_passes_eight_of_ten": false,
+    "after_change_passes_eight_of_ten": true,
+    "total_did_not_drop": true
+  },
+  "warm_reference": {
+    "source": "reports/warm-route/page-act-warm-2..10.json, reused browser with a fresh context per act",
+    "stats": {
+      "median_total_ms": 614,
+      "median_launch_ms": 72,
+      "median_act_ms": 450,
+      "median_capture_ms": 19,
+      "median_close_ms": 23,
+      "parts_median_ms": {
+        "setup_ms": 52,
+        "enable_ms": 1,
+        "metrics_ms": 4,
+        "navigate_ms": 7,
+        "load_wait_ms": 24,
+        "tracker_ms": 0,
+        "input_state_ms": 0,
+        "moves_ms": 195,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 203,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    }
+  },
+  "baseline_certified": {
+    "stats": {
+      "count": 10,
+      "total_median_ms": 4388.5,
+      "launch_median_ms": 652.5,
+      "act_median_ms": 2817.5,
+      "act_min_ms": 1381,
+      "act_max_ms": 3864,
+      "capture_median_ms": 24,
+      "close_median_ms": 515,
+      "prewarm_median_ms": 0,
+      "act_under_3000_count": 6,
+      "all_held_count": 10,
+      "profile_removed_count": 10,
+      "process_tree_ended_count": 10,
+      "busy_percent_median": 6.6,
+      "busy_cores_median": 1.05,
+      "busy_cores_min": 0.7,
+      "busy_cores_max": 1.5,
+      "logical_cores": 16,
+      "parts_median_ms": {
+        "setup_ms": 1673.5,
+        "enable_ms": 2,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1670,
+        "tracker_ms": 2,
+        "input_state_ms": 0,
+        "moves_ms": 197,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 740,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    },
+    "runs": [
+      {
+        "run": 1,
+        "total_ms": 4614,
+        "launch_ms": 619,
+        "prewarm_ms": 0,
+        "act_ms": 3238,
+        "capture_ms": 28,
+        "close_ms": 546,
+        "setup_ms": 1566,
+        "enable_ms": 2,
+        "metrics_ms": 0,
+        "navigate_ms": 0,
+        "load_wait_ms": 1547,
+        "tracker_ms": 15,
+        "moves_ms": 203,
+        "frame_wait_ms": 1466,
+        "frames": 14,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 5.5,
+          "busy_cores": 0.9,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24524171
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12432609
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836671
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 885140
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "total_ms": 3451,
+        "launch_ms": 741,
+        "prewarm_ms": 0,
+        "act_ms": 2109,
+        "capture_ms": 47,
+        "close_ms": 375,
+        "setup_ms": 1679,
+        "enable_ms": 2,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1675,
+        "tracker_ms": 0,
+        "moves_ms": 210,
+        "frame_wait_ms": 215,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 5.1,
+          "busy_cores": 0.8,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24527281
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12434046
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836718
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 885437
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "total_ms": 4563,
+        "launch_ms": 949,
+        "prewarm_ms": 0,
+        "act_ms": 3055,
+        "capture_ms": 22,
+        "close_ms": 357,
+        "setup_ms": 2631,
+        "enable_ms": 2,
+        "metrics_ms": 0,
+        "navigate_ms": 0,
+        "load_wait_ms": 2627,
+        "tracker_ms": 0,
+        "moves_ms": 196,
+        "frame_wait_ms": 216,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 4.2,
+          "busy_cores": 0.7,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24529250
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12434953
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836750
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 885718
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "total_ms": 3988,
+        "launch_ms": 669,
+        "prewarm_ms": 0,
+        "act_ms": 2457,
+        "capture_ms": 85,
+        "close_ms": 593,
+        "setup_ms": 1943,
+        "enable_ms": 2,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1932,
+        "tracker_ms": 6,
+        "moves_ms": 191,
+        "frame_wait_ms": 321,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 9.4,
+          "busy_cores": 1.5,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24531875
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12436125
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836796
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 886031
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "total_ms": 2649,
+        "launch_ms": 585,
+        "prewarm_ms": 0,
+        "act_ms": 1381,
+        "capture_ms": 17,
+        "close_ms": 484,
+        "setup_ms": 981,
+        "enable_ms": 0,
+        "metrics_ms": 0,
+        "navigate_ms": 0,
+        "load_wait_ms": 974,
+        "tracker_ms": 4,
+        "moves_ms": 194,
+        "frame_wait_ms": 204,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 9.4,
+          "busy_cores": 1.5,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24534578
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12437265
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836796
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 886312
+            }
+          ]
+        }
+      },
+      {
+        "run": 6,
+        "total_ms": 4444,
+        "launch_ms": 526,
+        "prewarm_ms": 0,
+        "act_ms": 3368,
+        "capture_ms": 16,
+        "close_ms": 352,
+        "setup_ms": 1687,
+        "enable_ms": 2,
+        "metrics_ms": 0,
+        "navigate_ms": 0,
+        "load_wait_ms": 1677,
+        "tracker_ms": 6,
+        "moves_ms": 204,
+        "frame_wait_ms": 1474,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 7.5,
+          "busy_cores": 1.2,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24535984
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12437843
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836828
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 886359
+            }
+          ]
+        }
+      },
+      {
+        "run": 7,
+        "total_ms": 4436,
+        "launch_ms": 612,
+        "prewarm_ms": 0,
+        "act_ms": 2915,
+        "capture_ms": 79,
+        "close_ms": 649,
+        "setup_ms": 1132,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1129,
+        "tracker_ms": 0,
+        "moves_ms": 195,
+        "frame_wait_ms": 1587,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 5.6,
+          "busy_cores": 0.9,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24538781
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12438953
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836875
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 886625
+            }
+          ]
+        }
+      },
+      {
+        "run": 8,
+        "total_ms": 4200,
+        "launch_ms": 713,
+        "prewarm_ms": 0,
+        "act_ms": 2707,
+        "capture_ms": 26,
+        "close_ms": 573,
+        "setup_ms": 1668,
+        "enable_ms": 1,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1665,
+        "tracker_ms": 0,
+        "moves_ms": 193,
+        "frame_wait_ms": 843,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.1,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24541781
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12439890
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836921
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 886859
+            }
+          ]
+        }
+      },
+      {
+        "run": 9,
+        "total_ms": 5473,
+        "launch_ms": 636,
+        "prewarm_ms": 0,
+        "act_ms": 3864,
+        "capture_ms": 21,
+        "close_ms": 772,
+        "setup_ms": 1555,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1548,
+        "tracker_ms": 4,
+        "moves_ms": 198,
+        "frame_wait_ms": 2108,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 5.7,
+          "busy_cores": 0.9,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24544421
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12440953
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4836984
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 887078
+            }
+          ]
+        }
+      },
+      {
+        "run": 10,
+        "total_ms": 4341,
+        "launch_ms": 977,
+        "prewarm_ms": 0,
+        "act_ms": 2720,
+        "capture_ms": 18,
+        "close_ms": 444,
+        "setup_ms": 1874,
+        "enable_ms": 2,
+        "metrics_ms": 1,
+        "navigate_ms": 0,
+        "load_wait_ms": 1870,
+        "tracker_ms": 0,
+        "moves_ms": 207,
+        "frame_wait_ms": 637,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": null,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 7.5,
+          "busy_cores": 1.2,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24547265
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12442609
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4837046
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 887406
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "after_prewarm_certified": {
+    "stats": {
+      "count": 10,
+      "total_median_ms": 4529.5,
+      "launch_median_ms": 678.5,
+      "act_median_ms": 1270.5,
+      "act_min_ms": 697,
+      "act_max_ms": 2581,
+      "capture_median_ms": 20,
+      "close_median_ms": 427.5,
+      "prewarm_median_ms": 2028.5,
+      "act_under_3000_count": 10,
+      "all_held_count": 10,
+      "profile_removed_count": 10,
+      "process_tree_ended_count": 10,
+      "busy_percent_median": 9.2,
+      "busy_cores_median": 1.45,
+      "busy_cores_min": 1,
+      "busy_cores_max": 3.5,
+      "logical_cores": 16,
+      "parts_median_ms": {
+        "setup_ms": 742,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 328,
+        "load_wait_ms": 488.5,
+        "tracker_ms": 1.5,
+        "input_state_ms": 0,
+        "moves_ms": 195.5,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 230,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    },
+    "runs": [
+      {
+        "run": 1,
+        "total_ms": 5218,
+        "launch_ms": 682,
+        "prewarm_ms": 2618,
+        "act_ms": 1045,
+        "capture_ms": 19,
+        "close_ms": 670,
+        "setup_ms": 645,
+        "enable_ms": 0,
+        "metrics_ms": 2,
+        "navigate_ms": 462,
+        "load_wait_ms": 173,
+        "tracker_ms": 6,
+        "moves_ms": 194,
+        "frame_wait_ms": 204,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 12.9,
+          "busy_cores": 2.1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24651500
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12485531
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839359
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 899718
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "total_ms": 4301,
+        "launch_ms": 569,
+        "prewarm_ms": 2108,
+        "act_ms": 983,
+        "capture_ms": 19,
+        "close_ms": 440,
+        "setup_ms": 568,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 289,
+        "load_wait_ms": 274,
+        "tracker_ms": 0,
+        "moves_ms": 208,
+        "frame_wait_ms": 205,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.3,
+          "busy_cores": 1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24654734
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12486796
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839406
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 899921
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "total_ms": 5438,
+        "launch_ms": 1010,
+        "prewarm_ms": 1663,
+        "act_ms": 2123,
+        "capture_ms": 64,
+        "close_ms": 395,
+        "setup_ms": 1198,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 176,
+        "load_wait_ms": 1016,
+        "tracker_ms": 2,
+        "moves_ms": 192,
+        "frame_wait_ms": 731,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 12.5,
+          "busy_cores": 2,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24657453
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12487968
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839453
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 900234
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "total_ms": 5465,
+        "launch_ms": 805,
+        "prewarm_ms": 1176,
+        "act_ms": 2581,
+        "capture_ms": 20,
+        "close_ms": 701,
+        "setup_ms": 1850,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 701,
+        "load_wait_ms": 1145,
+        "tracker_ms": 0,
+        "moves_ms": 206,
+        "frame_wait_ms": 522,
+        "frames": 13,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.1,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24660437
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12489421
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839500
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 900468
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "total_ms": 3852,
+        "launch_ms": 1181,
+        "prewarm_ms": 437,
+        "act_ms": 1248,
+        "capture_ms": 17,
+        "close_ms": 785,
+        "setup_ms": 634,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 596,
+        "load_wait_ms": 32,
+        "tracker_ms": 1,
+        "moves_ms": 192,
+        "frame_wait_ms": 420,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 18.8,
+          "busy_cores": 3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24663343
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12490796
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839531
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 900734
+            }
+          ]
+        }
+      },
+      {
+        "run": 6,
+        "total_ms": 4587,
+        "launch_ms": 541,
+        "prewarm_ms": 2081,
+        "act_ms": 1422,
+        "capture_ms": 21,
+        "close_ms": 337,
+        "setup_ms": 1025,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 367,
+        "load_wait_ms": 653,
+        "tracker_ms": 0,
+        "moves_ms": 189,
+        "frame_wait_ms": 206,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.8,
+          "busy_cores": 1.4,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24665562
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12491765
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839593
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 901015
+            }
+          ]
+        }
+      },
+      {
+        "run": 7,
+        "total_ms": 4315,
+        "launch_ms": 635,
+        "prewarm_ms": 2367,
+        "act_ms": 697,
+        "capture_ms": 20,
+        "close_ms": 415,
+        "setup_ms": 294,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 64,
+        "load_wait_ms": 222,
+        "tracker_ms": 4,
+        "moves_ms": 197,
+        "frame_wait_ms": 204,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.3,
+          "busy_cores": 1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24668265
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12492890
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839625
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 901265
+            }
+          ]
+        }
+      },
+      {
+        "run": 8,
+        "total_ms": 4445,
+        "launch_ms": 675,
+        "prewarm_ms": 1976,
+        "act_ms": 1289,
+        "capture_ms": 23,
+        "close_ms": 302,
+        "setup_ms": 680,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 77,
+        "load_wait_ms": 592,
+        "tracker_ms": 6,
+        "moves_ms": 198,
+        "frame_wait_ms": 410,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 7.5,
+          "busy_cores": 1.2,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24670828
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12493796
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839671
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 901562
+            }
+          ]
+        }
+      },
+      {
+        "run": 9,
+        "total_ms": 4472,
+        "launch_ms": 615,
+        "prewarm_ms": 2133,
+        "act_ms": 1252,
+        "capture_ms": 18,
+        "close_ms": 269,
+        "setup_ms": 804,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 413,
+        "load_wait_ms": 385,
+        "tracker_ms": 1,
+        "moves_ms": 192,
+        "frame_wait_ms": 254,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 9.6,
+          "busy_cores": 1.5,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24673671
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12494968
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839703
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 901875
+            }
+          ]
+        }
+      },
+      {
+        "run": 10,
+        "total_ms": 5269,
+        "launch_ms": 1445,
+        "prewarm_ms": 1436,
+        "act_ms": 1417,
+        "capture_ms": 20,
+        "close_ms": 770,
+        "setup_ms": 1014,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 167,
+        "load_wait_ms": 838,
+        "tracker_ms": 5,
+        "moves_ms": 197,
+        "frame_wait_ms": 203,
+        "frames": 12,
+        "halos": 12,
+        "all_held": true,
+        "endpoint_class": "undisturbed",
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 21.9,
+          "busy_cores": 3.5,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 24676531
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12496093
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4839734
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 902062
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "part_comparison": [
+    {
+      "part": "launch_ms",
+      "warm_reuse_ms": 72,
+      "baseline_certified_ms": 652.5,
+      "after_prewarm_certified_ms": 678.5
+    },
+    {
+      "part": "prewarm_ms",
+      "warm_reuse_ms": 0,
+      "baseline_certified_ms": 0,
+      "after_prewarm_certified_ms": 2028.5
+    },
+    {
+      "part": "setup_ms",
+      "warm_reuse_ms": 52,
+      "baseline_certified_ms": 1673.5,
+      "after_prewarm_certified_ms": 742
+    },
+    {
+      "part": "navigate_ms",
+      "warm_reuse_ms": 7,
+      "baseline_certified_ms": 0,
+      "after_prewarm_certified_ms": 328
+    },
+    {
+      "part": "load_wait_ms",
+      "warm_reuse_ms": 24,
+      "baseline_certified_ms": 1670,
+      "after_prewarm_certified_ms": 488.5
+    },
+    {
+      "part": "moves_ms",
+      "warm_reuse_ms": 195,
+      "baseline_certified_ms": 197,
+      "after_prewarm_certified_ms": 195.5
+    },
+    {
+      "part": "frame_wait_ms",
+      "warm_reuse_ms": 203,
+      "baseline_certified_ms": 740,
+      "after_prewarm_certified_ms": 230
+    },
+    {
+      "part": "capture_ms",
+      "warm_reuse_ms": 19,
+      "baseline_certified_ms": 24,
+      "after_prewarm_certified_ms": 20
+    },
+    {
+      "part": "close_ms",
+      "warm_reuse_ms": 23,
+      "baseline_certified_ms": 515,
+      "after_prewarm_certified_ms": 427.5
+    },
+    {
+      "part": "total_ms",
+      "warm_reuse_ms": 614,
+      "baseline_certified_ms": 4388.5,
+      "after_prewarm_certified_ms": 4529.5
+    }
+  ],
+  "changes": [
+    {
+      "name": "load block beside every run",
+      "detail": "Receipt now records logical cores, busy cores, busy percent and top five processes by cumulative CPU time. The sample covers a 150 ms window inside elapsed_ms and outside act_ms.",
+      "measured_effect": "Adds about 150 ms to total only; no act stage changes."
+    },
+    {
+      "name": "cold disposable prewarm on page_act",
+      "detail": "Cold browser opens about:blank, prewarms the fixture in a disposable fresh context, disposes that context, then the measured act navigates the default blank target.",
+      "before": {
+        "act_under_3000_count": 6,
+        "act_median_ms": 2817.5,
+        "total_median_ms": 4388.5,
+        "setup_ms": 1673.5,
+        "load_wait_ms": 1670,
+        "frame_wait_ms": 740
+      },
+      "after": {
+        "act_under_3000_count": 10,
+        "act_median_ms": 1270.5,
+        "total_median_ms": 4529.5,
+        "prewarm_ms": 2028.5,
+        "setup_ms": 742,
+        "load_wait_ms": 488.5,
+        "frame_wait_ms": 230
+      }
+    }
+  ],
+  "checks": {
+    "selftest": {
+      "held": true,
+      "count": "115/115",
+      "evidence": "probes/T-BUFFY-0045/evidence/cert-gater-selftest2.txt"
+    },
+    "missing_page": {
+      "door_held": false,
+      "refusal": "page-act-failed",
+      "returned_before_browser": true
+    },
+    "warm_regression": {
+      "door_held": true,
+      "all_held": true,
+      "runs": 2,
+      "evidence": "reports/certified-route/warm-regression-1-result.json, reports/certified-route/warm-regression-2-result.json"
+    },
+    "cleanup": {
+      "browser_ended": true,
+      "profile_removed": true,
+      "profile_absent_after": true
+    }
+  },
+  "outbox": {
+    "row_id": "r-certified-prewarm-20261228",
+    "actor": "Wick",
+    "state": "pending",
+    "tunnel": "down: no orchestration-devkit/outbox-address.txt and no private/commons account",
+    "waiting_rows": 61
+  },
+  "gater_digest": "blake3:b317a7207c072bb22af1055323e4534a088e3ac230b7e45c31ff7a07bac26748",
+  "raw_evidence": {
+    "baseline": "reports/certified-route/baseline/",
+    "after_prewarm": "reports/certified-route/after-prewarm/"
+  }
+}

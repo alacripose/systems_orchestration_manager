@@ -1,0 +1,28 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 420,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0045\\outbox\\written-test.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f56da686d0818c",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0045\\outbox\\written-test.md. Row r-write-18f56da686d0818c at 2026-12-28T13:23:08Z.",
+      "time": "2026-12-28T13:23:08Z"
+    }
+  ],
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.jsonl",
+  "summary": "1 row(s) waiting",
+  "total": 1,
+  "total_bytes": 420,
+  "truncated": false,
+  "waiting": 1
+}

@@ -1,0 +1,89 @@
+{
+  "piece": "Debian reachability from the Windows tower",
+  "author": { "name": "Wick", "pronouns": "she and her", "email": "wick@family" },
+  "target": "192.168.0.15",
+  "source_host": "DESKTOP-1PSLSA3",
+  "mode": "read-only observation",
+  "changes_made": false,
+  "minecraft_port": {
+    "port": 25565,
+    "basis": "Firewall configuration in ticket T-RUAN-0033 allows tcp dport 25565 for minecraft-26.4. The service name comes from ticket T-SABLE-0066."
+  },
+  "timeouts": { "ping_per_packet_ms": 1500, "ping_packets": 3, "tcp_connect_ms": 3000 },
+  "probe_table": [
+    {
+      "check": "ping",
+      "target": "192.168.0.15",
+      "command": "ping -n 3 -w 1500 192.168.0.15",
+      "start_utc": "2026-12-28T20:34:01.224Z",
+      "end_utc": "2026-12-28T20:34:08.184Z",
+      "start_local": "2026-12-28T13:34:01.224-07:00",
+      "end_local": "2026-12-28T13:34:08.184-07:00",
+      "duration_ms": 6960,
+      "sent": 3,
+      "received": 0,
+      "lost": 3,
+      "loss_percent": 100,
+      "answered": false,
+      "result": "all three requests timed out"
+    },
+    {
+      "check": "tcp",
+      "port": 22,
+      "label": "ssh",
+      "start_utc": "2026-12-28T20:34:09.557Z",
+      "end_utc": "2026-12-28T20:34:12.860Z",
+      "start_local": "2026-12-28T13:34:09.557-07:00",
+      "end_local": "2026-12-28T13:34:12.860-07:00",
+      "timeout_ms": 3000,
+      "duration_ms": 3276,
+      "answered": false,
+      "banner": null,
+      "result": "timeout after 3000 ms, no banner"
+    },
+    {
+      "check": "tcp",
+      "port": 8443,
+      "label": "basement-chat-pwa",
+      "start_utc": "2026-12-28T20:34:12.870Z",
+      "end_utc": "2026-12-28T20:34:15.871Z",
+      "start_local": "2026-12-28T13:34:12.870-07:00",
+      "end_local": "2026-12-28T13:34:15.871-07:00",
+      "timeout_ms": 3000,
+      "duration_ms": 3001,
+      "answered": false,
+      "banner": null,
+      "result": "timeout after 3000 ms"
+    },
+    {
+      "check": "tcp",
+      "port": 25565,
+      "label": "minecraft",
+      "start_utc": "2026-12-28T20:34:15.872Z",
+      "end_utc": "2026-12-28T20:34:18.876Z",
+      "start_local": "2026-12-28T13:34:15.872-07:00",
+      "end_local": "2026-12-28T13:34:18.876-07:00",
+      "timeout_ms": 3000,
+      "duration_ms": 3005,
+      "answered": false,
+      "banner": null,
+      "result": "timeout after 3000 ms"
+    }
+  ],
+  "ssh_read": {
+    "attempted": false,
+    "reason": "Port 22 gave no banner and timed out after 3000 ms.",
+    "uptime_and_load": null,
+    "popit_basement_chat_service": null,
+    "cloudflared_process": null,
+    "tunnel_url": null
+  },
+  "outcome": {
+    "answering": false,
+    "plain_sentence": "No. The Debian box at 192.168.0.15 did not answer in this probe: all three pings timed out, and TCP ports 22, 8443 and 25565 each timed out after 3000 ms with no banner."
+  },
+  "safety": "No reboot, no service restart, no magic key and no SSH command were sent. Marlowe and Oriel own this machine.",
+  "raw_probe": "probes/T-BUFFY-0045/evidence/cert5-probe.ps1",
+  "raw_probe_output": "projects/cua_clientside_control/reports/debian-reachability/probe.json",
+  "report_path": "projects/cua_clientside_control/reports/debian-reachability/report.json"
+}

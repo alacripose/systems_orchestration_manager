@@ -1,0 +1,10 @@
+{
+  "code": "cua-act-unknown",
+  "detail": "page is not a screen act; the acts are: shot",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "cua-act-unknown",
+  "returned_bytes": 44,
+  "total_bytes": 44,
+  "truncated": false
+}

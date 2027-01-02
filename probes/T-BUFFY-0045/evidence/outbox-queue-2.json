@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "posted final handback row",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-handback-1",
+    "sent_at": null,
+    "state": "pending",
+    "time": "2026-12-28T13:08:21Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox.jsonl",
+  "summary": "2 row(s) waiting",
+  "waiting": 2
+}
