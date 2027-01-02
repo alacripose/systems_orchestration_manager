@@ -109,6 +109,8 @@ Buffy's order was followed: dated backup, patch on the live source, rebuild with
 5. Second install and restart, 12:53:57Z: `bb.new` installed to both `basement-chat-posix` and `basement-chat-posix.next` (both sha `7af320f8...`). Restart exit 0; active; MainPID 178668; `NRestarts=0`; `ActiveEnterTimestamp` 12:53:57Z. `/proc/178668/exe` sha256 `7af320f8...` at 12:54:06Z.
 6. Files changed on the box: the live source, `basement-chat-posix`, `basement-chat-posix.next`, `bb.new` (build output), and the two dated backups. No unit file changed, no other file changed, no signal to any process other than the `systemctl restart` of `popit-basement-chat.service`. The Minecraft java process (PID 4477) was not touched.
 
+**Deploy note for the next deployer:** install the new binary to both `/srv/basement-chat/basement-chat-posix` and `/srv/basement-chat/basement-chat-posix.next`. Reason in one line: at boot the server installs a `.next` that differs from the live binary and re-execs it, so a stale `.next` puts the old binary back (measured above at 12:52Z). The same note is in Buffy's inbox as `lives/buffy/tree/route/buffy-inbox/pr284-deploy-note-2027-01-02.md`.
+
 ### The three proofs (after the 12:53:57Z restart, binary sha `7af320f8...`)
 
 1. `/health` answers and prints `messages`: `https://127.0.0.1:8443/health` on the box at 12:54:07Z gave HTTP 200 in 1.106 s. `store` part: `{"held": true, "journal_mode": "wal", "wal_bytes": 0, "messages": 67122, "turns_running": 49}`. `messages` is the sequence (67,122), above the row count (about 60,300), so the new binary is the one that answered. Through the public commons tunnel at 12:54:50Z: HTTP 200 in 5.24 s, `store.messages` 67,131.
