@@ -1,0 +1,132 @@
+{
+  "pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "prose_files": 447,
+  "prose_strings": 0,
+  "unreadable": [],
+  "findings": 753,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 8,
+      "rule": "record-claim-unsupported",
+      "text": "held      signature-absent                   signature-absent"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 9,
+      "rule": "record-claim-unsupported",
+      "text": "held      signature-not-dual                 signature-not-dual"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 10,
+      "rule": "record-claim-unsupported",
+      "text": "held      envelope-tampered                  envelope-tampered"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 11,
+      "rule": "record-claim-unsupported",
+      "text": "held      https-accepted                     https:// parses"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 12,
+      "rule": "record-claim-unsupported",
+      "text": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 13,
+      "rule": "record-claim-unsupported",
+      "text": "held      transport-not-https                transport-not-https"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 14,
+      "rule": "record-claim-unsupported",
+      "text": "held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 15,
+      "rule": "record-claim-unsupported",
+      "text": "held      ground-caps-a-saturated-palette    #2060ff -> #06112c"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 16,
+      "rule": "record-claim-unsupported",
+      "text": "held      ground-keeps-the-hue               #06112c keeps b>=g>=r"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 17,
+      "rule": "record-claim-unsupported",
+      "text": "held      fallback-ground-is-the-family-ground #0c0e11"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 18,
+      "rule": "record-claim-unsupported",
+      "text": "held      reduced-motion-holds-still         reveal -> 0ms"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 19,
+      "rule": "record-claim-unsupported",
+      "text": "held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 20,
+      "rule": "record-claim-unsupported",
+      "text": "held      fresh-probe-reads-blue             #3ab1d5"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 21,
+      "rule": "record-claim-unsupported",
+      "text": "held      stale-probe-reads-red              #ff3d38"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 22,
+      "rule": "record-claim-unsupported",
+      "text": "held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 23,
+      "rule": "record-claim-unsupported",
+      "text": "held      alpha-reaches-zero-at-the-rim      0.0000"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 24,
+      "rule": "record-claim-unsupported",
+      "text": "held      alpha-falls-outward                0.34 > 0.13 > 0.00"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 25,
+      "rule": "record-claim-unsupported",
+      "text": "held      an-unpermitted-act-draws-no-halo   Some(\"permission-prompt-absent\")"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 26,
+      "rule": "record-claim-unsupported",
+      "text": "held      the-cursor-target-does-not-take-focus focused=false"
+    },
+    {
+      "file": "evidence\\2026-12-11-door-verify.txt",
+      "line": 27,
+      "rule": "record-claim-unsupported",
+      "text": "held      a-draw-failure-is-recorded-not-raised gpu batch rejected"
+    }
+  ]
+}

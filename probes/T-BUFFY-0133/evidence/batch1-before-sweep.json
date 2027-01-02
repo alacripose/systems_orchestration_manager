@@ -1,0 +1,132 @@
+{
+  "pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "prose_files": 1,
+  "prose_strings": 28,
+  "unreadable": [],
+  "findings": 24,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "rule": "passive-voice",
+      "text": "be satisfied"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "rule": "sentence-budget 22",
+      "text": "It is two family rules that cannot both be satisfied by the same strin"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 33,
+      "rule": "no-semicolon",
+      "text": "So the gate requires the string code to be present, and then refuses i"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 33,
+      "rule": "passive-voice",
+      "text": "is blocked"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 41,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 43,
+      "rule": "sentence-budget 20",
+      "text": "**Moved the digest into a data attribute** on a hidden element, where "
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 43,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 46,
+      "rule": "no-dash",
+      "text": "em or en dash"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 46,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 51,
+      "rule": "passive-voice",
+      "text": "be stated"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 53,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 55,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 57,
+      "rule": "sentence-budget 46",
+      "text": "The fix is that the sweep digest is a value, not copy: it belongs on t"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 63,
+      "rule": "no-dash",
+      "text": "em or en dash"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 63,
+      "rule": "sentence-budget 26",
+      "text": "code gains a code argument \u2014 the rendered page or a receipt dict \u2014 and"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 65,
+      "rule": "sentence-budget 25",
+      "text": "The sweep rule exempts a digest-shaped string from the read-aloud pass"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 68,
+      "rule": "passive-voice",
+      "text": "is read"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 68,
+      "rule": "sentence-budget 27",
+      "text": "code stops passing code when its copy is read aloud, and instead recor"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 71,
+      "rule": "word: actually",
+      "text": "Option 1 is the one I would file. It keeps both rules intact and moves"
+    }
+  ]
+}

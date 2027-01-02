@@ -1,0 +1,132 @@
+{
+  "pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "prose_files": 2,
+  "prose_strings": 75,
+  "unreadable": [],
+  "findings": 20,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 37,
+      "rule": "paragraph-budget 4",
+      "text": "The gate requires the digest string to be present, and then refuses it"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 46,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 47,
+      "rule": "sentence-budget 19",
+      "text": "**Moved the digest into a data attribute** on a hidden element, where "
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 47,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 48,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 54,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 55,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 57,
+      "rule": "sentence-budget 21",
+      "text": "It belongs on the surface that carries the claim: an attribute on the "
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 57,
+      "rule": "paragraph-budget 4",
+      "text": "Both rules are right. The fix treats the sweep digest as a value, not "
+    },
+    {
+      "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 86,
+      "rule": "paragraph-budget 4",
+      "text": "This fault was in the kit before this session. I blamed Buffy's hand-w"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 17,
+      "rule": "paragraph-budget 4",
+      "text": "RETRACTED, mine: I wrote \"no SSH private key exists anywhere on this m"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 19,
+      "rule": "paragraph-budget 4",
+      "text": "A key can live under the WSL side, another profile, an agent directory"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 23,
+      "rule": "paragraph-budget 4",
+      "text": "Earlier in this session I reported the Axis as \"live and reachable\". I"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 31,
+      "rule": "sentence-budget 21",
+      "text": "**code in code names a path with no file at it.** The bridge cannot op"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 31,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 32,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 35,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 36,
+      "rule": "sentence-budget 29",
+      "text": "**The right way to serve the Axis from here does not use an SSH key.**"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 36,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "paragraph-budget 4",
+      "text": "A civilian answer, a sweep, a probe or an audit must carry its transpo"
+    }
+  ]
+}

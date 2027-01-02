@@ -1,0 +1,132 @@
+{
+  "pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "prose_files": 1,
+  "prose_strings": 43,
+  "unreadable": [],
+  "findings": 31,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 1,
+      "rule": "no-dash",
+      "text": "em or en dash"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 1,
+      "rule": "passive-voice",
+      "text": "is configured"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 7,
+      "rule": "passive-voice",
+      "text": "was established"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 13,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 14,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 17,
+      "rule": "sentence-budget 22",
+      "text": "A key can live under the WSL side, another profile, an agent directory"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 17,
+      "rule": "sentence-budget 24",
+      "text": "The honest statement is the one in the table: nothing at the path the "
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 17,
+      "rule": "paragraph-budget 5",
+      "text": "RETRACTED, mine: I wrote \"no SSH private key exists anywhere on this m"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 25,
+      "rule": "sentence-budget 24",
+      "text": "Earlier in this session I reported the Axis as \"live and reachable\" on"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 25,
+      "rule": "sentence-budget 30",
+      "text": "Reporting the successful one as the state of the transport was wrong: "
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 25,
+      "rule": "paragraph-budget 4",
+      "text": "Earlier in this session I reported the Axis as \"live and reachable\" on"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 31,
+      "rule": "sentence-budget 19",
+      "text": "What is true is that it is not reachable now, and that nothing in this"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 37,
+      "rule": "sentence-budget 30",
+      "text": "**code in code names a path with no file at it.** The bridge cannot op"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 37,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "no-semicolon",
+      "text": "**The tunnel is established out of band.** One successful call proves "
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "passive-voice",
+      "text": "is established"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "sentence-budget 19",
+      "text": "**The tunnel is established out of band.** One successful call proves "
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "sentence-budget 34",
+      "text": "So the Axis depends on a step that is not in the repository, which is "
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 40,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 44,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    }
+  ]
+}
