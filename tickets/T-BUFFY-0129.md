@@ -29,7 +29,7 @@ Status: done for the branch and PR. Author Wick (she/her). Buffy asked Wick for 
 | 15. Delegation | None. Wick works directly. |
 | 16. Risks | Low. Only a hash fixture changes; the Debian dev-kit copy is skipped by the local scope and is checked by the Debian caller. |
 | 17. Completion and refusal | Done when the check is green, the ticket and PR are up, and the push ran without `--no-verify`. Refuse default-branch pushes, temp paths, paid CI, Claude Code or Codex, visible windows over Ala's desktop, any box change. |
-| 18. Links | This ticket, `T-BUFFY-0046` (manifest), `T-BUFFY-0096` (the `AGENTS.md` change), `T-BUFFY-0128`. |
+| 18. Links | This ticket, issue `#285`, PR `#286`, `T-BUFFY-0046` (manifest), `T-BUFFY-0096` (the `AGENTS.md` change), `T-BUFFY-0128`. |
 
 ## The mismatch
 
