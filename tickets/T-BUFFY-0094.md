@@ -1,12 +1,13 @@
 # T-BUFFY-0094: Rebase and land the brief plain answer hold branch
 
-Status: open (rebase and dedup in progress). Author Wick. Buffy asked for this ticket.
+Status: complete. Author Wick. Buffy asked for this ticket.
 
 | Field | Value |
 |---|---|
 | Branch | `wick/brief-plain-answer-0094` |
 | Worktree | `lives/wick/brief-plain-answer-0094` |
 | Opened | `2027-01-02` |
+| Completed | `2027-01-02` |
 | Contract | Rev `1.2` `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
 | Author | Wick |
 
@@ -30,3 +31,19 @@ Status: open (rebase and dedup in progress). Author Wick. Buffy asked for this t
 | 16. Risks | Old outbox code can overwrite newer main code. Main behavior wins where they disagree. |
 | 17. Completion and refusal | Done when the pull request merges and gate reports `0`. Refuse deletion of probe files or CUA files. Refuse trimming beyond byte-identical copies. |
 | 18. Links | This ticket, `tickets/T-BUFFY-0046.md`, branch `wick/brief-plain-answer` and `probes/hold-branch-review/`. |
+
+## Completion
+
+| Item | Result |
+| --- | --- |
+| Merge | Pull request `#271` merged at `3866e0cd` on `2027-01-02T01:21:01Z` |
+| Tracking issue | `#270` closed at `2027-01-02T01:57:07Z` |
+| Branch | `wick/brief-plain-answer-0094` worktree removed through the door |
+| Old hold branch | `wick/brief-plain-answer` left on the remote |
+| Preserved copies | Four root copies kept under `probes/T-BUFFY-0094/evidence/pre-ff-root/` |
+| Gate | `0` findings at pin `77476e69` |
+| CI | Known repo-wide failures left without a new ticket |
+
+The completion table above records the merge, the issue close, the branch state and the preserved copies.
+
+The old hold branch stays on the remote. The four preserved root copies stay in place. No ticket covers the known CI failures.
