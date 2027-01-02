@@ -1,0 +1,63 @@
+{
+  "total": 99,
+  "rules": {
+    "generic-api-key": 90,
+    "private-key": 9
+  },
+  "classes": {
+    "OLD_TIP": 2,
+    "INVITE_SHA": 1,
+    "KEX": 2,
+    "FINGERPRINT": 5,
+    "SPARROW": 2,
+    "PK": 9,
+    "CLAIM": 34,
+    "IDEM": 22,
+    "DIGEST": 14,
+    "EXTKEY": 3,
+    "PREF_TOKEN": 3,
+    "UNITKEY": 2
+  },
+  "verdicts": {
+    "false positive": 41,
+    "false positive for family secrets": 2,
+    "test value": 56
+  },
+  "unknown": [],
+  "commitsUnique": 30,
+  "knownKeyFilesScanned": 125,
+  "knownMatchesInHitRegions": [],
+  "knownTokenMatches": [],
+  "distinctCommits": [
+    "951ea5442aced337f91eb1cc46bf03edbc2444a3",
+    "cbba82a6e4abc0139f6ce681da2021ff2bc3dbf3",
+    "67f4befb913f463268a501392d40d1051c723af7",
+    "ba333999949f27cc6a063e18abe91599561ae04f",
+    "321cec1f961637f4753ad00a915e839dca93ce56",
+    "8dbd2c18b97ee6bbf1ca88019ec909bef1224efa",
+    "16f4cda0615a7947d747f01202f56c6176f2b170",
+    "abb2c387be1f1ec1d9a80364c0fa3c7ec08d35f2",
+    "ea76efb2938a7c77cb986e2538424678e1f019da",
+    "5bf4215ac7b168f9a10beb8d71a9a21999050e74",
+    "7a9836611f161ea2796626ba2cea441480df6b32",
+    "915ecce47f083749f1b22e9f4f51bf3d621d4b43",
+    "a2bc9448375e301e40383e97578c6098ac930a08",
+    "8439c64295067fba505f3abb11a9c79a9dbbbda7",
+    "709bf3e556950d0900c79da5d1cfb25c9807d31e",
+    "72edf5aa40b153edec1e4333be3d01475b0f24f0",
+    "9a947c3c15fbddfb01e5374c33c81363e713cf5f",
+    "685bd8bde214e121839de7eed29980394cace142",
+    "3b157fbcd187e65d227eb7cc960fbcc489cf90da",
+    "2bca74fa3d45cc6467d4c4b91c5179b70b9db4a4",
+    "bbd96f9c6e91a5121d5002241960b514b7248d5c",
+    "2eaab0aea4e0e915a2ccca328439607d66a03f50",
+    "1c01f03db799761fee33c997aafef7ff67449578",
+    "be9a0533ff082c6785eb39f610dd3aa9a20b7ac1",
+    "00193d25a97da31e548a408aece2738291978f87",
+    "d4740c27d7838731a79f3399cd867057edae8ad1",
+    "1daf3508e080d395f04727cc6afce5554c853692",
+    "80738e4df6203bef4943aa7b6ab217453e574dbb",
+    "062c8fc6e111fe12da5ea801eb11554e68523c39",
+    "a0a207701c3ec022393ee943bef796808bafb8e1"
+  ]
+}
