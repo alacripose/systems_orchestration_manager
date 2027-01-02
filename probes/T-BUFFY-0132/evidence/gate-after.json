@@ -1,0 +1,262 @@
+{
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\celandine\\prose-register-0132",
+  "state": "refused",
+  "code": "prose-refused",
+  "prose_files": 46,
+  "prose_strings": 6504,
+  "record_files": 334,
+  "evidence_files": 0,
+  "exempt_files": 0,
+  "exempt": [],
+  "partial": true,
+  "files": 400,
+  "copy_strings": 0,
+  "floor": 1,
+  "findings": 2340,
+  "sample": [
+    {
+      "file": "AGENTS.md",
+      "line": 1,
+      "code": "register-digest-mismatch",
+      "detail": "stated blake3:414009a0f5a9854ae7656c3a2a2becab40121e44aabf995ac6f339a2e5cf8d4e, computed blake3:ade8addfedcdd8a4690313d92ce440715a60578907186f3fe1960bac74f5da5c"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 3,
+      "code": "word: harness",
+      "detail": "A small, testable answer to the failure recorded in code: a harness th"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 3,
+      "code": "sentence-budget 67",
+      "detail": "A small, testable answer to the failure recorded in code: a harness th"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 12,
+      "code": "no-semicolon",
+      "detail": "native calls only: fenced code blocks holding code, checked against co"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 12,
+      "code": "sentence-budget 19",
+      "detail": "native calls only: fenced code blocks holding code, checked against co"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 13,
+      "code": "no-semicolon",
+      "detail": "code / code remove envelope frames and receipt rows before text enters"
+    },
+    {
+      "file": "devkit/README.md",
+      "line": 13,
+      "code": "sentence-budget 37",
+      "detail": "code / code remove envelope frames and receipt rows before text enters"
+    },
+    {
+      "file": "devkit/fixtures/envelope-log.txt",
+      "line": 1,
+      "code": "read-aloud: symbol",
+      "detail": "_ { }"
+    },
+    {
+      "file": "devkit/fixtures/leaked-json.txt",
+      "line": 1,
+      "code": "no-semicolon",
+      "detail": "I will patch the audit and then rerun the report. [{\"type\":\"json\",\"val"
+    },
+    {
+      "file": "devkit/fixtures/leaked-json.txt",
+      "line": 1,
+      "code": "read-aloud: unbalanced",
+      "detail": "{}"
+    },
+    {
+      "file": "devkit/fixtures/leaked-json.txt",
+      "line": 1,
+      "code": "read-aloud: symbol",
+      "detail": "_ { }"
+    },
+    {
+      "file": "devkit/fixtures/reasoning-bleed.txt",
+      "line": 1,
+      "code": "word: harness",
+      "detail": "<thought>The harness wants python -c \"print(1)\" for this probe, so I w"
+    },
+    {
+      "file": "devkit/fixtures/reasoning-bleed.txt",
+      "line": 1,
+      "code": "sentence-budget 23",
+      "detail": "<thought>The harness wants python -c \"print(1)\" for this probe, so I w"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 1,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 1,
+      "code": "passive-voice",
+      "detail": "is configured"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "was established"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 13,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 14,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "line": 17,
+      "code": "sentence-budget 22",
+      "detail": "A key can live under the WSL side, another profile, an agent directory"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 1,
+      "code": "passive-voice",
+      "detail": "is verified"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "were rejected"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "was established"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "sentence-budget 25",
+      "detail": "The second leaned on a 2019 patent as though it were the modern source"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "paragraph-budget 5",
+      "detail": "Third version. The first asserted a GTA VI NPC architecture as fact. T"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2019"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 1,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "code": "passive-voice",
+      "detail": "is written"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "code": "sentence-budget 20",
+      "detail": "code takes a code cursor, long-polls only rows *after* it, and advance"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "code": "paragraph-budget 6",
+      "detail": "This record originally blamed the toast for a log with no boundary bet"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 17,
+      "code": "sentence-budget 19",
+      "detail": "I ignored that surface, opened code by hand, started my cursor at zero"
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "line": 17,
+      "code": "sentence-budget 26",
+      "detail": "The confusion about where the rows came from is mine: they were earlie"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "be satisfied"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "code": "sentence-budget 22",
+      "detail": "It is two family rules that cannot both be satisfied by the same strin"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2026"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 33,
+      "code": "no-semicolon",
+      "detail": "So the gate requires the string code to be present, and then refuses i"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 33,
+      "code": "passive-voice",
+      "detail": "is blocked"
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "line": 41,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 1,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "is supposed"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 3,
+      "code": "sentence-budget 27",
+      "detail": "code polled code off-thread and nothing else, so a body that is suppos"
+    }
+  ],
+  "capped": true,
+  "skipped_large": 2,
+  "captured_files": 0,
+  "captured": []
+}

@@ -1,0 +1,233 @@
+{
+  "ticket": "T-BUFFY-0132",
+  "branch": "celandine/prose-register-0132",
+  "pin": {
+    "name": "prose-fundamentals",
+    "commit": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+    "gate_sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+    "request_files": ["prose-requests.json", ".agents/prose-requests.json"],
+    "request_files_line": 575
+  },
+  "history_root_registers": [
+    {
+      "file": "prose-requests.json",
+      "commit": "99aa2a2a374bfe6e3d0b40c21a6d2357358b236e",
+      "ref": "fix/tamsin-door-gaps",
+      "date": "2026-12-17",
+      "bytes": 160,
+      "sha256": "695270412f6579bd4bb2e0d40d8089a7ed318d4c08e71da1c6e51841651c5ff0",
+      "schema": "prose-requests/1",
+      "requests": 1,
+      "shape": "one whole_surface true row with requested_by owner and reason, no where and no quote or source digest"
+    },
+    {
+      "file": "prose-requests.json",
+      "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+      "ref": "t-prose-0005-registers-and-pin",
+      "also_at": "8f21fe75 (same bytes; ticket text follows commit)",
+      "date": "2026-12-15",
+      "bytes": 3382,
+      "sha256": "5df1358cbfa4dca6bbed0d911ec309024d68e4834a551d405ce05ae4445de37c",
+      "schema": "popit.prose-requests/1",
+      "requests": 5,
+      "shape": "one whole_surface true row for Quill documentation pages with nested evidence quote/source/message_digest, plus four exact string rows with nested evidence"
+    }
+  ],
+  "disk_copies": [
+    {
+      "path": "lives/buffy/t-prose-0005/prose-requests.json",
+      "bytes": 3382,
+      "sha256": "5df1358cbfa4dca6bbed0d911ec309024d68e4834a551d405ce05ae4445de37c",
+      "identical_to": "338a4970 root register",
+      "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+      "class": "mirror of this repo root register",
+      "requests": 5
+    },
+    {
+      "path": "lives/tamsin/door-gaps-tree/prose-requests.json",
+      "bytes": 160,
+      "sha256": "695270412f6579bd4bb2e0d40d8089a7ed318d4c08e71da1c6e51841651c5ff0",
+      "identical_to": "99aa2a2a root register",
+      "commit": "99aa2a2a374bfe6e3d0b40c21a6d2357358b236e",
+      "class": "mirror of this repo root register",
+      "requests": 1
+    },
+    {
+      "path": "lives/tamsin/roster-scratch/lf-gate-mirror/prose-requests.json",
+      "bytes": 160,
+      "sha256": "695270412f6579bd4bb2e0d40d8089a7ed318d4c08e71da1c6e51841651c5ff0",
+      "identical_to": "99aa2a2a root register",
+      "commit": "99aa2a2a374bfe6e3d0b40c21a6d2357358b236e",
+      "class": "mirror of this repo root register",
+      "requests": 1
+    },
+    {
+      "path": "lives/quill/tree/projects/civilian-expression/prose-requests.json",
+      "bytes": 1000,
+      "sha256": "36663b4908c14a17798a04b6a0e8b9fbc28015689679d8c160b8b3be2b0ad670",
+      "identical_to": "lives/quill/tree/projects/two-machine-rule/prose-requests.json",
+      "commit": "c1b68e96fd58b41de43597051d325acda8548001",
+      "ref": "life/quill (nested git repository at lives/quill/tree)",
+      "class": "Quill page project register, named by the 338a whole_surface row",
+      "requests": 1
+    },
+    {
+      "path": "lives/quill/tree/projects/two-machine-rule/prose-requests.json",
+      "bytes": 1000,
+      "sha256": "36663b4908c14a17798a04b6a0e8b9fbc28015689679d8c160b8b3be2b0ad670",
+      "identical_to": "lives/quill/tree/projects/civilian-expression/prose-requests.json",
+      "commit": "c1b68e96fd58b41de43597051d325acda8548001",
+      "ref": "life/quill (nested git repository at lives/quill/tree)",
+      "class": "Quill page project register, named by the 338a whole_surface row",
+      "requests": 1
+    },
+    {
+      "path": "projects/deadlock-godot-bridge/prose-requests.json",
+      "bytes": 24,
+      "sha256": "0a050399a49ff5c4e711b73da3a721265b3376a12eca80652e101b27b5a57efc",
+      "commit": "a680af3 in the nested alacripose/deadlock-godot-bridge repository, later 61e7dac, HEAD 4fe17d2912ddbbe1a988ace7a611feed16e23187",
+      "class": "nested project register",
+      "requests": 0,
+      "shape": "empty requests list, schema absent, CRLF"
+    },
+    {
+      "path": "lives/ruan/build/t35-build/projects/deadlock-godot-bridge/prose-requests.json",
+      "bytes": 24,
+      "sha256": "0a050399a49ff5c4e711b73da3a721265b3376a12eca80652e101b27b5a57efc",
+      "identical_to": "projects/deadlock-godot-bridge/prose-requests.json",
+      "class": "worktree copy of nested project register",
+      "requests": 0
+    },
+    {
+      "path": "lives/ruan/build/t36-build/projects/deadlock-godot-bridge/prose-requests.json",
+      "bytes": 24,
+      "sha256": "0a050399a49ff5c4e711b73da3a721265b3376a12eca80652e101b27b5a57efc",
+      "identical_to": "projects/deadlock-godot-bridge/prose-requests.json",
+      "class": "worktree copy of nested project register",
+      "requests": 0
+    },
+    {
+      "path": "lives/ruan/door-worktree-path-gate/projects/deadlock-godot-bridge/prose-requests.json",
+      "bytes": 24,
+      "sha256": "0a050399a49ff5c4e711b73da3a721265b3376a12eca80652e101b27b5a57efc",
+      "identical_to": "projects/deadlock-godot-bridge/prose-requests.json",
+      "class": "worktree copy of nested project register",
+      "requests": 0
+    },
+    {
+      "path": "probes/T-BUFFY-0095/prose-requests.json",
+      "bytes": 21,
+      "sha256": "5824b184c28cf0c23227b846f1229c9a2786e9589f1d0c28158b18c65dd022b3",
+      "commit": null,
+      "class": "staging copy for the nested bridge repo register, LF",
+      "requests": 0,
+      "shape": "empty requests list, schema absent"
+    },
+    {
+      "path": "probes/2026-12-15-ruan-contract/prose-requests.json",
+      "bytes": 38,
+      "sha256": "6edcdb4f22a808c3867fa66154541adf7c9c27bee397b3658b54cfede5a69a6a",
+      "commit": null,
+      "class": "probe fixture for another project doc audit, not this repo register",
+      "requests": 1,
+      "shape": "bare whole_surface true row, no quote, source or schema"
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/corrected-document/prose-requests.json",
+      "bytes": 38,
+      "sha256": "6edcdb4f22a808c3867fa66154541adf7c9c27bee397b3658b54cfede5a69a6a",
+      "commit": null,
+      "class": "probe fixture for another project doc audit, not this repo register",
+      "requests": 1
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/corrected-document-rev4/prose-requests.json",
+      "bytes": 38,
+      "sha256": "6edcdb4f22a808c3867fa66154541adf7c9c27bee397b3658b54cfede5a69a6a",
+      "commit": null,
+      "class": "probe fixture for another project doc audit, not this repo register",
+      "requests": 1
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/corrected-document-rev5/prose-requests.json",
+      "bytes": 38,
+      "sha256": "6edcdb4f22a808c3867fa66154541adf7c9c27bee397b3658b54cfede5a69a6a",
+      "commit": null,
+      "class": "probe fixture for another project doc audit, not this repo register",
+      "requests": 1
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/proofs/prose-requests.proof.json",
+      "bytes": 886,
+      "sha256": "b0af0ffbe53a43b07c4c51c38ebfbee49db68e8111798f7b261abbf224d28db6",
+      "commit": null,
+      "class": "door proof envelope, not a register",
+      "requests": null
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/prose-requests-rev4.proof.json",
+      "bytes": 886,
+      "sha256": "b0af0ffbe53a43b07c4c51c38ebfbee49db68e8111798f7b261abbf224d28db6",
+      "commit": null,
+      "class": "door proof envelope, not a register",
+      "requests": null
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/prose-requests-rev5.proof.json",
+      "bytes": 886,
+      "sha256": "b0af0ffbe53a43b07c4c51c38ebfbee49db68e8111798f7b261abbf224d28db6",
+      "commit": null,
+      "class": "door proof envelope, not a register",
+      "requests": null
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/prose-requests-rev4.write.json",
+      "bytes": 1232,
+      "sha256": "1411649782354c5a83879cd287d95b4fc915a36a917b3716dd3c7c45b742efb9",
+      "commit": null,
+      "class": "door write receipt, not a register",
+      "requests": null
+    },
+    {
+      "path": "probes/2026-12-15-ruan-doc-audit/prose-requests-rev5.write.json",
+      "bytes": 1232,
+      "sha256": "2a28c11eb6d0ca144fbd884b634006b8b7c5dd33f96fb2f01dd7104086b88ef6",
+      "commit": null,
+      "class": "door write receipt, not a register",
+      "requests": null
+    },
+    {
+      "path": "runlogs/publish/popit-shell-followup/prose-requests.json",
+      "bytes": 6087,
+      "sha256": "f749c657f9a167392b91ba736b4ba2621e642e7fb3dfdeaa4654ef0a9fa5f173",
+      "commit": null,
+      "class": "ignored runlog snapshot of the popit-shell project register, not this repo register",
+      "requests": 58
+    },
+    {
+      "path": "runlogs/publish/popit-shell-worktree/prose-requests.json",
+      "bytes": 6087,
+      "sha256": "f749c657f9a167392b91ba736b4ba2621e642e7fb3dfdeaa4654ef0a9fa5f173",
+      "commit": null,
+      "class": "ignored runlog snapshot of the popit-shell project register, not this repo register",
+      "requests": 58
+    }
+  ],
+  "disagreements": [
+    "Schema differs: 99aa2a2a and its tamsin mirrors use prose-requests/1; 338a4970, the buffy mirror and the Quill page registers use popit.prose-requests/1; the bridge register and the probe fixtures omit schema.",
+    "Whole-surface scope differs: 99aa2a2a claims the whole office family project surfaces with no where, quote or digest; 338a4970 limits the whole surface to Quill documentation pages and gives the long issue 56 quote with message_digest; the Quill page registers limit it to the whole page and give a shorter issue 56 quote with a local ask file path and digest.",
+    "Evidence shape differs: 338a4970 nests evidence as quote/source/message_digest; the Quill page registers use flat speaker/quote/asked_in/path/digest/check; 99aa2a2a uses requested_by/reason with no quote; the bridge register is empty; the probe fixtures use a bare whole_surface true row; the popit-shell runlog copy uses string/where with no evidence.",
+    "Entry sets differ: 99aa2a2a has one wide whole_surface row; 338a4970 has one scoped whole_surface row plus four exact strings; each Quill page register has one whole-page row; the bridge register has none; the probe fixture has one bare whole_surface row; the popit-shell runlog copy has 58 strings for another project.",
+    "Both root whole_surface rows are distinct and both stay in the union. The two Quill files are identical to each other; the two tamsin mirrors are identical to 99aa2a2a; the buffy mirror is identical to 338a4970."
+  ],
+  "union_resolution": {
+    "root_file": "prose-requests.json",
+    "schema": "popit.prose-requests/1",
+    "entries": 7,
+    "from_99aa2a2a": 1,
+    "from_338a4970": 5,
+    "from_quill_pages": 1,
+    "rule": "Each entry is kept verbatim with a source object naming file and commit. Identical copies are deduplicated. No entry is dropped. Probe fixtures and the popit-shell runlog copy are recorded in the inventory but are not copies of this repo register, so their rows stay out of the root register.",
+    "entry_to_review": "The 99aa2a2a whole_surface row is wider than every other copy and has no owner quote or source digest. I think it should be narrowed or removed once Buffy decides, and I leave it in place as instructed."
+  }
+}
