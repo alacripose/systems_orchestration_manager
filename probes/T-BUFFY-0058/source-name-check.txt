@@ -1,0 +1,7 @@
+Source name check for the removed target folder.
+
+| Item | Value |
+| --- | --- |
+| Result | 30 Rust files, all generated bindings under `debug/build` |
+| Project source files | none |
+| Full path list | `probes/T-BUFFY-0058/source-name-check.json` |
