@@ -104,7 +104,7 @@ Command on the branch worktree:
 
 Before the register (`probes/T-BUFFY-0132/evidence/gate-before.json`): `state: refused`, `code: copy-register-absent`, `files: 400`, `prose_files: 46`, `prose_strings: 6504`, `findings: 2340`, `capped: true`, `partial: true`. This reproduces the refusal Buffy described.
 
-After the register (`probes/T-BUFFY-0132/evidence/gate-after.json`): `state: refused`, `code: prose-refused`, `files: 400`, `prose_files: 46`, `prose_strings: 6504`, `record_files: 334`, `copy_strings: 0`, `findings: 2340`, `capped: true`, `partial: true`, `skipped_large: 2`. The refusal code is no longer `copy-register-absent`.
+After the register (`probes/T-BUFFY-0132/evidence/gate-after.json`): `state: refused`, `code: prose-refused`, `files: 400`, `prose_files: 46`, `prose_strings: 6504`, `record_files: 333`, `copy_strings: 0`, `findings: 2340`, `capped: true`, `partial: true`, `skipped_large: 2`. The refusal code is no longer `copy-register-absent`.
 
 Full output after the register, pasted as the gate printed it:
 
@@ -115,7 +115,7 @@ Full output after the register, pasted as the gate printed it:
   "code": "prose-refused",
   "prose_files": 46,
   "prose_strings": 6504,
-  "record_files": 334,
+  "record_files": 333,
   "evidence_files": 0,
   "exempt_files": 0,
   "exempt": [],
