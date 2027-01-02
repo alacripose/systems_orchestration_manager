@@ -193,3 +193,7 @@ So the refusal is a gate/register gap over existing prose, not a bad page. Hando
 ## What was not done
 
 No force-push. No history rewrite. No purge. No rotation. No change to any ref. Buffy's next message names the set to purge and the method.
+
+## If a real secret ever appears
+
+Ala's standing rule is that a secret in a public family repo is purged from every ref. Buffy decides the purge and its method, without asking Ala. A secret called real is never allowlisted to make the scan quiet. The scanner's job is to page a human, not to be silenced. On a hit called real, stop, keep the value out of tickets and commits, compare by hash only, and hand the set to Buffy for the purge decision. That is the standing position, kept here where the scan lives.
