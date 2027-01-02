@@ -380,3 +380,9 @@ Fixing those findings over existing prose is a separate piece. I name that piece
 ## Five: Rule of Three and scope
 
 Rule of Three, verbatim from `AGENTS.md`: "the third instance of a pattern should trigger refactoring and deduplication. The 1st and 2nd absolutely should not." This branch adds one register and one ticket. It does not refactor code or deduplicate code on a first or second pattern. The only merging of rows is the requested register union, and it merges only identical copies. No secret value appears in the ticket, register or evidence. No paid job and no CI job ran. No temp path and no C: write occurred.
+
+## Six: after merge
+
+Merged to `main` as `7f209e35` on 2027-01-02. The pinned gate ran at the branch head and matched Celandine numbers: 46 prose files, 6504 prose strings, 2340 findings, `capped: true`, `partial: true`, `skipped_large: 2`. The gate now answers with findings instead of refusing for a missing register. Those findings are over prose written before the gate could run. Clearing them is a separate piece. It is much larger than this one. Nobody has started it. Its name is the existing-prose prose-gate cleanup.
+
+This record is on branch `wick/prose-register-0132-record`.
