@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; dmesg | grep -c \"PCIe Bus Error\"; dmesg | grep \"PCIe Bus Error\" | sed -n \"1p\"; dmesg | grep \"PCIe Bus Error\" | tail -1; dmesg | grep -o \"severity=[A-Za-z-]*\" | sort | uniq -c; dmesg | grep \"PCIe Bus Error\" | grep -o \"device \\[[0-9a-f:]*\\]\" | sort | uniq -c; dmesg | grep -icE \"Uncorrected|severity=Fatal|severity=Non-Fatal\"; dmesg | grep -icE \"ata[0-9]\\.?[0-9]*: (failed|error|exception|reset)|I/O error|EXT4-fs error|blk_update_request\""
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; dmesg | grep -c \"PCIe Bus Error\"; dmesg | grep \"PCIe Bus Error\" | sed -n \"1p\"; dmesg | grep \"PCIe Bus Error\" | tail -1; dmesg | grep -o \"severity=[A-Za-z-]*\" | sort | uniq -c; dmesg | grep \"PCIe Bus Error\" | grep -o \"device \\[[0-9a-f:]*\\]\" | sort | uniq -c; dmesg | grep -icE \"Uncorrected|severity=Fatal|severity=Non-Fatal\"; dmesg | grep -icE \"ata[0-9]\\.?[0-9]*: (failed|error|exception|reset)|I/O error|EXT4-fs error|blk_update_request\"|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 1,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3155,
+  "refusal": null,
+  "returned_bytes": 285,
+  "stderr": "",
+  "stdout": "2027-01-02T12:23:58Z\n329\n[ 2297.140498] pcieport 0000:00:01.2: PCIe Bus Error: severity=Correctable, type=Data Link Layer, (Receiver ID)\n[ 7581.528940] pcieport 0000:15:00.2: PCIe Bus Error: severity=Correctable, type=Data Link Layer, (Transmitter ID)\n    329 severity=Correctable\n0\n0\n",
+  "stdout_digest": "blake3:8638e246c6c464b12e07ad5fab424862e62bb6bcb22d28cd9c9c69e8d4d8d0ea",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 285,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a21a3106bc05fd8cdcd6731ebdb4a387d18c7d62155da055709805d8320eef5a signed by 2 distinct keys"
+}

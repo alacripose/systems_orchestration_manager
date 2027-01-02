@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "ls -l /srv/basement-chat/probes/T-BUFFY-0128/; sha256sum /srv/basement-chat/probes/T-BUFFY-0128/basement_chat_posix.cpp; /srv/basement-chat/probes/T-BUFFY-0128/bb.check --version 2>&1 | head -2; echo rc=$?"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c ls -l /srv/basement-chat/probes/T-BUFFY-0128/; sha256sum /srv/basement-chat/probes/T-BUFFY-0128/basement_chat_posix.cpp; /srv/basement-chat/probes/T-BUFFY-0128/bb.check --version 2>&1 | head -2; echo rc=$?|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 7682,
+  "refusal": null,
+  "returned_bytes": 383,
+  "stderr": "",
+  "stdout": "total 1224\n-rw-r--r-- 1 root root 493557 Jan  2 05:27 basement_chat_posix.cpp\n-rwxr-xr-x 1 root root 756648 Jan  2 05:36 bb.check\nfb9c355ff6b46da1ba8e9a0e0abded50321cd201c595155b811934f1adce9a74  /srv/basement-chat/probes/T-BUFFY-0128/basement_chat_posix.cpp\nusage: basement-chat-posix [--host <ipv4>] [--port <n>] [--web <dir>] [--data <dir>] [--secret <dir>] [--origin <url>]\nrc=0\n",
+  "stdout_digest": "blake3:745db9fc91a965b59da31bc06542aab6e87f718e9ec1126779e911db85db54c9",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 383,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "bf308b139ca6d5b76572c8210953e155a3d1e081afb28e52c002aa7164f27b22 signed by 2 distinct keys"
+}

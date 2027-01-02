@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; echo ---D---; ps -eo stat,pid,etimes,args | grep \"^D\" | cut -c1-180 | head -20; echo ---COUNT---; ps -eo stat | grep -c \"^D\"; echo ---LOAD---; cat /proc/loadavg; cat /proc/pressure/io | tail -1; echo ---GREP_ARGS---; ps -eo pid,args | grep -E \"grep -r|find /|journalctl|du -x\" | grep -v grep | cut -c1-150 | head -12"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; echo ---D---; ps -eo stat,pid,etimes,args | grep \"^D\" | cut -c1-180 | head -20; echo ---COUNT---; ps -eo stat | grep -c \"^D\"; echo ---LOAD---; cat /proc/loadavg; cat /proc/pressure/io | tail -1; echo ---GREP_ARGS---; ps -eo pid,args | grep -E \"grep -r|find /|journalctl|du -x\" | grep -v grep | cut -c1-150 | head -12|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1023,
+  "refusal": null,
+  "returned_bytes": 1924,
+  "stderr": "",
+  "stdout": "2027-01-02T12:34:37Z\n---D---\nD      97981    3625 find / -name commons-account* -not -path /proc/*\nD     100188    3534 grep -rln hearth-commons\\|commons-account /srv /etc /root /home/alacrity/.config\nD     110639    2569 find /srv /home /opt /var/lib /root /mnt /media -name chat-tunnel.* -not -path */proc/*\nD     111233    2515 grep -rIl camcorder-searching\\|external-family-chat-sandbox\\|8444 /srv/basement-chat/data /srv/basement-chat/logs /srv/basement-chat/bridge /srv/scratch /srv/i\nD     128046    1242 journalctl -u *hearth* -u *sandbox* --since 2027-01-02 04:00 -o short-iso\nD     133570     948 grep -rn commons-account /srv --include=*.mjs --include=*.sh --include=*.py --include=*.cpp -l\nD     133768     934 du -x -d1 -h /var /home /root /opt\nD     134184     909 grep -rls genealogy-albums /srv /etc /var/log\nD     137391     751 grep -rn wick-account /srv/external-family-chat-sandbox /usr/local/bin /opt\nD     144274     424 du -x -d1 -h /srv /var /home /root /opt\nD     153378       9 /usr/libexec/gcc/x86_64-linux-gnu/14/cc1plus -quiet -I /srv/basement-chat/server/posix -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D_REENTRANT /srv/basement-ch\n---COUNT---\n11\n---LOAD---\n17.63 17.20 14.53 1/792 153619\nfull avg10=78.92 avg60=79.55 avg300=78.92 total=5448822790\n---GREP_ARGS---\n  97981 find / -name commons-account* -not -path /proc/*\n 110639 find /srv /home /opt /var/lib /root /mnt /media -name chat-tunnel.* -not -path */proc/*\n 128046 journalctl -u *hearth* -u *sandbox* --since 2027-01-02 04:00 -o short-iso\n 132393 /bin/sh -c date -u +%FT%TZ; echo ---DF---; df -h /; echo ---CHAT---; du -xsh /srv/basement-chat /srv/basement-chat/data 2>/dev/null; echo ---C\n 133768 du -x -d1 -h /var /home /root /opt\n 144272 /bin/sh -c date -u +%FT%TZ; du -x -d1 -h /srv /var /home /root /opt 2>/dev/null | sort -rh | head -28; echo ---VARDETAIL---; du -x -d1 -h /var\n 144274 du -x -d1 -h /srv /var /home /root /opt\n",
+  "stdout_digest": "blake3:ef83db724c39ac1c9e7b11d688d71438fddff25b33c70d2687ebb85ab0cbced9",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 1924,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c48f85117b4cac90c1b0e1d0c04ddabaf4fc96e5971b22b1a3d743e6b16ad751 signed by 2 distinct keys"
+}

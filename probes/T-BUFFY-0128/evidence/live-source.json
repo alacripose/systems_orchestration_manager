@@ -1,0 +1,26 @@
+{
+  "source": "Debian box /srv/basement-chat/server/posix/basement_chat_posix.cpp (live server source, not installed copy)",
+  "read_at": "2027-01-02T12:18Z",
+  "method": "door debian-run base64 -w0 read, decoded in the office, same sha256 as the earlier live read",
+  "live_bytes": 492895,
+  "live_sha256": "d78ab0240bd0897c3840ab94feb79df40f4905ef7c35b35265aa48b1a8a66f24",
+  "live_lines": {
+    "store_clear": 3820,
+    "store_clear_delete_messages": 3823,
+    "store_json": 7145,
+    "store_json_messages_count": 7148
+  },
+  "fixed_bytes": 493557,
+  "fixed_sha256": "fb9c355ff6b46da1ba8e9a0e0abded50321cd201c595155b811934f1adce9a74",
+  "fixed_lines": {
+    "store_clear": 3820,
+    "store_clear_delete_sequence": 3827,
+    "store_json_messages_seq": 7156
+  },
+  "tracked_main_copy": {
+    "path": "projects/basement-chat/server/posix/basement_chat_posix.cpp",
+    "bytes": 300741,
+    "sha256": "eaff3551e94b5b2349edb2fefae53742173ef0bcc7bbe8014790b248f1ea1a17",
+    "note": "older copy on main; has no store_json, no citizen_open, no SELECT count(*) FROM messages; the patch targets the live box source kept under probes/T-BUFFY-0128/live/"
+  }
+}
