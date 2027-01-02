@@ -71,7 +71,7 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 
 **Auditors:** every audit begins with this permanent fixture notation and runs these checks every time: (1) the fixture block and its header digest; (2) the full family roster, including the Debian-side projects; (3) the exhaustive `probes/sweep.json` digest and stage states; (4) transport — every surface is HTTPS/TLS, and an unauthorized bare HTTP listener is `bare-http-surface`, not a result; (5) signatures — the work record carries a BLAKE3 content identity and two distinct Ed25519 signatures over the same record, so one signature is `signature-absent` and one key used twice is `signature-not-dual`; and (6) the audit report states every check as pass or refused with its evidence path and digest. These auditor instructions are part of this notation, not a separate prompt; an audit that omits the fixture, roster, sweep, transport or dual-signature check is `auditor-instruction-omitted`. A 200 response, a screenshot or a prose claim never replaces the signed receipt.
 
-**Family project locations (56):**
+**Family project locations (57):**
 `agent_god_build`=`<drive-F>/agent_god_build`
 `civ_target`=`<drive-F>/civ_target`
 `ala-system`=`<drive-F>/Documents/ala-system`
@@ -81,6 +81,7 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 `bspt`=`<drive-F>/Documents/bspt`
 `civilian-restore`=`<drive-F>/Documents/civilian-restore`
 `deadlock-classic`=`<drive-F>/Documents/deadlock-classic`
+`deadlock-godot-bridge`=`<drive-F>/Documents/systems_orchestration_manager/projects/deadlock-godot-bridge`
 `deadlock-model-forge-bridge`=`<drive-F>/Documents/deadlock-model-forge-bridge`
 `income-engine`=`<drive-F>/Documents/income-engine`
 `laya-cua-agent`=`<drive-F>/Documents/laya-cua-agent`
@@ -135,7 +136,7 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 **Security check:** `python probes/family_project_audit.py check` must be `held`; the heredoc audit and the full-history secret scan run before any publication.
 **Exhaustive sweep:** `probes/sweep.json` digest `blake3:0238ed90c7ce`, 56 projects, security checks 9/56; stage states: a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
 **Current work, current step:** a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
-**Header digest:** `blake3:dfeae584bb2b6a1f09a4615f2e2d6874be86f3eae7ac5e39d37fb83ccae9ae3a`
+**Header digest:** `blake3:e221ca5ded5d94c3904d2ff97c1dc556bab28ec3e186e33500b97d46408377c5`
 **family-permanent-fixture:end**
 **Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired under `T-RUAN-0025` because the downloaded snapshot is gone and no live root covers it. The fixture row above stays readable.
 

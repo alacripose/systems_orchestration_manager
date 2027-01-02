@@ -14,6 +14,7 @@
     "civilian-restore": { "root": "F:/Documents/civilian-restore" },
     "civilians": { "root": "F:/Documents/civilians" },
     "deadlock-classic": { "root": "F:/Documents/deadlock-classic" },
+    "deadlock-godot-bridge": { "root": "F:/Documents/systems_orchestration_manager/projects/deadlock-godot-bridge" },
     "deadlock-model-forge-bridge": { "root": "F:/Documents/deadlock-model-forge-bridge" },
     "income-engine": { "root": "F:/Documents/income-engine" },
     "laya-cua-agent": { "root": "F:/Documents/laya-cua-agent" },
