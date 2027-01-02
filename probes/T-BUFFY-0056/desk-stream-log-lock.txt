@@ -1,1 +1,1 @@
-The process cannot access the file because it is being used by another process.
+The task log append failed because another process holds the log file open.
