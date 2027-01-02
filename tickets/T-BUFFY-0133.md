@@ -586,3 +586,5 @@ Full project gate after batch one: `state: refused`, `code: prose-refused`, `pro
 ## Four: Rule of Three and scope
 
 This branch adds analysis scripts, evidence, one ticket and edits to two bucket 1 prose files. It does not edit `family_prose_gate.py`. It does not edit bucket 2, bucket 3 or bucket 4 files. No secret value is printed. No paid job and no CI job ran.
+
+After merge: batch one passed the gate at `0 findings` and `82` prose strings. The rest of bucket 1 is still open. Record branch `wick/prose-cleanup-0133-record`.
