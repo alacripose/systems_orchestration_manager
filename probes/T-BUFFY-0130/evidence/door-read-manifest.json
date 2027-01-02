@@ -1,0 +1,14 @@
+{
+  "bytes": 831,
+  "content": "{\n  \"schema\": \"cua_clientside_control.brief-copies/1\",\n  \"ticket\": \"T-BUFFY-0046\",\n  \"copies\": [\n    {\n      \"path\": \"projects/cua_clientside_control/AGENTS.md\",\n      \"role\": \"repo copy\",\n      \"sha256\": \"2295b57a6113f726f16ec4bdd868beb28ac4ffb41989dd4a99ffb08014aa25c2\"\n    },\n    {\n      \"path\": \"AGENTS.md\",\n      \"role\": \"F: header fixture\",\n      \"sha256\": \"f325607900997d1d46ad98c3ec717cef2249ce6edc6edb18e8382f7a33ad3c49\"\n    },\n    {\n      \"path\": \"/home/alacrity/cua-devkit/AGENTS.md\",\n      \"role\": \"Debian dev-kit copy\",\n      \"sha256\": \"27da38de2b69b357787c3f40ad70806fb1db2c5b3b7187d05aad6b0ed0cbb1c7\"\n    },\n    {\n      \"path\": \"F:/Documents/systems_orchestration_manager/AGENTS.md\",\n      \"role\": \"F: root AGENTS copy\",\n      \"sha256\": \"f325607900997d1d46ad98c3ec717cef2249ce6edc6edb18e8382f7a33ad3c49\"\n    }\n  ]\n}\n",
+  "digest": "blake3:233258d5d87c1ff93b3ddc517bcc3817b7d1361a9c5ac8ab1fd342755b57a40d",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 26,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\tools\\brief-copies.manifest.json",
+  "refusal": null,
+  "returned_bytes": 831,
+  "ticket": "T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 831,
+  "truncated": false
+}

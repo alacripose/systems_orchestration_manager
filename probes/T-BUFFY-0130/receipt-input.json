@@ -1,0 +1,18 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-BUFFY-0130",
+  "civilian": "wick",
+  "purpose": "The brief-copies manifest changed in PR #286 (ticket T-BUFFY-0129) had no door receipt. This receipt names that file and records the door read of its bytes at main, and the receipt itself is written through the devkit prove-write verb under ticket T-BUFFY-0130.",
+  "outputs": [
+    "projects/cua_clientside_control/tools/brief-copies.manifest.json"
+  ],
+  "reads": [
+    {
+      "path": "projects/cua_clientside_control/tools/brief-copies.manifest.json",
+      "bytes": 831,
+      "digest": "blake3:233258d5d87c1ff93b3ddc517bcc3817b7d1361a9c5ac8ab1fd342755b57a40d",
+      "ticket": "T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager"
+    }
+  ],
+  "at": "2027-01-02"
+}
