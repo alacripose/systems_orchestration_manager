@@ -586,3 +586,25 @@ Full project gate after batch one: `state: refused`, `code: prose-refused`, `pro
 ## Four: Rule of Three and scope
 
 This branch adds analysis scripts, evidence, one ticket and edits to two bucket 1 prose files. It does not edit `family_prose_gate.py`. It does not edit bucket 2, bucket 3 or bucket 4 files. No secret value is printed. No paid job and no CI job ran.
+
+## Five: gate role change, pin update and bucket 1 batch two
+
+Gate change carried on its own ticket and branch in `prose-fundamentals`: `T-PROSE-0008`, branch `prose-0008-role-tally`, base `549224e27c3046be63752cb8df8d8d21b84c00ef`, commit `b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f`, issue https://github.com/alacripose/prose-fundamentals/issues/18, PR https://github.com/alacripose/prose-fundamentals/pull/19. A separate ticket kept the shared gate change reviewable without the office prose batch.
+
+The gate change follows Buffy's accepted shape. `probes` joined `RECORD_DIRS`. Root `devkit/` paths, root `AGENTS.md` and `AGENTS-INDEX.md` got the `generated` role. Generated files return no findings. Record findings sit in `record_findings` and `record_sample`. Held `prose_findings` alone sets `state` and `code`. Every report prints held prose and counted record and generated numbers. Arguable paths stay held: `.html` and `.htm` pages stay prose under `devkit/`; nested `devkit/` and nested `AGENTS.md` stay on the prose surface.
+
+Office pin updated in this branch: `tools/prose_check.py` and `tools/prose_draft.py` now carry `PIN = b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f` and `DIGEST = ed97630df47a51e52771b6c79921e6e88e7f05675b940933769becb7fca3b81e` (Windows CRLF checkout bytes). `.github/workflows/ci.yml` carries `PROSE_PIN: b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f` and `PROSE_SHA256: 07b779e799859d02157fde9733397bffa8482cd4ab343cc6cc55f1e85395d05b` (LF blob). `PROSE_PURE_SHA256` stays `72f03abc5d2eea1ea4582f6950e407ec6a8d7a5211bb203684dad6b90a9b1f39`. Verification used `PROSE_FUNDAMENTALS_GATE` pointed at the new gate worktree because the prose-fundamentals root checkout stayed on dirty detached `77476e69`; local default resolves after merge and checkout update.
+
+Whole-project on `lives/celandine/prose-register-0132`, floor 1, cap still on:
+
+- Before gate change at old pin `77476e69`: `state refused`, `code prose-refused`, `prose_files 46`, `prose_strings 6515`, `record_files 333`, `files 400`, `findings 2285`, `capped true`, `partial true`, `skipped_large 2`. The 2285 mixed 1591 prose-surface findings (including 28 from generated paths) with 694 record findings.
+- After gate change: `state refused`, `code prose-refused`, `prose_files 38`, `prose_strings 6351`, `record_files 333`, `generated_files 20`, `files 400`, `findings 1563`, `prose_findings 1563`, `record_findings 694`, `generated_findings 0`, `capped true`, `partial true`, `skipped_large 2`.
+- After batch two: `state refused`, `code prose-refused`, `prose_files 38`, `prose_strings 6356`, `record_files 333`, `generated_files 20`, `files 400`, `findings 1531`, `prose_findings 1531`, `record_findings 694`, `generated_findings 0`, `capped true`, `partial true`, `skipped_large 2`.
+
+Bucket 1 batch two (reader order: `docs/devkit-scope.md` was the next open scope document, then the earliest open 2026-12-01 record):
+
+- `docs/devkit-scope.md`: 16 -> 0.
+- `docs/2026-12-01-lattice-answered-archived-history.md`: 16 -> 0.
+- Together: `prose_files 2`, `prose_strings 79`, `findings 0`, `state pass` at pin `b500fa4`. Evidence under `probes/T-BUFFY-0133/evidence/`: `gate-before-gate-change.json`, `gate-after-gate-change.json`, `gate-selftest-role-tally.json`, `batch2-before-devkit-scope.json`, `batch2-before-lattice.json`, `batch2-after-devkit-scope.json`, `batch2-after-lattice.json`, `batch2-after-both.json`, `gate-after-batch2.json`.
+
+Remaining bucket 1: 21 files, 1507 findings (`1594 - 55 - 32`). Files with findings are all bucket 1 entries in `probes/T-BUFFY-0133/evidence/bucket-sort.txt` except `docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md`, `docs/2026-12-01-sweep-and-read-aloud-contradiction.md`, `docs/devkit-scope.md` and `docs/2026-12-01-lattice-answered-archived-history.md`.

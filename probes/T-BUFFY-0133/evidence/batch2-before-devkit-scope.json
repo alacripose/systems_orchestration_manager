@@ -1,0 +1,108 @@
+{
+  "pin": "b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f",
+  "gate": "F:\\Documents\\systems_orchestration_manager\\lives\\celandine\\prose-0008-tree\\tools\\family_prose_gate.py",
+  "sha256": "ed97630df47a51e52771b6c79921e6e88e7f05675b940933769becb7fca3b81e",
+  "prose_files": 1,
+  "prose_strings": 49,
+  "unreadable": [],
+  "findings": 16,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 3,
+      "rule": "voice: so you",
+      "text": "Owner instruction, verbatim: *\"you need your own checkout of it so you"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "was taken"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 6,
+      "rule": "sentence-budget 34",
+      "text": "The office (code) is now a git checkout in its own right, on branch co"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 28,
+      "rule": "no-dash",
+      "text": "em or en dash"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 28,
+      "rule": "word: actually",
+      "text": "That is code in the permanent fixture, measured rather than asserted. "
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 28,
+      "rule": "sentence-budget 39",
+      "text": "Two of the six shared files differing means the kit a project gets dep"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 33,
+      "rule": "passive-voice",
+      "text": "is taken"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 33,
+      "rule": "passive-voice",
+      "text": "is recorded"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 33,
+      "rule": "sentence-budget 19",
+      "text": "So the pinned copy is taken from code, which is the superset, and its "
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 39,
+      "rule": "passive-voice",
+      "text": "was written"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 39,
+      "rule": "sentence-budget 23",
+      "text": "Before this checkout, every probe was written to a tree with no versio"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 42,
+      "rule": "no-semicolon",
+      "text": "the office has a branch, a history and a merge path to GitHub;"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 43,
+      "rule": "no-semicolon",
+      "text": "the kit is pinned and digest-checked, so a drifted kit is a refusal ra"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 43,
+      "rule": "passive-voice",
+      "text": "is pinned"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 48,
+      "rule": "passive-voice",
+      "text": "be fixed"
+    },
+    {
+      "file": "docs\\devkit-scope.md",
+      "line": 48,
+      "rule": "sentence-budget 26",
+      "text": "It is a checkout of the one kit, pinned, with the drift named so it ca"
+    }
+  ]
+}

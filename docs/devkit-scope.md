@@ -1,15 +1,18 @@
 # The systems orchestration manager's devkit scope
 
-**Owner instruction, verbatim:** *"you need your own checkout of it so you don't accidentally
-descope from it."*
+**Owner instruction, verbatim:**
 
-This directory is the answer to that. The office (`systems_orchestration_manager`) is now a git
-checkout in its own right, on branch `family/lattice-office`, and it carries a **pinned copy**
-of the family devkit under `devkit/` with the digest it was taken at.
+```text
+you need your own checkout of it so you don't accidentally descope from it.
+```
+
+This directory answers that instruction. The office (`systems_orchestration_manager`) now stands
+as its own git checkout on branch `family/lattice-office`. It carries a **pinned copy** of the
+family devkit under `devkit/` with the digest recorded at checkout.
 
 ## Why a pinned copy and not a symlink
 
-The dev kit exists twice in the family already, and it has drifted:
+The family already holds two copies of the dev kit, and they have drifted:
 
 | | `civilian-restore/tools/cua_devkit` | `popit-shell/tools/cua_devkit` |
 |---|---|---|
@@ -25,25 +28,27 @@ The dev kit exists twice in the family already, and it has drifted:
 | `setup_baseline.py` | absent | present |
 | `surface.py` | absent | present |
 
-That is `family-devkits-do-not-drift` in the permanent fixture, measured rather than asserted.
-Two of the six shared files differing means the kit a project gets depends on which copy it
-imported — and the popit-shell copy is the superset with the five modules I actually use
-(`ledger`, `prose`, `surface`, `debian`, `setup_baseline`).
+That is `family-devkits-do-not-drift` in the permanent fixture. The fixture measured that fact
+rather than asserting it. Two of the six shared files differ.
 
-So the pinned copy is taken from `popit-shell/tools/cua_devkit`, which is the superset, and its
-digest is recorded in `devkit/PINNED.json`. A kit that moves under this office is
-`devkit-drift` and the probe that reads it refuses by name.
+The kit a project gets therefore depends on which copy it imported. The popit-shell copy is
+the superset. It carries the five modules I use: `ledger`, `prose`, `surface`, `debian` and
+`setup_baseline`.
+
+The pinned copy comes from `popit-shell/tools/cua_devkit`, the superset. Its digest sits in
+`devkit/PINNED.json`. A kit that moves under this office triggers `devkit-drift`, and the probe
+that reads it refuses by name.
 
 ## What this changes about my work
 
-Before this checkout, every probe was written to a tree with no version control, no branch and
-no receipt: the definition of descoping. Now:
+Before this checkout, every probe went into a tree with no version control, no branch and no
+receipt. That tree defined descoping. Now the office carries:
 
-* the office has a branch, a history and a merge path to GitHub;
-* the kit is pinned and digest-checked, so a drifted kit is a refusal rather than a surprise;
-* a probe records which kit it ran against.
+* a branch, a history and a merge path to GitHub.
+* a pinned kit with digest checks, so a drifted kit refuses rather than surprises.
+* a probe record that names which kit it ran against.
 
 ## What it does not grant
 
-This is not a new devkit, a fork or a competing authority. It is a checkout of the one kit,
-pinned, with the drift named so it can be fixed at the source rather than worked around here.
+This is not a new devkit, a fork or a competing authority. It is one pinned checkout of the one
+kit. Naming the drift lets the family fix it at the source instead of working around it here.

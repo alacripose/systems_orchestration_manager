@@ -1,0 +1,108 @@
+{
+  "pin": "b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f",
+  "gate": "F:\\Documents\\systems_orchestration_manager\\lives\\celandine\\prose-0008-tree\\tools\\family_prose_gate.py",
+  "sha256": "ed97630df47a51e52771b6c79921e6e88e7f05675b940933769becb7fca3b81e",
+  "prose_files": 1,
+  "prose_strings": 25,
+  "unreadable": [],
+  "findings": 16,
+  "state": "refused",
+  "sample": [
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 1,
+      "rule": "no-dash",
+      "text": "em or en dash"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "is written"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "rule": "sentence-budget 20",
+      "text": "code takes a code cursor, long-polls only rows *after* it, and advance"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 11,
+      "rule": "paragraph-budget 6",
+      "text": "This record originally blamed the toast for a log with no boundary bet"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 17,
+      "rule": "sentence-budget 19",
+      "text": "I ignored that surface, opened code by hand, started my cursor at zero"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 17,
+      "rule": "sentence-budget 26",
+      "text": "The confusion about where the rows came from is mine: they were earlie"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 25,
+      "rule": "passive-voice",
+      "text": "was documented"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 25,
+      "rule": "sentence-budget 19",
+      "text": "I wrote a listener against a raw log instead of the MCP surface that e"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 31,
+      "rule": "sentence-budget 20",
+      "text": "Not the toast's: the cursor semantics, the long-poll, the \"waiting\" fl"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 34,
+      "rule": "sentence-budget 19",
+      "text": "Also mine, and separate: code builds ids as code, so twelve answers wr"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 34,
+      "rule": "sentence-budget 19",
+      "text": "That one is a real collision in code and not in my probe, because any "
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 40,
+      "rule": "passive-voice",
+      "text": "were consumed"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 41,
+      "rule": "passive-voice",
+      "text": "were quoted"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 53,
+      "rule": "sentence-budget 21",
+      "text": "The second rule, which I earned the hard way earlier today: use the fa"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 59,
+      "rule": "passive-voice",
+      "text": "is superseded"
+    },
+    {
+      "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+      "line": 60,
+      "rule": "sentence-budget 24",
+      "text": "The correct body uses code code with a cursor that starts at the curre"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\celandine\\prose-register-0132",
+  "state": "refused",
+  "code": "prose-refused",
+  "prose_files": 38,
+  "prose_strings": 6356,
+  "record_files": 333,
+  "generated_files": 20,
+  "evidence_files": 0,
+  "exempt_files": 0,
+  "exempt": [],
+  "partial": true,
+  "files": 400,
+  "copy_strings": 0,
+  "floor": 1,
+  "findings": 1531,
+  "prose_findings": 1531,
+  "record_findings": 694,
+  "generated_findings": 0,
+  "sample": [
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 1,
+      "code": "passive-voice",
+      "detail": "is verified"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "were rejected"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "was established"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "sentence-budget 25",
+      "detail": "The second leaned on a 2019 patent as though it were the modern source"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "paragraph-budget 5",
+      "detail": "Third version. The first asserted a GTA VI NPC architecture as fact. T"
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2019"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 1,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "is supposed"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 3,
+      "code": "sentence-budget 27",
+      "detail": "code polled code off-thread and nothing else, so a body that is suppos"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 12,
+      "code": "no-semicolon",
+      "detail": "code on a code worker, never the paint thread;"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 13,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "line": 13,
+      "code": "no-semicolon",
+      "detail": "the reading is bounded to what a body needs \u2014 how many windows are on "
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "45054"
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 8,
+      "code": "passive-voice",
+      "detail": "is stated"
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 8,
+      "code": "sentence-budget 32",
+      "detail": "So the deliverable is stated in two halves and the second defines \"don"
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 11,
+      "code": "passive-voice",
+      "detail": "is measured"
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 13,
+      "code": "passive-voice",
+      "detail": "was read"
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "line": 13,
+      "code": "number-unsourced",
+      "detail": "2026"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 3,
+      "code": "word: literally",
+      "detail": "Owner, 2026-12-01: *\"a frontier model needs to do the e2e with a prope"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 3,
+      "code": "sentence-budget 21",
+      "detail": "Owner, 2026-12-01: *\"a frontier model needs to do the e2e with a prope"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 3,
+      "code": "sentence-budget 24",
+      "detail": "and the ui is still heavily flawed but ui work is especially tricky be"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 3,
+      "code": "read-aloud: spacing",
+      "detail": "' .'"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2026"
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "line": 9,
+      "code": "sentence-budget 21",
+      "detail": "The live UIA walk returns code, Springboard / Settings / Pin / Close b"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 7,
+      "code": "no-meta",
+      "detail": "This document"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "was measured"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "was found"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 7,
+      "code": "sentence-budget 26",
+      "detail": "This document records what was measured, because four different instru"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 10,
+      "code": "passive-voice",
+      "detail": "was tried"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "line": 17,
+      "code": "no-semicolon",
+      "detail": "correct measurement; this is the instrument that works"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 1,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 1,
+      "code": "word: actually",
+      "detail": "2026-12-01 \u2014 why the voice sounded bad, in order, and what actually fi"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "were found"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 9,
+      "code": "sentence-budget 25",
+      "detail": "code refused any engine that was not code, so every civilian line came"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 9,
+      "code": "paragraph-budget 4",
+      "detail": "1. Eight 60 MB neural models on disk with no adapter. code refused any"
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "line": 14,
+      "code": "sentence-budget 26",
+      "detail": "The lesson is in the sequence that caught it: ask the live surface wha"
+    },
+    {
+      "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+      "line": 3,
+      "code": "no-semicolon",
+      "detail": "Read 2026-12-03. The ticket went through the dev kit's door; the eleve"
+    },
+    {
+      "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+      "line": 3,
+      "code": "passive-voice",
+      "detail": "were performed"
+    },
+    {
+      "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+      "line": 3,
+      "code": "sentence-budget 26",
+      "detail": "The ticket went through the dev kit's door; the eleven reads were perf"
+    },
+    {
+      "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+      "line": 3,
+      "code": "paragraph-budget 4",
+      "detail": "Read 2026-12-03. The ticket went through the dev kit's door; the eleve"
+    }
+  ],
+  "record_sample": [
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 8,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-absent                   signature-absent"
+    },
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 9,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-not-dual                 signature-not-dual"
+    },
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 10,
+      "code": "record-claim-unsupported",
+      "detail": "held      envelope-tampered                  envelope-tampered"
+    },
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 11,
+      "code": "record-claim-unsupported",
+      "detail": "held      https-accepted                     https:// parses"
+    },
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 12,
+      "code": "record-claim-unsupported",
+      "detail": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+    },
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "line": 13,
+      "code": "record-claim-unsupported",
+      "detail": "held      transport-not-https                transport-not-https"
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-audit-refusal.txt",
+      "line": 3,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-settlement.md",
+      "line": 110,
+      "code": "record-claim-unsupported",
+      "detail": "| held | 3 | 7 | 1 |"
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-settlement.md",
+      "line": 157,
+      "code": "record-claim-unsupported",
+      "detail": "The office fixture is settled. Its declared digest matches its bytes, and its bl"
+    },
+    {
+      "file": "evidence/2026-12-11-owner-row-trace.json",
+      "line": 180,
+      "code": "record-claim-unsupported",
+      "detail": "\"code\": \"issue-1-and-forge-conventions-verified\","
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-derived-window.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": true,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-duplicate.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-landed.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": true,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-refused.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 1,
+      "code": "record-claim-unsupported",
+      "detail": "held      dual-signature                     two distinct keys over the same cla"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-absent                   signature-absent"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 3,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-not-dual                 signature-not-dual"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 4,
+      "code": "record-claim-unsupported",
+      "detail": "held      envelope-tampered                  envelope-tampered"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 5,
+      "code": "record-claim-unsupported",
+      "detail": "held      https-accepted                     https:// parses"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "line": 6,
+      "code": "record-claim-unsupported",
+      "detail": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-timeout.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-gate.txt",
+      "line": 8,
+      "code": "record-claim-unsupported",
+      "detail": "ratchet gate: 7 operations, 6 refused, 1 held"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-replace-refused.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 1,
+      "code": "record-claim-unsupported",
+      "detail": "held      dual-signature                     two distinct keys over the same cla"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-absent                   signature-absent"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 3,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-not-dual                 signature-not-dual"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 4,
+      "code": "record-claim-unsupported",
+      "detail": "held      envelope-tampered                  envelope-tampered"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 5,
+      "code": "record-claim-unsupported",
+      "detail": "held      https-accepted                     https:// parses"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "line": 6,
+      "code": "record-claim-unsupported",
+      "detail": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-wider-window.json",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 1,
+      "code": "record-claim-unsupported",
+      "detail": "held      dual-signature                     two distinct keys over the same cla"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 2,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-absent                   signature-absent"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 3,
+      "code": "record-claim-unsupported",
+      "detail": "held      signature-not-dual                 signature-not-dual"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 4,
+      "code": "record-claim-unsupported",
+      "detail": "held      envelope-tampered                  envelope-tampered"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 5,
+      "code": "record-claim-unsupported",
+      "detail": "held      https-accepted                     https:// parses"
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "line": 6,
+      "code": "record-claim-unsupported",
+      "detail": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+    },
+    {
+      "file": "evidence/2026-12-11-window-door-fix.md",
+      "line": 14,
+      "code": "record-claim-unsupported",
+      "detail": "The change matches the description I was given, in all three parts:"
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/comparison.md",
+      "line": 3,
+      "code": "record-claim-unsupported",
+      "detail": "Perrin wrote this through the door. The ticket holds the date."
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/comparison.md",
+      "line": 38,
+      "code": "record-claim-unsupported",
+      "detail": "The table holds each copy, its bytes and its collab turn column."
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0092/candidate-command-findings.json",
+      "line": 11,
+      "code": "record-claim-unsupported",
+      "detail": "\"held\": false,"
+    }
+  ],
+  "capped": true,
+  "skipped_large": 2,
+  "captured_files": 0,
+  "captured": []
+}

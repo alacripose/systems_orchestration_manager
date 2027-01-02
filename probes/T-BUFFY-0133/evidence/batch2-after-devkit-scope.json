@@ -1,0 +1,11 @@
+{
+  "pin": "b500fa4982ed1d92ece0b5e2b4bb5f018a5e0e9f",
+  "gate": "F:\\Documents\\systems_orchestration_manager\\lives\\celandine\\prose-0008-tree\\tools\\family_prose_gate.py",
+  "sha256": "ed97630df47a51e52771b6c79921e6e88e7f05675b940933769becb7fca3b81e",
+  "prose_files": 1,
+  "prose_strings": 50,
+  "unreadable": [],
+  "findings": 0,
+  "state": "pass",
+  "sample": []
+}
