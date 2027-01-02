@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "digest": "blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 844,
+  "digest": "blake3:b83722a3e5b5f1b26018073bd85245413a3d1bd33221d45ce4aa28d0f29da3ae",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\artifacts\\receipts\\2027-01-02-brief-copies-manifest.json",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\artifacts\\receipts\\2027-01-02-brief-copies-manifest.json|blake3:b83722a3e5b5f1b26018073bd85245413a3d1bd33221d45ce4aa28d0f29da3ae|T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\artifacts\\\\receipts\\\\2027-01-02-brief-copies-manifest.json|blake3:b83722a3e5b5f1b26018073bd85245413a3d1bd33221d45ce4aa28d0f29da3ae|T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager\",\"digest\":\"b0022d686e5ba6f367ede206a04e54d8bd56b4547745aec8ed7ee1ccd76dd3d1\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"bb2e0465cbfc8986778fc84da22b1883bf9c1ae108d0aa410736ba427e4c66cbc3b106d7617b0bef75f57d9c25c4190bf4fabc52afcea5a12236a3ac107cbc07\",\"06cbb9f01c24b83b0ab001aac35e2c995d4f61ec64789ee00dd36c2dd418532ab6ee99599847bc0589bfd666ff86b716ed2ea4b4ddf1bcc5c6157abbdced150e\"]}",
+    "signers": 2,
+    "verified": "b0022d686e5ba6f367ede206a04e54d8bd56b4547745aec8ed7ee1ccd76dd3d1 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\artifacts\\receipts\\2027-01-02-brief-copies-manifest.json|blake3:b83722a3e5b5f1b26018073bd85245413a3d1bd33221d45ce4aa28d0f29da3ae|T-BUFFY-0130 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "digest": "b0022d686e5ba6f367ede206a04e54d8bd56b4547745aec8ed7ee1ccd76dd3d1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "bb2e0465cbfc8986778fc84da22b1883bf9c1ae108d0aa410736ba427e4c66cbc3b106d7617b0bef75f57d9c25c4190bf4fabc52afcea5a12236a3ac107cbc07",
+    "06cbb9f01c24b83b0ab001aac35e2c995d4f61ec64789ee00dd36c2dd418532ab6ee99599847bc0589bfd666ff86b716ed2ea4b4ddf1bcc5c6157abbdced150e"
+  ]
+}
