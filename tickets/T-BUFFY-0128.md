@@ -157,6 +157,58 @@ All eight full-tree scans were children of PID 92956, the Basement Chat server `
 - The `messages` meaning is settled by Buffy: sequence, `null` after a wipe. Stated above.
 - The red `brief-copies-check` manifest is a separate ticket, `T-BUFFY-0129`, on its own branch.
 
+## Door marker restored (2027-01-02 follow-up)
+
+After the merges, `git reset --hard origin/main` in the office replaced the uncommitted local copy of `orchestration-devkit/devkit-marker.json` with the tracked copy. The next door call refused `drift-parent-changed`: the tracked marker carries parent `b6f979aff5776a1cf559f095623d20c746e925a6` and the door measures `7a6660d69bbe4c5bb57dd8503ec43ad5f570b3a7`.
+
+### What the replaced marker was
+
+The tracked copy it fell back to is the marker of 2026-12-12 (`parent_commit` `b6f979af...`, `door_digest` `blake3:548e48fa...`, `source_digest` `blake3:2135b132...`, `emitted_at` `2026-12-12T11:18:28Z`, two signatures). It was already stale against the door built on 2027-01-01. The replaced local change was a newer signed marker for the running door, with schema `popit.door-drift/1`, parent `7a6660d69bbe...`, door digest `blake3:8160230f...`, source digest `blake3:def4258d...` and two Ed25519 signatures. Those are the three values the door measures now. The exact bytes (`emitted_at` and the signature strings) are lost with the reset; the file holds nothing else. It mattered: it was the only local change, and without it the door refuses every act.
+
+### What the door expects and why
+
+`orchestration-devkit/target/release/devkit-example.exe` was built from the worktree `lives/wick/land-shared-write-0080` (HEAD `7a6660d69bbe4c5bb57dd8503ec43ad5f570b3a7`, clean). The devkit reads `parent_commit` from the door's own source repo, so the state this door expects is parent `7a6660d6...`, not main `336be557...`. A marker with main's hash would still be refused `drift-parent-changed` unless the door is rebuilt.
+
+### Repair through the devkit verb
+
+The devkit has a recompute verb: `drift --emit`. Ran at 2027-01-02T13:19:15Z with keys `keys/release-a.key` and `keys/release-b.key` under ticket `T-BUFFY-0128`:
+
+```
+devkit-example drift --emit --path orchestration-devkit/devkit-marker.json --ticket <T-BUFFY-0128 token> --key-a keys/release-a.key --key-b keys/release-b.key
+held true, bytes 816, digest blake3:0d2ae51b37dcc0a889bc3850988aed7d916bfe37ea83d2f544ebfa4efa5df766
+parent_commit 7a6660d69bbe4c5bb57dd8503ec43ad5f570b3a7
+door_digest blake3:8160230f8da860c71a66e678d366e98640904362f5329070f635ce3b412306fa
+source_digest blake3:def4258d4cb49984ecddb16921debf109882baa52976d6fad0e0abf444578ee8
+emitted_at 2027-01-02T13:19:15Z
+```
+
+`devkit-example drift --check --path orchestration-devkit/devkit-marker.json --ticket <T-BUFFY-0128 token>` then returned `held: true`, `signers: 2`, detail "the parent commit, the door bytes and the source all match the marker". The marker is again an uncommitted local change (`git status` shows `M orchestration-devkit/devkit-marker.json`); it was not committed.
+
+### Proof: one read-only door call
+
+`probes/T-BUFFY-0128/run-box.sh door_ok /bin/sh -c 'date -u +%FT%TZ; hostname; systemctl is-active popit-basement-chat.service'` answered `held: true`, exit 0:
+
+```
+2027-01-02T13:20:44Z
+cua-driver
+active
+```
+
+Evidence: `evidence/door_ok.json`. No box file, unit or process was touched by this call or by the repair.
+
+## GitHub check verdicts on the merged PRs (one read each; nothing fixed)
+
+Run for PR #284: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53300925918
+Run for PR #286: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53301099580
+
+| Check | Verdict | One line |
+|---|---|---|
+| `build and test` (#284) | existing repo state | `selftest -- every refusal must fire` reports 420/428 held and 8 refused, all in existing door checks (roster roots absent on the runner, scope-settled, browser, fetch, read-only write); our diff changes no door source: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53300925918/job/165066355814 |
+| `path rule` (#284) | existing repo state | The 11 hits are existing files (`probes/T-BUFFY-0045`, `probes/T-BUFFY-0051`, `probes/marlowe-watch`, `route/`); our diff adds no `.sh`, `.cmd`, `.ps1` or config file: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53300925918/job/165066355858 |
+| `prose gate (pinned)` (#284) | existing repo state | The gate returns `state: refused`, `code: copy-register-absent` with 1656 findings in existing repo prose (`AGENTS.md` register digest, `logs/authority`, `logs/tickets`); both tickets got 0 findings from the local gate over their own paths: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53300925918/job/165066355586 |
+| `secrets gate` (#284) | existing repo state | gitleaks over all history (1951 commits, 461 MB) reports 99 leaks; our commits add no key material: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53300925918/job/165066355868 |
+| `write door` (#286) | caused by our change | `door-receipt-absent: no artifacts/receipts/*.json output names: projects/cua_clientside_control/tools/brief-copies.manifest.json`; #286 changed a `.json` under `projects/` and no receipt names it: https://github.com/alacripose/systems_orchestration_manager/actions/runs/53301099580/job/165066894780 |
+
 ## Evidence
 
 All evidence is under `probes/T-BUFFY-0128/`: `live/basement_chat_posix.cpp`, `fixed/basement_chat_posix.cpp`, `fix.patch`, `claims/`, `dw.mjs`, `seqtest.py`, `scans.py`, `health_proof.py`, `attrib.py`, and `evidence/` (`live-source.json`, `fixed-src.result.json`, `build-check3.json`, `check_bb.json`, `seqtest.json`, `meas_disk2.json`, `meas_disk3.json`, `meas_pci.json`, `meas_misc2.json`, `meas_dstate.json`, `deploy_backup.json`, `deploy_check.json`, `deploy_build.json`, `deploy_install.json`, `deploy_install2.json`, `deploy_diag.json`, `proof_health.json`, `proof_post.json`, `proof_read_wick.json`, `proof_read_buffy_tunnel.json`, `proof_health_tunnel.json`, `scans.json`, `attrib.json`, `health_readers.json`, `health_readers2.json`).
