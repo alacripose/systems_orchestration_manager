@@ -1,0 +1,120 @@
+{
+  "schema": "popit.prose-requests/1",
+  "note": "Union of the repository copy registers found in history and on disk, resolved by the family prose writing rules. Every request keeps its source file and commit. Ticket T-BUFFY-0132.",
+  "requests": [
+    {
+      "whole_surface": true,
+      "requested_by": "owner",
+      "reason": "the office carries drawn copy on its family project surfaces",
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "99aa2a2a374bfe6e3d0b40c21a6d2357358b236e",
+        "ref": "fix/tamsin-door-gaps",
+        "identical_copies": [
+          "lives/tamsin/door-gaps-tree/prose-requests.json",
+          "lives/tamsin/roster-scratch/lf-gate-mirror/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "whole_surface": true,
+      "where": "the documentation pages under lives/quill/tree/projects that Quill built",
+      "evidence": {
+        "quote": "quill was supposed to document everything through the writer and prose gates in rustdoc that they ran into, every single step using your contracted prompt, so now you have to get a new thread up for the same shape of that work, but making sure that subagent civilian documents literally everything it can",
+        "source": "https://github.com/alacripose/systems_orchestration_manager/issues/56",
+        "message_digest": "blake3:c5eb34245f0be9b2bba633e21651e044f25f2af82b337d81eab677b7c97eb273"
+      },
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+        "ref": "t-prose-0005-registers-and-pin",
+        "identical_copies": [
+          "lives/buffy/t-prose-0005/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "string": "You many continue with the documentation job working with what you have experienced so far. Your objective is to help make rustdoc documentation to avoid this in the future using a pwa landing page writer and the familr prose fundementals",
+      "where": "the door-route rustdoc documentation page",
+      "evidence": {
+        "quote": "You many continue with the documentation job working with what you have experienced so far. Your objective is to help make rustdoc documentation to avoid this in the future using a pwa landing page writer and the familr prose fundementals",
+        "source": "https://github.com/alacripose/systems_orchestration_manager/issues/50",
+        "message_digest": "blake3:27ab5f82b3edcf27036f0d1416da54781008d3170f71cace706cc47452fc8b5c"
+      },
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+        "ref": "t-prose-0005-registers-and-pin",
+        "identical_copies": [
+          "lives/buffy/t-prose-0005/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "string": "I noticed as well your civilians do not express their full needs nor none of the critical body essentials such as body temperature from ala civ bots prototype or ala cities",
+      "where": "the civilian-expression page needs and body section",
+      "evidence": {
+        "quote": "I noticed as well your civilians do not express their full needs nor none of the critical body essentials such as body temperature from ala civ bots prototype or ala cities",
+        "source": "https://github.com/alacripose/systems_orchestration_manager/issues/55",
+        "message_digest": "blake3:69ee5e820fb49f309868ce462f8ba7aded9eb6b8ccb3177dfbe450d5b7d534e6"
+      },
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+        "ref": "t-prose-0005-registers-and-pin",
+        "identical_copies": [
+          "lives/buffy/t-prose-0005/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "string": "also among that framework the civilians should be allowed to express their creature types, the creature they are, the creature they want to become (if applicable), the creature they used to be (either in the past, a past, or a past life they claim)",
+      "where": "the civilian-expression page creature type section",
+      "evidence": {
+        "quote": "also among that framework the civilians should be allowed to express their creature types, the creature they are, the creature they want to become (if applicable), the creature they used to be (either in the past, a past, or a past life they claim)",
+        "source": "https://github.com/alacripose/systems_orchestration_manager/issues/55",
+        "message_digest": "blake3:69ee5e820fb49f309868ce462f8ba7aded9eb6b8ccb3177dfbe450d5b7d534e6"
+      },
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+        "ref": "t-prose-0005-registers-and-pin",
+        "identical_copies": [
+          "lives/buffy/t-prose-0005/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "string": "that framework needs to be outlined in the development contracts itself",
+      "where": "the development contract framework section",
+      "evidence": {
+        "quote": "that framework needs to be outlined in the development contracts itself",
+        "source": "https://github.com/alacripose/systems_orchestration_manager/issues/55",
+        "message_digest": "blake3:69ee5e820fb49f309868ce462f8ba7aded9eb6b8ccb3177dfbe450d5b7d534e6"
+      },
+      "source": {
+        "file": "prose-requests.json",
+        "commit": "338a4970283c95d19a25b2119953c21b32861d87",
+        "ref": "t-prose-0005-registers-and-pin",
+        "identical_copies": [
+          "lives/buffy/t-prose-0005/prose-requests.json"
+        ]
+      }
+    },
+    {
+      "whole_surface": true,
+      "where": "the whole page",
+      "speaker": "Ala",
+      "quote": "making sure that subagent civilian documents literally everything it can",
+      "asked_in": "https://github.com/alacripose/systems_orchestration_manager/issues/56",
+      "path": "F:/Documents/systems_orchestration_manager/lives/quill/tree/asks/2026-12-15-ala-issue-56.line.txt",
+      "digest": "blake3:463492a33513542917526d06fb521a46ea6f72d0ef0a25bf7d512c86b3b63940",
+      "check": "matches the issue 56 body byte for byte, checked 2026-12-15",
+      "source": {
+        "file": "lives/quill/tree/projects/civilian-expression/prose-requests.json and lives/quill/tree/projects/two-machine-rule/prose-requests.json",
+        "commit": "c1b68e96fd58b41de43597051d325acda8548001",
+        "ref": "life/quill"
+      }
+    }
+  ]
+}
