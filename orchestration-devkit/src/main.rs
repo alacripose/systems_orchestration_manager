@@ -36,8 +36,6 @@ mod ratchet;
 mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
-// T-BUFFY-0051: the commons outbox row and flush used by Buffy's main-merge route.
-mod outbox;
 // T-BUFFY-0051: Buffy's fast-forward route into local main.
 mod main_merge;
 // T-BUFFY-0051: Buffy's exact-lease push of local main to origin/main.
@@ -1055,7 +1053,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("account-file", &["--signed-request"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
     ("repo-read", &["--repo", "--branch", "--notice", "--ticket", "--proof"]),
-    ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--url", "--timeout", "--state", "--ticket"]),
+    ("outbox", &["--queue", "--flush", "--status", "--park", "--drain-when-quiet", "--one", "--skip-load-gate", "--actor", "--act", "--row-id", "--state", "--account", "--ticket", "--max-batches", "--timeout"]),
     ("outbox-probe", &["--ticket"]),
 ];
 
@@ -1116,11 +1114,6 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     ));
     let _ = std::fs::remove_file(&probe);
     rows
-}
-
-fn ticket_file_present(root: &std::path::Path, ticket: &str) -> bool {
-    let path = root.join("tickets").join(format!("{}.md", ratchet::ticket_id(ticket)));
-    std::fs::read_to_string(path).map(|text| !text.is_empty()).unwrap_or(false)
 }
 
 fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
@@ -3331,57 +3324,9 @@ fn main() {
             }
             crate::outbox::note(&door_root(), &ticket, if forced { "force-push" } else { "push" }, &format!("branch {branch} {head}"));
         }
-        Some("branch-delete") => reviewed_ref_delete("branch-delete", &args),
         Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
         Some("default-branch") => reviewed_default_branch(&args),
         Some("repo-read") => reviewed_repo_read(&args),
-        Some("outbox") => {
-            let mut queue = false;
-            let mut flush = false;
-            let mut status = false;
-            let mut one = false;
-            let mut actor = String::new();
-            let mut act = String::new();
-            let mut row_id = String::new();
-            let mut state = String::new();
-            let mut account = String::new();
-            let mut ticket = String::new();
-            let mut timeout_s: u64 = 5;
-            let mut rest = args.iter().skip(1);
-            while let Some(argument) = rest.next() {
-                match argument.as_str() {
-                    "--queue" => queue = true,
-                    "--flush" => flush = true,
-                    "--status" => status = true,
-                    "--one" => one = true,
-                    "--actor" => actor = rest.next().cloned().unwrap_or_default(),
-                    "--act" => act = rest.next().cloned().unwrap_or_default(),
-                    "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
-                    "--state" => state = rest.next().cloned().unwrap_or_default(),
-                    "--account" => account = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
-                    _ => {}
-                }
-            }
-            let root = door_root();
-            let answer = if [queue, flush, status].iter().filter(|on| **on).count() != 1 {
-                serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
-                    "detail": "name one of --queue, --flush or --status" })
-            } else if ticket.trim().is_empty() {
-                serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
-            } else if !ticket_file_present(&root, &ticket) {
-                serde_json::json!({ "held": false, "route": "outbox", "refusal": "gate-route-ticket-absent", "ticket": ticket })
-            } else if queue {
-                outbox::enqueue(&root, &actor, &act, &row_id, &state)
-            } else if flush {
-                outbox::flush(&root, timeout_s, &state, &account, one)
-            } else {
-                outbox::status(&root, &state, &account)
-            };
-            println!("{}", crate::answer_shape::pretty(&answer));
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
         Some("outbox-probe") => {
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);

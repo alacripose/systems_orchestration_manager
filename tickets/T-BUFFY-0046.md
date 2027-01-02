@@ -20,7 +20,6 @@
 - Development contract rev 1.2 and the family language rules govern this work.
 - The door read `AGENTS.md` and `AGENT-language.md` in the same act.
 - The Rule of Three applies here: the third pattern instance triggers refactoring.
-- Appendix A holds the exact quote, digests and paths.
 
 ## Objective
 - This ticket covers the plain-answer wording sync in the brief copies.
