@@ -29,7 +29,7 @@ Status: done for the branch and PR (not deployed to the box; no box service chan
 | 15. Delegation | None. Wick works directly. |
 | 16. Risks | The `messages` field changes meaning from a row count to the messages sequence: today 66,870 against a count of 60,025. After a wipe it reads `null`. The tracked copy on main is older than the live box source (see below), so the patch targets the live snapshot kept in `probes/T-BUFFY-0128/live/`. |
 | 17. Completion and refusal | Done when the branch, ticket and PR are open. Refuse default-branch pushes, temp paths, paid CI, Claude Code or Codex, visible windows over Ala's desktop, any box service change, any signal to the Minecraft process, any cleanup or deletion. |
-| 18. Links | This ticket, `T-BUFFY-0127`, `probes/T-BUFFY-0128/`, issue `#283`, PR (see PR link on this branch). |
+| 18. Links | This ticket, `T-BUFFY-0127`, `probes/T-BUFFY-0128/`, issue `#283`, PR `#284`. |
 
 ## The change
 
