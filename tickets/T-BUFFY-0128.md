@@ -1,6 +1,6 @@
 # T-BUFFY-0128: make /health cheap with the messages sequence instead of a table scan
 
-Status: done for the branch and PR (not deployed to the box; no box service changed). Author Wick (she/her). Buffy asked Wick for this ticket on 2027-01-02. The health-freeze measurement it follows is in `T-BUFFY-0127`.
+Status: branch, PR and deployment done on 2027-01-02; PR open, not merged. Author Wick (she/her). Buffy asked Wick for this ticket on 2027-01-02. The health-freeze measurement it follows is in `T-BUFFY-0127`. The clause table records the first pass (branch and PR); the deployment, the three proofs, the `messages` meaning and the scan source are below.
 
 | Field | Value |
 |---|---|
@@ -96,13 +96,65 @@ The diff is `probes/T-BUFFY-0128/fix.patch`. The fixed file is `probes/T-BUFFY-0
 
 At 12:34:37Z the box had 11 processes in D state, load 17.63, I/O pressure full avg10 78.9 %. Eight of them were full-tree scans started by other work on the box: `find / -name commons-account*` (started 11:35Z), `grep -rln hearth-commons|commons-account /srv /etc /root ...` (11:35Z), `find /srv /home /opt ... -name chat-tunnel.*` (12:00Z), `grep -rIl camcorder-searching|external-family-chat-sandbox|8444 ...` (12:01Z), `journalctl -u *hearth* ... --since 2027-01-02 04:00` (12:11Z), `grep -rls genealogy-albums /srv /etc /var/log` (12:19Z), `grep -rn wick-account ...` (12:22Z), plus my two `du` runs. These add to the I/O stall. They were left alone.
 
+## Deployment (2027-01-02, through the door)
+
+Buffy's order was followed: dated backup, patch on the live source, rebuild with the same compiler line, restart, then the three proofs.
+
+1. Dated backups at 12:48:38Z, beside the live files:
+   - source `/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z`, 492,895 bytes, sha256 `d78ab0240bd0897c3840ab94feb79df40f4905ef7c35b35265aa48b1a8a66f24`.
+   - binary `/srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z`, 756,648 bytes, sha256 `9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416`.
+2. Patch applied at 12:48:48Z: `probes/T-BUFFY-0128/fixed/basement_chat_posix.cpp` written to the live source through `debian-write` (`held: true`, 493,557 bytes, digest `blake3:3e0c7f99a302833694e7c6ad4cbbfdb61a1f361fed2836e8977326ac0000c4f7`). On the box the live source sha256 was `fb9c355f...` at 12:48:59Z, with the new lines at 3827 (`DELETE FROM sqlite_sequence`) and 7156 (`SELECT seq FROM sqlite_sequence`).
+3. Rebuild at 12:49-12:52Z with the same compiler line, output to `/srv/basement-chat/bb.new`: `/usr/bin/g++ -O2 -std=c++17 -Wall -I /srv/basement-chat/server/posix -o /srv/basement-chat/bb.new /srv/basement-chat/server/posix/basement_chat_posix.cpp -lssl -lcrypto -lsqlite3 -pthread`. Exit 0, held true, 179,921 ms, the same three unused-function warnings. `bb.new` sha256 `7af320f81859cea193322c88065d5dcfa74205e6c3a1aa090fbd210b12ea5889`.
+4. First install and restart, 12:52:20-12:52:23Z: `bb.new` installed to `basement-chat-posix`; restart exit 0; active, MainPID 177144. The first `/health` read `messages: 60289` (the old count). Cause: at boot the server installs `/srv/basement-chat/basement-chat-posix.next` when it differs from the live binary, and that staged file was still the Jan 1 binary (sha `9f16e43f...`). It replaced the new binary and re-exec'd. The installed binary and `/proc/177144/exe` both had sha `9f16e43f...` at 12:53:45Z, so the previous binary was running, not the new one. This was an install fault, not a fault in the new build; no rollback was needed.
+5. Second install and restart, 12:53:57Z: `bb.new` installed to both `basement-chat-posix` and `basement-chat-posix.next` (both sha `7af320f8...`). Restart exit 0; active; MainPID 178668; `NRestarts=0`; `ActiveEnterTimestamp` 12:53:57Z. `/proc/178668/exe` sha256 `7af320f8...` at 12:54:06Z.
+6. Files changed on the box: the live source, `basement-chat-posix`, `basement-chat-posix.next`, `bb.new` (build output), and the two dated backups. No unit file changed, no other file changed, no signal to any process other than the `systemctl restart` of `popit-basement-chat.service`. The Minecraft java process (PID 4477) was not touched.
+
+### The three proofs (after the 12:53:57Z restart, binary sha `7af320f8...`)
+
+1. `/health` answers and prints `messages`: `https://127.0.0.1:8443/health` on the box at 12:54:07Z gave HTTP 200 in 1.106 s. `store` part: `{"held": true, "journal_mode": "wal", "wal_bytes": 0, "messages": 67122, "turns_running": 49}`. `messages` is the sequence (67,122), above the row count (about 60,300), so the new binary is the one that answered. Through the public commons tunnel at 12:54:50Z: HTTP 200 in 5.24 s, `store.messages` 67,131.
+2. A real turn still writes and reads: signed `POST /api/chat` as Wick at 12:54:30Z gave HTTP 200 in 894 ms, body `{"turn":"t-buffy0128-health-proof-20270102T1254Z","state":"running","at":"2027-01-02T12:54:32Z"}`. Stored message id 67123 (`at` 12:54:32Z, role user, origin Wick, account 32, turn `t-buffy0128-health-proof-20270102T1254Z`). Read back with signed `GET /api/history?view=conversation&limit=4` as Wick at 12:54:43Z: HTTP 200 in 3.53 s, 123 rows, row 67123 present. The turn row was `running` (attempts 0) at 12:54:46Z; the model reply is a separate step.
+3. The commons still serves: signed Buffy read through `https://genealogy-albums-entrance-guitars.trycloudflare.com` at 12:54:47Z gave HTTP 200 in 1.36 s, 123 rows, including row 67123; tunnel `/health` 200 at 12:54:50Z. The service stayed active with no restart after 12:53:57Z.
+
+All three passed. No rollback was triggered.
+
+## What `messages` now means
+
+- Before: `messages` was `count(*)` over the `messages` table, a strict row count.
+- Now: `messages` is the highest message id issued (`sqlite_sequence` row `messages`), a counter of writes made. It only goes up. Deleting rows does not lower it. One number is not the other: at 12:54:07Z the sequence was 67,122 while the row count was about 60,300.
+- After `store_clear()` wipes the store, the sequence row is removed in the same transaction, so `/health` prints `messages: null` until the next insert starts again from 1.
+- Nothing that matters should treat the two numbers as the same. A caller that needs the number of stored rows must not use this field.
+
+Readers: no reader of `/health` `store.messages` was found in the office repo (tools, lives/wick, lives/buffy, projects/basement-chat/web, partner) or on the box (`/srv/basement-chat/web/app.js`, `sw.js`, `/srv/basement-chat/tools`, `/usr/local/bin/basement-chat-tunnel-watch.py`). The web app reads `/health` only for `health.model`; its `data.messages` is `/api/history` rows and a different field. The tunnel watch reads only HTTP status and `ok`. So no reader breaks on the change and none is named for a fix.
+
+## Source of the D-state full-tree scans (measured, no changes)
+
+At 12:45:08Z the box had 12 D-state processes. Attribution comes from `/proc` (ppid chain, session, cgroup, loginuid, environ), the process command text, and read-only queries of `/srv/basement-chat/data/chat.db` (`events`, `messages`, `turns`).
+
+All eight full-tree scans were children of PID 92956, the Basement Chat server `basement-chat-posix` itself in `popit-basement-chat.service` (session 92956, started 11:30:43Z, user root, loginuid 4294967295). Each chain is `basement-chat-posix (92956) -> sh -c -- sh -lc '...'` with session 92956. They are the harness's own `sh` tool: shell commands from chat turns inside the service (agent `basement-chat-deepseek`, the office assistant in the commons). Seven prompts are from account `oriel` (partner, account 29); one is Wick's boxback row `r-boxback-20270102T113200Z` (account 32).
+
+| PID | Scan command | Started (UTC) | Turn | Prompt (author, message, time) |
+|---|---|---|---|---|
+| 97981 | `find / -name commons-account* -not -path /proc/*` | 11:34:13Z | `t-61b90aedb4ce71ecb49865d2` | oriel, msg 66143, 10:46:07Z |
+| 100188 | `grep -rln hearth-commons\|commons-account /srv /etc /root /home/alacrity/.config` | 11:35:44Z | `t-b1ec6ed06ebbd49cbe444468` | oriel, msg 66156, 10:46:51Z |
+| 110639 | `find /srv /home /opt /var/lib /root /mnt /media -name chat-tunnel.*` | 11:51:48Z | `r-boxback-20270102T113200Z` | Wick, msg 66357, 11:31:28Z |
+| 111233 | `grep -rIl camcorder-searching\|external-family-chat-sandbox\|8444 /srv/basement-chat/data ...` | 11:52:42Z | `t-7b141398ab425418b143027c` | oriel, msg 66454, 11:33:21Z |
+| 128046 | `journalctl -u *hearth* -u *sandbox* --since 2027-01-02 04:00 -o short-iso` | 12:13:55Z | `t-220c474d4de1835da7f60f52` | oriel, msg 66693, 11:40:11Z |
+| 133570 | `grep -rn commons-account /srv --include=*.mjs --include=*.sh --include=*.py --include=*.cpp -l` | 12:18:50Z | `t-fd93c22a4726f6c89834aa10` | oriel, msg 67093, 12:18:48Z |
+| 134184 | `grep -rls genealogy-albums /srv /etc /var/log` | 12:19:29Z | `t-4f80db6baf4adf4f3c66a311` | oriel, msg 66670, 11:39:09Z |
+| 137391 | `grep -rn wick-account /srv/external-family-chat-sandbox /usr/local/bin /opt` | 12:22:06Z | `t-5a93a45a07f213c60a9a8689` | oriel, msg 67099, 12:22:01Z |
+
+- The turn of each command is from the `events` row `call_id` and `at` when present (28005, 28036, 28138, 28159, 28260, 28266). For PIDs 133570 and 137391 the events row was not yet written; they are linked by the parent `sh` start (12:18:49Z and 12:22:06Z) to the turn whose user message is 1 s and 5 s before.
+- Other D-state processes at 12:45:08Z: PIDs 133768 and 144274 were my own `du` runs in ssh sessions from 192.168.0.2 (`session-99.scope` at 12:19:03Z and `session-105.scope` at 12:27:33Z); PID 350 was a kernel thread under `kthreadd` (started 10:17:34Z); PID 167575 was the transient `basement-chat-tunnel-address.py` script (started 12:45:08Z).
+- So no separate family agent runs whole-tree scans. The scans come from the office assistant's `sh` tool, driven by the search commands in Oriel's chat turns (and one Wick boxback turn). To change how they search, change those turns or the `sh` tool guidance.
+
 ## What remains
 
-- The branch is not deployed to the box and no service was restarted: that waits for Buffy and Ala.
+- The branch, ticket and PR are up to date; PR #284 is open and not merged.
 - The Minecraft process is untouched; the answer from Ala about capping or stopping it has not arrived.
 - The top-level split of the remaining ~26G of root use is not measured (the `du` runs did not finish). The evidence folders of the box outside `/srv/basement-chat` were not measured.
-- The `messages` field meaning changed from row count to sequence (66,870 against 60,025 today; `null` after a wipe). Buffy should say if the field should keep count semantics.
+- The `messages` meaning is settled by Buffy: sequence, `null` after a wipe. Stated above.
+- The red `brief-copies-check` manifest is a separate ticket, `T-BUFFY-0129`, on its own branch.
 
 ## Evidence
 
-All evidence is under `probes/T-BUFFY-0128/`: `live/basement_chat_posix.cpp`, `fixed/basement_chat_posix.cpp`, `fix.patch`, `claims/`, `dw.mjs`, `seqtest.py`, and `evidence/` (`live-source.json`, `fixed-src.result.json`, `build-check3.json`, `check_bb.json`, `seqtest.json`, `meas_disk2.json`, `meas_disk3.json`, `meas_pci.json`, `meas_misc2.json`, `meas_dstate.json`).
+All evidence is under `probes/T-BUFFY-0128/`: `live/basement_chat_posix.cpp`, `fixed/basement_chat_posix.cpp`, `fix.patch`, `claims/`, `dw.mjs`, `seqtest.py`, `scans.py`, `health_proof.py`, `attrib.py`, and `evidence/` (`live-source.json`, `fixed-src.result.json`, `build-check3.json`, `check_bb.json`, `seqtest.json`, `meas_disk2.json`, `meas_disk3.json`, `meas_pci.json`, `meas_misc2.json`, `meas_dstate.json`, `deploy_backup.json`, `deploy_check.json`, `deploy_build.json`, `deploy_install.json`, `deploy_install2.json`, `deploy_diag.json`, `proof_health.json`, `proof_post.json`, `proof_read_wick.json`, `proof_read_buffy_tunnel.json`, `proof_health_tunnel.json`, `scans.json`, `attrib.json`, `health_readers.json`, `health_readers2.json`).

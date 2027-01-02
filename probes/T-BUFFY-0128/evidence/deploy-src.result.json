@@ -1,0 +1,12 @@
+AT=2027-01-02T12:48:48Z REMOTE=/srv/basement-chat/server/posix/basement_chat_posix.cpp DIGEST=blake3:3e0c7f99a302833694e7c6ad4cbbfdb61a1f361fed2836e8977326ac0000c4f7 BYTES=493557 EXIT=0
+{
+  "after": "blake3:3e0c7f99a302833694e7c6ad4cbbfdb61a1f361fed2836e8977326ac0000c4f7",
+  "before": "blake3:78143df3202f6e5ecef3fbf62621ef3561f5a470453f6bd6709c1fb74bc36a4c",
+  "bytes": 493557,
+  "digest": "blake3:3e0c7f99a302833694e7c6ad4cbbfdb61a1f361fed2836e8977326ac0000c4f7",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+  "refusal": null,
+  "ticket": "T-BUFFY-0128 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager"
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; echo ===WEB_TOOLS===; grep -rln \"turns_running\\|wal_bytes\\|store\\.messages\\|store\\[\\\"messages\\\"\\]\\|/health\" /srv/basement-chat/web /srv/basement-chat/tools /srv/basement-chat/*.sh /usr/local/bin 2>/dev/null | head -30; echo ===MESSAGES_IN_SERVER===; grep -n \"turns_running\\|\\\"messages\\\"\\|messages\\b\" /srv/basement-chat/server/posix/basement_chat_posix.cpp | grep -i \"store\\|health\\|json\\|turns_running\\|wal_bytes\" | head -20; echo ===WATCH===; grep -n \"health\\|messages\" /usr/local/bin/basement-chat-tunnel-watch* /usr/local/bin/basement-chat-tunnel-address.py 2>/dev/null | head -20"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; echo ===WEB_TOOLS===; grep -rln \"turns_running\\|wal_bytes\\|store\\.messages\\|store\\[\\\"messages\\\"\\]\\|/health\" /srv/basement-chat/web /srv/basement-chat/tools /srv/basement-chat/*.sh /usr/local/bin 2>/dev/null | head -30; echo ===MESSAGES_IN_SERVER===; grep -n \"turns_running\\|\\\"messages\\\"\\|messages\\b\" /srv/basement-chat/server/posix/basement_chat_posix.cpp | grep -i \"store\\|health\\|json\\|turns_running\\|wal_bytes\" | head -20; echo ===WATCH===; grep -n \"health\\|messages\" /usr/local/bin/basement-chat-tunnel-watch* /usr/local/bin/basement-chat-tunnel-address.py 2>/dev/null | head -20|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 5043,
+  "refusal": null,
+  "returned_bytes": 2131,
+  "stderr": "",
+  "stdout": "2027-01-02T12:59:10Z\n===WEB_TOOLS===\n/srv/basement-chat/web/app.js.before-ala-label-steer-20261227T042945Z\n/srv/basement-chat/web/app.js.prev-1797063807\n/srv/basement-chat/web/app.js\n/srv/basement-chat/web/app.js.before-owner-label-steer-20261227\n/srv/basement-chat/web/sw.js.before-t31\n/srv/basement-chat/web/sw.js\n/srv/basement-chat/web/sw.js.before-tail-fix-20261227\n/srv/basement-chat/web/app.js.before-st5\n/srv/basement-chat/web/app.js.before-t31\n/srv/basement-chat/web/sw.js.before-ala-label-steer-20261227T042945Z\n/srv/basement-chat/web/sw.js.before-tool-label-20261227\n/srv/basement-chat/web/app.js.before-tool-label-20261227\n/srv/basement-chat/web/app.js.before-tail-fix-20261227\n/srv/basement-chat/probe-acceptance.sh\n/srv/basement-chat/probe-large.sh\n/srv/basement-chat/probe-r2.sh\n/srv/basement-chat/probe002.sh\n/usr/local/bin/ollama\n/usr/local/bin/cloudflared\n===MESSAGES_IN_SERVER===\n3823:    // /health reads the messages count from sqlite_sequence (row `messages`) instead of scanning the table,\n5154:            messages += \",{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Steering instruction \" + json_escape(id) +\n6801:                messages += \",{\\\"role\\\":\\\"tool\\\",\\\"tool_call_id\\\":\\\"\" + json_escape(call_id) +\n7157:    const std::string turns_running = enrich_q(db, \"SELECT count(*) FROM turns WHERE state='running'\", {});\n7165:           \",\\\"turns_running\\\":\" + (turns_running.empty() ? \"null\" : turns_running) + \"}\";\n===WATCH===\n/usr/local/bin/basement-chat-tunnel-watch.py:158:    health = check_public(url)\n/usr/local/bin/basement-chat-tunnel-watch.py:167:    elif not health[\"ok\"]:\n/usr/local/bin/basement-chat-tunnel-watch.py:177:        \"ok\": bool(url and health[\"ok\"]),\n/usr/local/bin/basement-chat-tunnel-watch.py:178:        \"http_status\": health[\"status\"],\n/usr/local/bin/basement-chat-tunnel-watch.py:179:        \"http_millis\": health[\"millis\"],\n/usr/local/bin/basement-chat-tunnel-watch.py:180:        \"error\": health[\"error\"],\n/usr/local/bin/basement-chat-tunnel-watch.py:202:            \"http_status\": health[\"status\"],\n/usr/local/bin/basement-chat-tunnel-watch.py:203:            \"error\": health[\"error\"],\n",
+  "stdout_digest": "blake3:ccfaf12fde27b0019c14a441e19d0471c5284445244f5082c7add1765ac4bcec",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 2131,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "bf10d0b523261d4d2d3cf188a6a1ca25832380ada36dc987f96bc9a8d70b2b80 signed by 2 distinct keys"
+}
