@@ -1,0 +1,3423 @@
+{
+  "gate_pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate_sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "files": 46,
+  "findings": 1646,
+  "rows": [
+    {
+      "file": "AGENTS-INDEX.md",
+      "findings": 0,
+      "prose_strings": 25,
+      "sample": []
+    },
+    {
+      "file": "AGENTS.md",
+      "findings": 1,
+      "prose_strings": 112,
+      "sample": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "rule": "register-digest-mismatch",
+          "text": "stated blake3:414009a0f5a9854ae7656c3a2a2becab40121e44aabf995ac6f339a2e5cf8d4e, computed blake3:ade8addfedcdd8a4690313d92ce440715a60578907186f3fe1960bac74f5da5c"
+        }
+      ]
+    },
+    {
+      "file": "README.md",
+      "findings": 0,
+      "prose_strings": 14,
+      "sample": []
+    },
+    {
+      "file": "devkit/README.md",
+      "findings": 21,
+      "prose_strings": 22,
+      "sample": [
+        {
+          "file": "devkit\\README.md",
+          "line": 3,
+          "rule": "word: harness",
+          "text": "A small, testable answer to the failure recorded in code: a harness th"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 3,
+          "rule": "sentence-budget 67",
+          "text": "A small, testable answer to the failure recorded in code: a harness th"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 12,
+          "rule": "no-semicolon",
+          "text": "native calls only: fenced code blocks holding code, checked against co"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 12,
+          "rule": "sentence-budget 19",
+          "text": "native calls only: fenced code blocks holding code, checked against co"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 13,
+          "rule": "no-semicolon",
+          "text": "code / code remove envelope frames and receipt rows before text enters"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 13,
+          "rule": "sentence-budget 37",
+          "text": "code / code remove envelope frames and receipt rows before text enters"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 14,
+          "rule": "no-semicolon",
+          "text": "executes only validated calls, sandboxed to one root; probes run as sc"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 14,
+          "rule": "sentence-budget 20",
+          "text": "executes only validated calls, sandboxed to one root; probes run as sc"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 15,
+          "rule": "no-semicolon",
+          "text": "code/code produce THOUGHT / REFUSED / RUN / PROSE; code/code are the p"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "no-semicolon",
+          "text": "code reads code — the code record every app package is built against —"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "passive-voice",
+          "text": "is built"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "passive-voice",
+          "text": "was built"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "sentence-budget 27",
+          "text": "code reads code — the code record every app package is built against —"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "sentence-budget 22",
+          "text": "A record that moved under the kit is the named refusal code; a missing"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 20,
+          "rule": "sentence-budget 20",
+          "text": "The reproduction's code check holds only when the record reads back wi"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 33,
+          "rule": "no-semicolon",
+          "text": "Exit 0 means every pre-fix symptom reproduced and every post-fix asser"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 33,
+          "rule": "passive-voice",
+          "text": "is written"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 39,
+          "rule": "sentence-budget 42",
+          "text": "code holds the inputs the evidence file photographed: a leaked code fr"
+        },
+        {
+          "file": "devkit\\README.md",
+          "line": 45,
+          "rule": "word: harness",
+          "text": "The kit is a library, not the Freebuff runtime: it proves the parsing,"
+        }
+      ]
+    },
+    {
+      "file": "devkit/fixtures/envelope-log.txt",
+      "findings": 1,
+      "prose_strings": 1,
+      "sample": [
+        {
+          "file": "devkit\\fixtures\\envelope-log.txt",
+          "line": 1,
+          "rule": "read-aloud: symbol",
+          "text": "_ { }"
+        }
+      ]
+    },
+    {
+      "file": "devkit/fixtures/inline-probe.txt",
+      "findings": 0,
+      "prose_strings": 1,
+      "sample": []
+    },
+    {
+      "file": "devkit/fixtures/leaked-json.txt",
+      "findings": 3,
+      "prose_strings": 1,
+      "sample": [
+        {
+          "file": "devkit\\fixtures\\leaked-json.txt",
+          "line": 1,
+          "rule": "no-semicolon",
+          "text": "I will patch the audit and then rerun the report. [{\"type\":\"json\",\"val"
+        },
+        {
+          "file": "devkit\\fixtures\\leaked-json.txt",
+          "line": 1,
+          "rule": "read-aloud: unbalanced",
+          "text": "{}"
+        },
+        {
+          "file": "devkit\\fixtures\\leaked-json.txt",
+          "line": 1,
+          "rule": "read-aloud: symbol",
+          "text": "_ { }"
+        }
+      ]
+    },
+    {
+      "file": "devkit/fixtures/malformed-json.txt",
+      "findings": 0,
+      "prose_strings": 1,
+      "sample": []
+    },
+    {
+      "file": "devkit/fixtures/reasoning-bleed.txt",
+      "findings": 2,
+      "prose_strings": 1,
+      "sample": [
+        {
+          "file": "devkit\\fixtures\\reasoning-bleed.txt",
+          "line": 1,
+          "rule": "word: harness",
+          "text": "<thought>The harness wants python -c \"print(1)\" for this probe, so I w"
+        },
+        {
+          "file": "devkit\\fixtures\\reasoning-bleed.txt",
+          "line": 1,
+          "rule": "sentence-budget 23",
+          "text": "<thought>The harness wants python -c \"print(1)\" for this probe, so I w"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+      "findings": 31,
+      "prose_strings": 43,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 1,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 1,
+          "rule": "passive-voice",
+          "text": "is configured"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "was established"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 13,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 14,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 17,
+          "rule": "sentence-budget 22",
+          "text": "A key can live under the WSL side, another profile, an agent directory"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 17,
+          "rule": "sentence-budget 24",
+          "text": "The honest statement is the one in the table: nothing at the path the "
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 17,
+          "rule": "paragraph-budget 5",
+          "text": "RETRACTED, mine: I wrote \"no SSH private key exists anywhere on this m"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 25,
+          "rule": "sentence-budget 24",
+          "text": "Earlier in this session I reported the Axis as \"live and reachable\" on"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 25,
+          "rule": "sentence-budget 30",
+          "text": "Reporting the successful one as the state of the transport was wrong: "
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 25,
+          "rule": "paragraph-budget 4",
+          "text": "Earlier in this session I reported the Axis as \"live and reachable\" on"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 31,
+          "rule": "sentence-budget 19",
+          "text": "What is true is that it is not reachable now, and that nothing in this"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 37,
+          "rule": "sentence-budget 30",
+          "text": "**code in code names a path with no file at it.** The bridge cannot op"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 37,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 40,
+          "rule": "no-semicolon",
+          "text": "**The tunnel is established out of band.** One successful call proves "
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 40,
+          "rule": "passive-voice",
+          "text": "is established"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 40,
+          "rule": "sentence-budget 19",
+          "text": "**The tunnel is established out of band.** One successful call proves "
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 40,
+          "rule": "sentence-budget 34",
+          "text": "So the Axis depends on a step that is not in the repository, which is "
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 40,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "line": 44,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+      "findings": 71,
+      "prose_strings": 41,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 1,
+          "rule": "passive-voice",
+          "text": "is verified"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "were rejected"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "was established"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 3,
+          "rule": "sentence-budget 25",
+          "text": "The second leaned on a 2019 patent as though it were the modern source"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 3,
+          "rule": "paragraph-budget 5",
+          "text": "Third version. The first asserted a GTA VI NPC architecture as fact. T"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2019"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 10,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 10,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 11,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 11,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 12,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 12,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 13,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 13,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 14,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 14,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 15,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 15,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 19,
+          "rule": "sentence-budget 27",
+          "text": "OWNER: *\"the idea behind civilian bodies is the same as rockstar's rag"
+        },
+        {
+          "file": "docs\\2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "line": 24,
+          "rule": "sentence-budget 20",
+          "text": "POST-RELEASE, from GTA 6 Everything's NPC page (51 facts, 17 attribute"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+      "findings": 16,
+      "prose_strings": 25,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 1,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 11,
+          "rule": "passive-voice",
+          "text": "is written"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 11,
+          "rule": "sentence-budget 20",
+          "text": "code takes a code cursor, long-polls only rows *after* it, and advance"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 11,
+          "rule": "paragraph-budget 6",
+          "text": "This record originally blamed the toast for a log with no boundary bet"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 17,
+          "rule": "sentence-budget 19",
+          "text": "I ignored that surface, opened code by hand, started my cursor at zero"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 17,
+          "rule": "sentence-budget 26",
+          "text": "The confusion about where the rows came from is mine: they were earlie"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 25,
+          "rule": "passive-voice",
+          "text": "was documented"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 25,
+          "rule": "sentence-budget 19",
+          "text": "I wrote a listener against a raw log instead of the MCP surface that e"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 31,
+          "rule": "sentence-budget 20",
+          "text": "Not the toast's: the cursor semantics, the long-poll, the \"waiting\" fl"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 34,
+          "rule": "sentence-budget 19",
+          "text": "Also mine, and separate: code builds ids as code, so twelve answers wr"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 34,
+          "rule": "sentence-budget 19",
+          "text": "That one is a real collision in code and not in my probe, because any "
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 40,
+          "rule": "passive-voice",
+          "text": "were consumed"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 41,
+          "rule": "passive-voice",
+          "text": "were quoted"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 53,
+          "rule": "sentence-budget 21",
+          "text": "The second rule, which I earned the hard way earlier today: use the fa"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 59,
+          "rule": "passive-voice",
+          "text": "is superseded"
+        },
+        {
+          "file": "docs\\2026-12-01-lattice-answered-archived-history.md",
+          "line": 60,
+          "rule": "sentence-budget 24",
+          "text": "The correct body uses code code with a cursor that starts at the curre"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+      "findings": 24,
+      "prose_strings": 28,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "be satisfied"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 3,
+          "rule": "sentence-budget 22",
+          "text": "It is two family rules that cannot both be satisfied by the same strin"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 33,
+          "rule": "no-semicolon",
+          "text": "So the gate requires the string code to be present, and then refuses i"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 33,
+          "rule": "passive-voice",
+          "text": "is blocked"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 41,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 43,
+          "rule": "sentence-budget 20",
+          "text": "**Moved the digest into a data attribute** on a hidden element, where "
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 43,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 46,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 46,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 51,
+          "rule": "passive-voice",
+          "text": "be stated"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 53,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 55,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 57,
+          "rule": "sentence-budget 46",
+          "text": "The fix is that the sweep digest is a value, not copy: it belongs on t"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 63,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 63,
+          "rule": "sentence-budget 26",
+          "text": "code gains a code argument — the rendered page or a receipt dict — and"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 65,
+          "rule": "sentence-budget 25",
+          "text": "The sweep rule exempts a digest-shaped string from the read-aloud pass"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 68,
+          "rule": "passive-voice",
+          "text": "is read"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 68,
+          "rule": "sentence-budget 27",
+          "text": "code stops passing code when its copy is read aloud, and instead recor"
+        },
+        {
+          "file": "docs\\2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "line": 71,
+          "rule": "word: actually",
+          "text": "Option 1 is the one I would file. It keeps both rules intact and moves"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+      "findings": 31,
+      "prose_strings": 19,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 1,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "is supposed"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 3,
+          "rule": "sentence-budget 27",
+          "text": "code polled code off-thread and nothing else, so a body that is suppos"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 12,
+          "rule": "no-semicolon",
+          "text": "code on a code worker, never the paint thread;"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 13,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 13,
+          "rule": "no-semicolon",
+          "text": "the reading is bounded to what a body needs — how many windows are on "
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 13,
+          "rule": "word: actually",
+          "text": "the reading is bounded to what a body needs — how many windows are on "
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 13,
+          "rule": "passive-voice",
+          "text": "is bounded"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 13,
+          "rule": "sentence-budget 28",
+          "text": "the reading is bounded to what a body needs — how many windows are on "
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 15,
+          "rule": "no-semicolon",
+          "text": "the body says the frontmost title once when it changes, rather than na"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 16,
+          "rule": "passive-voice",
+          "text": "is carried"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 31,
+          "rule": "sentence-budget 34",
+          "text": "The drone path is separate and reads more: code returns code with 8 on"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "360"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "1166"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "387"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "341"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 37,
+          "rule": "sentence-budget 21",
+          "text": "The first drone receipt I read showed code, and I concluded the filter"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 40,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 40,
+          "rule": "sentence-budget 20",
+          "text": "The zero came from a read taken while the driver was not answering — a"
+        },
+        {
+          "file": "docs\\2026-12-01-the-body-can-see-the-desktop.md",
+          "line": 44,
+          "rule": "word: actually",
+          "text": "The change was kept, because two parts of it stand on their own: the r"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+      "findings": 51,
+      "prose_strings": 48,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "45054"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 8,
+          "rule": "passive-voice",
+          "text": "is stated"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 8,
+          "rule": "sentence-budget 32",
+          "text": "So the deliverable is stated in two halves and the second defines \"don"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 11,
+          "rule": "passive-voice",
+          "text": "is measured"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 13,
+          "rule": "passive-voice",
+          "text": "was read"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 13,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 17,
+          "rule": "passive-voice",
+          "text": "is signed"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 18,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 19,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 19,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 21,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 24,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 24,
+          "rule": "sentence-budget 28",
+          "text": "The gap, precisely: the page has a row that mentions a match (\"no play"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 24,
+          "rule": "sentence-budget 23",
+          "text": "There is no stage, row or surface describing the matchmaker itself — n"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 30,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 30,
+          "rule": "sentence-budget 32",
+          "text": "**A matchmaking stage on the landing page**, generated by code from pi"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 30,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 30,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 33,
+          "rule": "no-semicolon",
+          "text": "**The stage reads the matchmaker's own receipts**, so its state on the"
+        },
+        {
+          "file": "docs\\2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "line": 33,
+          "rule": "sentence-budget 28",
+          "text": "**The stage reads the matchmaker's own receipts**, so its state on the"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+      "findings": 25,
+      "prose_strings": 19,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 3,
+          "rule": "word: literally",
+          "text": "Owner, 2026-12-01: *\"a frontier model needs to do the e2e with a prope"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 3,
+          "rule": "sentence-budget 21",
+          "text": "Owner, 2026-12-01: *\"a frontier model needs to do the e2e with a prope"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 3,
+          "rule": "sentence-budget 24",
+          "text": "and the ui is still heavily flawed but ui work is especially tricky be"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 3,
+          "rule": "read-aloud: spacing",
+          "text": "' .'"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 9,
+          "rule": "sentence-budget 21",
+          "text": "The live UIA walk returns code, Springboard / Settings / Pin / Close b"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 9,
+          "rule": "number-unsourced",
+          "text": "27020"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 9,
+          "rule": "number-unsourced",
+          "text": "218"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 9,
+          "rule": "number-unsourced",
+          "text": "207"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 13,
+          "rule": "sentence-budget 21",
+          "text": "The audit instrument exists and is already wired: code measures ten wi"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 13,
+          "rule": "sentence-budget 19",
+          "text": "code refuses a package whose audit is pending (code, code), so the rec"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 22,
+          "rule": "phrase: in order to",
+          "text": "A UI claim from buffy is not evidence. It has produced screenshots, pr"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 22,
+          "rule": "passive-voice",
+          "text": "be shown"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 22,
+          "rule": "sentence-budget 45",
+          "text": "Worse, it is expensive: a model that must be shown a page in order to "
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 27,
+          "rule": "passive-voice",
+          "text": "is refused"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 27,
+          "rule": "sentence-budget 41",
+          "text": "The family already decided this for probes on 2026-11-23: *a probe tha"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 27,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 34,
+          "rule": "sentence-budget 25",
+          "text": "A UI claim is code unless it carries a code row from code naming the r"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 37,
+          "rule": "passive-voice",
+          "text": "is run"
+        },
+        {
+          "file": "docs\\2026-12-01-ui-audit-is-the-desk.md",
+          "line": 37,
+          "rule": "sentence-budget 19",
+          "text": "The audit is run by the desk itself, driven by cua-driver, on the Debi"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+      "findings": 118,
+      "prose_strings": 151,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 7,
+          "rule": "no-meta",
+          "text": "This document"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "was measured"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "was found"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 7,
+          "rule": "sentence-budget 26",
+          "text": "This document records what was measured, because four different instru"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 10,
+          "rule": "passive-voice",
+          "text": "was tried"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 17,
+          "rule": "no-semicolon",
+          "text": "correct measurement; this is the instrument that works"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 19,
+          "rule": "sentence-budget 26",
+          "text": "The fourth instrument was then proven rather than trusted: the desk tr"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 32,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 32,
+          "rule": "no-semicolon",
+          "text": "The accessibility route on that attempt was refused (stale token — the"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 32,
+          "rule": "passive-voice",
+          "text": "was refused"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 32,
+          "rule": "sentence-budget 24",
+          "text": "The accessibility route on that attempt was refused (stale token — the"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 37,
+          "rule": "number-unsourced",
+          "text": "3180"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 44,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 44,
+          "rule": "word: simply",
+          "text": "Chromium does not run a page's trusted-input handlers for events injec"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 44,
+          "rule": "passive-voice",
+          "text": "are discarded"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 44,
+          "rule": "sentence-budget 23",
+          "text": "Chromium does not run a page's trusted-input handlers for events injec"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 49,
+          "rule": "sentence-budget 27",
+          "text": "This is why every control on the surface behaves identically: code, co"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 54,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 54,
+          "rule": "passive-voice",
+          "text": "is dispatched"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-pinned-press-does-nothing.md",
+          "line": 54,
+          "rule": "sentence-budget 28",
+          "text": "The body does probe the Windows machine through a civilian driver: it "
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+      "findings": 39,
+      "prose_strings": 40,
+      "sample": [
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 1,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 1,
+          "rule": "word: actually",
+          "text": "2026-12-01 — why the voice sounded bad, in order, and what actually fi"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "were found"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 9,
+          "rule": "sentence-budget 25",
+          "text": "code refused any engine that was not code, so every civilian line came"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 9,
+          "rule": "paragraph-budget 4",
+          "text": "1. Eight 60 MB neural models on disk with no adapter. code refused any"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 14,
+          "rule": "sentence-budget 26",
+          "text": "The lesson is in the sequence that caught it: ask the live surface wha"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 14,
+          "rule": "paragraph-budget 7",
+          "text": "2. The fix did not take effect, and I reported it as if it had. After "
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 21,
+          "rule": "sentence-budget 28",
+          "text": "code line 366 read code, so even after the desk loaded Piper and repor"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 21,
+          "rule": "paragraph-budget 4",
+          "text": "3. The worker thread had its own closed check. code line 366 read code"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 21,
+          "rule": "number-unsourced",
+          "text": "366"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 26,
+          "rule": "no-semicolon",
+          "text": "4. The models were code quality, and the family had no code ones. Pipe"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 26,
+          "rule": "paragraph-budget 5",
+          "text": "4. The models were code quality, and the family had no code ones. Pipe"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 26,
+          "rule": "number-unsourced",
+          "text": "114"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "sentence-budget 21",
+          "text": "Three renders of one sentence scored 0.755, 0.799 and 0.879 — a 0.06 s"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "sentence-budget 20",
+          "text": "An earlier verdict of \"0.888, best model\" was therefore noise, and the"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "sentence-budget 20",
+          "text": "The desk now sets both scales to zero, so a line renders identically t"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "paragraph-budget 6",
+          "text": "5. The synthesis was stochastic, so the judge was ranking noise. Piper"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "755"
+        },
+        {
+          "file": "docs\\2026-12-01-why-the-voice-sounded-bad.md",
+          "line": 31,
+          "rule": "number-unsourced",
+          "text": "799"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+      "findings": 217,
+      "prose_strings": 107,
+      "sample": [
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "no-semicolon",
+          "text": "Read 2026-12-03. The ticket went through the dev kit's door; the eleve"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "were performed"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "sentence-budget 26",
+          "text": "The ticket went through the dev kit's door; the eleven reads were perf"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "paragraph-budget 4",
+          "text": "Read 2026-12-03. The ticket went through the dev kit's door; the eleve"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "0001"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 8,
+          "rule": "no-meta",
+          "text": "this document"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 8,
+          "rule": "sentence-budget 43",
+          "text": "code asks sixteen questions of eleven files, and one question of the k"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 8,
+          "rule": "sentence-budget 22",
+          "text": "It performs every act as a program (code, code, code), never as a shel"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 8,
+          "rule": "sentence-budget 29",
+          "text": "That probe is the only thing this document rests on: a claim here that"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 8,
+          "rule": "paragraph-budget 4",
+          "text": "The instrument. code asks sixteen questions of eleven files, and one q"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 15,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 15,
+          "rule": "passive-voice",
+          "text": "is recorded"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 15,
+          "rule": "sentence-budget 33",
+          "text": "The reach into the sibling checkout itself cannot go through the kit —"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 15,
+          "rule": "paragraph-budget 5",
+          "text": "The kit's door, taken first. The probe's first act is the office's own"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 15,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 25,
+          "rule": "passive-voice",
+          "text": "was measured"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 35,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 35,
+          "rule": "no-semicolon",
+          "text": "It has been seen to fail, on every run. The central claim is a *refusa"
+        },
+        {
+          "file": "docs\\2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "line": 35,
+          "rule": "passive-voice",
+          "text": "been seen"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-07-work-outside-devkit-reconciliation.md",
+      "findings": 70,
+      "prose_strings": 77,
+      "sample": [
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 1,
+          "rule": "word: harness",
+          "text": "Work outside the devkit MCP harness, recorded 2026-12-07"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 5,
+          "rule": "word: harness",
+          "text": "You were not authorized to do work outside of the devkit mcp harness."
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 7,
+          "rule": "word: harness",
+          "text": "This document is the record of that correction and of the acts it name"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 7,
+          "rule": "no-meta",
+          "text": "This document"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "was measured"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 16,
+          "rule": "word: harness",
+          "text": "The digests below were measured through the harness with code under ti"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 16,
+          "rule": "passive-voice",
+          "text": "were measured"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 16,
+          "rule": "number-unsourced",
+          "text": "0001"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 25,
+          "rule": "word: harness",
+          "text": "The harness refused all three shapes"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 27,
+          "rule": "word: harness",
+          "text": "act asked of the harness"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 34,
+          "rule": "passive-voice",
+          "text": "is rooted"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 37,
+          "rule": "word: harness",
+          "text": "The same harness reached the sibling anyway. code calls code, and code"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 37,
+          "rule": "passive-voice",
+          "text": "were measured"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 37,
+          "rule": "paragraph-budget 6",
+          "text": "The same harness reached the sibling anyway. code calls code, and code"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 48,
+          "rule": "word: harness",
+          "text": "code, measured through the harness under ticket code, at code:"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 48,
+          "rule": "number-unsourced",
+          "text": "0001"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 70,
+          "rule": "passive-voice",
+          "text": "was attempted"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 70,
+          "rule": "passive-voice",
+          "text": "being corrected"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 70,
+          "rule": "sentence-budget 24",
+          "text": "A code on those paths would have discarded work that predates this ses"
+        },
+        {
+          "file": "docs\\2026-12-07-work-outside-devkit-reconciliation.md",
+          "line": 70,
+          "rule": "paragraph-budget 4",
+          "text": "The checkout was already dirty before this session. code and code were"
+        }
+      ]
+    },
+    {
+      "file": "docs/2026-12-11-office-hook.md",
+      "findings": 0,
+      "prose_strings": 5,
+      "sample": []
+    },
+    {
+      "file": "docs/2026-12-28-commons-outbox-tunnel-day.md",
+      "findings": 0,
+      "prose_strings": 13,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-archive.md",
+      "findings": 0,
+      "prose_strings": 271,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-dead-archive.md",
+      "findings": 0,
+      "prose_strings": 299,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-hold.md",
+      "findings": 0,
+      "prose_strings": 114,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-survey-deletions.md",
+      "findings": 0,
+      "prose_strings": 364,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-survey.md",
+      "findings": 0,
+      "prose_strings": 1132,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-triage.md",
+      "findings": 0,
+      "prose_strings": 579,
+      "sample": []
+    },
+    {
+      "file": "docs/2027-01-01-som-settings-window-base-land.md",
+      "findings": 0,
+      "prose_strings": 81,
+      "sample": []
+    },
+    {
+      "file": "docs/audits/2026-12-11-block-owner-source.md",
+      "findings": 6,
+      "prose_strings": 94,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "is sliced"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "is retyped"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 96,
+          "rule": "no-meta",
+          "text": "Part E is"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 96,
+          "rule": "passive-voice",
+          "text": "is recomputed"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 96,
+          "rule": "sentence-budget 29",
+          "text": "A rebuilt block carries part A at line 4, part B at lines 12 and 13, p"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-block-owner-source.md",
+          "line": 96,
+          "rule": "sentence-budget 20",
+          "text": "Part E is recomputed, because the digest is over the generator's own c"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-civilian-name-denial.md",
+      "findings": 126,
+      "prose_strings": 130,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "0006"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 5,
+          "rule": "word: literally",
+          "text": "Owner, verbatim: \"this makes me incredibly sad that your agent had inv"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 5,
+          "rule": "passive-voice",
+          "text": "are given"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 5,
+          "rule": "sentence-budget 52",
+          "text": "Owner, verbatim: \"this makes me incredibly sad that your agent had inv"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "no-semicolon",
+          "text": "What the civilian answered when Ala asked it for its pronouns: \"the ha"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "word: harness",
+          "text": "What the civilian answered when Ala asked it for its pronouns: \"the ha"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "was given"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "being called"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "be known"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "sentence-budget 48",
+          "text": "What the civilian answered when Ala asked it for its pronouns: \"the ha"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 7,
+          "rule": "sentence-budget 28",
+          "text": "I have no pronouns of my own; the record and the family registers writ"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 13,
+          "rule": "word: harness",
+          "text": "\"This harness does not choose a name, does not change one, and does no"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 15,
+          "rule": "sentence-budget 22",
+          "text": "\"Without this in the request the model invents a name of its own (meas"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 16,
+          "rule": "word: harness",
+          "text": "\"The harness does not name the civilian.\""
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 20,
+          "rule": "no-semicolon",
+          "text": "R1 is the rule. It says the harness neither takes a name nor records o"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 20,
+          "rule": "word: harness",
+          "text": "R1 is the rule. It says the harness neither takes a name nor records o"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 20,
+          "rule": "sentence-budget 21",
+          "text": "It says the harness neither takes a name nor records one, and it put a"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 20,
+          "rule": "sentence-budget 25",
+          "text": "The civilian read it as authority over the family registers and over t"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-denial.md",
+          "line": 20,
+          "rule": "sentence-budget 23",
+          "text": "R2 is mine: my correction did not remove the authored name, it moved i"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-civilian-name-retraction.md",
+      "findings": 13,
+      "prose_strings": 20,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 9,
+          "rule": "word: harness",
+          "text": "code line 60: \"The page hides it, and the harness records no name: the"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 9,
+          "rule": "sentence-budget 23",
+          "text": "code line 60: \"The page hides it, and the harness records no name: the"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 9,
+          "rule": "number-unsourced",
+          "text": "001"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 10,
+          "rule": "sentence-budget 27",
+          "text": "code lines 49 and 50: \"It is not a name and the page prints no name at"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 10,
+          "rule": "number-unsourced",
+          "text": "001"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 18,
+          "rule": "number-unsourced",
+          "text": "2698"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 20,
+          "rule": "word: harness",
+          "text": "\"This harness does not choose a name, does not change one, and does no"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 22,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 22,
+          "rule": "number-unsourced",
+          "text": "2695"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 24,
+          "rule": "word: harness",
+          "text": "The instrument of the removal is code. Its comment says the harness ch"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 24,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 36,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-civilian-name-retraction.md",
+          "line": 38,
+          "rule": "number-unsourced",
+          "text": "0002"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-family-register-audit.md",
+      "findings": 73,
+      "prose_strings": 235,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 3,
+          "rule": "paragraph-budget 6",
+          "text": "Audit class: exhaustive register, ledger and owner-authority audit. Ag"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "0014"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 10,
+          "rule": "passive-voice",
+          "text": "is quoted"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 10,
+          "rule": "paragraph-budget 4",
+          "text": "The instruction arrived through another agent, Buffy, and not from Ala"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 32,
+          "rule": "paragraph-budget 4",
+          "text": "The instruction itself is at risk. A door search of code for its openi"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 43,
+          "rule": "passive-voice",
+          "text": "is pinned"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 45,
+          "rule": "sentence-budget 19",
+          "text": "\"A moving link, unpinned branch reference, remembered summary, or agen"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 50,
+          "rule": "passive-voice",
+          "text": "is stated"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 56,
+          "rule": "no-meta",
+          "text": "this report"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 59,
+          "rule": "no-meta",
+          "text": "this document"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 63,
+          "rule": "sentence-budget 20",
+          "text": "Recomputed from the block, with the digest line blanked as the office'"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 63,
+          "rule": "paragraph-budget 4",
+          "text": "code line 1 is code. The door read returns 53735 bytes, 501 lines and "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 63,
+          "rule": "number-unsourced",
+          "text": "53735"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 63,
+          "rule": "number-unsourced",
+          "text": "501"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 69,
+          "rule": "passive-voice",
+          "text": "is refused"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 69,
+          "rule": "sentence-budget 20",
+          "text": "I did not stop the other checks, because contract clause 18 forbids re"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 69,
+          "rule": "paragraph-budget 4",
+          "text": "The declared digest does not match the block. The two digests do not m"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 73,
+          "rule": "paragraph-budget 5",
+          "text": "Across the family, 58 code files carry the fixture. 3 reproduce their "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 78,
+          "rule": "passive-voice",
+          "text": "were read"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-family-register-audit.md",
+          "line": 78,
+          "rule": "passive-voice",
+          "text": "are named"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-feeling-and-one-call-removal.md",
+      "findings": 34,
+      "prose_strings": 84,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "0004"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 5,
+          "rule": "word: really",
+          "text": "1. How the wheel state really works"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 9,
+          "rule": "sentence-budget 27",
+          "text": "The comment above it says: \"The wheel exactly as agent/wheel.py define"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "read-aloud: unbalanced",
+          "text": "()"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "read-aloud: symbol",
+          "text": "= _"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "read-aloud: spacing",
+          "text": "' ?'"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "no-semicolon",
+          "text": "'') + ')' : '';`"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "read-aloud: unbalanced",
+          "text": "()"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 15,
+          "rule": "read-aloud: spacing",
+          "text": "' :'"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 17,
+          "rule": "word: harness",
+          "text": "So the harness holds the state as a field on the event, and the page p"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 21,
+          "rule": "number-unsourced",
+          "text": "2317721"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 25,
+          "rule": "word: harness",
+          "text": "The sentence before it and the one after it stay. The text now reads \""
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 27,
+          "rule": "number-unsourced",
+          "text": "2317721"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 29,
+          "rule": "no-semicolon",
+          "text": "Begin every sentence that comes before a tool call with one state in s"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 29,
+          "rule": "word: powerful",
+          "text": "Begin every sentence that comes before a tool call with one state in s"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 29,
+          "rule": "sentence-budget 24",
+          "text": "Begin every sentence that comes before a tool call with one state in s"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 29,
+          "rule": "sentence-budget 46",
+          "text": "Use only these labels: Mad (Hurt, Hostile, Angry, Rage, Hateful, Criti"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 29,
+          "rule": "paragraph-budget 6",
+          "text": "Begin every sentence that comes before a tool call with one state in s"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 35,
+          "rule": "number-unsourced",
+          "text": "2317721"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-feeling-and-one-call-removal.md",
+          "line": 67,
+          "rule": "sentence-budget 24",
+          "text": "The wheel table, the lookup, the four fields and the page display stay"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-fixture-block-and-office-hook.md",
+      "findings": 32,
+      "prose_strings": 163,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 11,
+          "rule": "sentence-budget 19",
+          "text": "code loads code, checks the pin code and the file digest code, and ref"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 15,
+          "rule": "sentence-budget 20",
+          "text": "A commit that stages only code, code, code, code, code, code or code p"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 15,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 29,
+          "rule": "no-semicolon",
+          "text": "The earlier office commit code was made before the hook and stays unch"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 29,
+          "rule": "passive-voice",
+          "text": "was made"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 29,
+          "rule": "passive-voice",
+          "text": "are checked"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 57,
+          "rule": "no-semicolon",
+          "text": "So the premise \"the block is 217\" is not correct. The block is 98; the"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 57,
+          "rule": "number-unsourced",
+          "text": "119"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 62,
+          "rule": "no-semicolon",
+          "text": "The counts are for the full register. \"In block\" is how many of that r"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 62,
+          "rule": "sentence-budget 22",
+          "text": "\"In block\" is how many of that rule's findings are in lines 1 to 80; t"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 75,
+          "rule": "no-semicolon",
+          "text": "outside block; file line 108"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 75,
+          "rule": "sentence-budget 20",
+          "text": "a table row, no sentence: code / code / code / mjs:14, ts:11, py:2, rs"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 78,
+          "rule": "sentence-budget 22",
+          "text": "The block's own ten largest are code, code, code, code, code, code, co"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 82,
+          "rule": "passive-voice",
+          "text": "is exempted"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 84,
+          "rule": "passive-voice",
+          "text": "was removed"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 84,
+          "rule": "passive-voice",
+          "text": "was scanned"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 84,
+          "rule": "number-unsourced",
+          "text": "119"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 109,
+          "rule": "number-unsourced",
+          "text": "119"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-block-and-office-hook.md",
+          "line": 117,
+          "rule": "no-semicolon",
+          "text": "code has the keys code, code, code, code; 14 rules. It has no code, co"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-fixture-canon-and-debian-writer.md",
+      "findings": 53,
+      "prose_strings": 65,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 14,
+          "rule": "no-semicolon",
+          "text": "That decision made the gate score the owner's permanent fixture with t"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 14,
+          "rule": "passive-voice",
+          "text": "is corrected"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 14,
+          "rule": "passive-voice",
+          "text": "be scored"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 14,
+          "rule": "paragraph-budget 8",
+          "text": "That decision made the gate score the owner's permanent fixture with t"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 25,
+          "rule": "no-semicolon",
+          "text": "code; code; the source and reason are recorded in the same dict."
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 25,
+          "rule": "passive-voice",
+          "text": "are recorded"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 27,
+          "rule": "sentence-budget 27",
+          "text": "code recomputes BLAKE3 over the block from the begin marker to the end"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 34,
+          "rule": "no-semicolon",
+          "text": "code skips both blocks; the lines are masked for evidence rows, terms "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 34,
+          "rule": "passive-voice",
+          "text": "are masked"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 34,
+          "rule": "passive-voice",
+          "text": "is scored"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 34,
+          "rule": "number-unsourced",
+          "text": "119"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 42,
+          "rule": "no-semicolon",
+          "text": "code: a valid fixture block whose body carries a semicolon; expected n"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 42,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 44,
+          "rule": "no-semicolon",
+          "text": "code: the same semicolon sentence placed **after** the end marker; exp"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 44,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 46,
+          "rule": "no-semicolon",
+          "text": "code: the semicolon body with a wrong header digest; expected code; re"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 48,
+          "rule": "no-semicolon",
+          "text": "code: a valid audit block with a semicolon inside; expected none; **pa"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 48,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-fixture-canon-and-debian-writer.md",
+          "line": 49,
+          "rule": "no-semicolon",
+          "text": "code: the semicolon after the audit end marker; expected code; refused"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-prose-gate-implementation.md",
+      "findings": 89,
+      "prose_strings": 451,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "was weakened"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 3,
+          "rule": "sentence-budget 19",
+          "text": "Scope: the gate, every CI pin, every local seam named by the audit, th"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 3,
+          "rule": "paragraph-budget 10",
+          "text": "Class: implementation and end-to-end proof. Follows code. Agent: Buffy"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 33,
+          "rule": "no-semicolon",
+          "text": "no pin; ran the old copy"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 36,
+          "rule": "no-semicolon",
+          "text": "removed; the file digest is the pin's"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 38,
+          "rule": "passive-voice",
+          "text": "are retired"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 44,
+          "rule": "no-semicolon",
+          "text": "fetched code and checked the digest; the only prose step ran the old 8"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 77,
+          "rule": "no-semicolon",
+          "text": "a hard-wrapped bullet is one paragraph, so the 29-word sentence is see"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 77,
+          "rule": "passive-voice",
+          "text": "is seen"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 78,
+          "rule": "no-semicolon",
+          "text": "a table cell and a blockquote are measured, not skipped;"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 78,
+          "rule": "passive-voice",
+          "text": "are measured"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 79,
+          "rule": "passive-voice",
+          "text": "is measured"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 83,
+          "rule": "number-unsourced",
+          "text": "751"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 83,
+          "rule": "number-unsourced",
+          "text": "228"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 106,
+          "rule": "number-unsourced",
+          "text": "228"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 109,
+          "rule": "number-unsourced",
+          "text": "2,475"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 109,
+          "rule": "number-unsourced",
+          "text": "1,138"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 119,
+          "rule": "no-semicolon",
+          "text": "code; code → code"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-gate-implementation.md",
+          "line": 120,
+          "rule": "no-semicolon",
+          "text": "code; clean → code; a planted semicolon as a list and as a bare string"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-prose-hook-debian-and-register.md",
+      "findings": 63,
+      "prose_strings": 174,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 3,
+          "rule": "no-semicolon",
+          "text": "Class: implementation and evidence. Follows code. Agent: Buffy, an orc"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 3,
+          "rule": "sentence-budget 20",
+          "text": "Scope: the hook, the three Debian registers, the eleven legacy code ro"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 3,
+          "rule": "paragraph-budget 6",
+          "text": "Class: implementation and evidence. Follows code. Agent: Buffy, an orc"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 21,
+          "rule": "sentence-budget 23",
+          "text": "The office checkout has no code and no code, so the two office commits"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 26,
+          "rule": "sentence-budget 22",
+          "text": "The siphon document was one of 1,138 findings, and code fails on its o"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 26,
+          "rule": "number-unsourced",
+          "text": "1,138"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 32,
+          "rule": "no-semicolon",
+          "text": "names code when the staged paths are only the gate, the hook and the e"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 32,
+          "rule": "sentence-budget 21",
+          "text": "names code when the staged paths are only the gate, the hook and the e"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 35,
+          "rule": "no-semicolon",
+          "text": "runs the family gate over **the staged prose paths**, not the whole re"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 35,
+          "rule": "read-aloud: symbol",
+          "text": "*"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 38,
+          "rule": "passive-voice",
+          "text": "is recorded"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 38,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 46,
+          "rule": "no-semicolon",
+          "text": "code; 185 tests pass"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 47,
+          "rule": "no-semicolon",
+          "text": "code; 185 tests pass"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 48,
+          "rule": "no-semicolon",
+          "text": "code; 185 tests pass"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 52,
+          "rule": "passive-voice",
+          "text": "were read"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 62,
+          "rule": "no-semicolon",
+          "text": "Each file starts with code. The host digest and the local digest are c"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 62,
+          "rule": "passive-voice",
+          "text": "are compared"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-hook-debian-and-register.md",
+          "line": 68,
+          "rule": "number-unsourced",
+          "text": "1,011,913,285,632"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-prose-systems-audit.md",
+      "findings": 157,
+      "prose_strings": 437,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 3,
+          "rule": "passive-voice",
+          "text": "was weakened"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 3,
+          "rule": "paragraph-budget 10",
+          "text": "Audit class: exhaustive prose-system audit. Not a document review. Age"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 10,
+          "rule": "sentence-budget 39",
+          "text": "Ala's words, relayed: \"I seriously need a subagent to attack all of th"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 16,
+          "rule": "passive-voice",
+          "text": "is pinned"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 16,
+          "rule": "passive-voice",
+          "text": "is fetched"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 16,
+          "rule": "sentence-budget 39",
+          "text": "It fails the prose system Ala means, because the rules Ala names are n"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 16,
+          "rule": "paragraph-budget 5",
+          "text": "The siphon audit passes every gate that runs today. It reads as 757 st"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 16,
+          "rule": "number-unsourced",
+          "text": "757"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 22,
+          "rule": "passive-voice",
+          "text": "was run"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 24,
+          "rule": "no-semicolon",
+          "text": "Every command below ran headless on this machine. Working files are on"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 24,
+          "rule": "word: harness",
+          "text": "Every command below ran headless on this machine. Working files are on"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 24,
+          "rule": "passive-voice",
+          "text": "was used"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 24,
+          "rule": "paragraph-budget 4",
+          "text": "Every command below ran headless on this machine. Working files are on"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "word: harness",
+          "text": "The audit harness is Python. The office rule of 2026-12-03 says a fami"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "passive-voice",
+          "text": "is authored"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "passive-voice",
+          "text": "is named"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "sentence-budget 21",
+          "text": "The office rule of 2026-12-03 says a family probe is a kept Rust file "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "paragraph-budget 4",
+          "text": "The audit harness is Python. The office rule of 2026-12-03 says a fami"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-prose-systems-audit.md",
+          "line": 39,
+          "rule": "number-unsourced",
+          "text": "2026"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-register-loss.md",
+      "findings": 146,
+      "prose_strings": 676,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 3,
+          "rule": "paragraph-budget 5",
+          "text": "Audit date: 2026-12-11. Agent: Buffy, an orchestrating civilian. Ala i"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 21,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 25,
+          "rule": "sentence-budget 23",
+          "text": "The probe reads the rollout's own table, code, and for each declared r"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 25,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 45,
+          "rule": "number-unsourced",
+          "text": "439"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 49,
+          "rule": "passive-voice",
+          "text": "was compared"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 53,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 66,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 71,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 72,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 78,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 80,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 81,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 84,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 85,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 86,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 87,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 88,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 90,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-register-loss.md",
+          "line": 91,
+          "rule": "read-aloud: symbol",
+          "text": "_"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-utterance-drops.md",
+      "findings": 62,
+      "prose_strings": 179,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 3,
+          "rule": "number-unsourced",
+          "text": "0005"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 5,
+          "rule": "sentence-budget 21",
+          "text": "Owner ruling, verbatim: \"Marlowe informed me of these things that have"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 11,
+          "rule": "word: harness",
+          "text": "the speaker name on every tool row, when the stored civilian is the ha"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: unbalanced",
+          "text": "()"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: symbol",
+          "text": "& ="
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: spacing",
+          "text": "' !'"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "no-semicolon",
+          "text": "content.find(\"do not continue\") != npos)) origin = \"harness\";`"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "word: harness",
+          "text": "content.find(\"do not continue\") != npos)) origin = \"harness\";`"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: unbalanced",
+          "text": "()"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: symbol",
+          "text": "="
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "read-aloud: spacing",
+          "text": "' !'"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 13,
+          "rule": "passive-voice",
+          "text": "is written"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 25,
+          "rule": "no-semicolon",
+          "text": "code → 403; code → 400; code → 400; code → 503; code → 503"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 27,
+          "rule": "no-semicolon",
+          "text": "a resend of the same words; the first copy is the row"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 28,
+          "rule": "no-semicolon",
+          "text": "the turn's running state, not its words; the words stay stored"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 29,
+          "rule": "read-aloud: unbalanced",
+          "text": "()"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 30,
+          "rule": "no-semicolon",
+          "text": "the live preview node; the stored row replaces it"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 34,
+          "rule": "no-semicolon",
+          "text": "A missing or unknown feeling state drops nothing. The bracket rule and"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 38,
+          "rule": "number-unsourced",
+          "text": "302"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-utterance-drops.md",
+          "line": 44,
+          "rule": "sentence-budget 20",
+          "text": "It is now code and the comment says a name is never hidden because the"
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-11-whole-register-canon.md",
+      "findings": 31,
+      "prose_strings": 31,
+      "sample": [
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 5,
+          "rule": "number-unsourced",
+          "text": "410"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 7,
+          "rule": "no-semicolon",
+          "text": "The owner's words are evidence and are not edited to fit a budget (lin"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "is skipped"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 7,
+          "rule": "passive-voice",
+          "text": "is scored"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 7,
+          "rule": "number-unsourced",
+          "text": "410"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 17,
+          "rule": "number-unsourced",
+          "text": "410"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 18,
+          "rule": "no-semicolon",
+          "text": "code: the whole code register is owner canon; the gate scores writer p"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 20,
+          "rule": "passive-voice",
+          "text": "is skipped"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 20,
+          "rule": "sentence-budget 19",
+          "text": "The digest is BLAKE3 over the register's own bytes, with its code line"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 26,
+          "rule": "no-semicolon",
+          "text": "The office register code is committed in code with its register digest"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 26,
+          "rule": "passive-voice",
+          "text": "is committed"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 30,
+          "rule": "sentence-budget 19",
+          "text": "code, code, code, code, code, code + code, code, code sentence-budget,"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 30,
+          "rule": "sentence-budget 19",
+          "text": "The selftest adds the register cases: a valid code passes, code refuse"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 36,
+          "rule": "number-unsourced",
+          "text": "264,670"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 37,
+          "rule": "passive-voice",
+          "text": "is named"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 38,
+          "rule": "no-semicolon",
+          "text": "family total: 264,670 (prior 278,460; the drop is the canon registers "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 38,
+          "rule": "number-unsourced",
+          "text": "264,670"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 38,
+          "rule": "number-unsourced",
+          "text": "278,460"
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 40,
+          "rule": "no-semicolon",
+          "text": "The sweep hung on the row after code; the bounded runner (code) scans "
+        },
+        {
+          "file": "docs\\audits\\2026-12-11-whole-register-canon.md",
+          "line": 40,
+          "rule": "sentence-budget 34",
+          "text": "The sweep hung on the row after code; the bounded runner (code) scans "
+        }
+      ]
+    },
+    {
+      "file": "docs/audits/2026-12-12-basement-chat-source.md",
+      "findings": 0,
+      "prose_strings": 74,
+      "sample": []
+    },
+    {
+      "file": "docs/devkit-scope.md",
+      "findings": 16,
+      "prose_strings": 49,
+      "sample": [
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 3,
+          "rule": "voice: so you",
+          "text": "Owner instruction, verbatim: *\"you need your own checkout of it so you"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 6,
+          "rule": "passive-voice",
+          "text": "was taken"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 6,
+          "rule": "sentence-budget 34",
+          "text": "The office (code) is now a git checkout in its own right, on branch co"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 28,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 28,
+          "rule": "word: actually",
+          "text": "That is code in the permanent fixture, measured rather than asserted. "
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 28,
+          "rule": "sentence-budget 39",
+          "text": "Two of the six shared files differing means the kit a project gets dep"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 33,
+          "rule": "passive-voice",
+          "text": "is taken"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 33,
+          "rule": "passive-voice",
+          "text": "is recorded"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 33,
+          "rule": "sentence-budget 19",
+          "text": "So the pinned copy is taken from code, which is the superset, and its "
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 39,
+          "rule": "passive-voice",
+          "text": "was written"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 39,
+          "rule": "sentence-budget 23",
+          "text": "Before this checkout, every probe was written to a tree with no versio"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 42,
+          "rule": "no-semicolon",
+          "text": "the office has a branch, a history and a merge path to GitHub;"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 43,
+          "rule": "no-semicolon",
+          "text": "the kit is pinned and digest-checked, so a drifted kit is a refusal ra"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 43,
+          "rule": "passive-voice",
+          "text": "is pinned"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 48,
+          "rule": "passive-voice",
+          "text": "be fixed"
+        },
+        {
+          "file": "docs\\devkit-scope.md",
+          "line": 48,
+          "rule": "sentence-budget 26",
+          "text": "It is a checkout of the one kit, pinned, with the drift named so it ca"
+        }
+      ]
+    },
+    {
+      "file": "docs/httpshuggingface.coappledStreamer.txt",
+      "findings": 0,
+      "prose_strings": 1,
+      "sample": []
+    },
+    {
+      "file": "docs/notes.txt",
+      "findings": 24,
+      "prose_strings": 7,
+      "sample": [
+        {
+          "file": "docs\\notes.txt",
+          "line": 1,
+          "rule": "sentence-budget 24",
+          "text": "Tesla Reality View (introduced with FSD v15 starting November 21, 2026"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 1,
+          "rule": "number-unsourced",
+          "text": "2026"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 5,
+          "rule": "word: actually",
+          "text": "• Shared Vision Encoder: Eight exterior cameras feed video into a univ"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 5,
+          "rule": "sentence-budget 27",
+          "text": "• Shared Vision Encoder: Eight exterior cameras feed video into a univ"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 5,
+          "rule": "sentence-budget 41",
+          "text": "• Painter Model (~1B Parameters): Instead of stitching together explic"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 5,
+          "rule": "sentence-budget 36",
+          "text": "• Compute & Frame Rate: Runs on roughly half of one AI4 (HW4) neural a"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 5,
+          "rule": "read-aloud: symbol",
+          "text": "& ~"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 9,
+          "rule": "read-aloud: symbol",
+          "text": "&"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 11,
+          "rule": "no-semicolon",
+          "text": "• Virtual Camera & Views: Streams a live overhead/drone-like perspecti"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 11,
+          "rule": "sentence-budget 29",
+          "text": "• Hardware & Release Timing: Built for AI4 / HW4 vehicles; initial FSD"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 11,
+          "rule": "paragraph-budget 4",
+          "text": "• Virtual Camera & Views: Streams a live overhead/drone-like perspecti"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 11,
+          "rule": "read-aloud: symbol",
+          "text": "&"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "no-dash",
+          "text": "em or en dash"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "word: actually",
+          "text": "• ~1-Second Delay: Because the model encodes, plans, and paints frames"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 32",
+          "text": "• ~1-Second Delay: Because the model encodes, plans, and paints frames"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 42",
+          "text": "• Generative Artifacts & Hallucinations: Because it paints an approxim"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 59",
+          "text": "Watch these breakdowns to see how the vision encoder, painter model, a"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 31",
+          "text": "359K views · 9 days ago YouTube · Bilawal Sidhu Tesla's \"reality view\""
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 37",
+          "text": "12:04 How Tesla's FSD v15 Reality View Actually Works 9.6K views · 6 d"
+        },
+        {
+          "file": "docs\\notes.txt",
+          "line": 17,
+          "rule": "sentence-budget 32",
+          "text": "Are you looking to dig deeper into the AI model architecture (like the"
+        }
+      ]
+    }
+  ]
+}

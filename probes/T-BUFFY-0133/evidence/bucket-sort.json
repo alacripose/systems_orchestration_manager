@@ -1,0 +1,1551 @@
+{
+  "gate_pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate_sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "total_findings": 2340,
+  "prose_files_with_findings": 1646,
+  "record_files_with_findings": 694,
+  "buckets": {
+    "1": {
+      "name": "Family prose a reader is meant to read",
+      "files": [
+        {
+          "file": "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md",
+          "findings": 31
+        },
+        {
+          "file": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+          "findings": 71
+        },
+        {
+          "file": "docs/2026-12-01-lattice-answered-archived-history.md",
+          "findings": 16
+        },
+        {
+          "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+          "findings": 24
+        },
+        {
+          "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+          "findings": 31
+        },
+        {
+          "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+          "findings": 51
+        },
+        {
+          "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+          "findings": 25
+        },
+        {
+          "file": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+          "findings": 118
+        },
+        {
+          "file": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+          "findings": 39
+        },
+        {
+          "file": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+          "findings": 217
+        },
+        {
+          "file": "docs/2026-12-07-work-outside-devkit-reconciliation.md",
+          "findings": 70
+        },
+        {
+          "file": "docs/audits/2026-12-11-block-owner-source.md",
+          "findings": 6
+        },
+        {
+          "file": "docs/audits/2026-12-11-civilian-name-denial.md",
+          "findings": 126
+        },
+        {
+          "file": "docs/audits/2026-12-11-civilian-name-retraction.md",
+          "findings": 13
+        },
+        {
+          "file": "docs/audits/2026-12-11-family-register-audit.md",
+          "findings": 73
+        },
+        {
+          "file": "docs/audits/2026-12-11-feeling-and-one-call-removal.md",
+          "findings": 34
+        },
+        {
+          "file": "docs/audits/2026-12-11-fixture-block-and-office-hook.md",
+          "findings": 32
+        },
+        {
+          "file": "docs/audits/2026-12-11-fixture-canon-and-debian-writer.md",
+          "findings": 53
+        },
+        {
+          "file": "docs/audits/2026-12-11-prose-gate-implementation.md",
+          "findings": 89
+        },
+        {
+          "file": "docs/audits/2026-12-11-prose-hook-debian-and-register.md",
+          "findings": 63
+        },
+        {
+          "file": "docs/audits/2026-12-11-prose-systems-audit.md",
+          "findings": 157
+        },
+        {
+          "file": "docs/audits/2026-12-11-register-loss.md",
+          "findings": 146
+        },
+        {
+          "file": "docs/audits/2026-12-11-utterance-drops.md",
+          "findings": 62
+        },
+        {
+          "file": "docs/audits/2026-12-11-whole-register-canon.md",
+          "findings": 31
+        },
+        {
+          "file": "docs/devkit-scope.md",
+          "findings": 16
+        }
+      ],
+      "findings": 1594
+    },
+    "2": {
+      "name": "Record and log material",
+      "files": [
+        {
+          "file": "evidence/2026-12-11-door-verify.txt",
+          "findings": 107
+        },
+        {
+          "file": "evidence/2026-12-11-fixture-audit-refusal.txt",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-fixture-settlement.md",
+          "findings": 2
+        },
+        {
+          "file": "evidence/2026-12-11-owner-row-trace.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-derived-window.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-door-duplicate.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-door-landed.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-door-refused.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+          "findings": 113
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-door-timeout.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-gate.txt",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-replace-refused.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+          "findings": 112
+        },
+        {
+          "file": "evidence/2026-12-11-ratchet-wider-window.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-11-selftest-199.txt",
+          "findings": 112
+        },
+        {
+          "file": "evidence/2026-12-11-window-door-fix.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/2026-12-12-basement-chat-source/comparison.md",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0092/candidate-command-findings.json",
+          "findings": 8
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0092/candidate-selftest-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/candidate-command-findings.json",
+          "findings": 10
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/candidate-selftest-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/checkin-marlowe-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/checkin-oriel-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/program-refresh-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/source-patch-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0093/t90-readiness-help-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/checkin-marlowe-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/checkin-marlowe.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/checkin-oriel-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/checkin-oriel.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/live-door-swap-runbook-staged.md",
+          "findings": 3
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/live-refusal-copy-receipt-t94.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/pre-check-selftest-receipt.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/pre-swap-checks-t94.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0094/rollback-target-t94.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/backups-shape-t95.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/checkin-marlowe.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/checkin-oriel.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/debian-carrier-receipt-t95.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/door-route-check-t95.json",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/inspect_backups_t95.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/inspect_live_t95.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/live-door-swap-runbook-staged.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-selftest-t95.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/checkin-marlowe-t96.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/checkin-oriel-t96.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/debian-carrier-receipt-t96.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/live-door-swap-runbook-rehearsed.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/rehearsal-receipt-t96.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/rehearsal-ticket.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0096/retry-evidence-t96.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/attempt-evidence-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/checkin-marlowe-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/checkin-oriel-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/debian-carrier-receipt-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/digest-compare-receipt-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/final-ticket.md",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/gate-t95-after-t97-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/gate-t97-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/install-rehearsal-receipt-t97.json",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/live-door-swap-runbook-rehearsed.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/sync-ticket-receipt-t97.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0097/T-RUAN-0097.md",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/checkin-marlowe-raw-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/checkin-oriel-raw-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/debian-carrier-receipt-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/debian-raw-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/gate-t95-after-t98-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/gate-t97-after-t98-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/gate-t98-raw-attempt1.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/gate-t98-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/live-door-swap-runbook-with-marker-row.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/live-state-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/marker-rehearsal-results-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/meta-receipt-t98.json",
+          "findings": 3
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0098/sync-ticket-receipt-t98.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/checkin-marlowe-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/checkin-oriel-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/claim1-hardlink-receipt-t99.json",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/claim2-verdict-t99.json",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/claim3-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/claim3-verdict-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/collect-raw-t99-attempt1.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/collect-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/debian-carrier-receipt-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/debian-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/final-ticket.md",
+          "findings": 3
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-stage-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-t97-after-t99-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt1.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt2.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt3.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/gate-t99-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/open-t99-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/operator-fix-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/operator-update-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/read-inputs-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/rename-retry-receipt-t99-attempt1.json",
+          "findings": 8
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/rename-retry-receipt-t99.json",
+          "findings": 15
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/setup-raw-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/setup-receipt-t99.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0099/tests-summary-t99.json",
+          "findings": 9
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/checkin-marlowe-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/checkin-oriel-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/collect_t100.py",
+          "findings": 8
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/collect-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/debian_carrier_t100.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/debian-carrier-receipt-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/debian-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/final-ticket.md",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/fix_operator_t100.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/gate-stage-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/gate-t100-raw-attempt1.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/gate-t100-raw-attempt2.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/gate-t100-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/gate-t97-after-t100-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/open_t100.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/open-t100-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/operator-fix-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/operator-update-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/read-inputs-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/retry-summary-t100.json",
+          "findings": 4
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/retry-window-receipt-t100-attempt1.json",
+          "findings": 15
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/retry-window-receipt-t100.json",
+          "findings": 18
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/setup-raw-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/setup-receipt-t100.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/swap-rehearsal-receipt-t100.json",
+          "findings": 4
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/swap-write-stdout-t100.json",
+          "findings": 2
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/sync_t100_ticket.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/tests-summary-t100.json",
+          "findings": 11
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0100/update_operator_t100.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/checkin-marlowe-raw-stop-t101.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/checkin-marlowe-raw-t101.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/checkin-oriel-raw-stop-t101.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/checkin-oriel-raw-t101.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/gate-stage-raw-t101.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/gate-t101-raw-attempt1.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/gate-t101-raw.json",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/open_t101.py",
+          "findings": 1
+        },
+        {
+          "file": "evidence/authority/T-RUAN-0101/open-t101-raw.json",
+          "findings": 1
+        }
+      ],
+      "findings": 694
+    },
+    "3": {
+      "name": "Generated or pinned output",
+      "files": [
+        {
+          "file": "AGENTS.md",
+          "findings": 1
+        },
+        {
+          "file": "devkit/fixtures/envelope-log.txt",
+          "findings": 1
+        },
+        {
+          "file": "devkit/fixtures/leaked-json.txt",
+          "findings": 3
+        },
+        {
+          "file": "devkit/fixtures/reasoning-bleed.txt",
+          "findings": 2
+        },
+        {
+          "file": "devkit/README.md",
+          "findings": 21
+        }
+      ],
+      "findings": 28
+    },
+    "4": {
+      "name": "Prose that is not ours",
+      "files": [
+        {
+          "file": "docs/notes.txt",
+          "findings": 24
+        }
+      ],
+      "findings": 24
+    }
+  },
+  "zero_finding_files": [
+    {
+      "file": "AGENTS-INDEX.md",
+      "bucket": 3
+    },
+    {
+      "file": "README.md",
+      "bucket": 1
+    },
+    {
+      "file": "devkit/fixtures/inline-probe.txt",
+      "bucket": 3
+    },
+    {
+      "file": "devkit/fixtures/malformed-json.txt",
+      "bucket": 3
+    },
+    {
+      "file": "docs/2026-12-11-office-hook.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2026-12-28-commons-outbox-tunnel-day.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-archive.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-dead-archive.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-hold.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-survey-deletions.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-survey.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-branch-triage.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/2027-01-01-som-settings-window-base-land.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/audits/2026-12-12-basement-chat-source.md",
+      "bucket": 1
+    },
+    {
+      "file": "docs/httpshuggingface.coappledStreamer.txt",
+      "bucket": 4
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-check.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-probe-run.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-rollout.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-provenance-debian-probe.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-at-the-door.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-derived-window.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-land.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-ticket-window.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-registry-sweep-summary.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-session-archive-read.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-window-scan-before-after.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-11-door-allowlist-probe/rows.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/commit-envelope.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/commit-message.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/copies.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-claim.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-envelope.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-message.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/probe.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-envelope.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list-claim.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list-envelope.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/build-cargo-run-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-h-short-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-hash-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-hash-help-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-hash-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-unknown-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-verb-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-unknown-full.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-marlowe.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-oriel.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/debian-carrier-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/live-door-unknown-refusal.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/debian-carrier-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-symlink-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-symlink-short.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-candidate-hash.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-candidate-help.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-registered-candidate.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/t90-help-row-receipt-t94.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-marlowe-raw.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-oriel-raw.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/door-install-usage-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-door-remove-probe-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-door-swap-probe-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-shape-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-hash-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-help-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-live-door-t95.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-live-marker-t95.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-programs-raw-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-registered-candidate-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/t90-rollback-row-receipt-t95.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-marlowe-raw-t96.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-oriel-raw-t96.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/inputs-read-receipt-t96.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/update-t95-runbook-receipt-t96.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/contract-read-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/fix2-t95-runbook-receipt-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/inputs-read-receipt-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-clean-stderr-t97.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-clean-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-clean-stderr-t97.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-clean-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-stale-stderr-t97.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-stale-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-stale-stderr-t97.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-stale-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/marker-check-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/marker-emit-stdout-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/open-t97-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/operator-page.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-gate-t95-after-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-gate-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-open-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/rehearsal-setup-receipt-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/tamper-receipt-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/tampered-hash-out-t97.txt",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/update-t95-runbook-receipt-t97.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/addendum-receipt-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-marlowe-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-oriel-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/docs-update-receipt-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/final-ticket.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/inputs-read-receipt-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/install-clean-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/install-wrong-marker-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-accepted-head-0f6c9f07-repeat.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-accepted-head-0f6c9f07.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-check-1-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-check-2-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-emit-1-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-emit-2-stdout-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/open-t98-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/operator-page.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-apply-docs-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-collect-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-debian-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-gate-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-install-clean-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-install-wrong-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-meta-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-open-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-setup-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-sync-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/rehearsal-setup-receipt-t98.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/wrong-old-live-marker.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/candidate-read-after-marker-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/candidate-read-before-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim1-install-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim3-staged-digest-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/current-head-marker-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-stage-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/inputs-read-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/live-marker-precheck-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-check-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-current-accepted-head-602b7635-repeat.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-current-accepted-head-602b7635.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-emit-repeat-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-emit-stdout-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/open-t99-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-fix-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-page-t99.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-page-updated-t97.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-update-receipt-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-claim3-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-collect-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-debian-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-fix-operator-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-gate-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-install-claim1-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-open-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-read-inputs-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-setup-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-stage-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-sync-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-update-operator-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/sync-raw-t99.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/t99-ticket-opening.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/commit-claim-raw-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/exits-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-stage-receipt-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/inputs-read-receipt-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/old-marker-backup-copy.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/open-t100-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-fix-receipt-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-page-t100.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-page-updated-t97.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-update-receipt-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-collect-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-commit-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-debian-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-fix-operator-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-gate-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-open-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-read-inputs-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-setup-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-stage-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-sync-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-update-operator-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/read_t100_inputs.py",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/setup_t100.py",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/stage_t100_gate.py",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-check-after-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-check-before-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-emit-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-for-accepted-head.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-repeat-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-repeat.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-normal-after-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-normal-before-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-restore-check-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-restore-normal-stdout-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/sync-ticket-raw-t100.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/final-ticket.md",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/gate-stage-receipt-t101.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/inputs-read-receipt-t101.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/live-marker-before-swap.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/open-t101-receipt.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-candidate.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-live-door.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-live-marker.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-previous.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-install-check.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-install-read.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-gate-t101.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-install-live-t101.json",
+      "bucket": 2
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-open-t101.json",
+      "bucket": 2
+    }
+  ]
+}

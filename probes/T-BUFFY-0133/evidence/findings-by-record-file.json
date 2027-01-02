@@ -1,0 +1,3794 @@
+{
+  "gate_pin": "77476e696bc6bdc3ec25877cd39534a2220542c2",
+  "gate_sha256": "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7",
+  "evidence_candidates": 447,
+  "scanned_record_files": 333,
+  "findings": 694,
+  "rows": [
+    {
+      "file": "evidence/2026-12-11-door-verify.txt",
+      "findings": 107,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-absent                   signature-absent"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-not-dual                 signature-not-dual"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 10,
+          "rule": "record-claim-unsupported",
+          "text": "held      envelope-tampered                  envelope-tampered"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "held      https-accepted                     https:// parses"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 13,
+          "rule": "record-claim-unsupported",
+          "text": "held      transport-not-https                transport-not-https"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 14,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-caps-a-saturated-palette    #2060ff -> #06112c"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 16,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-keeps-the-hue               #06112c keeps b>=g>=r"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 17,
+          "rule": "record-claim-unsupported",
+          "text": "held      fallback-ground-is-the-family-ground #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "held      reduced-motion-holds-still         reveal -> 0ms"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 19,
+          "rule": "record-claim-unsupported",
+          "text": "held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "held      fresh-probe-reads-blue             #3ab1d5"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 21,
+          "rule": "record-claim-unsupported",
+          "text": "held      stale-probe-reads-red              #ff3d38"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 22,
+          "rule": "record-claim-unsupported",
+          "text": "held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 23,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-reaches-zero-at-the-rim      0.0000"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 24,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-falls-outward                0.34 > 0.13 > 0.00"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 25,
+          "rule": "record-claim-unsupported",
+          "text": "held      an-unpermitted-act-draws-no-halo   Some(\"permission-prompt-absent\")"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 26,
+          "rule": "record-claim-unsupported",
+          "text": "held      the-cursor-target-does-not-take-focus focused=false"
+        },
+        {
+          "file": "evidence\\2026-12-11-door-verify.txt",
+          "line": 27,
+          "rule": "record-claim-unsupported",
+          "text": "held      a-draw-failure-is-recorded-not-raised gpu batch rejected"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-audit-refusal.txt",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-fixture-audit-refusal.txt",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-check.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-probe-run.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-rollout.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-fixture-settlement.md",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-fixture-settlement.md",
+          "line": 110,
+          "rule": "record-claim-unsupported",
+          "text": "| held | 3 | 7 | 1 |"
+        },
+        {
+          "file": "evidence\\2026-12-11-fixture-settlement.md",
+          "line": 157,
+          "rule": "record-claim-unsupported",
+          "text": "The office fixture is settled. Its declared digest matches its bytes, and its bl"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-owner-row-trace.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-owner-row-trace.json",
+          "line": 180,
+          "rule": "record-claim-unsupported",
+          "text": "\"code\": \"issue-1-and-forge-conventions-verified\","
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-provenance-debian-probe.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-at-the-door.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-derived-window.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-derived-window.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-derived-window.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-duplicate.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-duplicate.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-land.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-landed.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-landed.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-refused.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-refused.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-selftest.txt",
+      "findings": 113,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 1,
+          "rule": "record-claim-unsupported",
+          "text": "held      dual-signature                     two distinct keys over the same cla"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-absent                   signature-absent"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-not-dual                 signature-not-dual"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "held      envelope-tampered                  envelope-tampered"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 5,
+          "rule": "record-claim-unsupported",
+          "text": "held      https-accepted                     https:// parses"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "held      transport-not-https                transport-not-https"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-caps-a-saturated-palette    #2060ff -> #06112c"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 10,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-keeps-the-hue               #06112c keeps b>=g>=r"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "held      fallback-ground-is-the-family-ground #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "held      reduced-motion-holds-still         reveal -> 0ms"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 13,
+          "rule": "record-claim-unsupported",
+          "text": "held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 14,
+          "rule": "record-claim-unsupported",
+          "text": "held      fresh-probe-reads-blue             #3ab1d5"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "held      stale-probe-reads-red              #ff3d38"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 16,
+          "rule": "record-claim-unsupported",
+          "text": "held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 17,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-reaches-zero-at-the-rim      0.0000"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-falls-outward                0.34 > 0.13 > 0.00"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 19,
+          "rule": "record-claim-unsupported",
+          "text": "held      an-unpermitted-act-draws-no-halo   Some(\"permission-prompt-absent\")"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-selftest.txt",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "held      the-cursor-target-does-not-take-focus focused=false"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-door-timeout.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-door-timeout.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-gate.txt",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-gate.txt",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "ratchet gate: 7 operations, 6 refused, 1 held"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-replace-refused.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-replace-refused.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest-198.txt",
+      "findings": 112,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 1,
+          "rule": "record-claim-unsupported",
+          "text": "held      dual-signature                     two distinct keys over the same cla"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-absent                   signature-absent"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-not-dual                 signature-not-dual"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "held      envelope-tampered                  envelope-tampered"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 5,
+          "rule": "record-claim-unsupported",
+          "text": "held      https-accepted                     https:// parses"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "held      transport-not-https                transport-not-https"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-caps-a-saturated-palette    #2060ff -> #06112c"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 10,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-keeps-the-hue               #06112c keeps b>=g>=r"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "held      fallback-ground-is-the-family-ground #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "held      reduced-motion-holds-still         reveal -> 0ms"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 13,
+          "rule": "record-claim-unsupported",
+          "text": "held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 14,
+          "rule": "record-claim-unsupported",
+          "text": "held      fresh-probe-reads-blue             #3ab1d5"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "held      stale-probe-reads-red              #ff3d38"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 16,
+          "rule": "record-claim-unsupported",
+          "text": "held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 17,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-reaches-zero-at-the-rim      0.0000"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-falls-outward                0.34 > 0.13 > 0.00"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 19,
+          "rule": "record-claim-unsupported",
+          "text": "held      an-unpermitted-act-draws-no-halo   Some(\"permission-prompt-absent\")"
+        },
+        {
+          "file": "evidence\\2026-12-11-ratchet-selftest-198.txt",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "held      the-cursor-target-does-not-take-focus focused=false"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-selftest.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-ticket-window.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet-wider-window.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-ratchet-wider-window.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-ratchet.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-registry-sweep-summary.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-selftest-199.txt",
+      "findings": 112,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 1,
+          "rule": "record-claim-unsupported",
+          "text": "held      dual-signature                     two distinct keys over the same cla"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-absent                   signature-absent"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "held      signature-not-dual                 signature-not-dual"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "held      envelope-tampered                  envelope-tampered"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 5,
+          "rule": "record-claim-unsupported",
+          "text": "held      https-accepted                     https:// parses"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "held      plain-http-refused                 plain-http-refused: no plain-HTTP p"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "held      transport-not-https                transport-not-https"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-caps-a-saturated-palette    #2060ff -> #06112c"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 10,
+          "rule": "record-claim-unsupported",
+          "text": "held      ground-keeps-the-hue               #06112c keeps b>=g>=r"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "held      fallback-ground-is-the-family-ground #0c0e11"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "held      reduced-motion-holds-still         reveal -> 0ms"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 13,
+          "rule": "record-claim-unsupported",
+          "text": "held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 14,
+          "rule": "record-claim-unsupported",
+          "text": "held      fresh-probe-reads-blue             #3ab1d5"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "held      stale-probe-reads-red              #ff3d38"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 16,
+          "rule": "record-claim-unsupported",
+          "text": "held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 17,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-reaches-zero-at-the-rim      0.0000"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "held      alpha-falls-outward                0.34 > 0.13 > 0.00"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 19,
+          "rule": "record-claim-unsupported",
+          "text": "held      an-unpermitted-act-draws-no-halo   Some(\"permission-prompt-absent\")"
+        },
+        {
+          "file": "evidence\\2026-12-11-selftest-199.txt",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "held      the-cursor-target-does-not-take-focus focused=false"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-session-archive-read.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-window-door-fix.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-11-window-door-fix.md",
+          "line": 14,
+          "rule": "record-claim-unsupported",
+          "text": "The change matches the description I was given, in all three parts:"
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-11-window-scan-before-after.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-11-door-allowlist-probe/rows.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/commit-envelope.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/commit-message.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/comparison.md",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\2026-12-12-basement-chat-source\\comparison.md",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "Perrin wrote this through the door. The ticket holds the date."
+        },
+        {
+          "file": "evidence\\2026-12-12-basement-chat-source\\comparison.md",
+          "line": 38,
+          "rule": "record-claim-unsupported",
+          "text": "The table holds each copy, its bytes and its collab turn column."
+        }
+      ]
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/copies.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-claim.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-envelope.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/delete-message.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/probe.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-envelope.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list-claim.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list-envelope.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/2026-12-12-basement-chat-source/remove-list.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0092/candidate-command-findings.json",
+      "findings": 8,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 23,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 33,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 43,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 54,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 66,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 78,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-command-findings.json",
+          "line": 87,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0092/candidate-selftest-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0092\\candidate-selftest-receipt.json",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/build-cargo-run-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-command-findings.json",
+      "findings": 10,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 25,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 38,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 51,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 64,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 77,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 89,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 100,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 112,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-command-findings.json",
+          "line": 125,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-h-short-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-hash-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-hash-help-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-hash-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-unknown-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-help-verb-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-selftest-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\candidate-selftest-receipt.json",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/candidate-unknown-full.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-marlowe-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\checkin-marlowe-raw.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-marlowe.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-oriel-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\checkin-oriel-raw.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/checkin-oriel.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/debian-carrier-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/live-door-unknown-refusal.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/program-refresh-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\program-refresh-receipt.json",
+          "line": 17,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"4b39bd588b603a8f7555a5b3add2390b5e08db58359d1085eb190858ab30eff2 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/source-patch-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\source-patch-receipt.json",
+          "line": 8,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0093/t90-readiness-help-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0093\\t90-readiness-help-receipt.json",
+          "line": 5,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/checkin-marlowe-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\checkin-marlowe-raw.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/checkin-marlowe.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\checkin-marlowe.json",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/checkin-oriel-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\checkin-oriel-raw.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/checkin-oriel.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\checkin-oriel.json",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/debian-carrier-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-door-swap-runbook-staged.md",
+      "findings": 3,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\live-door-swap-runbook-staged.md",
+          "line": 28,
+          "rule": "record-claim-unsupported",
+          "text": "| 18. Completion and refusal conditions | Complete when the staged runbook has f"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\live-door-swap-runbook-staged.md",
+          "line": 32,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan opened the ticket through the door script route. The lane folder holds the "
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\live-door-swap-runbook-staged.md",
+          "line": 269,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan staged the live swap and recorded the rollback target, stages, owners, chec"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-refusal-copy-receipt-t94.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\live-refusal-copy-receipt-t94.json",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-symlink-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/live-symlink-short.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-candidate-hash.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-candidate-help.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-registered-candidate.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-check-selftest-receipt.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\pre-check-selftest-receipt.json",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/pre-swap-checks-t94.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\pre-swap-checks-t94.json",
+          "line": 75,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/rollback-target-t94.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0094\\rollback-target-t94.json",
+          "line": 44,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0094/t90-help-row-receipt-t94.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/backups-shape-t95.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\backups-shape-t95.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-marlowe-raw.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-marlowe.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\checkin-marlowe.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-oriel-raw.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/checkin-oriel.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\checkin-oriel.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/debian-carrier-receipt-t95.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\debian-carrier-receipt-t95.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/door-install-usage-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/door-route-check-t95.json",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\door-route-check-t95.json",
+          "line": 55,
+          "rule": "record-claim-unsupported",
+          "text": "\"planned_resolution\": \"After the prepared rollback copy is verified, remove the "
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\door-route-check-t95.json",
+          "line": 66,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/inspect_backups_t95.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\inspect_backups_t95.py",
+          "line": 43,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": rows[\"live_door\"].get(\"is_regular_file\", False) and not rows[\"live_door\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/inspect_live_t95.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\inspect_live_t95.py",
+          "line": 47,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": stat.S_ISREG(st.st_mode) and not stat.S_ISLNK(st.st_mode),"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-door-remove-probe-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-door-swap-probe-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-door-swap-runbook-staged.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\live-door-swap-runbook-staged.md",
+          "line": 32,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan opened the ticket through the door script route. The lane holds the opening"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/live-shape-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-hash-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-help-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-candidate-selftest-t95.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0095\\pre-check-candidate-selftest-t95.json",
+          "line": 6,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-live-door-t95.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-live-marker-t95.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-programs-raw-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/pre-check-registered-candidate-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0095/t90-rollback-row-receipt-t95.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-marlowe-raw-t96.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-marlowe-t96.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\checkin-marlowe-t96.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-oriel-raw-t96.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/checkin-oriel-t96.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\checkin-oriel-t96.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/debian-carrier-receipt-t96.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\debian-carrier-receipt-t96.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/inputs-read-receipt-t96.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/live-door-swap-runbook-rehearsed.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\live-door-swap-runbook-rehearsed.md",
+          "line": 32,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan opened the ticket through the door script route. The lane holds the opening"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/rehearsal-receipt-t96.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\rehearsal-receipt-t96.json",
+          "line": 118,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/rehearsal-ticket.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\rehearsal-ticket.md",
+          "line": 44,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan copied the live door and candidate into the forward rehearsal folder under "
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/retry-evidence-t96.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0096\\retry-evidence-t96.json",
+          "line": 133,
+          "rule": "record-claim-unsupported",
+          "text": "\"door_commit_detail\": \"out of memory while git printed its result after the pros"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0096/update-t95-runbook-receipt-t96.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/attempt-evidence-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\attempt-evidence-t97.json",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"6a329d0361b84a392e8ffb2916d5a1a3e9d78fd3f27ca8e54a0aafe2aea533e6 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/checkin-marlowe-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\checkin-marlowe-t97.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/checkin-oriel-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\checkin-oriel-t97.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/contract-read-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/debian-carrier-receipt-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\debian-carrier-receipt-t97.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/digest-compare-receipt-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\digest-compare-receipt-t97.json",
+          "line": 11,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/final-ticket.md",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\final-ticket.md",
+          "line": 111,
+          "rule": "record-claim-unsupported",
+          "text": "The rehearsal proved the digest compare refuses a changed byte. It also proved t"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\final-ticket.md",
+          "line": 203,
+          "rule": "record-claim-unsupported",
+          "text": "The ticket and operator page passed the pinned family prose gate with zero findi"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/fix2-t95-runbook-receipt-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/gate-t95-after-t97-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\gate-t95-after-t97-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"6fdfbc08b5d4321378175de736466a31c98be78aba596df8c1102c0517620666 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/gate-t97-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\gate-t97-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"6fdfbc08b5d4321378175de736466a31c98be78aba596df8c1102c0517620666 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/inputs-read-receipt-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-clean-stderr-t97.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-clean-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-clean-stderr-t97.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-clean-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-stale-stderr-t97.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-default-marker-stale-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-rehearsal-receipt-t97.json",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\install-rehearsal-receipt-t97.json",
+          "line": 55,
+          "rule": "record-claim-unsupported",
+          "text": "\"clean\": ["
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\install-rehearsal-receipt-t97.json",
+          "line": 92,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-stale-stderr-t97.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/install-stale-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/live-door-swap-runbook-rehearsed.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\live-door-swap-runbook-rehearsed.md",
+          "line": 32,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan opened the ticket through the door script route. The lane holds the opening"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/marker-check-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/marker-emit-stdout-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/open-t97-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/operator-page.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-gate-t95-after-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-gate-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/proof-open-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/rehearsal-setup-receipt-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/sync-ticket-receipt-t97.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\sync-ticket-receipt-t97.json",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/T-RUAN-0097.md",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\T-RUAN-0097.md",
+          "line": 111,
+          "rule": "record-claim-unsupported",
+          "text": "The rehearsal proved the digest compare refuses a changed byte. It also proved t"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0097\\T-RUAN-0097.md",
+          "line": 203,
+          "rule": "record-claim-unsupported",
+          "text": "The ticket and operator page passed the pinned family prose gate with zero findi"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/tamper-receipt-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/tampered-hash-out-t97.txt",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0097/update-t95-runbook-receipt-t97.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/addendum-receipt-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-marlowe-raw-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\checkin-marlowe-raw-t98.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-marlowe-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-oriel-raw-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\checkin-oriel-raw-t98.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/checkin-oriel-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/debian-carrier-receipt-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\debian-carrier-receipt-t98.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/debian-raw-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\debian-raw-t98.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"2f1ec633c1621312dd69281cc4ae2b340587ff169a122eeac71681dec1c1570b si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/docs-update-receipt-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/final-ticket.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/gate-t95-after-t98-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\gate-t95-after-t98-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"d3ac96b2316380e57a53fd62cf46ac635455922c49145ad34e09da9931d83470 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/gate-t97-after-t98-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\gate-t97-after-t98-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"d3ac96b2316380e57a53fd62cf46ac635455922c49145ad34e09da9931d83470 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/gate-t98-raw-attempt1.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\gate-t98-raw-attempt1.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"d3ac96b2316380e57a53fd62cf46ac635455922c49145ad34e09da9931d83470 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/gate-t98-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\gate-t98-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"d3ac96b2316380e57a53fd62cf46ac635455922c49145ad34e09da9931d83470 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/inputs-read-receipt-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/install-clean-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/install-wrong-marker-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/live-door-swap-runbook-with-marker-row.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\live-door-swap-runbook-with-marker-row.md",
+          "line": 32,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan opened the ticket through the door script route. The lane holds the opening"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/live-state-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\live-state-t98.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-accepted-head-0f6c9f07-repeat.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-accepted-head-0f6c9f07.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-check-1-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-check-2-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-emit-1-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-emit-2-stdout-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/marker-rehearsal-results-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\marker-rehearsal-results-t98.json",
+          "line": 76,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/meta-receipt-t98.json",
+      "findings": 3,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\meta-receipt-t98.json",
+          "line": 44,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\meta-receipt-t98.json",
+          "line": 46,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\meta-receipt-t98.json",
+          "line": 75,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/open-t98-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/operator-page.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-apply-docs-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-collect-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-debian-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-gate-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-install-clean-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-install-wrong-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-meta-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-open-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-setup-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/proof-sync-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/rehearsal-setup-receipt-t98.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/sync-ticket-receipt-t98.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0098\\sync-ticket-receipt-t98.json",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0098/wrong-old-live-marker.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/candidate-read-after-marker-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/candidate-read-before-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/checkin-marlowe-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\checkin-marlowe-raw-t99.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/checkin-oriel-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\checkin-oriel-raw-t99.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim1-hardlink-receipt-t99.json",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim1-hardlink-receipt-t99.json",
+          "line": 80,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim1-hardlink-receipt-t99.json",
+          "line": 110,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim1-install-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim2-verdict-t99.json",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim2-verdict-t99.json",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim2-verdict-t99.json",
+          "line": 33,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim3-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim3-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"c5fd0c3c912edb30e061253ed6c3728049a5cdafb6b4d542613a92844af100e8 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim3-staged-digest-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/claim3-verdict-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\claim3-verdict-t99.json",
+          "line": 39,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\","
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/collect-raw-t99-attempt1.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\collect-raw-t99-attempt1.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"349c0e259a407490531f799feeffa2f4b7d5635fc589e8eb464f28a30f11093f si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/collect-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\collect-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"311be26056ff6551d5e88e59933a929db4ee1a8ce77ea0ba897942f46547d9e8 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/current-head-marker-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/debian-carrier-receipt-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\debian-carrier-receipt-t99.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/debian-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\debian-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"404405a85a0e0f9fa88d69742dd04a8479ea005b80ccbf14b2f4a053793e72b6 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/final-ticket.md",
+      "findings": 3,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\final-ticket.md",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "This ticket writes the live marker write step for the operator page. It ran no l"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\final-ticket.md",
+          "line": 105,
+          "rule": "record-claim-unsupported",
+          "text": "Claim one held. A hard link shares the inode with the live door and copies no by"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\final-ticket.md",
+          "line": 168,
+          "rule": "record-claim-unsupported",
+          "text": "Claim three held. The staged file matched the expected install digest after clos"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-stage-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-stage-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"18049f4c6ad7506361aa4d79af42bf0b653325db21c47143999e1bcae151bf09 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-stage-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-t97-after-t99-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-t97-after-t99-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"00e5b94df2436be22607b1dd5c4ec9944e0cd31b954bd4719666f6a47445b021 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt1.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-t99-raw-attempt1.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"00e5b94df2436be22607b1dd5c4ec9944e0cd31b954bd4719666f6a47445b021 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt2.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-t99-raw-attempt2.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"00e5b94df2436be22607b1dd5c4ec9944e0cd31b954bd4719666f6a47445b021 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-t99-raw-attempt3.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-t99-raw-attempt3.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"00e5b94df2436be22607b1dd5c4ec9944e0cd31b954bd4719666f6a47445b021 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/gate-t99-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\gate-t99-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"00e5b94df2436be22607b1dd5c4ec9944e0cd31b954bd4719666f6a47445b021 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/inputs-read-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/live-marker-precheck-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-check-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-current-accepted-head-602b7635-repeat.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-current-accepted-head-602b7635.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-emit-repeat-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/marker-emit-stdout-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/open-t99-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\open-t99-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"f8cf869552bd621e515107e3e73890487d49a2d8629999ecdab04d92b553197a si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/open-t99-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-fix-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\operator-fix-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"90f0d9acdcbae6d273b19c7b0cc7cc536f76d386738d7cd3b317631fd279ec6f si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-fix-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-page-t99.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-page-updated-t97.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-update-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\operator-update-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"86ee1d8cd0134c48b4d83bac8b25eabd7b755f683d28a788ad4b420e059e767f si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/operator-update-receipt-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-claim3-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-collect-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-debian-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-fix-operator-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-gate-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-install-claim1-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-open-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-read-inputs-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-setup-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-stage-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-sync-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/proof-update-operator-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/read-inputs-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\read-inputs-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"e753820b448c5c76ce195bc504cff87b61360a6df3d2395fbc3291d7d29fb8ae si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/rename-retry-receipt-t99-attempt1.json",
+      "findings": 8,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 13,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 29,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 37,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 54,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 61,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 72,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99-attempt1.json",
+          "line": 86,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/rename-retry-receipt-t99.json",
+      "findings": 15,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "\"method\":  \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING (flag 1); Rename-It"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 7,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 21,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 36,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 47,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 56,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 65,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 74,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 83,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 92,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 113,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 122,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 131,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\rename-retry-receipt-t99.json",
+          "line": 144,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/setup-raw-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\setup-raw-t99.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"fd73f7a6c3bd2dd6ccd5603d7daca8d029433645e505b0ce26b0a9f91717d7ab si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/setup-receipt-t99.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\setup-receipt-t99.json",
+          "line": 122,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/sync-raw-t99.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/t99-ticket-opening.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0099/tests-summary-t99.json",
+      "findings": 9,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 81,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 111,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 130,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 145,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 185,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 288,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 291,
+          "rule": "record-claim-unsupported",
+          "text": "\"hardlink_rollback\": \"held\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 292,
+          "rule": "record-claim-unsupported",
+          "text": "\"rename_retry_backoff\": \"held\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0099\\tests-summary-t99.json",
+          "line": 293,
+          "rule": "record-claim-unsupported",
+          "text": "\"staged_digest_after_close\": \"held\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/checkin-marlowe-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\checkin-marlowe-raw-t100.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/checkin-oriel-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\checkin-oriel-raw-t100.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/collect-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"5329a002c81b6801937118be2069b5f4ec5a30038a37d1bff7a415a7fcf71907 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/collect_t100.py",
+      "findings": 8,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 83,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": long[\"writer\"][\"parsed\"][\"held\"],"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 125,
+          "rule": "record-claim-unsupported",
+          "text": "and swap_checks[\"write_receipt\"].get(\"held\") is True"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 152,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": swap_held,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 153,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\" if swap_held else \"refused\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 163,
+          "rule": "record-claim-unsupported",
+          "text": "\"retry_window\": \"held\" if retry[\"verdict\"][\"held\"] else \"refused\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 164,
+          "rule": "record-claim-unsupported",
+          "text": "\"swap_procedure\": \"held\" if swap_held else \"refused\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 166,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": bool(retry[\"verdict\"][\"held\"]) and bool(swap_held),"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\collect_t100.py",
+          "line": 179,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": summary[\"held\"],"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/commit-claim-raw-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/debian-carrier-receipt-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\debian-carrier-receipt-t100.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/debian-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\debian-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"a26a2bc4be07d4ded002f031020b51fde53f1719f9b88a48b922304de31024d0 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/debian_carrier_t100.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\debian_carrier_t100.py",
+          "line": 27,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/exits-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/final-ticket.md",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\final-ticket.md",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "Ruan emitted the swap-time marker and a repeat marker for the accepted head on l"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/fix_operator_t100.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\fix_operator_t100.py",
+          "line": 46,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-stage-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\gate-stage-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"8d40c2b5c9f7bedd73e7f7b82b32b3c86a632c273e82179c05a14164bcc1731e si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-stage-receipt-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-t100-raw-attempt1.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\gate-t100-raw-attempt1.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"5a3ac9cef1b02d1581b399b4e1dc08618068cf6d93300a9eada18371d89a003c si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-t100-raw-attempt2.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\gate-t100-raw-attempt2.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"5a3ac9cef1b02d1581b399b4e1dc08618068cf6d93300a9eada18371d89a003c si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-t100-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\gate-t100-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"5a3ac9cef1b02d1581b399b4e1dc08618068cf6d93300a9eada18371d89a003c si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/gate-t97-after-t100-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\gate-t97-after-t100-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"5a3ac9cef1b02d1581b399b4e1dc08618068cf6d93300a9eada18371d89a003c si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/inputs-read-receipt-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/old-marker-backup-copy.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/open-t100-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\open-t100-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"65f3887998820a5118c3bc743729abb0d97ddd7bb5b000b19e6803583f788730 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/open-t100-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/open_t100.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\open_t100.py",
+          "line": 19,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-fix-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\operator-fix-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"371548a73adf1fac8a3efeea979fdf7397b0b6542f5c82c098723d6a6f14a5f2 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-fix-receipt-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-page-t100.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-page-updated-t97.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-update-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\operator-update-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"67421772d0765a37b13515b84697b16bbfc768e4525b71faf738096b6fd0ced7 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/operator-update-receipt-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-collect-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-commit-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-debian-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-fix-operator-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-gate-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-open-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-read-inputs-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-setup-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-stage-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-sync-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/proof-update-operator-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/read-inputs-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\read-inputs-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"576d8d937396455de3d674f2983b24c94a73765d5a33d8fe817e095e04cc2b98 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/read_t100_inputs.py",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/retry-summary-t100.json",
+      "findings": 4,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-summary-t100.json",
+          "line": 10,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-summary-t100.json",
+          "line": 18,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": true"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-summary-t100.json",
+          "line": 28,
+          "rule": "record-claim-unsupported",
+          "text": "\"method\": \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with Fi"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-summary-t100.json",
+          "line": 42,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/retry-window-receipt-t100-attempt1.json",
+      "findings": 15,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "\"method\":  \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with F"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 23,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 39,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 47,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 80,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 96,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 104,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 112,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 120,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 128,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 136,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 144,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 152,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 170,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100-attempt1.json",
+          "line": 184,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  false"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/retry-window-receipt-t100.json",
+      "findings": 18,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 9,
+          "rule": "record-claim-unsupported",
+          "text": "\"method\":  \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with F"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 24,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 40,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 48,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 56,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 64,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 72,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 107,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 125,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 133,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 141,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 149,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 157,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 165,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 173,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 181,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 199,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\retry-window-receipt-t100.json",
+          "line": 213,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  true"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/setup-raw-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\setup-raw-t100.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"cd1974158024ac13aeb5fedd399e51fbd0fbd7383bdb8d081b33a6cc14c4e312 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/setup-receipt-t100.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\setup-receipt-t100.json",
+          "line": 64,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/setup_t100.py",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/stage_t100_gate.py",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-check-after-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-check-before-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-emit-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-for-accepted-head.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-repeat-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-marker-repeat.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-normal-after-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-normal-before-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-rehearsal-receipt-t100.json",
+      "findings": 4,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-rehearsal-receipt-t100.json",
+          "line": 138,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-rehearsal-receipt-t100.json",
+          "line": 180,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-rehearsal-receipt-t100.json",
+          "line": 187,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-rehearsal-receipt-t100.json",
+          "line": 200,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-restore-check-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-restore-normal-stdout-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/swap-write-stdout-t100.json",
+      "findings": 2,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-write-stdout-t100.json",
+          "line": 4,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\":  true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\swap-write-stdout-t100.json",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\":  true,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/sync-ticket-raw-t100.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/sync_t100_ticket.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\sync_t100_ticket.py",
+          "line": 44,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/tests-summary-t100.json",
+      "findings": 11,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 2,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 12,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 20,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": true"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 30,
+          "rule": "record-claim-unsupported",
+          "text": "\"method\": \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with Fi"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 44,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 192,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 234,
+          "rule": "record-claim-unsupported",
+          "text": "\"ok\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 241,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": true,"
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 254,
+          "rule": "record-claim-unsupported",
+          "text": "\"verdict\": \"held\""
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 258,
+          "rule": "record-claim-unsupported",
+          "text": "\"retry_window\": \"held\","
+        },
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\tests-summary-t100.json",
+          "line": 259,
+          "rule": "record-claim-unsupported",
+          "text": "\"swap_procedure\": \"held\""
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0100/update_operator_t100.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0100\\update_operator_t100.py",
+          "line": 45,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/checkin-marlowe-raw-stop-t101.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\checkin-marlowe-raw-stop-t101.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/checkin-marlowe-raw-t101.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\checkin-marlowe-raw-t101.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/checkin-oriel-raw-stop-t101.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\checkin-oriel-raw-stop-t101.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/checkin-oriel-raw-t101.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\checkin-oriel-raw-t101.json",
+          "line": 3,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": false,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/final-ticket.md",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/gate-stage-raw-t101.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\gate-stage-raw-t101.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"e15f37173936bc95fbafecc9da2d19d7f9743cacf14f3721fe482ddca336dba1 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/gate-stage-receipt-t101.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/gate-t101-raw-attempt1.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\gate-t101-raw-attempt1.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"b44bc2d2b4d2302273943b83031bd1c30f831873b493efd11a49feb59624049b si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/gate-t101-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\gate-t101-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"b44bc2d2b4d2302273943b83031bd1c30f831873b493efd11a49feb59624049b si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/inputs-read-receipt-t101.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/live-marker-before-swap.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/open-t101-raw.json",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\open-t101-raw.json",
+          "line": 15,
+          "rule": "record-claim-unsupported",
+          "text": "\"verified\": \"fa4bbac7b9699786158d208dfb561d5d76481596d80201b8aa4491612d52eab0 si"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/open-t101-receipt.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/open_t101.py",
+      "findings": 1,
+      "sample": [
+        {
+          "file": "evidence\\authority\\T-RUAN-0101\\open_t101.py",
+          "line": 22,
+          "rule": "record-claim-unsupported",
+          "text": "\"held\": True,"
+        }
+      ]
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-candidate.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-live-door.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-live-marker.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-change-previous.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-install-check.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/pre-install-read.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-gate-t101.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-install-live-t101.json",
+      "findings": 0,
+      "sample": []
+    },
+    {
+      "file": "evidence/authority/T-RUAN-0101/proof-open-t101.json",
+      "findings": 0,
+      "sample": []
+    }
+  ]
+}
