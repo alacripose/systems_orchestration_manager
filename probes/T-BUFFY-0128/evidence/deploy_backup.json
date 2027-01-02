@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; cp -p /srv/basement-chat/server/posix/basement_chat_posix.cpp /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z && cp -p /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z && sha256sum /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z /srv/basement-chat/server/posix/basement_chat_posix.cpp; ls -l /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; cp -p /srv/basement-chat/server/posix/basement_chat_posix.cpp /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z && cp -p /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z && sha256sum /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z /srv/basement-chat/server/posix/basement_chat_posix.cpp; ls -l /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 4837,
+  "refusal": null,
+  "returned_bytes": 683,
+  "stderr": "",
+  "stdout": "2027-01-02T12:48:38Z\nd78ab0240bd0897c3840ab94feb79df40f4905ef7c35b35265aa48b1a8a66f24  /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z\n9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416  /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z\nd78ab0240bd0897c3840ab94feb79df40f4905ef7c35b35265aa48b1a8a66f24  /srv/basement-chat/server/posix/basement_chat_posix.cpp\n-rwxr-xr-x 1 root root 756648 Jan  1 07:51 /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z\n-rwxr-xr-x 1 root root 492895 Jan  1 07:45 /srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z\n",
+  "stdout_digest": "blake3:c5c0d828f8daa0a7c3b2f347512f253db3f6e7335e029dad436481ff1f91b3c7",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 683,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "445fc93851bad303cff65883689eca59daea2086a8f073a488c842137e11f7e3 signed by 2 distinct keys"
+}

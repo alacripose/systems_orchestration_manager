@@ -1,0 +1,28 @@
+--- a/server/posix/basement_chat_posix.cpp
++++ b/server/posix/basement_chat_posix.cpp
+@@ -3820,7 +3820,13 @@
+ static void store_clear() {
+     sqlite3* db = db_open();
+     if (!db) return;
+-    exec(db, "DELETE FROM messages");
++    // /health reads the messages count from sqlite_sequence (row `messages`) instead of scanning the table,
++    // so a wipe clears that row in the same transaction as the DELETE or the count would stay high.
++    if (exec(db, "BEGIN IMMEDIATE")) {
++        const bool cleared = exec(db, "DELETE FROM messages") &&
++                             exec(db, "DELETE FROM sqlite_sequence WHERE name='messages'");
++        exec(db, cleared ? "COMMIT" : "ROLLBACK");
++    }
+     sqlite3_close(db);
+ }
+ 
+@@ -7145,7 +7151,9 @@
+ static std::string store_json(sqlite3* db) {
+     if (!db) return std::string("{\"held\":false,\"path\":\"") + json_escape(db_path()) + "\"}";
+     std::string mode = enrich_q(db, "PRAGMA journal_mode", {});
+-    const std::string messages = enrich_q(db, "SELECT count(*) FROM messages", {});
++    // O(1) read of the messages sequence instead of a scan of the whole messages table (181 MB, measured
++    // 2026-01-02: the scan left /health waiting behind disk I/O); store_clear() clears the row on a wipe.
++    const std::string messages = enrich_q(db, "SELECT seq FROM sqlite_sequence WHERE name='messages'", {});
+     const std::string turns_running = enrich_q(db, "SELECT count(*) FROM turns WHERE state='running'", {});
+     long long log_bytes = 0;
+     {

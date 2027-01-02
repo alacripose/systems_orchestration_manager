@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; sha256sum /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z; ls -l /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new; readlink /proc/177144/exe; sha256sum /proc/177144/exe; ps -o pid,lstart,args -p 177144; tail -n 25 /srv/basement-chat/data/service.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; sha256sum /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z; ls -l /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new; readlink /proc/177144/exe; sha256sum /proc/177144/exe; ps -o pid,lstart,args -p 177144; tail -n 25 /srv/basement-chat/data/service.log|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 918,
+  "refusal": null,
+  "returned_bytes": 2698,
+  "stderr": "",
+  "stdout": "2027-01-02T12:53:45Z\n9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416  /srv/basement-chat/basement-chat-posix\n9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416  /srv/basement-chat/basement-chat-posix.next\n7af320f81859cea193322c88065d5dcfa74205e6c3a1aa090fbd210b12ea5889  /srv/basement-chat/bb.new\n9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416  /srv/basement-chat/basement-chat-posix.before-health-seq-20270102T1248Z\n-rwxr-xr-x 1 root root 756648 Jan  2 05:52 /srv/basement-chat/basement-chat-posix\n-rwxr-xr-x 1 root root 756648 Jan  1 07:50 /srv/basement-chat/basement-chat-posix.next\n-rwxr-xr-x 1 root root 756648 Jan  2 05:52 /srv/basement-chat/bb.new\n/srv/basement-chat/basement-chat-posix\n9f16e43fb6b9b0630033140d64378d1c5c1e6cb38c8ea7c80a3b726e9b3e6416  /proc/177144/exe\n    PID                  STARTED COMMAND\n 177144 Sat Jan  2 05:52:22 2027 /srv/basement-chat/basement-chat-posix --host 0.0.0.0 --port 8443 --web /srv/basement-chat/web --data /srv/basement-chat/data --secret /srv/basement-chat/secret --contract /srv/basement-chat/contract/civilian-contract.md --origin https://basement.local:8443\nrecovery: running turn t-4f80db6baf4adf4f3c66a311 attempts=1 last-move=2027-01-02T12:19:27Z\nrecovery: running turn t-7b141398ab425418b143027c attempts=1 last-move=2027-01-02T11:52:41Z\nrecovery: running turn r-boxback-20270102T113200Z attempts=1 last-move=2027-01-02T11:50:03Z\nrecovery: running turn t-b1ec6ed06ebbd49cbe444468 attempts=1 last-move=2027-01-02T11:35:43Z\nrecovery: running turn t-61b90aedb4ce71ecb49865d2 attempts=1 last-move=2027-01-02T11:34:12Z\nrecovery: 0 turn(s) to close, 48 to re-run\nbasement-chat (posix/openssl)\n  origin     https://basement.local:8443\n  listen     0.0.0.0:8443\n  identity   sha256 5977bc2d459aed8f77dacd0b5649724d0568e4442faed159070dd9ab7f0ff30a\n  identity   blake3:437c6e87eaa102d88766642a19efdc3fd5804726301e77c6c76346313c5abdcb\n  signing    97d8902a24442ec38eb0fb81e3cc58fa540759dd0c092f78e242d8ad9fd43874\n  bridge     b46966c1befb83160859ae1f147cef3fa41189cbe07c04722b9fe1289846c888\n  key        present\n  store      sqlite (/srv/basement-chat/data/chat.db)\n  stall      240 s of silence before a stream read is called stalled\n  reference  the Windows binary is server/basement_chat.cpp and is not this service\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 5 s, attempt 2\nadmission refused (429); waiting 10 s, attempt 3\nadmission refused (429); waiting 10 s, attempt 3\n",
+  "stdout_digest": "blake3:11b7d82294598c54b5da1cbfb6629906fe517f3cbfe16cca198a0e584801bead",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 2698,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "cb4b4c0922a6a2af587a4281974bacd55d1cd04751b99fdefa7468a5575ddb98 signed by 2 distinct keys"
+}

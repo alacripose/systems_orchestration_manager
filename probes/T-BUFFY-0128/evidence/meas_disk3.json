@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; echo ---SRV---; timeout 40 du -x -d1 -h /srv 2>/dev/null | sort -rh | head -12; echo ---PART---; timeout 30 du -xsh /srv/basement-chat/probes /srv/basement-chat/data /srv/basement-chat/data-probe /srv/basement-chat/incoming /srv/basement-chat/bridge /var/log /root /home 2>/dev/null; echo ---PROBESUB---; timeout 20 du -x -d1 -h /srv/basement-chat/probes 2>/dev/null | sort -rh | head -8; echo ---MC---; systemctl show minecraft-26.4.service -p MemoryMax -p MemoryHigh -p MemoryCurrent -p NRestarts -p ActiveEnterTimestamp -p ExecStart 2>&1 | cut -c1-160; echo ---JOURNAL---; ls -d /var/log/journal 2>/dev/null; timeout 10 journalctl --disk-usage 2>&1 | head -2"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; echo ---SRV---; timeout 40 du -x -d1 -h /srv 2>/dev/null | sort -rh | head -12; echo ---PART---; timeout 30 du -xsh /srv/basement-chat/probes /srv/basement-chat/data /srv/basement-chat/data-probe /srv/basement-chat/incoming /srv/basement-chat/bridge /var/log /root /home 2>/dev/null; echo ---PROBESUB---; timeout 20 du -x -d1 -h /srv/basement-chat/probes 2>/dev/null | sort -rh | head -8; echo ---MC---; systemctl show minecraft-26.4.service -p MemoryMax -p MemoryHigh -p MemoryCurrent -p NRestarts -p ActiveEnterTimestamp -p ExecStart 2>&1 | cut -c1-160; echo ---JOURNAL---; ls -d /var/log/journal 2>/dev/null; timeout 10 journalctl --disk-usage 2>&1 | head -2|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 98024,
+  "refusal": null,
+  "returned_bytes": 852,
+  "stderr": "",
+  "stdout": "2027-01-02T12:25:23Z\n---SRV---\n---PART---\n---PROBESUB---\n501M\t/srv/basement-chat/probes/2026-12-27-threads\n378M\t/srv/basement-chat/probes/backups\n99M\t/srv/basement-chat/probes/2026-12-22-rename-survival\n55M\t/srv/basement-chat/probes/2026-12-24-oriel-tools\n21M\t/srv/basement-chat/probes/receipts\n3.9M\t/srv/basement-chat/probes/chrome-profile-steer-before\n3.9M\t/srv/basement-chat/probes/chrome-profile-steer-after\n3.9M\t/srv/basement-chat/probes/chrome-profile-state\n---MC---\nNRestarts=4\nExecStart={ path=/var/minecraft/jdk/jdk-27.0.1.1/bin/java ; argv[]=/var/minecraft/jdk/jdk-27.0.1.1/bin/java -Xms1G -Xmx2G -XX:+UseG1GC -jar fabric-server-launch\nMemoryCurrent=2658271232\nMemoryHigh=infinity\nMemoryMax=infinity\nActiveEnterTimestamp=Sat 2027-01-02 03:24:33 MST\n---JOURNAL---\n/var/log/journal\nArchived and active journals take up 3.2G in the file system.\n",
+  "stdout_digest": "blake3:9d005cfce1a5aa1eec33ccb6c83e15c0d419c69ea9b4bb9fee00a5997487eff6",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 852,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "705ec4343274ae488893418e0d204d9e1c3db4af1017cbf553f296c28513f4fb signed by 2 distinct keys"
+}

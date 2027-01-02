@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; install -m755 /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix; echo RC_MAIN=$?; install -m755 /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix.next; echo RC_NEXT=$?; sha256sum /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new; systemctl restart popit-basement-chat.service; echo RESTART_RC=$?; sleep 3; systemctl is-active popit-basement-chat.service; systemctl show popit-basement-chat.service -p MainPID -p NRestarts -p ActiveEnterTimestamp; pid=$(systemctl show -p MainPID --value popit-basement-chat.service); readlink /proc/$pid/exe; sha256sum /proc/$pid/exe; date -u +%FT%TZ"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; install -m755 /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix; echo RC_MAIN=$?; install -m755 /srv/basement-chat/bb.new /srv/basement-chat/basement-chat-posix.next; echo RC_NEXT=$?; sha256sum /srv/basement-chat/basement-chat-posix /srv/basement-chat/basement-chat-posix.next /srv/basement-chat/bb.new; systemctl restart popit-basement-chat.service; echo RESTART_RC=$?; sleep 3; systemctl is-active popit-basement-chat.service; systemctl show popit-basement-chat.service -p MainPID -p NRestarts -p ActiveEnterTimestamp; pid=$(systemctl show -p MainPID --value popit-basement-chat.service); readlink /proc/$pid/exe; sha256sum /proc/$pid/exe; date -u +%FT%TZ|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3889,
+  "refusal": null,
+  "returned_bytes": 465,
+  "stderr": "sha256sum: /proc//exe: No such file or directory\n",
+  "stdout": "2027-01-02T12:53:57Z\nRC_MAIN=0\nRC_NEXT=0\n7af320f81859cea193322c88065d5dcfa74205e6c3a1aa090fbd210b12ea5889  /srv/basement-chat/basement-chat-posix\n7af320f81859cea193322c88065d5dcfa74205e6c3a1aa090fbd210b12ea5889  /srv/basement-chat/basement-chat-posix.next\n7af320f81859cea193322c88065d5dcfa74205e6c3a1aa090fbd210b12ea5889  /srv/basement-chat/bb.new\nRESTART_RC=0\nactive\nMainPID=178668\nNRestarts=0\nActiveEnterTimestamp=Sat 2027-01-02 05:53:57 MST\n2027-01-02T12:54:00Z\n",
+  "stdout_digest": "blake3:07b4c1cf46293379f17e5255d5c85ec171ca81174fc25a1ffa059e3e925fa939",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 465,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "b00d28f19cb630d14cfd4c6a0eddd48a86641737bb5a442297ee420d0f0551f8 signed by 2 distinct keys"
+}

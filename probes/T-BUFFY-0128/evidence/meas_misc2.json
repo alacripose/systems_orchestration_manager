@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; echo ---SMART---; command -v smartctl; timeout 12 smartctl -H /dev/sda 2>&1 | head -5; timeout 12 smartctl -A /dev/sda 2>&1 | grep -iE \"UDMA_CRC|Reallocated|Pending|Uncorrect|Offline_Uncorrect|Power_On_Hours|Temperature\" | head -10; echo ---BOOTS---; timeout 12 journalctl -k --list-boots 2>&1 | tail -3; echo ---PREV1---; timeout 20 journalctl -k -b -1 2>&1 | grep -c \"PCIe Bus Error\"; echo ---SATA---; cat /sys/class/ata_link/link*/sata_spd 2>/dev/null; echo ---JAVA---; ps -o pid,ppid,lstart,etimes,rss,vsz,nlwp -p 4477; grep -E \"VmRSS|VmHWM|VmSwap|RssAnon|RssFile\" /proc/4477/status; cat /proc/4477/cgroup; echo ---MEM---; grep -E \"MemTotal|MemAvailable|SwapTotal|SwapFree\" /proc/meminfo; echo ---JCMD---; timeout 6 /var/minecraft/jdk/jdk-27.0.1.1/bin/jcmd 4477 GC.heap_info 2>&1 | head -8; echo ---END---"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; echo ---SMART---; command -v smartctl; timeout 12 smartctl -H /dev/sda 2>&1 | head -5; timeout 12 smartctl -A /dev/sda 2>&1 | grep -iE \"UDMA_CRC|Reallocated|Pending|Uncorrect|Offline_Uncorrect|Power_On_Hours|Temperature\" | head -10; echo ---BOOTS---; timeout 12 journalctl -k --list-boots 2>&1 | tail -3; echo ---PREV1---; timeout 20 journalctl -k -b -1 2>&1 | grep -c \"PCIe Bus Error\"; echo ---SATA---; cat /sys/class/ata_link/link*/sata_spd 2>/dev/null; echo ---JAVA---; ps -o pid,ppid,lstart,etimes,rss,vsz,nlwp -p 4477; grep -E \"VmRSS|VmHWM|VmSwap|RssAnon|RssFile\" /proc/4477/status; cat /proc/4477/cgroup; echo ---MEM---; grep -E \"MemTotal|MemAvailable|SwapTotal|SwapFree\" /proc/meminfo; echo ---JCMD---; timeout 6 /var/minecraft/jdk/jdk-27.0.1.1/bin/jcmd 4477 GC.heap_info 2>&1 | head -8; echo ---END---|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 45168,
+  "refusal": null,
+  "returned_bytes": 1704,
+  "stderr": "",
+  "stdout": "2027-01-02T12:24:13Z\n---SMART---\n/usr/sbin/smartctl\nsmartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.12.115+deb13.1-amd64] (local build)\nCopyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org\n\n=== START OF READ SMART DATA SECTION ===\nSMART overall-health self-assessment test result: PASSED\n  5 Reallocated_Sector_Ct   0x0033   100   100   005    Pre-fail  Always       -       0\n  9 Power_On_Hours          0x0032   098   098   000    Old_age   Always       -       14570\n187 Reported_Uncorrect      0x0032   099   099   000    Old_age   Always       -       1\n190 Airflow_Temperature_Cel 0x0022   069   043   000    Old_age   Always       -       31 (Min/Max 27/31)\n194 Temperature_Celsius     0x0022   193   107   000    Old_age   Always       -       31 (Min/Max -15/57)\n196 Reallocated_Event_Count 0x0032   100   100   000    Old_age   Always       -       0\n197 Current_Pending_Sector  0x0032   100   100   000    Old_age   Always       -       0\n198 Offline_Uncorrectable   0x0030   100   100   000    Old_age   Offline      -       0\n199 UDMA_CRC_Error_Count    0x0032   200   200   000    Old_age   Always       -       9\n---BOOTS---\n---PREV1---\n0\n---SATA---\n<unknown>\n<unknown>\n<unknown>\n<unknown>\n<unknown>\n<unknown>\n<unknown>\n<unknown>\n6.0 Gbps\n---JAVA---\n    PID    PPID                  STARTED ELAPSED   RSS    VSZ NLWP\n   4477       1 Sat Jan  2 03:24:32 2027    7217 2594584 7394012 47\nVmHWM:\t 2597028 kB\nVmRSS:\t 2594584 kB\nRssAnon:\t 2581952 kB\nRssFile:\t   12524 kB\nVmSwap:\t       8 kB\n0::/system.slice/minecraft-26.4.service\n---MEM---\nMemTotal:        5983268 kB\nMemAvailable:    1457744 kB\nSwapTotal:        717992 kB\nSwapFree:            144 kB\n---JCMD---\n---END---\n",
+  "stdout_digest": "blake3:eec60e9f9b14aaddcf2f8095600e14c4d44a1c654b05803beed11ddf72239e32",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 1704,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "fce9e4ba37db522c342ae22a64bb3209301b7d8b208f203683cc73656f63c3ee signed by 2 distinct keys"
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2027-01-02T12:54:30Z",
+  "url": "https://192.168.0.15:8443/api/chat",
+  "row_id": "t-buffy0128-health-proof-20270102T1254Z",
+  "actor": "Wick",
+  "http_code": 200,
+  "error": null,
+  "body": {
+    "turn": "t-buffy0128-health-proof-20270102T1254Z",
+    "state": "running",
+    "at": "2027-01-02T12:54:32Z"
+  },
+  "ms": 894
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%FT%TZ; df -h /; echo ---CHAT---; du -xsh /srv/basement-chat; echo ---CHATSUB---; du -x -d1 -h /srv/basement-chat 2>/dev/null | sort -rh | head -14; echo ---DATASUB---; ls -lS /srv/basement-chat/data | head -12; echo ---SRVLS---; ls /srv"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%FT%TZ; df -h /; echo ---CHAT---; du -xsh /srv/basement-chat; echo ---CHATSUB---; du -x -d1 -h /srv/basement-chat 2>/dev/null | sort -rh | head -14; echo ---DATASUB---; ls -lS /srv/basement-chat/data | head -12; echo ---SRVLS---; ls /srv|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 47705,
+  "refusal": null,
+  "returned_bytes": 1381,
+  "stderr": "",
+  "stdout": "2027-01-02T12:20:30Z\nFilesystem                Size  Used Avail Use% Mounted on\n/dev/mapper/agentvg-root   40G   32G  7.7G  81% /\n---CHAT---\n2.6G\t/srv/basement-chat\n---CHATSUB---\n2.6G\t/srv/basement-chat\n2.0G\t/srv/basement-chat/probes\n243M\t/srv/basement-chat/data\n128M\t/srv/basement-chat/incoming\n93M\t/srv/basement-chat/data-probe\n75M\t/srv/basement-chat/bridge\n9.4M\t/srv/basement-chat/runlogs\n5.5M\t/srv/basement-chat/server\n5.3M\t/srv/basement-chat/partner\n648K\t/srv/basement-chat/web\n584K\t/srv/basement-chat/logs\n224K\t/srv/basement-chat/contract\n32K\t/srv/basement-chat/docs\n24K\t/srv/basement-chat/tools\n---DATASUB---\ntotal 195600\n-rw-r--r-- 1 root root 190607360 Jan  2 05:20 chat.db\n-rw-r--r-- 1 root root   8288660 Jan  2 05:20 service.log\n-rw-r--r-- 1 root root    901290 Jan  2 04:48 tunnel.log\n-rw-r--r-- 1 root root    247350 Jan  2 04:02 tunnel-watch.jsonl\n-rw-r--r-- 1 root root     32768 Jan  2 05:20 chat.db-shm\n-rw-r--r-- 1 root root     24752 Jan  2 05:20 chat.db-wal\n-rw-r--r-- 1 root root     11861 Dec 19 16:24 probe-h.json\ndrwxr-xr-x 2 root root      4096 Dec 21 04:32 backup\ndrwxr-xr-x 2 root root      4096 Dec 21 04:32 backups\ndrwxr-xr-x 2 root root      4096 Dec 16 23:07 collisions\ndrwxr-xr-x 2 root root      4096 Dec 22 06:12 declarations\n---SRVLS---\nbasement-chat\ndb-mc-indev\ndeadlock-classic\nexternal-family-chat-sandbox\ningest\npackages\npopit-shell\nscratch\n",
+  "stdout_digest": "blake3:df57f18e9a36776e0b6e55341a3d65c3953897e44ec5aefd1f6d7e03a60b0215",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 1381,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "f4fd8064922ee9439fa66f0579444533fda793acc551f13b6091d135878164df signed by 2 distinct keys"
+}

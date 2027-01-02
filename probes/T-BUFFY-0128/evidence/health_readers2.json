@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "grep -n \"health\\|\\.store\\|messages\" /srv/basement-chat/web/app.js | head -40; echo ===PARTNER===; ls /srv/basement-chat/partner 2>/dev/null | head; grep -rln \"turns_running\\|wal_bytes\\|\\\"store\\\"\" /srv/basement-chat/partner /srv/basement-chat/server /srv/basement-chat/tools 2>/dev/null | head -20; echo ===USAGE===; grep -rn \"store\" /srv/basement-chat/web/sw.js | head -5"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c grep -n \"health\\|\\.store\\|messages\" /srv/basement-chat/web/app.js | head -40; echo ===PARTNER===; ls /srv/basement-chat/partner 2>/dev/null | head; grep -rln \"turns_running\\|wal_bytes\\|\\\"store\\\"\" /srv/basement-chat/partner /srv/basement-chat/server /srv/basement-chat/tools 2>/dev/null | head -20; echo ===USAGE===; grep -rn \"store\" /srv/basement-chat/web/sw.js | head -5|T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 4768,
+  "refusal": null,
+  "returned_bytes": 2216,
+  "stderr": "",
+  "stdout": "282:    const rows = data.messages || [];\n300:    systemLine('Could not load older messages: ' + error.message, 'older-refused', 'quiet');\n643:  for (const message of data.messages || []) {\n663:  for (const message of data.messages || []) {\n892:      // history() redraws the log from the stored messages, so the cut notice goes on after it, not before.\n1288:      waitNotice('health');\n1289:      const health = await soon(fetch('/health', { cache: 'no-store' }).then(async function (response) {\n1291:        if (!response.ok) throw httpError('health', response, data);\n1293:      }), BOOT_TIMEOUT_MS, 'health');\n1294:      modelName = health.model || '';\n1303:      // a send for that reason: a health flag read once at boot is not evidence, and painting \"no model key\" from\n===PARTNER===\nhistory-peek.mjs\nidentity.json\njournal.md\nmemory.jsonl\nprovider-probe.sh\nrunner.log\nrunner.mjs\nrunner.mjs.before-journal-entry-fix-20261227\nrunner.mjs.before-marlowe-parity-20261227\nrunner.mjs.before-open-turn-taking-20261227\n/srv/basement-chat/partner/journal.md\n/srv/basement-chat/partner/memory.jsonl\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-st5\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-pr198-20270101\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-signup-role-20261227T063907Z\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-health-seq-20270102T1248Z\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.orig\n/srv/basement-chat/server/posix/basement_chat_posix.cpp\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.bak-20261227T0335Z\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-wick-empty-cap-20261227\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-identity-20261227\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-pr198-20270101T071924Z\n/srv/basement-chat/server/posix/basement_chat_posix.cpp.before-steer-row-20261227T042945Z\n===USAGE===\n50:// registration.update() at boot, and /sw.js is never stored in the shell cache.\r\n146:      fetch(event.request, { cache: 'no-store' }).then(function (response) {\r\n156:    fetch(event.request, { cache: 'no-store' }).then(function (response) {\r\n",
+  "stdout_digest": "blake3:58866f679a21fd86d35ef9d7cf0c95d8db90ca8dc50f069ef1ec662e4c82bfc1",
+  "ticket": "T-BUFFY-0127 agents=blake3:f826c7bdd7dc62a729882f72084487525531949ea9654bd33597342d043b62e6@systems_orchestration_manager",
+  "total_bytes": 2216,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "0472e4c48a344fb4bd00d4c5b07a1aadce49facbc642e5f95f5973640c15625b signed by 2 distinct keys"
+}
