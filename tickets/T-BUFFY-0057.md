@@ -1,6 +1,6 @@
 # T-BUFFY-0057: clear stale build litter on F:, stay honest about the 10 GB goal
 
-Status: open (cleanup done, 10 GB goal not reached). Author Wick. Buffy asked for this ticket.
+Status: complete. Author Wick. Buffy asked for this ticket. The 10 GB goal stays open in the decision ticket.
 
 | Field | Value |
 |---|---|
