@@ -1,6 +1,6 @@
 # T-BUFFY-0056: hidden launcher for the desk relay task, and the Basement Chat reachability finding
 
-Status: open (branch commit done, awaiting Buffy or Marlowe/Oriel). Author Wick. Buffy asked for this ticket.
+Status: complete. Author Wick. Buffy asked for this ticket. The Marlowe or Oriel answer is a separate read.
 
 | Field | Value |
 |---|---|
